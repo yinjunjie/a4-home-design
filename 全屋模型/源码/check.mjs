@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import {chromium} from 'playwright-core'
+import {launchBrowser} from './browser.mjs'
 import validator from 'gltf-validator'
 import {pathToFileURL} from 'node:url'
 import path from 'node:path'
@@ -8,7 +8,7 @@ const glb='../A4精装现状.glb'
 let result=await validator.validateBytes(fs.readFileSync(glb),{ignoredIssues:['UNUSED_OBJECT']})
 console.log('GLB',result.issues);assert.equal(result.issues.numErrors,0)
 fs.mkdirSync('output/playwright',{recursive:true})
-let browser=await chromium.launch({channel:process.argv[2]||'chrome',args:['--enable-unsafe-swiftshader']})
+let browser=await launchBrowser(process.argv[2])
 try{
  const page=await browser.newPage({viewport:{width:1320,height:840},offline:true})
  const errors=[]

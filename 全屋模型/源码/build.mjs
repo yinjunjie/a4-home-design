@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import {build} from 'esbuild'
-import {chromium} from 'playwright-core'
+import {launchBrowser} from './browser.mjs'
 import {spaces} from './data.js'
 import {compact} from './compact.mjs'
 import validator from 'gltf-validator'
@@ -22,7 +22,7 @@ const stage='output/build/'
 fs.mkdirSync(stage,{recursive:true})
 fs.writeFileSync(stage+'model.html',await compact(bundled))
 console.log('Packed',Object.keys(photos).length,'images')
-let browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+let browser=await launchBrowser()
 try{
  let page=await browser.newPage({viewport:{width:1500,height:950}})
  page.on('pageerror',e=>console.error(e))

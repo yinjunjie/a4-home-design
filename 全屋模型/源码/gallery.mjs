@@ -1,10 +1,10 @@
-import {chromium} from 'playwright-core'
+import {launchBrowser} from './browser.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
 const out='../局改预览/'
 fs.mkdirSync(out,{recursive:true})
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launchBrowser()
 try{
  const p=await browser.newPage({viewport:{width:1100,height:900},offline:true})
  await p.goto(pathToFileURL(path.resolve('../打开全屋模型.html')).href)

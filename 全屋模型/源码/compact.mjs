@@ -1,6 +1,6 @@
 
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright-core'
+import {launchBrowser} from './browser.mjs'
 
 export async function compact(html){
 const marker='const photos=',start=html.indexOf(marker)+marker.length,end=html.indexOf('};',start)+1
@@ -20,7 +20,7 @@ const compress=async ({src,longest,quality})=>{
  if(check.width!==c.width||check.height!==c.height)throw Error('图片大小校验失败')
  return encoded.length<src.length?encoded:src
 }
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await launchBrowser()
 try{
  const page=await browser.newPage({offline:true})
  for(const [max,q,planMax,planQ] of [[1920,.82,4000,.86],[1440,.78,3200,.83],[1200,.76,2800,.81],[1080,.72,2600,.8]]){

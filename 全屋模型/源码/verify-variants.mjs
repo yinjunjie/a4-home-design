@@ -1,9 +1,9 @@
-import {chromium} from 'playwright-core'
+import {launchBrowser} from './browser.mjs'
 import {strict as assert} from 'node:assert'
 import fs from 'node:fs'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
-const browser=await chromium.launch({channel:process.argv[2]||'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launchBrowser(process.argv[2])
 const errors=[]
 fs.mkdirSync('output/playwright',{recursive:true})
 try{
