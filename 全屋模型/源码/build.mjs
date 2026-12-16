@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import {build} from 'esbuild'
-import {launchBrowser,openModel} from './browser.mjs'
+import {renderTimeout,launchBrowser,openModel} from './browser.mjs'
 import {spaces} from './data.js'
 import {compact} from './compact.mjs'
 import validator from 'gltf-validator'
@@ -26,7 +26,7 @@ try{
  page.on('pageerror',e=>console.error(e))
  page.on('console',m=>{if(m.type()==='error')console.error(m.text())})
  await openModel(page,stage+'model.html')
- await page.waitForFunction(()=>!!window.a4,null,{timeout:12000})
+ await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(12000)})
  await page.screenshot({path:stage+'全屋预览.png'})
  const names=['A4精装现状.glb','A4双冰箱-窄拉篮.glb','A4双冰箱-开放格.glb','A4双冰箱-窄拉篮-整墙原木.glb','A4双冰箱-开放格-整墙原木.glb']
  for(const [id,name] of names.entries()){

@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import {launchBrowser,openModel} from './browser.mjs'
+import {renderTimeout,launchBrowser,openModel} from './browser.mjs'
 import validator from 'gltf-validator'
 import assert from 'node:assert/strict'
 const glb='../A4精装现状.glb'
@@ -13,7 +13,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await openModel(page,process.argv[3]||'../打开全屋模型.html')
- await page.waitForFunction(()=>!!window.a4,null,{timeout:10000})
+ await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(10000)})
  if(process.argv[3]){
   const images=await page.evaluate(async()=>{
    const dims=[]
@@ -48,7 +48,7 @@ try{
   return {escapes:escapes.length,rooms:spaces.map(({name,view:[x,z]})=>[name,allowed(x,z),seen.has(Math.round(x/50)*50+','+Math.round(z/50)*50)])}
  })
  console.log(report)
- const click=k=>page.locator('#'+k).click({timeout:4500})
+ const click=k=>page.locator('#'+k).click({timeout:renderTimeout(4500)})
  const snap=async n=>{await page.evaluate(()=>window.a4.paint());await page.screenshot({path:'output/playwright/'+n+'.jpg',quality:88})}
  await page.addStyleTag({content:'main.capturing > :not(canvas){visibility:hidden}'})
  await click('plan');await snap('plan')
@@ -56,7 +56,7 @@ try{
  for(let name of ['餐厅向客厅视角','餐厅向正南视角','客厅向北视角','主卧向餐厅视角']){
   await click('bird');await click('photo')
   await page.locator('.match[data-name="'+name+'"]').first().click()
-  await page.waitForFunction(n=>{let im=document.querySelector('figure img');return im?.alt===n&&im.naturalWidth>0},name,{timeout:5000})
+  await page.waitForFunction(n=>{let im=document.querySelector('figure img');return im?.alt===n&&im.naturalWidth>0},name,{timeout:renderTimeout(5000)})
   assert(await page.evaluate(()=>a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000)))
   await click('close')
   await snap(name)
@@ -86,7 +86,7 @@ try{
  await click('plan')
  await click('variants')
  await page.locator('#file').setInputFiles(glb)
- await page.waitForSelector('#other',{timeout:10000})
+ await page.waitForSelector('#other',{timeout:renderTimeout(10000)})
  await snap('reload');await click('base');await click('close')
  await page.setViewportSize({width:390,height:844});await click('bird');await snap('phone');assert(await page.locator('#rooms').isHidden())
  console.log('Errors',errors);assert.equal(errors.length,0);assert.equal(report.escapes,0);assert(report.rooms.every(r=>r[1]&&r[2]))

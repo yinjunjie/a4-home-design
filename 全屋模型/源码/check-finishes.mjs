@@ -1,4 +1,4 @@
-import {launchBrowser,openModel,waitForMotion} from './browser.mjs'
+import {renderTimeout,launchBrowser,openModel,waitForMotion} from './browser.mjs'
 import {strict as assert} from 'node:assert'
 import fs from 'node:fs'
 const browser=await launchBrowser(process.argv[2])
@@ -8,7 +8,7 @@ fs.mkdirSync('output/playwright',{recursive:true})
 try{
  const p=await browser.newPage({viewport:{width:1480,height:940},offline:true})
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
- p.setDefaultTimeout(10000)
+ p.setDefaultTimeout(renderTimeout(10000))
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  // 检查每种布局的封板、饰面边界、门洞两侧碰撞与动线。
