@@ -1,0 +1,66 @@
+import {chromium} from 'playwright-core'
+import {strict as assert} from 'node:assert'
+import fs from 'node:fs'
+import path from 'node:path'
+import {pathToFileURL} from 'node:url'
+const browser=await chromium.launch({channel:process.argv[2]||'chrome',args:['--enable-unsafe-swiftshader']})
+const errors=[],out='../局改预览/'
+fs.mkdirSync(out,{recursive:true})
+fs.mkdirSync('output/playwright',{recursive:true})
+try{
+ const p=await browser.newPage({viewport:{width:1480,height:940},offline:true})
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ p.setDefaultTimeout(10000)
+ await p.goto(pathToFileURL(path.resolve('../打开全屋模型.html')).href)
+ await p.waitForFunction(()=>!!window.a4)
+ const click=s=>p.locator(s).click()
+ const snap=async n=>{await p.evaluate(()=>a4.paint());await p.screenshot({path:'output/playwright/'+n+'.jpg',quality:92})}
+ const tone=i=>click('[data-tone="'+i+'"]')
+ const scheme=i=>click('[data-plan="'+i+'"]')
+ const wait=()=>p.waitForFunction(()=>a4.motion.actions.every(a=>a.progress===a.target))
+ for(const id of [1,2]){
+  await scheme(id)
+  for(const k of [0,1]){
+   await tone(k)
+   await snap('design'+id+k)
+   let info=await p.evaluate(()=>{
+    let tops=0,bottom=0,doors=0,panels=0,mats=new Set()
+    a4.home.traverse(m=>{
+     if(m.name.startsWith('顶部排风'))tops++
+     if(m.name.startsWith('底部进风'))bottom++
+     if(m.name==='餐厅东墙护墙板'){panels++;mats.add(m.material.name)}
+     if(m.name==='冰箱门板'){doors++;mats.add(m.material.name)}
+    })
+    return [a4.tone,tops,bottom,doors,panels,...mats]
+   })
+   console.log(id,info)
+   assert.deepEqual(info,[k,0,2,4,4,k?'原木色 · 浅橡木':'墙面同色 · 暖灰米色'])
+  }
+  await click('[data-move="A1"]');await wait()
+  await tone(0);assert.equal(await p.evaluate(()=>a4.motion.actions[0].progress),1)
+  await click('#shut');await wait()
+ }
+ await p.setViewportSize({width:390,height:844});await scheme(1);await tone(1);await snap('mobile-tone')
+ await click('[data-move="P1"]');await wait();await tone(0)
+ assert.equal(await p.evaluate(()=>a4.motion.actions.at(-1).progress),1)
+ if(!process.argv[2]){
+  await p.setViewportSize({width:1520,height:1050})
+  await p.addStyleTag({content:'main > :not(canvas){visibility:hidden}'})
+  const images=[]
+  for(const id of [1,2])for(const k of [0,1]){
+   const label=(id===1?'窄拉篮':'开放格')+'-'+(k?'整墙原木':'墙面同色')
+   await p.evaluate(([id,k])=>{
+    a4.choose(id);a4.setTone(k);a4.viewDetail(6)
+    a4.eye.clearViewOffset();a4.eye.fov=51;a4.eye.position.set(2.315,1.26,4.00)
+    a4.eye.rotation.set(0,-Math.PI/2,0,'YXZ');a4.eye.updateProjectionMatrix()
+    a4.paint()
+   },[id,k])
+   const data=await p.locator('#stage').screenshot({path:out+label+'.png'})
+   images.push(data.toString('base64'))
+  }
+  await p.setViewportSize({width:1660,height:1220})
+  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>左　墙面同色　　　右　浅橡木竖纹</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i<2?'窄拉篮':'开放格')+'　·　'+(i%2?'整墙原木':'墙面同色')+'</figcaption></figure>').join('')+'</main>')
+  await p.screenshot({path:out+'餐厅饰面对比.png',fullPage:true})
+ }
+ console.log('Errors',errors);assert.deepEqual(errors,[])
+}finally{await browser.close()}

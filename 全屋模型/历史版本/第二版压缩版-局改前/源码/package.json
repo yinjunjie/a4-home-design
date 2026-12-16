@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "lucide-static": "^0.468.0",
+    "playwright-core": "^1.56.1",
+    "three": "^0.180.0"
+  },
+  "type": "module",
+  "name": "a4-home",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+/全屋模型/源码/output/
+/迁移备份/
+.env
+.env.*
+.npmrc
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

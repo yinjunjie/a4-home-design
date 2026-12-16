@@ -1,0 +1,453 @@
+import * as T from 'three'
+import {Reflector} from 'three/addons/objects/Reflector.js'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+import {createVariant} from './model.js'
+import {schemes} from './fitout.js'
+import {review,positions} from './review.js'
+const layouts=schemes.map((_,i)=>createVariant(i))
+let active=1,focus=-1
+let {home,layers,blocks,caps,walls,floors,spaces,measures,motion}=layouts[active]
+import {H,CUT,photoViews} from './data.js'
+const $=id=>document.getElementById(id),canvas=$('stage')
+const render=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
+render.setPixelRatio(Math.min(devicePixelRatio,2))
+render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
+render.localClippingEnabled=true
+const scene=new T.Scene()
+for(let v of layouts){scene.add(v.home,v.caps);v.home.visible=v.id===active;v.caps.visible=false}
+const mirror=new Reflector(new T.PlaneGeometry(1.176,2.256),{color:0x878783,textureWidth:640,textureHeight:800,multisample:0,clipBias:-.004})
+mirror.rotation.y=Math.PI/2;mirror.position.set(6.154,1.245,5.25);mirror.visible=false;scene.add(mirror)
+// 漫游中仅对客餐厅和玄关的亮面地砖叠加柔和反射。
+const outline=new T.Shape()
+;[[0,5.10],[2.10,5.10],[2.10,2.60],[5.40,2.60],[5.40,5.95],[4.05,5.95],[4.05,9.55],[0,9.55]].forEach(([x,z],i)=>i?outline.lineTo(x,-z):outline.moveTo(x,-z))
+outline.closePath()
+const glossy=new Reflector(new T.ShapeGeometry(outline),{color:0x808080,textureWidth:680,textureHeight:420,multisample:0,clipBias:.002})
+glossy.rotation.x=-Math.PI/2;glossy.position.y=.001
+glossy.material.fragmentShader=glossy.material.fragmentShader.replace('color ), 1.0','color ), 0.205')
+glossy.material.transparent=true;glossy.material.depthWrite=false
+scene.add(glossy)
+const sun=new T.DirectionalLight(0xffefdd,1.62)
+sun.position.set(6,11,12);sun.target.position.set(2,0,5)
+sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:.5,far:38})
+sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00035;sun.shadow.normalBias=.012
+scene.add(new T.HemisphereLight(0xfffbf1,0xd6d5d6,2.02),sun,sun.target)
+const fill=new T.DirectionalLight(0xe4f0ff,.52);fill.position.set(-5,5,-2);scene.add(fill)
+for(let v of layouts)v.layers['顶面'].traverse(m=>m.castShadow=false)
+const plane=new T.Plane(new T.Vector3(0,-1,0),CUT/1000)
+const clipped=layouts.flatMap(v=>['墙体','门窗','饰面'].map(key=>v.layers[key]))
+const altered=new Map()
+for(let g of clipped)g.traverse(m=>{
+ if(!m.isMesh)return
+ if(!altered.has(m.material)){let a=m.material.clone();a.clipShadows=true;altered.set(m.material,a)}
+ m.material=altered.get(m.material)
+})
+// 平面投影阴影，独立于模型导出。
+let shadow=document.createElement('canvas');shadow.width=shadow.height=1024
+let ctx=shadow.getContext('2d')
+ctx.filter='blur(17px)';ctx.fillStyle='#252726'
+for(let [x,z,u,v] of floors)ctx.fillRect((x+5900)/16-10,(z+2500)/16-8,(u-x)/16+20,(v-z)/16+21)
+let shade=new T.Mesh(new T.PlaneGeometry(16.384,16.384),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadow),transparent:true,depthWrite:false,opacity:.28}))
+shade.position.set(2.292,-.17,5.692);shade.rotation.x=-Math.PI/2;scene.add(shade)
+const outside=new T.Group()
+const sky=new T.Mesh(new T.SphereGeometry(80,48,24),new T.ShaderMaterial({side:T.BackSide,
+ vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 p;void main(){float h=normalize(p).y; vec3 c=mix(vec3(.80,.85,.84),vec3(.47,.72,.92),smoothstep(.0,.6,h));gl_FragColor=vec4(mix(vec3(.63,.72,.60),c,smoothstep(-.45,.0,h)),1.);}'
+}))
+outside.add(sky)
+// 仅用于判断室内视野的示意天际线，无实景定位数据。
+function tower(color,glass){
+ let c=document.createElement('canvas');c.width=256;c.height=1024
+ let g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,256,1024)
+ for(let j=0;j<32;j++)for(let i=0;i<8;i++){
+  g.fillStyle=(i+j*11)%7===1?'#ced5d4':glass
+  g.fillRect(i*32+4,j*32+6,23,22)
+  g.fillStyle='#ffffff55';g.fillRect(i*32+15,j*32+6,1,22)
+ }
+ let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace
+ return new T.MeshBasicMaterial({map:t})
+}
+const facades=[tower('#d2c6b8','#9aa9a9'),tower('#e1dbd3','#9daeb6'),tower('#d2d9da','#abbdc3')]
+for(let i=0;i<45;i++){
+ let angle=i*2.4,r=33+i%5*6,h=31+Math.sin(i*18)*7
+ let b=new T.Mesh(new T.BoxGeometry(7,h,7),facades[i%3])
+ b.position.set(Math.cos(angle)*r,-31+h/2,Math.sin(angle)*r);outside.add(b)
+}
+let park=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshBasicMaterial({color:0x9eaf8a}))
+park.rotation.x=-Math.PI/2;park.position.y=-15;outside.add(park)
+for(let i=0;i<102;i++){
+ let t=i*2.4,r=17+i%7*2
+ let m=new T.Mesh(new T.IcosahedronGeometry(2+i%5*.46,1),new T.MeshBasicMaterial({color:[0x879f77,0x738e67,0x99b088][i%3]}))
+ m.position.set(2+Math.cos(t)*r,-11+i%4,5+Math.sin(t)*r);outside.add(m)
+}
+scene.add(outside)
+const ortho=new T.OrthographicCamera(-8,8,8,-8,.1,130),eye=new T.PerspectiveCamera(68,1,.024,140)
+const orbit=new OrbitControls(ortho,canvas);orbit.minZoom=.55;orbit.maxZoom=6
+orbit.minPolarAngle=.001;orbit.maxPolarAngle=1.49;orbit.zoomToCursor=true
+let camera=ortho,mode='bird',current=0,wallMode=1,ceiling=false,tags=true,panel='',yaw=0,pitch=0,W=0,V=0,items=[],dirty=true,matched=''
+const keys=new Set(),center=new T.Vector3(2.13,.48,5.4)
+const invalidate=()=>dirty=true
+orbit.addEventListener('change',invalidate)
+function fit(){
+ let left=$('rooms').hidden?48:$('rooms').offsetWidth+42,right=90
+ if(panel&&W>860)right+=panel==='variants'?328:350
+ if(panel==='variants'&&W<=1120)left=30
+ if(W<720){left=15;right=53}
+ const available=Math.max(W*.45,W-left-right)
+ let size=Math.max(14.45*W/available,13.75*W/Math.max(1,V-92))
+ if(mode==='plan')size=Math.max(12.9*W/available,12.35*W/Math.max(1,V-88))
+ ortho.left=-size/2;ortho.right=size/2;ortho.top=size*V/W/2;ortho.bottom=-ortho.top
+ const mobileReview=panel==='variants'&&W<=860
+ ortho.setViewOffset(W,V,(right-left)/2,mobileReview?V*.17:-6,W,V)
+ ortho.updateProjectionMatrix()
+ eye.setViewOffset(W,V,panel&&W>860?(panel==='variants'?190:110):0,mobileReview?V*.17:-10,W,V);invalidate()
+}
+function resize(){
+ W=canvas.clientWidth;V=canvas.clientHeight
+ if(W<720)fold(true)
+ render.setSize(W,V,false);eye.aspect=W/V;eye.updateProjectionMatrix();fit()
+}
+window.addEventListener('resize',resize)
+function setShell(){
+ for(let m of altered.values()){m.clippingPlanes=wallMode===1?[plane]:null;m.needsUpdate=true}
+ for(let g of clipped)g.visible=wallMode!==2
+ caps.visible=!preview&&wallMode===1
+ glossy.visible=mode==='walk'&&!preview&&wallMode===0
+ home.traverse(m=>{if(m.name==='过门封板')m.visible=mode==='walk'||wallMode===0})
+ layers['顶面'].visible=ceiling
+ layers['吊柜'].visible=mode==='walk'||wallMode===0
+ if(alternate){
+  alternate.traverse(o=>{
+   if(o.name==='顶面')o.visible=ceiling
+   if(o.name==='吊柜')o.visible=mode==='walk'||wallMode===0
+   if(['墙体','门窗','饰面'].includes(o.name)){
+    o.visible=wallMode!==2
+    o.traverse(m=>{if(m.isMesh){m.material.clippingPlanes=wallMode===1?[plane]:null;m.material.needsUpdate=true}})
+   }
+  })
+ }
+ $('cut').querySelector('span').textContent=['全墙','半墙','无墙'][wallMode]
+ $('cut').title=['切换为半墙','隐藏墙体','显示完整墙体'][wallMode]
+ $('roof').title=ceiling?'隐藏天花板':'显示天花板'
+ $('roof').classList.toggle('active',ceiling)
+ $('cut').classList.toggle('active',wallMode!==0)
+ invalidate()
+}
+function setView(i,angle){
+ if(!angle)matched=''
+ let [x,z,u,v,h=1550,tilt,fov=68]=angle||spaces[i].view
+ yaw=Math.atan2(x-u,z-v);pitch=tilt??[-.13,-.12,-.12,-.18,-.15,-.17,-.21,-.17,-.27,-.21,-.28,-.08][i]
+ eye.position.set(x/1000,h/1000,z/1000)
+ eye.rotation.set(pitch,yaw,0,'YXZ');eye.fov=fov;eye.updateProjectionMatrix()
+ current=i;selection();invalidate()
+}
+function selection(){
+ document.querySelectorAll('#list button').forEach((b,i)=>b.classList.toggle('active',mode==='walk'&&i===current))
+ let s=spaces[current]
+ $('info').hidden=mode!=='walk'
+ $('info').innerHTML='<b>'+s.name+'</b>　'+s.area+'<button class="soft" id="ref">'+(s.photos.length?'看实景':'看图纸')+'</button><p>'+s.note+'</p><small>尺寸参考 · '+s.size+' mm</small>'
+ $('ref').onclick=()=>drawer(s.photos.length?'photo':'drawing')
+ if(panel==='photo')content()
+}
+function switchMode(next,i=current){
+ mode=next;keys.clear();focus=-1
+ let walking=mode==='walk'
+ if(walking&&innerWidth<1000)fold(true)
+ camera=walking?eye:ortho;orbit.enabled=!walking;orbit.enableRotate=mode==='bird'
+ orbit.mouseButtons.LEFT=mode==='plan'?T.MOUSE.PAN:T.MOUSE.ROTATE
+ orbit.touches.ONE=mode==='plan'?T.TOUCH.PAN:T.TOUCH.ROTATE
+ outside.visible=walking;shade.visible=!walking
+ wallMode=walking?0:1;ceiling=walking;tags=!walking
+ setShell()
+ for(let k of ['bird','plan','walk'])$(k).classList.toggle('active',mode===k)
+ $('compass').hidden=walking;$('pad').hidden=!walking
+ $('tips').textContent=walking?'拖动环视　 · 　W A S D 移动　 · 　Esc 返回鸟瞰':mode==='bird'?'拖动旋转　 · 　滚轮缩放　 · 　右键平移':'拖动平移　 · 　滚轮缩放　 · 　点击房间进入'
+ if(walking)setView(i)
+ else{
+  ortho.zoom=1;orbit.target.copy(center);ortho.position.copy(center).add(mode==='plan'?new T.Vector3(0,28,.03):new T.Vector3(6.3,22,12.3))
+  fit();orbit.update();selection()
+ }
+ if(panel==='variants')content()
+ annotations();invalidate()
+}
+function enter(i){
+ if(panel&&panel!=='photo')drawer('')
+ switchMode('walk',i)
+}
+let dimensionLines=new T.Group();scene.add(dimensionLines)
+function annotations(){
+ $('tag').classList.toggle('active',tags)
+ $('labels').replaceChildren();items=[]
+ dimensionLines.children.forEach(x=>x.geometry.dispose());dimensionLines.clear()
+ let measuring=(panel==='size'||(panel==='variants'&&focus===3))&&mode!=='walk'
+ function pin(text,x,y,z,i){
+  let el=document.createElement(i==null?'span':'button');el.textContent=text
+  el.className=i==null?'measure':'pin'
+  if(i!=null)el.onclick=()=>enter(i)
+  $('labels').append(el);items.push([el,new T.Vector3(x/1000,y/1000,z/1000)])
+ }
+ if(measuring){
+  let pts=[]
+  const local=focus===3&&active
+  const lengths=local?[[5400,4530,5400,5950],[5400,4960,6000,4960],[6150,5225,7320,5225],[7320,5225,7920,5225],[7320,4530,7320,5980],[5400,5765,5400,5915]]:measures
+  for(let [x,z,r,b] of lengths){
+   let u=x===r?75:0,v=x===r?0:75
+   for(let [l,t] of [[x,z],[r,b],[x-u,z-v],[x+u,z+v],[r-u,b-v],[r+u,b+v]])pts.push(l/1000,1.16,t/1000)
+   pin(Math.abs(x-r+z-b),(x+r)/2,1160,(z+b)/2)
+  }
+  if(local){
+   pin('背部 50',6025,1200,4680)
+   pin('新墙 100',6100,1200,5810)
+   pin(active===1?'拉篮':'开放格',5720,1200,5840)
+  }
+  let geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pts,3))
+  let line=new T.LineSegments(geom,new T.LineBasicMaterial({color:0x1a654c,depthTest:false}));line.renderOrder=101;dimensionLines.add(line)
+ }else if(tags){
+  for(let i=0;i<spaces.length;i++){
+   let [x,z,u,v]=floors.find(a=>a[4]===i)
+   if(i===8){x=5960;z=0}
+   if(i===5&&active){x=6150;u=7320}
+   if(mode==='walk'&&i!==current)continue
+   pin(spaces[i].name,(x+u)/2,mode==='walk'?1350:820,(z+v)/2,i)
+  }
+ }
+ invalidate()
+}
+function paint(){
+ mirror.visible=!!active&&!preview&&mode==='walk'&&wallMode===0&&eye.position.x>6.15&&eye.position.x<7.45&&eye.position.z>4.3&&eye.position.z<7.6
+ glossy.visible=!mirror.visible&&mode==='walk'&&!preview&&wallMode===0
+ render.render(scene,camera)
+ let placed=[]
+ for(let [el,pos] of items){
+  let v=pos.clone().project(camera),x=(1+v.x)*W/2,y=(1-v.y)*V/2
+  el.hidden=Math.abs(v.z)>1||x<0||y<0||x>W||y>V||placed.some(([a,b])=>Math.abs(a-x)<54&&Math.abs(b-y)<25)
+  if(!el.hidden){placed.push([x,y]);el.style.left=x+'px';el.style.top=y+'px'}
+ }
+ $('needle').style.transform='rotate('+(-orbit.getAzimuthalAngle())+'rad)'
+ dirty=false
+}
+
+function fold(state){$('rooms').hidden=state;$('reopen').hidden=!state;if(W)fit()}
+function content(){
+ let s=spaces[current],out='',table=rows=>'<table>'+rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table>'
+ let figure=(name,ext='.JPG')=>'<figure><img loading="lazy" src="'+photos[name+ext]+'" alt="'+name+'"><figcaption>'+name+' · 点击放大</figcaption>'+(ext==='.JPG'?'<button class="soft match" data-name="'+name+'">切换至相近视角</button>':'')+'</figure>'
+ const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'原始户型图',help:'查看与操作',variants:'局改对比 · 双冰箱移位'}
+ $('heading').textContent=names[panel]
+ if(panel==='size'){
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','35 + 600 + 600 + 150 + 35'],['背部预留 / 隔墙','50 / 100'],['通道 / 衣柜深度','1170 / 600'],['侧柜',active===1?'150 窄拉篮':'150 开放格']]:[['原位置占地','约 0.72 ㎡']])])+'<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
+  '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高','1200 × 600 × 2510']])+
+  '<h3>门窗洞口估算 · 宽 × 高</h3>'+table(walls.flatMap(w=>w[5].map(([a,b,c,d,,name])=>[name,(b-a)+' × '+(d-c)])))+
+  '<h3>墙段长度 · 模型估算</h3><small>从图纸西侧或北侧起算，扣除门窗洞口。可与原图对照。</small>'+
+  table(walls.map(([axis,a,b,l,r,holes],i)=>{
+   let q=l,segments=[]
+   for(let [u,v] of holes){segments.push(u-q);q=v}
+   segments.push(r-q)
+   let ref=holes.length?holes.map(o=>o[5]).join('、'):['','厨房西','厨房东','','餐厅西','','','北阳台东','','双卫之间','','','衣帽间西','','餐厅南','主卧西','','','','次卧北','次卧西'][i]||'隔墙'
+   return [ref+' · '+(axis==='x'?'横':'纵'),segments.filter(Boolean).join(' + ')]
+  }))
+ }else if(panel==='photo'){
+  if(mode==='walk')out='<b>'+s.name+'</b><p>'+s.note+'</p>'+(s.photos.length?[...s.photos].sort((a,b)=>Number(b===matched)-Number(a===matched)).map(n=>figure(n)).join(''):'<p>暂无独立实景照片，请对照户型图。</p>')+'<button id="all" class="outline">查看全部照片</button>'
+  else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
+ }else if(panel==='drawing')out='<p>第一张提供推算尺寸，第二张用于核对墙体和门洞。上北下南，入户门朝向图中电梯厅。</p>'+figure('A4户型','.jpg')+figure('A4户型图','.png')
+ else if(panel==='variants')out=review(active,motion,focus,preview)
+ else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。北阳台家政台为占位。窗外为示意。主卧门按照片向内开启，其余室内门洞保持敞开。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
+ $('contents').innerHTML=out
+ $('drawer').scrollTop=0
+ for(let el of document.querySelectorAll('figure img'))el.onclick=()=>{
+  $('zoom').classList.remove('full')
+  $('zoom').querySelector('img').src=el.src;$('zoom').querySelector('h2').textContent=el.alt+'　·　点击图片缩放';$('zoom').showModal()
+  $('zoom').querySelector('img').onclick=()=>$('zoom').classList.toggle('full')
+ }
+ for(let el of document.querySelectorAll('.jump'))el.onclick=()=>enter(+el.dataset.i)
+ for(let el of document.querySelectorAll('.match'))el.onclick=()=>{
+  let n=el.dataset.name,i=spaces.findIndex(o=>o.photos.includes(n))
+  let poses=photoViews
+  if(mode!=='walk')switchMode('walk',i)
+  matched=n
+  setView(i,poses[n]);$('drawer').scrollTop=0
+  if(W<720)drawer('')
+ }
+ if($('all'))$('all').onclick=()=>switchMode('bird')
+ if(panel==='variants')options()
+}
+let alternate=null,otherName='',preview=false
+function syncActions(){
+ for(let el of document.querySelectorAll('[data-move]')){
+  let a=motion.actions.find(item=>item.id===el.dataset.move)
+  let pressed=!!a?.target
+  el.classList.toggle('active',pressed);el.setAttribute('aria-pressed',String(pressed))
+  if(a)el.textContent=a.label+(pressed?' · 收起':'')
+ }
+}
+function selectOther(state){
+ preview=state;home.visible=!state
+ if(alternate)alternate.visible=state
+ $('variantTag').textContent=state?'外部预览':'局改详情'
+ document.querySelectorAll('[data-plan]').forEach(el=>{
+  let on=!state&&+el.dataset.plan===active
+  el.classList.toggle('active',on);el.setAttribute('aria-pressed',String(on))
+ })
+ setShell();invalidate()
+}
+function choose(id){
+ if(!layouts[id])return
+ let previous=focus
+ motion.reset();home.visible=false;caps.visible=false
+ active=id
+ ;({home,layers,blocks,caps,walls,floors,spaces,measures,motion}=layouts[id])
+ motion.reset();selectOther(false)
+ if(mode==='walk'&&!allowed(eye.position.x*1000,eye.position.z*1000))setView(current)
+ if(panel==='variants'&&previous>=0){
+  viewDetail(!active&&previous>3?2:previous);return
+ }
+ selection();if(panel)content();annotations();invalidate()
+}
+function viewDetail(n){
+ if(preview)selectOther(false)
+ if(panel!=='variants')drawer('variants')
+ if(n===3){
+  switchMode('plan')
+  orbit.target.set(active?6.29:4.18,0,active?5.25:4.4)
+  ortho.position.copy(orbit.target).add(new T.Vector3(0,28,.03))
+  ortho.zoom=W<=860?2.75:3.18;ortho.updateProjectionMatrix();orbit.update()
+ }else{
+  const i=n>=2?5:1
+  switchMode('walk',i)
+  const pos=positions[n][n===0&&active?1:0].slice()
+  if(W<=860)pos[6]=Math.min(112,pos[6]+32)
+  setView(i,pos)
+ }
+ focus=n;content();annotations();invalidate()
+}
+function options(){
+ for(const b of document.querySelectorAll('[data-focus]'))b.onclick=()=>viewDetail(+b.dataset.focus)
+ for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>{
+  let a=motion.actions.find(a=>a.id===b.dataset.move)
+  if(preview||![0,3].includes(focus))viewDetail(0)
+  a.target=1-a.target
+  if(a.target&&active===1&&(a.slide||a.id.startsWith('B'))){
+   const conflict=motion.actions.filter(o=>a.slide?o.id.startsWith('B'):o.slide)
+   if(conflict.some(o=>o.progress||o.target)){
+    for(const o of conflict)o.target=0
+    $('operation').textContent='B 门拉手可能挡住拉篮，演示先收起相邻部件。'
+   }
+  }
+  syncActions()
+ }
+ $('shut').onclick=()=>{for(const a of motion.actions)a.target=0;syncActions()}
+ syncActions()
+ if(alternate){
+  let b=document.createElement('button');b.id='other';b.textContent='外部　'+otherName.slice(0,18);b.onclick=()=>{selectOther(true);content()}
+  $('options').append(b);b.classList.toggle('active',preview)
+ }
+ $('file').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return
+  try{
+   let {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
+   let manager=new T.LoadingManager().setURLModifier(url=>{if(!/^(blob:|data:)/.test(url))throw Error();return url})
+   let model=await new GLTFLoader(manager).parseAsync(await f.arrayBuffer(),'')
+   if(alternate)scene.remove(alternate)
+   alternate=model.scene
+   alternate.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.receiveShadow=true;o.castShadow=o.parent.name!=='顶面'&&!o.material.transparent;o.material.clipShadows=true}})
+   scene.add(alternate);otherName=f.name
+   selectOther(true);if(panel==='variants')content()
+  }catch{alert('无法加载，请使用资源内嵌的 GLB 模型。')}
+ }
+}
+function drawer(next){
+ panel=panel===next?'':next
+ if(panel&&W<860)fold(true)
+ $('drawer').hidden=!panel
+ $('drawer').classList.toggle('review',panel==='variants')
+ document.querySelector('main').classList.toggle('review',panel==='variants')
+ if(panel!=='variants')focus=-1
+ for(let k of ['size','photo','drawing','variants','help'])$(k).classList.toggle('active',panel===k)
+ if(panel==='size'&&mode!=='walk'){ceiling=false;wallMode=1;setShell()}
+ if(panel)content()
+ fit();annotations()
+}
+function allowed(x,z){
+ let r=145
+ return x>-3800&&x<8010&&z>-60&&z<11050&&!motion.obstructs(x,z,r)&&!blocks.some(([a,b,c,d])=>x>a-r&&x<c+r&&z>b-r&&z<d+r)
+}
+function move(dt){
+ let has=(a,b)=>+(keys.has(a)||keys.has(b))
+ let front=has('KeyW','ArrowUp')-has('KeyS','ArrowDown'),right=has('KeyD','ArrowRight')-has('KeyA','ArrowLeft')
+ let len=Math.hypot(front,right)
+ if(!len)return
+ let f=dt*1550/len,dx=(right*Math.cos(yaw)-front*Math.sin(yaw))*f,dz=(-front*Math.cos(yaw)-right*Math.sin(yaw))*f
+ let x=eye.position.x*1000,z=eye.position.z*1000
+ if(allowed(x+dx,z))x+=dx
+ if(allowed(x,z+dz))z+=dz
+ eye.position.set(x/1000,eye.position.y,z/1000)
+ let tile=floors.find(([l,t,r,b])=>x>=l&&z>=t&&x<r&&z<b)
+ if(tile&&tile[4]!==current){current=tile[4];selection();annotations()}
+ invalidate()
+}
+let drag=null
+canvas.onpointerdown=e=>{if(mode==='walk'){canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}}
+canvas.onpointermove=e=>{
+ if(!drag||mode!=='walk')return
+ yaw-=(e.clientX-drag[0])*.004;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag[1])*.004,-1.46,1.46)
+ drag=[e.clientX,e.clientY];eye.rotation.set(pitch,yaw,0,'YXZ');invalidate()
+}
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null
+window.addEventListener('keydown',e=>{
+ if($('zoom').open)return
+ if(e.key==='Escape'){if(panel)drawer('');else switchMode('bird');return}
+ if(mode==='walk'&&/^(Key[ASWD]|Arrow.*)$/.test(e.code)){e.preventDefault();keys.add(e.code)}
+})
+window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>keys.clear()
+for(let b of document.querySelectorAll('#pad button')){
+ b.onpointerdown=e=>{keys.add(b.dataset.key);b.setPointerCapture(e.pointerId)}
+ b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)
+}
+for(let k of ['bird','plan','walk'])$(k).onclick=()=>switchMode(k)
+for(let k of ['size','photo','drawing','help','variants'])$(k).onclick=()=>drawer(k)
+$('close').onclick=()=>drawer('')
+$('roof').onclick=()=>{ceiling=!ceiling;setShell()}
+$('cut').onclick=()=>{wallMode=(wallMode+1)%3;setShell()}
+$('tag').onclick=()=>{tags=!tags;annotations()}
+$('collapse').onclick=()=>fold(true)
+$('reopen').onclick=()=>{if(W<860)drawer('');fold(false)}
+$('reset').onclick=()=>switchMode(mode)
+$('compass').onclick=()=>{ortho.position.set(center.x,22,center.z+12);orbit.target.copy(center);orbit.update();invalidate()}
+for(let [k,s] of [['plus',1.18],['minus',1/1.18]])$(k).onclick=()=>{
+ if(mode==='walk')eye.fov=T.MathUtils.clamp(eye.fov/s,34,95)
+ else ortho.zoom=T.MathUtils.clamp(ortho.zoom*s,.55,6)
+ camera.updateProjectionMatrix();invalidate()
+}
+spaces.forEach((s,i)=>{
+ let b=document.createElement('button')
+ b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s.name+'@icon(chevron-right)'
+ b.title='进入'+s.name;b.onclick=()=>enter(i);$('list').append(b)
+})
+let last=0
+function frame(t){
+ let dt=Math.min(.06,(t-last)/1000)
+ if(motion.advance(dt)){
+  if(mode==='walk'&&!allowed(eye.position.x*1000,eye.position.z*1000))setView(1,positions[0][active?1:0])
+  invalidate()
+ }
+ if(mode==='walk')move(dt)
+ last=t;if(dirty)paint()
+ requestAnimationFrame(frame)
+}
+for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>choose(+b.dataset.plan)
+$('trial').onclick=()=>viewDetail(0)
+selectOther(false)
+if(innerWidth<720)fold(true)
+resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)
+window.a4={allowed,get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
+ async glb(){
+  motion.reset();syncActions()
+  let model=home.clone(true)
+  model.traverse(m=>m.visible=true)
+  model.visible=true;model.children.forEach(m=>m.visible=true)
+  let buffer=await new GLTFExporter().parseAsync(model,{binary:true,onlyVisible:false})
+  let url=URL.createObjectURL(new Blob([buffer],{type:'model/gltf-binary'}))
+  let a=document.createElement('a');a.href=url;a.download='A4.glb';a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),5000)
+ }}
+
