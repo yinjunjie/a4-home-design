@@ -26,3 +26,10 @@ export async function openModel(page,file='../打开全屋模型.html'){
  await page.route(url,route=>route.fulfill({path,contentType:'text/html; charset=utf-8'}))
  return page.goto(url)
 }
+
+// Software rendering can require many seconds to draw an interlocked close/open
+// sequence. Keep the actual animation and completion condition on every host.
+export async function waitForMotion(page){
+ const options=process.platform==='linux'?{timeout:60000}:{}
+ await page.waitForFunction(()=>a4.motion.actions.every(a=>a.progress===a.target),null,options)
+}

@@ -1,4 +1,4 @@
-import {launchBrowser,openModel} from './browser.mjs'
+import {launchBrowser,openModel,waitForMotion} from './browser.mjs'
 import {strict as assert} from 'node:assert'
 import fs from 'node:fs'
 const browser=await launchBrowser(process.argv[2])
@@ -33,7 +33,7 @@ try{
  const snap=async n=>{await p.evaluate(()=>a4.paint());await p.screenshot({path:'output/playwright/'+n+'.jpg',quality:92})}
  const tone=i=>click('[data-tone="'+i+'"]')
  const scheme=i=>click('[data-plan="'+i+'"]')
- const wait=()=>p.waitForFunction(()=>a4.motion.actions.every(a=>a.progress===a.target))
+ const wait=()=>waitForMotion(p)
  for(const id of [1,2]){
   await scheme(id)
   for(const k of [0,1]){
