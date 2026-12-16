@@ -1,11 +1,9 @@
 import fs from 'node:fs'
 import {build} from 'esbuild'
-import {launchBrowser} from './browser.mjs'
+import {launchBrowser,openModel} from './browser.mjs'
 import {spaces} from './data.js'
 import {compact} from './compact.mjs'
 import validator from 'gltf-validator'
-import {pathToFileURL} from 'node:url'
-import path from 'node:path'
 const read=f=>fs.readFileSync(f,'utf8')
 function icons(x){
  return x.replace(/@icon\((.+?)\)/g,(_,n)=>read('node_modules/lucide-static/icons/'+n+'.svg').replace(/<!--[\s\S]*?-->/g,'').replace(/\s+/g,' ').trim())
@@ -27,7 +25,7 @@ try{
  let page=await browser.newPage({viewport:{width:1500,height:950}})
  page.on('pageerror',e=>console.error(e))
  page.on('console',m=>{if(m.type()==='error')console.error(m.text())})
- await page.goto(pathToFileURL(path.resolve(stage+'model.html')).href)
+ await openModel(page,stage+'model.html')
  await page.waitForFunction(()=>!!window.a4,null,{timeout:12000})
  await page.screenshot({path:stage+'全屋预览.png'})
  const names=['A4精装现状.glb','A4双冰箱-窄拉篮.glb','A4双冰箱-开放格.glb','A4双冰箱-窄拉篮-整墙原木.glb','A4双冰箱-开放格-整墙原木.glb']

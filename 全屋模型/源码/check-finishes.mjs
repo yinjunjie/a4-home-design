@@ -1,8 +1,6 @@
-import {launchBrowser} from './browser.mjs'
+import {launchBrowser,openModel} from './browser.mjs'
 import {strict as assert} from 'node:assert'
 import fs from 'node:fs'
-import path from 'node:path'
-import {pathToFileURL} from 'node:url'
 const browser=await launchBrowser(process.argv[2])
 const errors=[],out='../局改预览/'
 fs.mkdirSync(out,{recursive:true})
@@ -11,7 +9,7 @@ try{
  const p=await browser.newPage({viewport:{width:1480,height:940},offline:true})
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  p.setDefaultTimeout(10000)
- await p.goto(pathToFileURL(path.resolve('../打开全屋模型.html')).href)
+ await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  // 检查每种布局的封板、饰面边界、门洞两侧碰撞与动线。
  for(const id of [0,1,2]){

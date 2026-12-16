@@ -1,4 +1,6 @@
 import {existsSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
 import {chromium} from 'playwright-core'
 
 // Keep the local Chrome/Edge workflow and use installed Chromium on cloud hosts.
@@ -12,4 +14,15 @@ function browserOptions(channel){
 }
 export function launchBrowser(channel){
  return chromium.launch({...browserOptions(channel),args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage']})
+}
+
+// Hosted Chromium may forbid file: navigation. Playwright serves the single
+// HTML response in memory, even for offline contexts. No port is opened.
+export async function openModel(page,file='../打开全屋模型.html'){
+ const path=resolve(file)
+ if(process.platform!=='linux' && process.env.A4_HTTP!=='1')
+  return page.goto(pathToFileURL(path).href)
+ const url='http://127.0.0.1/a4-model.html'
+ await page.route(url,route=>route.fulfill({path,contentType:'text/html; charset=utf-8'}))
+ return page.goto(url)
 }

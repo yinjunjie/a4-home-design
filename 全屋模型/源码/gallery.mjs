@@ -1,13 +1,11 @@
-import {launchBrowser} from './browser.mjs'
+import {launchBrowser,openModel} from './browser.mjs'
 import fs from 'node:fs'
-import path from 'node:path'
-import {pathToFileURL} from 'node:url'
 const out='../局改预览/'
 fs.mkdirSync(out,{recursive:true})
 const browser=await launchBrowser()
 try{
  const p=await browser.newPage({viewport:{width:1100,height:900},offline:true})
- await p.goto(pathToFileURL(path.resolve('../打开全屋模型.html')).href)
+ await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  await p.addStyleTag({content:'main > :not(canvas){visibility:hidden}'})
  const cards=[]

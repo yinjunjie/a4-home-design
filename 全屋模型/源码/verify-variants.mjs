@@ -1,8 +1,6 @@
-import {launchBrowser} from './browser.mjs'
+import {launchBrowser,openModel} from './browser.mjs'
 import {strict as assert} from 'node:assert'
 import fs from 'node:fs'
-import path from 'node:path'
-import {pathToFileURL} from 'node:url'
 const browser=await launchBrowser(process.argv[2])
 const errors=[]
 fs.mkdirSync('output/playwright',{recursive:true})
@@ -10,7 +8,7 @@ try{
  const p=await browser.newPage({viewport:{width:1480,height:960},offline:true})
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  p.setDefaultTimeout(7000)
- await p.goto(pathToFileURL(path.resolve('../打开全屋模型.html')).href)
+ await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  const click=s=>p.locator(s).click()
  const snap=async n=>{await p.evaluate(()=>a4.paint());await p.screenshot({path:'output/playwright/'+n+'.jpg',quality:91})}

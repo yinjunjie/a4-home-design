@@ -1,8 +1,6 @@
 import fs from 'node:fs'
-import {launchBrowser} from './browser.mjs'
+import {launchBrowser,openModel} from './browser.mjs'
 import validator from 'gltf-validator'
-import {pathToFileURL} from 'node:url'
-import path from 'node:path'
 import assert from 'node:assert/strict'
 const glb='../A4精装现状.glb'
 let result=await validator.validateBytes(fs.readFileSync(glb),{ignoredIssues:['UNUSED_OBJECT']})
@@ -14,7 +12,7 @@ try{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
- await page.goto(pathToFileURL(path.resolve(process.argv[3]||'../打开全屋模型.html')).href)
+ await openModel(page,process.argv[3]||'../打开全屋模型.html')
  await page.waitForFunction(()=>!!window.a4,null,{timeout:10000})
  if(process.argv[3]){
   const images=await page.evaluate(async()=>{
