@@ -23,7 +23,7 @@ try{
      ends.push(Math.round(1000*(m.position.x+m.geometry.boundingBox.max.x*m.scale.x)))
     }
    })
-   const line=[6460,6660,6860].every(x=>Array.from({length:37},(_,i)=>a4.allowed(x,5750+20*i)).every(Boolean))
+   const line=[6460,6660,6830].every(x=>Array.from({length:37},(_,i)=>a4.allowed(x,5750+20*i)).every(Boolean))
    return [caps,Math.max(...ends),line,a4.allowed(6440,6080),a4.allowed(6880,6080)]
   },id)
   console.log('door & cap',id,result)
@@ -31,6 +31,7 @@ try{
  }
  const click=s=>p.locator(s).click()
  const snap=async n=>{await p.evaluate(()=>a4.paint());await p.screenshot({path:'output/playwright/'+n+'.jpg',quality:92})}
+ await click('#trial')
  const tone=i=>click('[data-tone="'+i+'"]')
  const scheme=i=>click('[data-plan="'+i+'"]')
  const wait=()=>waitForMotion(p)
@@ -44,16 +45,17 @@ try{
     a4.home.traverse(m=>{
      if(m.name.startsWith('顶部排风'))tops++
      if(m.name.startsWith('底部进风'))bottom++
+     if(m.name==='主卫 · 移门')mats.add(m.material.name)
      if(m.name==='餐厅东墙护墙板'){panels++;mats.add(m.material.name)}
      if(m.name==='冰箱门板'){doors++;mats.add(m.material.name)}
     })
     return [a4.tone,tops,bottom,doors,panels,...mats]
    })
    console.log(id,info)
-   assert.deepEqual(info,[k,0,2,4,4,k?'原木色 · 浅木横纹':'墙面同色 · 暖灰米色'])
+   assert.deepEqual(info,[k,0,2,4,5,k?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色'])
   }
   await click('[data-move="A1"]');await wait()
-  await tone(0);assert.equal(await p.evaluate(()=>a4.motion.actions[0].progress),1)
+  await tone(0);assert.equal(await p.evaluate(()=>a4.motion.actions.find(a=>a.id==='A1').progress),1)
   await click('#shut');await wait()
  }
  await p.setViewportSize({width:390,height:844});await scheme(1);await tone(1);await snap('mobile-tone')
@@ -63,18 +65,18 @@ try{
   await p.setViewportSize({width:1520,height:1050})
   await p.addStyleTag({content:'main > :not(canvas){visibility:hidden}'})
   await p.evaluate(()=>{
-   a4.choose(1);a4.viewDetail(2)
+   a4.choose(1);a4.motion.reset();a4.doors.targets[0]=1;a4.doors.advance(1);a4.viewDetail(2)
    a4.eye.clearViewOffset();a4.eye.fov=63
    a4.eye.position.set(5.91,1.27,8.42)
    a4.eye.lookAt(6.66,1.13,6.08)
    a4.eye.updateProjectionMatrix();a4.paint()
   })
-  await p.locator('#stage').screenshot({path:out+'主卧看向衣帽间.png'})
+  await p.locator('#stage').screenshot({path:out+'主卧看向厕间.png'})
   const images=[]
   for(const id of [1,2])for(const k of [0,1]){
-   const label=(id===1?'窄拉篮':'开放格')+'-'+(k?'整墙原木':'墙面同色')
+   const label=(id===1?'窄拉篮':'侧封板')+'-'+(k?'整墙原木':'墙面同色')
    await p.evaluate(([id,k])=>{
-    a4.choose(id);a4.setTone(k);a4.viewDetail(6)
+    a4.choose(id);a4.setSide(id-1);a4.motion.reset();a4.doors.targets[1]=0;a4.doors.advance(1);a4.setTone(k);a4.viewDetail(6)
     a4.eye.clearViewOffset();a4.eye.fov=51;a4.eye.position.set(2.315,1.26,4.00)
     a4.eye.rotation.set(0,-Math.PI/2,0,'YXZ');a4.eye.updateProjectionMatrix()
     a4.paint()
@@ -83,7 +85,7 @@ try{
    images.push(data.toString('base64'))
   }
   await p.setViewportSize({width:1660,height:1220})
-  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>左　墙面同色　　　右　浅木横纹</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i<2?'窄拉篮':'开放格')+'　·　'+(i%2?'整墙原木':'墙面同色')+'</figcaption></figure>').join('')+'</main>')
+  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>左　墙面同色　　　右　浅木竖纹</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i<2?'窄拉篮':'侧封板')+'　·　'+(i%2?'整墙原木':'墙面同色')+'</figcaption></figure>').join('')+'</main>')
   await p.screenshot({path:out+'餐厅饰面对比.png',fullPage:true})
  }
  console.log('Errors',errors);assert.deepEqual(errors,[])

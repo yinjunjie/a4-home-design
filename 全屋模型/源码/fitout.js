@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {mats} from './finish.js'
-export const schemes=['精装现状','双冰箱＋窄拉篮','双冰箱＋开放格']
+export const schemes=['精装现状','双盆版','单盆版']
+const doors=[['冷冻',130,688],['冷藏',824,1081]]
 const cube=new T.BoxGeometry()
 const colors={face:0x78797b,edge:0x414344,case:0xbfc6c5,bin:0xbed2d3,seal:0x515b61,
  timber:0xba9065,veneer2:0xd4af86,linen:0xddd6c9,sage:0x849388,clay:0xac6245,
@@ -62,7 +63,7 @@ function appliance(bank,i,actions){
  box(g,'顶柜',3,1911,-493,594,552,493,'face')
  grip(g,205,1950,190)
  g.userData.topOutlet='正面整板，顶部隐蔽排风通路待设备安装方确认'
- for(const [zone,y,h] of [['冷藏',824,1081],['冷冻',130,688]]){
+ for(const [zone,y,h] of doors){
   const pivot=part(g,letter+' · '+zone+'门',i?598:2,y,0)
   const start=i?-596:0
   box(pivot,'冰箱门板',start,0,-20,596,h,20,'face')
@@ -76,38 +77,26 @@ function appliance(bank,i,actions){
   actions.push({id:letter+(zone==='冷藏'?'1':'2'),label:letter+' '+zone,node:pivot,side,hinge:i?1198:2})
  }
 }
-function storage(bank,id,actions){
- const g=part(bank,id===1?'双层窄拉篮':'木饰开放格',1200)
- const wood=id===2?'timber':'edge'
- for(let x of [0,135])box(g,'侧板',x,0,-600,15,2510,580,wood)
- box(g,'背板',15,0,-600,120,2510,16,wood)
- box(g,'顶柜',2,1911,-560,146,595,560,id===2?'veneer2':'face')
- box(g,'底座',1,0,-579,148,123,550,wood)
- if(id===1){
-  for(let j=0;j<2;j++){
-   const y=j?1019:130
-   const bin=part(g,j?'上拉篮':'下拉篮',0,y)
-   box(bin,'门板',2,0,-20,146,883,20,'face')
-   box(bin,'拉手',49,j?54:802,0,52,12,19,'brass')
-   for(let x of [26,111])box(bin,'导轨',x,14,-545,13,22,524,'steel')
-   for(let h of [47,323,600]){
-    box(bin,'篮底',21,h,-533,108,10,510,'steel')
-    for(let x of [22,124])for(let y of [44,87])rod(bin,'拉篮护栏',x,h+y,-278,3,510,'chrome','z')
-    for(let k=0;k<4;k++)jar(bin,75,h+10,-94-k*113,k)
-   }
-   for(let x of [23,126])box(bin,'支架',x,32,-531,4,777,6,'steel')
-   actions.push({id:'P'+j,label:j?'上拉篮':'下拉篮',node:bin,slide:true})
+function storage(bank,actions){
+ const g=part(bank,'双层窄拉篮',1200)
+ for(let x of [0,135])box(g,'侧板',x,0,-600,15,2510,580,'edge')
+ box(g,'背板',15,0,-600,120,2510,16,'edge')
+ box(g,'顶柜',2,1911,-560,146,595,560,'face')
+ box(g,'底座',1,0,-579,148,123,550,'edge')
+ for(const [j,[,y,height]] of doors.entries()){
+  const bin=part(g,j?'上拉篮':'下拉篮',0,y)
+  box(bin,'门板',2,0,-20,146,height,20,'face')
+  box(bin,'拉手',49,j?52:height-55,0,52,12,19,'brass')
+  for(let x of [26,111])box(bin,'导轨',x,14,-545,13,22,524,'steel')
+  for(let h of j?[47,327,607,850]:[47,367]){
+   box(bin,'篮底',21,h,-533,108,10,510,'steel')
+   for(let x of [22,124])for(let y of [44,87])rod(bin,'拉篮护栏',x,h+y,-278,3,510,'chrome','z')
+   for(let k=0;k<4;k++)jar(bin,75,h+10,-94-k*113,k)
   }
- }else{
-  box(g,'浅格背衬',15,123,-238,120,1788,18,'veneer2')
-  for(let i=0;i<=5;i++){
-   let y=123+i*354
-   box(g,'木层板',14,y,-240,122,18,236,'timber')
-   if(i>0)box(g,'暖光灯条',18,y-5,-38,113,5,13,'cove')
-   if(i<5)jar(g,75,y+18,-111,i)
-  }
-  box(g,'竖向灯带',15,141,-206,4,1750,7,'light')
+  for(let x of [23,126])box(bin,'支架',x,32,-531,4,height-106,6,'steel')
+  actions.push({id:'P'+j,label:j?'上拉篮':'下拉篮',node:bin,slide:true})
  }
+ return g
 }
 function jar(g,x,y,z,i){
  let h=[153,187,132,175,144][i],k=['sage','ivory','clay','honey','blue'][i]
@@ -115,60 +104,25 @@ function jar(g,x,y,z,i){
  rod(g,'木盖',x,y+h+6,z,40,12,'wood')
  rod(g,'标签',x,y+h*.55,z,39.6,42,'linen')
 }
-function wardrobe(home){
- let g=part(home,'衣帽间 · 东柜',7920,0,4530)
- g.rotation.y=-Math.PI/2
- // 此处局部 Z 从东侧背板朝西延展 600 mm
- box(g,'木饰背板',0,0,0,1450,2500,18,'timber')
- for(let x of [0,718,1432])box(g,'衣柜立板',x,0,18,18,2500,582,'veneer2')
- for(let y of [75,2040,2482])box(g,'衣柜层板',18,y,18,1414,18,582,'veneer2')
- box(g,'踢脚',18,0,515,1414,75,18,'wood')
- for(let [x,w] of [[18,700],[736,696]]){
-  box(g,'感应灯带',x,2030,525,w,10,15,'light')
-  rod(g,'挂衣杆',x+w/2,1920,303,13,w,'brass','x')
-  for(let j=0;j<2;j++){
-   box(g,'顶层收纳箱',x+31+j*327,2058,90,302,298,448,j?'linen':'oat')
-   box(g,'手扣',x+144+j*327,2241,538,78,22,4,'trim')
-  }
- }
- for(let i=0;i<3;i++){
-  box(g,'抽屉',21,96+230*i,20,694,225,574,'oat')
-  box(g,'抽屉拉手',268,282+230*i,594,200,9,6,'brass')
- }
- box(g,'短衣区层板',18,790,18,700,18,582,'veneer2')
- for(let n=0;n<2;n++)for(let j=0;j<(n?4:6);j++){
-  let x=108+n*720+j*94,drop=n?1390:849
-  const tone=['ivory','linen','sage','navy','oat','ivory'][j]
-  rod(g,'挂钩',x,1878,302,4,90,'brass')
-  const shape=new T.Shape()
-  for(let [k,[z,y]] of [[-66,0],[-204,-65],[-236,-268],[-183,-300],[-205,-drop],[212,-drop],[181,-305],[239,-268],[207,-65],[62,0],[0,-42]].entries()){
-   if(k===0)shape.moveTo(z/1000,y/1000);else shape.lineTo(z/1000,y/1000)
-  }
-  shape.closePath()
-  let m=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.038,bevelSegments:3,bevelSize:.012,bevelThickness:.012}),palette[tone])
-  m.name=n?'长衣示意':'短衣示意';m.rotation.y=-Math.PI/2;m.position.set(x/1000,1.841,.305);m.castShadow=true;g.add(m)
- }
-}
 export function createFitout(id,home,block,custom=null){
  const bank=part(home,'帝泽 · 双冰箱',id?5400:3080,0,custom?.start??(id?4565:3200))
  bank.rotation.y=id?-Math.PI/2:0
  const actions=[]
  appliance(bank,0,actions);appliance(bank,1,actions)
  box(bank,'柜顶通长封板',0,2463,-20,1200,47,20,'face')
- if(custom)custom.build({bank,box,block})
- else if(id){
-  storage(bank,id,actions)
-  for(let [x,w] of [[-35,35],[1350,35]])box(bank,'侧收口',x,0,-600,w,2510,595,'ash')
-  box(bank,'南侧封板',1385,0,-650,30,2510,650,'ash')
-  box(bank,'过门封板',-35,2510,-650,1450,190,645,'plaster')
-  const rear=part(home,'通风与新墙 · 设计示意')
-  for(let z of [4530,5162,5765])box(rear,'独立风道侧界',6000,0,z,50,2500,4,'duct')
-  // 镜子嵌平隔墙完成面，主卫门洞与背墙净差 90 mm。
-  box(rear,'镜框',6150,105,4650,1,2280,1200,'brass')
-  box(rear,'镜面',6151,117,4662,1,2256,1176,'mirror')
-  block(5400,4530,650,1450);block(7320,4530,600,1450)
-  wardrobe(home)
+ let basket,cover
+ if(custom){
+  custom.build({bank,box,block})
+  basket=storage(bank,actions)
+  cover=part(bank,'固定侧封板',1200)
+  box(cover,'南侧封板',0,0,-600,150,2510,598,'face')
+  cover.visible=false
  }else block(3080,2600,1200,600)
+ function setSide(n){
+  if(!basket)return
+  for(const a of actions.filter(a=>a.slide)){a.progress=a.target=0;update(a)}
+  basket.visible=!n;cover.visible=!!n
+ }
  function update(a){
   if(a.slide)a.node.position.z=.465*a.progress
   else a.node.rotation.y=-a.side*a.progress*Math.PI/2
@@ -196,5 +150,5 @@ export function createFitout(id,home,block,custom=null){
    return along>-r&&along<596+r&&across>-119-r&&across<r+26
   })
  }
- return {actions,reset,advance,obstructs}
+ return {actions,reset,advance,obstructs,setSide,update}
 }

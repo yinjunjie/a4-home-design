@@ -13,9 +13,9 @@
 <path d="M711 230.39999999999998H1546 M711 840H1546" stroke="#20383f" stroke-width="2" fill="none" stroke-dasharray="none"/>
 <path d="M114 215 H270 M110 220l8 -10 M266 220l8 -10" stroke="#0b7169" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
 <text x="192" y="205" font-size="18" font-weight="600" text-anchor="middle" fill="#0b7169">650</text>
-<rect x="114" y="230.39999999999998" width="156" height="165.6" fill="#e7d3b9" stroke="#557179" stroke-width="1.5" rx="0"/>
-<rect x="114" y="230.39999999999998" width="156" height="9.6" fill="#dfc2a1" stroke="#557179" stroke-width="1.5" rx="0"/>
-<path d="M192 240V396 M114 389.52000000000004H270" stroke="#557179" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<rect x="114" y="230.39999999999998" width="156" height="188.16" fill="#ffffff" stroke="#557179" stroke-width="1.5" rx="0"/>
+<rect x="114" y="230.39999999999998" width="156" height="9.6" fill="#ffffff" stroke="#557179" stroke-width="1.5" rx="0"/>
+<path d="M192 240V418.56 M114 412.08000000000004H270" stroke="#557179" stroke-width="2" fill="none" stroke-dasharray="none"/>
 <rect x="120" y="636" width="144" height="204" fill="#f6f7f6" stroke="#557179" stroke-width="1.5" rx="5"/>
 <rect x="121" y="639.6" width="142.07999999999998" height="34.56" fill="#e5eceb" stroke="#557179" stroke-width="1.5" rx="0"/>
 <circle cx="186" cy="656.4" r="10.559999999999999" fill="#ffffff" stroke="#557179" stroke-width="1.5"/>
@@ -38,14 +38,14 @@
 <rect x="120" y="627.36" width="144" height="8.64" fill="#557179" stroke="#557179" stroke-width="1.5" rx="0"/>
 <path d="M270 230.39999999999998 H339" stroke="#0b7169" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
 <circle cx="270" cy="230.39999999999998" r="1.92" fill="#0b7169" stroke="#0b7169" stroke-width="1.5"/>
-<text x="348" y="236.39999999999998" font-size="18" font-weight="600" text-anchor="start" fill="#0b7169">吊顶 2540</text>
-<path d="M270 396 H339" stroke="#0b7169" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
-<circle cx="270" cy="396" r="1.92" fill="#0b7169" stroke="#0b7169" stroke-width="1.5"/>
-<text x="348" y="402" font-size="18" font-weight="600" text-anchor="start" fill="#0b7169">柜底 1850</text>
-<text x="347" y="302" font-size="22" font-weight="700" text-anchor="start" fill="#20383f">双开门吊柜</text>
-<text x="347" y="337" font-size="18" font-weight="500" text-anchor="start" fill="#557179">含顶封板高 690，深 650</text>
+<text x="348" y="236.39999999999998" font-size="18" font-weight="600" text-anchor="start" fill="#0b7169">白色石膏板 2540</text>
+<path d="M270 418.56 H339" stroke="#0b7169" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<circle cx="270" cy="418.56" r="1.92" fill="#0b7169" stroke="#0b7169" stroke-width="1.5"/>
+<text x="348" y="424.56" font-size="18" font-weight="600" text-anchor="start" fill="#0b7169">柜底 1756</text>
+<text x="347" y="302" font-size="22" font-weight="700" text-anchor="start" fill="#20383f">同色白色双开门吊柜</text>
+<text x="347" y="337" font-size="18" font-weight="500" text-anchor="start" fill="#557179">含顶封板高 784，深 650</text>
 <text x="347" y="363" font-size="18" font-weight="500" text-anchor="start" fill="#557179">柜门与洗烘前沿齐平</text>
-<text x="347" y="467" font-size="19" font-weight="600" text-anchor="start" fill="#a44a22">机顶预留约 114</text>
+<text x="347" y="467" font-size="19" font-weight="600" text-anchor="start" fill="#a44a22">机顶净距 20</text>
 <text x="347" y="496" font-size="17" font-weight="500" text-anchor="start" fill="#557179">按设备总高 1736 估算</text>
 <path d="M265 423.36 H299 L327 461H337" stroke="#a44a22" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
 <text x="347" y="555" font-size="22" font-weight="600" text-anchor="start" fill="#20383f">干衣机</text>

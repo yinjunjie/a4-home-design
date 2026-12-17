@@ -15,23 +15,38 @@ for(let f of ['A4户型.jpg','A4户型图.png',...spaces.flatMap(s=>s.photos.map
 }
 const target='../打开全屋模型.html'
 const license=['three','lucide-static'].map(x=>read('node_modules/'+x+'/LICENSE')).join('\n')
-const bundled=icons(read('index.html')).replace('/*APP*/',()=> 'const photos='+JSON.stringify(photos)+';(async()=>{'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'\n})().catch(e=>{window.onerror(e.message);console.error(e)})')+'\n<!--\n'+license+'\n-->'
+const sheets={}
+function embed(name,raw){
+ sheets[name+'.svg']='data:image/svg+xml;base64,'+Buffer.from(raw).toString('base64')
+}
+for(const path of ['A4原始户型','餐厅双冰箱立面','单盆版/立面与机电复核','单盆版/两版平面对照','儿童房平面/家具布置/01-儿童房家具平面','儿童房平面/家具布置/02-竖井转角与床尾']){
+ embed(path.split('/').pop().replace(/^0[12]-/,''),read('../'+path+'.svg'))
+}
+for(const name of ['双盆版','单盆版']){
+ const base='../'+name+'/'+name
+ embed(name+'平面',read(base+'平面.svg'))
+ const src=read(base+'全屋平面.svg')
+ if(!src.includes('拉篮 / 封板'))throw Error('缺少侧柜选项')
+ for(const side of ['窄拉篮','侧封板'])embed(name+'全屋平面 · '+side,src.replace('拉篮 / 封板',side+' 150'))
+}
+const bundled=icons(read('index.tpl')).replace('/*APP*/',()=> 'const photos='+JSON.stringify(photos)+';const sheets='+JSON.stringify(sheets)+';(async()=>{'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'\n})().catch(e=>{window.onerror(e.message);console.error(e)})')+'\n<!--\n'+license+'\n-->'
 const stage='output/build/'
 fs.mkdirSync(stage,{recursive:true})
-fs.writeFileSync(stage+'model.html',await compact(bundled))
-console.log('Packed',Object.keys(photos).length,'images')
-let browser=await launchBrowser()
+const tmp=stage+'model.bundle'
+fs.writeFileSync(tmp,await compact(bundled))
+const browser=await launchBrowser()
 try{
- let page=await browser.newPage({viewport:{width:1500,height:950}})
- page.on('pageerror',e=>console.error(e))
- page.on('console',m=>{if(m.type()==='error')console.error(m.text())})
- await openModel(page,stage+'model.html')
+ const page=await browser.newPage({viewport:{width:1500,height:950},offline:true})
+ const errors=[]
+ page.on('pageerror',e=>{console.error(e);errors.push(e.message)})
+ page.on('console',m=>{if(m.type()==='error'){console.error(m.text());errors.push(m.text())}})
+ await openModel(page,tmp)
  await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(12000)})
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双冰箱-窄拉篮.glb','A4双冰箱-开放格.glb','A4双冰箱-窄拉篮-整墙原木.glb','A4双冰箱-开放格-整墙原木.glb']
+ const names=['A4精装现状.glb','A4双盆版.glb','A4单盆版.glb']
  for(const [id,name] of names.entries()){
-  await page.evaluate(i=>{a4.setTone(i>2?1:0);a4.choose(i>2?i-2:i)},id)
-  const p=page.waitForEvent('download')
+  await page.evaluate(i=>a4.choose(i),id)
+  const p=page.waitForEvent('download',{timeout:120000})
   await page.evaluate(()=>a4.glb())
   await (await p).saveAs(stage+name)
   const data=fs.readFileSync(stage+name)
@@ -39,7 +54,7 @@ try{
   console.log(name,data.length,issues.numErrors,issues.numWarnings)
   if(issues.numErrors)throw Error(JSON.stringify(issues.messages))
  }
+ if(errors.length)throw Error(errors.join('\n'))
  for(const name of [...names,'全屋预览.png'])fs.copyFileSync(stage+name,'../'+name)
- fs.copyFileSync(stage+'model.html',target)
+ fs.copyFileSync(tmp,target)
 }finally{await browser.close()}
-

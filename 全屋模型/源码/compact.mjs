@@ -33,7 +33,7 @@ try{
   const output=html.slice(0,start)+JSON.stringify(photos)+html.slice(end)
   const bytes=Buffer.byteLength(output)
   console.log({max,q,planMax,planQ,bytes,plans,rooms:sum-plans})
-  if(bytes<=3999000||max===1080){
+  if(bytes<=5500000||max===1080){
    assert(bytes<Buffer.byteLength(html))
    return output
 

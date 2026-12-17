@@ -1,0 +1,184 @@
+"""从项目 SVG 组合北侧局改平面，保留原文件。需要 lxml、Inkscape。"""
+from copy import deepcopy
+from pathlib import Path
+from lxml import etree as ET
+import subprocess
+root=Path(__file__).resolve().parents[1]
+out=root/'儿童房平面'
+out.mkdir(exist_ok=True)
+svg='{http://www.w3.org/2000/svg}'
+ink='{http://www.inkscape.org/namespaces/inkscape}'
+navy,green,grey,light='#20353c','#08776e','#526e76','#d0ebe3'
+floor='#faf0dc'
+orig=ET.parse(str(root/'A4原始户型.svg')).getroot()
+def get(g,i):
+    [node]=g.xpath('.//*[@id=$i]',i=i)
+    return node
+def drop(g,*ids):
+    for i in ids:
+        n=get(g,i)
+        n.getparent().remove(n)
+def attr(n,**a):
+    for k,v in a.items():n.set(k.replace('_','-'),str(v))
+    return n
+def add(g,tag,**a):return attr(ET.SubElement(g,svg+tag),**a)
+def group(g,i,title):
+    n=add(g,'g',id=i)
+    n.set(ink+'label',title)
+    n.set(ink+'groupmode','layer')
+    add(n,'title').text=title
+    return n
+def rect(g,x,y,w,h,c,**kw):return add(g,'rect',x=x,y=y,width=w,height=h,fill=c,**kw)
+def line(g,d,c=green,w=10,**kw):return add(g,'path',d=d,stroke=c,stroke_width=w,fill='none',**kw)
+def text(g,x,y,t,f=120,c=navy,b=500,a='middle'):
+    e=add(g,'text',x=x,y=y,fill=c,font_size=f,font_weight=b,text_anchor=a)
+    e.text=t
+    return e
+def rename(g,t):
+    g.set(ink+'label',t)
+    g.find(svg+'title').text=t
+def write(g,name,w,dest=out):
+    f=dest/(name+'.svg')
+    ids=g.xpath('//@id')
+    assert len(ids)==len(set(ids))
+    ET.ElementTree(g).write(str(f),encoding='utf-8',xml_declaration=True,pretty_print=True)
+    subprocess.run(['inkscape',str(f),'-w',str(w),'-o',str(f.with_suffix('.png'))],check=True,stderr=subprocess.PIPE)
+def remove_labels(g,names):
+    for n in g.findall(svg+'text'):
+        if n.text in names:g.remove(n)
+def combine(g,name):
+    # 原主卫区用已确认的分层局部图替换。保留主卧门、东侧外墙及原窗。
+    s=ET.parse(str(root/name/(name+'平面.svg'))).getroot()
+    drop(g,'floor-5','floor-6','wall-11','wall-12','fridges','master-vanity','master-wc','master-shower','label-5','label-6','dim-衣帽间进深')
+    for i in (8,9):drop(g,f'opening-{i}',f'opening-width-{i}',f'swing-{i}')
+    remove_labels(get(g,'dimensions'),['净宽 2400','净宽 2370'])
+    get(g,'wall-8').remove(get(g,'main-west'))
+    # 只引入南侧的内墙和设备，避免覆盖新房门洞。
+    for n in get(s,'floors').findall(svg+'rect'):
+        if int(n.get('x'))>=5400:get(g,'floors').append(deepcopy(n))
+    for n in get(s,'existing').findall(svg+'rect'):
+        x,y=int(n.get('x')),int(n.get('y'))
+        if 5400<=x<7920 and 2370<=y<=4390 and n.get('id')!='shaft' and x!=7400:
+            get(g,'walls').append(deepcopy(n))
+    for i in ['wet','new-wall','appliances','doors']:
+        layer=deepcopy(get(s,i))
+        layer.set('id','bath-'+i)
+        if i=='doors':
+            remove_labels(layer,['原衣帽间门 · 右铰内开','餐厅','冰箱原位腾空','主卧','原洞 780','向北移'])
+        for n in layer.iter(svg+'text'):
+            if n.text=='门净宽 650':
+                attr(n,x=4600,font_size=121)
+            elif n.text in ('主卧厕间','主卫'):
+                attr(n,font_size=145)
+            elif n.text in ('小洗手盆','小盆贴原墙','冰箱 A','冰箱 B','洗烘叠放'):
+                attr(n,font_size=95)
+        g.insert(g.index(get(g,'rooms')),layer)
+    dep=1190 if name=='双盆版' else 1240
+    text(get(g,'dimensions'),8730,5310,'厕间净深',125,green)
+    text(get(g,'dimensions'),8730,5500,('约 '+str(dep)) if name=='双盆版' else '马桶侧 1240',119,green)
+    text(get(g,'dimensions'),6640,6135,'原门 780',112,green,600)
+    if name=='单盆版':text(get(g,'dimensions'),8730,5690,'盆侧 1450',119,green)
+def remodel(name=None):
+    g=deepcopy(orig)
+    g.find(svg+'title').text='A4 儿童房局改平面图 · '+(name or '原图底版')
+    g.find(svg+'desc').text='北阳台、北过道北段与原客卫合并，保留北侧双窗和竖井。原图推算，供讨论。'
+    drop(g,'floor-8','floor-9','floor-11','floor-12','wall-6','wall-7','wall-8-from-1200',
+        'guest-wc','guest-vanity','guest-shower','utility-sink','label-8','label-10','label-11')
+    for i in (5,6):drop(g,f'opening-{i}',f'opening-width-{i}',f'swing-{i}')
+    for i,t in [(1,'儿童房西窗'),(2,'儿童房东窗')]:
+        for pre in ['opening-','opening-width-']:
+            n=get(g,pre+str(i))
+            rename(n,t+' · '+n.findtext(svg+'title').split(' · ')[1])
+    rename(get(g,'walls'),'保留墙体 · 属性待核')
+    attr(get(g,'wall-8-from-2050'),id='main-west',y=2370,height=2160)
+    rect(get(g,'walls'),5400,2120,150,250,navy,id='south-corner')
+    rect(get(g,'floors'),4270,0,3650,2120,floor,id='child-room')
+    rect(get(g,'floors'),4270,2370,1130,230,'#faf7f0')
+    # 绿线中心位于主卫北墙厚度范围，门轴靠厨房，向室内开。
+    door=group(g,'child-door','儿童房门 · 暂按洞宽 900 mm，西铰内开')
+    rect(door,4270,2120,1130,250,'#f7f4eb')
+    # 100 厚门垛，双盆版 移门推至最北端 y=2240 时，尚余 20 mm，需复核五金。
+    for x in [4270,5285]:rect(door,x,2120,115,100,green)
+    for x in [4385,5250]:rect(door,x,2110,35,120,navy)
+    attr(door,data_opening_mm=900)
+    line(door,'M5250 2120 A830 830 0 0 0 4420 1290',green,12,stroke_dasharray='46 34')
+    rect(door,4400,1290,40,830,light,stroke=green,stroke_width=16)
+    line(door,'M4440 1380h48v87',navy,14)
+    add(door,'circle',cx=4420,cy=2120,r=23,fill=green)
+    text(door,4835,2296,'门洞 900',134,green,700)
+    shaft=get(g,'shaft-3')
+    attr(shaft,stroke='#966219',stroke_width=20)
+    text(get(g,'shafts'),6370,257,'保留竖井',136,'#714909',700)
+    label=group(get(g,'rooms'),'child-label','儿童房 · 图示面积约 7.40 平方米')
+    text(label,6170,1050,'儿童房',275,navy,700)
+    text(label,6170,1342,'约 7.40 m²',196,grey)
+    text(label,6170,1630,'3650 × 2120',166,green,600)
+    dims=get(g,'dimensions')
+    remove_labels(dims,['进深 950'])
+    for n in list(dims):
+        if n.text=='净宽 2370' and n.get('x')=='6840':dims.remove(n)
+    d=get(g,'dim-北阳台净宽')
+    for n in d.iter():
+        for k,v in n.attrib.items():
+            if k in ('d','x'):n.set(k,v.replace('1635','3735').replace('1550','3650').replace('1498','3598').replace('775','1825'))
+        if n.text=='1550':n.text='3650'
+    attr(d,id='dim-child-width')
+    rename(d,'儿童房净宽 · 3650 mm')
+    d=get(g,'dim-客卫进深')
+    attr(d,id='dim-child-depth')
+    rename(d,'儿童房进深 · 2120 mm')
+    sheet=get(g,'sheet')
+    for t in sheet.findall(svg+'text'):
+        if t.text=='原始户型平面图':t.text='儿童房局改平面图'
+        elif t.text.startswith('精装交付'):t.text='北侧合并   /   '+(name if name else '其余按原户型')
+        elif t.text.startswith('尺寸及面积'):
+            t.text='图示尺寸待复测。改卧前需核实结构、阳台改造及楼上卫生间位置，确认合规后再施工。'
+        elif t.text=='现状墙体':t.text='保留墙体'
+    rect(sheet,2590,12620,330,142,green)
+    text(sheet,3000,12764,'拟建墙体',181,navy,500,'start')
+    if name:combine(g,name)
+    return g
+def comparison():
+    page=ET.Element(svg+'svg',nsmap=orig.nsmap)
+    attr(page,width='481mm',height='254mm',viewBox='0 0 9620 5080',
+         font_family=orig.get('font-family'),stroke_linejoin='round')
+    add(page,'title').text='A4 · 北侧儿童房改造前后对照'
+    defs=deepcopy(orig.find(svg+'defs'))
+    page.append(defs)
+    rect(add(defs,'clipPath',id='detail'),4020,-300,4140,2670,'white')
+    rect(page,0,0,9620,5080,'#fff')
+    text(page,290,390,'A4',280,green,700,'start')
+    text(page,870,385,'北侧儿童房改造',238,navy,700,'start')
+    text(page,9300,365,'平面讨论稿   /   单位 mm   /   北 ↑',149,grey,500,'end')
+    line(page,'M290 555H9330',navy,14)
+    coral='#cf6447'
+    before=deepcopy(orig)
+    remove_labels(get(before,'label-11'),['1.54 m²'])
+    for i in ['wall-6','wall-7']:
+        for n in get(before,i).findall(svg+'rect'):attr(n,fill=coral,stroke=coral)
+    attr(get(before,'wall-8-from-1200'),fill=coral,stroke=coral)
+    rect(get(before,'walls'),5400,2050,150,70,coral)
+    for source,x,t,legend,c,caption in [
+        (before,310,'改造前','拟拆隔墙',coral,'拆除内部隔墙、两樘旧门及原有卫浴设施。'),
+        (remodel(),5070,'改造后','新增房门',green,'门洞暂按 900 居中布置，向内开，开启后靠厨房侧。')]:
+        text(page,x+40,935,t,202,navy,700,'start')
+        rect(page,x+3120,800,220,105,c)
+        text(page,x+3430,920,legend,153,c,600,'start')
+        panel=group(page,'view-'+str(x),t)
+        attr(panel,transform=f'translate({x-3980} 1420)',clip_path='url(#detail)')
+        for k in ('floors','walls','shafts','openings','fixed','swings','rooms','child-door'):
+            if k=='child-door' and source is before:continue
+            layer=deepcopy(get(source,k))
+            for n in layer.iter():
+                if 'id' in n.attrib:n.set('id',str(x)+'-'+n.get('id'))
+            panel.append(layer)
+        text(page,x+40,4170,caption,157,navy,500,'start')
+    line(page,'M290 4430H9330','#acbfbe',9)
+    text(page,305,4700,'保留北侧两扇窗和原竖井。按原图估算，扣除竖井（820 × 410）后，儿童房净面积约 7.40 m²。',151,green,600,'start')
+    text(page,305,4940,'改作卧室前，请核实楼上卫生间位置、阳台并入条件和墙体结构。图示尺寸待现场复测。',144,grey,500,'start')
+    return page
+
+if __name__=='__main__':
+    for name in (None,'双盆版','单盆版'):
+        write(remodel(name),'儿童房-'+(name or '原图底版'),1860)
+    write(comparison(),'儿童房改造对照',1924)

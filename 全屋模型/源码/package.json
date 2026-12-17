@@ -10,8 +10,9 @@
   "name": "a4-home",
   "scripts": {
     "browser:install": "playwright-core install chromium --no-shell",
-    "build": "node build.mjs",
+    "build": "node build-plans.mjs && node build.mjs",
     "test": "node check.mjs auto ../打开全屋模型.html",
-    "verify": "npm test && node verify-variants.mjs && node check-finishes.mjs auto"
+    "verify": "node verify-a.mjs && node verify-a.mjs --single && npm test && node verify-variants.mjs && node check-finishes.mjs auto",
+    "gallery": "node gallery.mjs && node overview-a.mjs && node overview-a.mjs --single && node check-finishes.mjs"
   }
 }

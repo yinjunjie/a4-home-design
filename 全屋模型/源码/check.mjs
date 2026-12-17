@@ -34,6 +34,7 @@ try{
   await page.keyboard.press('Escape')
   await page.locator('#close').click()
  }
+ await page.evaluate(()=>a4.choose(0))
  let report=await page.evaluate(()=>{
   let {allowed,spaces}=a4
   let q=[[600,5500]],seen=new Set(),escapes=[]
@@ -85,6 +86,7 @@ try{
  assert.notEqual(await page.evaluate(()=>a4.eye.position.z),before)
  await click('plan')
  await click('variants')
+ await page.locator('summary').click()
  await page.locator('#file').setInputFiles(glb)
  await page.waitForSelector('#other',{timeout:renderTimeout(10000)})
  await snap('reload');await click('base');await click('close')

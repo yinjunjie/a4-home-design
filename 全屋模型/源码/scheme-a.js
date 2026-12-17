@@ -1,11 +1,11 @@
-import {depth,unitDepth,northFront,opening,entryA,leaf,wallBack,wallFace} from './laundry.js'
+import {base,ceiling,machineHeight,connector,depth,unitDepth,northFront,opening,entryA,leaf,wallBack,wallFace} from './laundry.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mats} from './finish.js'
 
 // 单位 mm，X 向东，Z 向南。03A 平面与原模型共用原点。
 export const schemeA={
- name:'方案 A · 齐平隔墙',entry:entryA,face:wallFace,
+ name:'双盆版',entry:entryA,face:wallFace,
  layout({walls,floors,spaces,measures}){
   walls[8]=['z',5400,5550,1200,4530,[...walls[8][5],[entryA,entryA+opening,0,2200,'门','主卫移门']]]
   walls[11]=['x',4390,4530,5550,6530,[]]
@@ -22,7 +22,7 @@ export const schemeA={
   measures.push([7550,5310,7550,5980],[6530,4040,7180,4040])
  },
  fridges:{start:4630,build({bank,box,block}){
-  for(const [x,w] of [[-100,100],[1200,150]])box(bank,'侧收口',x,0,-600,w,2510,598,'oat')
+  for(const [x,w] of [[-100,100]])box(bank,'侧收口',x,0,-600,w,2510,598,'oat')
   box(bank,'过门封板',-100,2510,-650,1450,190,645,'plaster')
   for(const x of [-100,1340])box(bank,'风道侧板',x,0,-650,10,2510,50,'duct')
   block(5400,4530,650,1450)
@@ -62,10 +62,10 @@ export const schemeA={
   for(const [x,w] of [[6270,35],[7015,35]])box(x,5980,w,200,0,2160,'door','原衣帽间 · 门框')
   group('顶面')
   box(6150,basinWall,1770,5980-basinWall,2540,160,'ivory','厕间吊顶')
-  box(5550,2370,2370,2020,2540,160,'ivory','主卫吊顶')
+  box(5550,2370,2370,2020,2540,160,'gypsum','主卫吊顶')
   box(6300,3240,500,220,2532,8,'light','主卫顶灯')
   box(6795,5200,480,200,2532,8,'light','厕间顶灯')
-  if(!sealed)box(6530,4390,650,wallBack-4390,2540,160,'ivory','洗烘吊顶')
+  if(!sealed)box(6530,4390,650,wallBack-4390,2540,160,'gypsum','洗烘吊顶')
   group('墙体')
   // 湿区饰面沿门洞分段，单盆版只在壁挂马桶后局部包水箱。
   for(const [x,z,w,d] of [[5540,2370,10,entry-2370-35],[5540,entry+opening+35,10,4390-entry-opening-35],[5550,2360,2370,10],
@@ -161,7 +161,7 @@ export const schemeA={
   function machine(y,dryer){
    const x=6855
    group(dryer?'上层 · 干衣机':'下层 · 洗衣机')
-   rounded(x,northFront+21+unitDepth/2,600,unitDepth-42,y,850,'white',17,dryer?'干衣机':'洗衣机')
+   rounded(x,northFront+21+unitDepth/2,600,unitDepth-42,y,machineHeight,'white',17,dryer?'干衣机':'洗衣机')
    rounded(x,4078,594,28,y+698,128,'ivory',10,'控制台')
    rounded(x+150,4062,223,9,y+722,80,'black',4,'控制屏')
    for(let i=0;i<4;i++)box(x+82+i*35,4056,17,4,y+758,5,'light','指示灯')
@@ -185,23 +185,24 @@ export const schemeA={
    else round(7060,4077,y+84,54,9,'sill','z')
   }
   machine(0,false)
-  box(6555,4070,600,unitDepth-30,850,36,'gray','叠放连接架')
-  machine(886,true)
-  // 以洗烘前沿为柜门完成面。柜底从设备预留高度开始，顶部收口至主卫吊顶。
+  box(6555,4070,600,unitDepth-30,machineHeight,connector,'gray','叠放连接架')
+  machine(machineHeight+connector,true)
+  // 柜底标高由两台机器和叠放架实际高度确定，顶封板接石膏板。
   group('洗烘上柜')
-  box(6530,4062,650,depth-22,1850,18,'oat','吊柜底板')
-  box(6530,4062,650,depth-22,2482,18,'oat','吊柜顶板')
-  for(const x of [6530,7162])box(x,4062,18,depth-22,1868,614,'oat','吊柜侧板')
-  box(6548,northFront+depth-16,614,16,1868,614,'oat','吊柜背板')
-  box(6548,4090,614,depth-66,2170,18,'oat','吊柜层板')
+  const topPanel=ceiling-40-18, clearHeight=topPanel-base-18
+  box(6530,4062,650,depth-22,base,18,'white','吊柜底板')
+  box(6530,4062,650,depth-22,topPanel,18,'white','吊柜顶板')
+  for(const x of [6530,7162])box(x,4062,18,depth-22,base+18,clearHeight,'white','吊柜侧板')
+  box(6548,northFront+depth-16,614,16,base+18,clearHeight,'white','吊柜背板')
+  box(6548,4090,614,depth-66,base+18+(clearHeight-18)/2,18,'white','吊柜层板')
   const panels=[], cabinet=layers['洗烘上柜']
   for(const x of [6532,6857]){
    const first=cabinet.children.length
-   box(x,4040,321,20,1881,616,'veneer','洗烘吊柜门')
-   box(x,4040,321,20,1853,20,'veneer','吊柜下沿')
+   box(x,4040,321,20,base+31,ceiling-43-base-31,'white','洗烘吊柜门')
+   box(x,4040,321,20,base+3,20,'white','吊柜下沿')
    panels.push(pivot(cabinet,'上柜门轴'+x,x===6532?x:x+321,4040,cabinet.children.slice(first)))
   }
-  box(6530,4040,650,depth,2500,40,'veneer','吊柜顶封板')
+  box(6530,4040,650,depth,ceiling-40,40,'white','吊柜顶封板')
   if(this.laundry){
    const {x,front}=this.laundry
    // 洗烘与顶柜从朝北的局部原型旋转至北墙，保留叠放结构和背后预留。

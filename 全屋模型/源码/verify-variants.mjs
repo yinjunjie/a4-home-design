@@ -1,63 +1,90 @@
 import {renderTimeout,launchBrowser,openModel,waitForMotion} from './browser.mjs'
-import {strict as assert} from 'node:assert'
+import assert from 'node:assert/strict'
 import fs from 'node:fs'
-const browser=await launchBrowser(process.argv[2])
-const errors=[]
+const browser=await launchBrowser(process.argv[2]),errors=[]
 fs.mkdirSync('output/playwright',{recursive:true})
 try{
- const p=await browser.newPage({viewport:{width:1480,height:960},offline:true})
+ const p=await browser.newPage({viewport:{width:1140,height:800},offline:true})
+ p.setDefaultTimeout(renderTimeout(10000))
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
- p.setDefaultTimeout(renderTimeout(7000))
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
- const click=s=>p.locator(s).click()
- const snap=async n=>{await p.evaluate(()=>a4.paint());await p.screenshot({path:'output/playwright/'+n+'.jpg',quality:91})}
- const move=async codes=>{
-  for(const k of codes)await click('[data-move="'+k+'"]')
-  await waitForMotion(p)
- }
- const focus=n=>click('[data-focus="'+n+'"]')
- const scheme=n=>click('[data-plan="'+n+'"]')
- await click('#trial')
- for(let i=0;i<3;i++){
-  await scheme(i)
-  const report=await p.evaluate(()=>{
-   let {allowed,spaces}=a4,q=[[600,5500]],seen=new Set()
+ const click=s=>p.locator(s).click(),settle=()=>p.waitForFunction(()=>a4.doors.values.every((v,i)=>v===a4.doors.targets[i]))
+ const reports=await p.evaluate(async()=>{
+  for(const src of Object.values(sheets)){
+   const img=new Image();img.src=src;await img.decode()
+   if(!img.naturalWidth)throw Error('平面图加载失败')
+  }
+  const results=[]
+  for(let i=0;i<3;i++){
+   a4.choose(i)
+   const {allowed,spaces}=a4,q=[[600,5500]],seen=new Set()
    for(let k=0;k<q.length;k++){
-    let [x,z]=q[k]
-    for(let [u,v] of [[50,0],[-50,0],[0,50],[0,-50]]){
-     let a=x+u,b=z+v,key=a+','+b
+    const [x,z]=q[k]
+    for(const [u,v] of [[50,0],[-50,0],[0,50],[0,-50]]){
+     const a=x+u,b=z+v,key=a+','+b
      if(!seen.has(key)&&allowed(a,b)){seen.add(key);q.push([a,b])}
     }
    }
-   return [a4.active,allowed(3700,2850),allowed(7550,5270),allowed(5900,5380),allowed(6630,5240),a4.motion.actions.length,spaces.every(({view:[x,z]})=>seen.has(Math.round(x/50)*50+','+Math.round(z/50)*50))]
-  })
-  console.log('layout',report)
-  assert.deepEqual(report,[i,i!==0,i===0,i===0,true,i===1?6:4,true])
-  await focus(0);await snap('face'+i)
-  await move(['A1','B2'])
-  assert.deepEqual(await p.evaluate(()=>a4.motion.actions.slice(0,4).map(a=>a.progress)),[1,0,0,1])
-  assert.equal(await p.evaluate(()=>a4.active?a4.allowed(5000,4567):a4.allowed(3082,3600)),false)
-  await snap('ajar'+i)
-  await click('#shut');await move([])
-  if(i===1){
-   await move(['P1','P0'])
-   assert.equal(await p.evaluate(()=>a4.allowed(5130,5840)),false)
-   await snap('pull')
-   await move(['B1'])
-   assert.deepEqual(await p.evaluate(()=>a4.motion.actions.map(a=>a.progress)),[0,0,1,0,0,0])
-   await move(['P1','P0'])
-   assert.deepEqual(await p.evaluate(()=>a4.motion.actions.map(a=>a.progress)),[0,0,0,0,1,1])
-   await focus(3);await snap('detail')
-   await click('#shut');await move([])
-   for(let j of [2,4,5]){await focus(j);await snap('closet'+j)}
+   const missing=spaces.filter(({view:[x,z]})=>!seen.has(Math.round(x/50)*50+','+Math.round(z/50)*50)).map(s=>s.name)
+   const room=a4.home.getObjectByName('儿童房 · 书桌')
+   results.push([i,spaces.length,!!room,allowed(3700,2850),allowed(5900,5380),a4.motion.actions.length,missing])
   }
-  await focus(1);await snap('freed'+i)
-  await click('#close');await click('#plan');await click('#size')
-  assert.equal((await p.locator('#contents').innerText()).includes('1170'),i>0)
-  await click('#close');await click('#trial')
+  return results
+ })
+ console.log('Rooms',JSON.stringify(reports))
+ for(const [i,...result] of reports)assert.deepEqual(result,[i?10:12,!!i,!!i,!i,i?6:4,[]])
+ const states=await p.evaluate(()=>{
+  const report=[]
+  for(const id of [1,2])for(const side of [0,1])for(const tone of [0,1]){
+   a4.choose(id);a4.setSide(side);a4.setTone(tone)
+   const g=n=>a4.home.getObjectByName(n)
+   document.querySelector('#drawing').click()
+   const src=document.querySelector('figure img').src
+   const svg=Object.keys(sheets).find(k=>sheets[k]===src)
+   document.querySelector('#close').click()
+   report.push([a4.active,a4.side,a4.tone,g('双层窄拉篮').visible,g('固定侧封板').visible,
+    g('冰箱门板').material.name,g('洗烘吊柜门').material.color.getHex()===g('干衣机').material.color.getHex(),svg])
+  }
+  return report
+ })
+ for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,(id===1?'双盆版':'单盆版')+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
+ console.log('All 8 renovation combinations + original OK')
+ await click('#double');await click('#trial')
+ assert.equal(await p.locator('[data-move=P0]').count(),0)
+ await click('#basket')
+ const operate=async id=>{await click('[data-move='+id+']');await waitForMotion(p)}
+ await operate('P0');await operate('P1')
+ assert.equal(await p.evaluate(()=>a4.allowed(5130,5840)),false)
+ await operate('B1')
+ assert.deepEqual(await p.evaluate(()=>a4.motion.actions.filter(a=>a.progress).map(a=>a.id)),['B1'])
+ await operate('P0')
+ assert.deepEqual(await p.evaluate(()=>a4.motion.actions.filter(a=>a.progress).map(a=>a.id)),['P0'])
+ await click('#cover')
+ assert.equal(await p.evaluate(()=>a4.motion.actions.some(a=>a.progress)),false)
+ await click('[data-door=upper]');await settle()
+ const camera=()=>p.evaluate(()=>[...a4.eye.position.toArray(),...a4.eye.quaternion.toArray(),a4.eye.fov,a4.tone,a4.side,...a4.doors.values])
+ const before=await camera()
+ await click('#single')
+ assert.deepEqual(await camera(),before)
+ await click('[data-door=drum]');await settle()
+ assert.deepEqual(await p.evaluate(()=>[...a4.fittings.panels,a4.fittings.drum].map(m=>Math.round(m.rotation.y*180/Math.PI))),[90,-90,-90])
+ await click('#shut');await settle()
+ for(const id of ['hinge','slider','child']){
+  await click('[data-door='+id+']');await settle()
  }
+ assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0])
  await p.setViewportSize({width:390,height:844})
- await scheme(1);await click('#trial');await move(['P1']);await snap('mobile-review')
- console.log(errors);assert.deepEqual(errors,[])
-} finally{await browser.close()}
+ await click('#double');await click('#basket')
+ await click('[data-focus="8"]')
+ await p.screenshot({path:'output/playwright/mobile-review.jpg'})
+ assert(await p.evaluate(()=>Array.from(document.querySelectorAll('#schemebar button')).every(b=>{
+  const r=b.getBoundingClientRect()
+  return r.left>=0&&r.right<=innerWidth&&b.scrollWidth<=b.clientWidth+1
+ })))
+ await click('#showPlan')
+ await p.locator('figure img').first().click()
+ assert(await p.locator('#zoom').isVisible())
+ assert.deepEqual(errors,[])
+ console.log('Interlock, view retention, doors, mobile, SVG OK')
+}finally{await browser.close()}

@@ -8,7 +8,7 @@
 <path d="M230 418H8930" stroke="#20383f" stroke-width="10"/>
 <path d="M4580 545V5800" stroke="#aec3c1" stroke-width="5"/>
 <g transform="translate(230,0)">
- <text x="0" y="697" font-size="167" font-weight="700" text-anchor="start" fill="#20383f">方案 A</text>
+ <text x="0" y="697" font-size="167" font-weight="700" text-anchor="start" fill="#20383f">双盆版</text>
  <text x="4140" y="686" font-size="103" font-weight="500" text-anchor="end" fill="#526f76">背墙北移 50，借位 310 → 260</text>
  <g transform="translate(-4010,-1310)"><g id="a-floors" inkscape:label="空间边界" inkscape:groupmode="layer"><title>空间边界</title>
 <rect  x="3990" y="2450" width="1410" height="3500" fill="#faf6ef" stroke="none" stroke-width="0" rx="0"/>
@@ -82,7 +82,8 @@
 <text x="5730" y="5517"  fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 B</text>
 <text x="5730" y="5635"  fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
 <rect  x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<rect  x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<rect id="a-side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<text x="5700" y="5937"  fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">拉篮 / 封板</text>
 <rect  x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="a-laundry" x="6530" y="4040" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
 <rect id="a-washer-body" x="6555" y="4040" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>
@@ -209,7 +210,8 @@
 <text x="5730" y="5517"  fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 B</text>
 <text x="5730" y="5635"  fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
 <rect  x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<rect  x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<rect id="s-side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<text x="5700" y="5937"  fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">拉篮 / 封板</text>
 <rect  x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="s-laundry" x="5580" y="2370" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
 <rect id="s-washer-body" x="5605" y="2420" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>
@@ -272,6 +274,6 @@
  <text x="3190" y="5740" font-size="145" font-weight="700" text-anchor="start" fill="#0b7169">约 720</text>
  </g>
 <path d="M230 5895H8930" stroke="#20383f" stroke-width="7"/>
-<text x="230" y="6100" font-size="100" font-weight="500" text-anchor="start" fill="#526f76">方案 A 的洗烘正面仍与竖管北边齐平，主卧厕间净深增加 50。单盆版仅加深主卫台面，厕间小盆不变。</text>
+<text x="230" y="6100" font-size="100" font-weight="500" text-anchor="start" fill="#526f76">双盆版 的洗烘正面仍与竖管北边齐平，主卧厕间净深增加 50。单盆版仅加深主卫台面，厕间小盆不变。</text>
 <text x="8930" y="6100" font-size="100" font-weight="500" text-anchor="end" fill="#526f76">尺寸待复测</text>
 </svg>

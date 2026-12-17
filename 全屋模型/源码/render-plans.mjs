@@ -1,7 +1,8 @@
 import {execFileSync} from 'node:child_process'
 import {resolve} from 'node:path'
 for(const [name,w] of [
- ['方案A/方案A平面',1320],['单盆版/单盆版平面',1320],
+ ['餐厅双冰箱立面',1720],
+ ['双盆版/双盆版平面',1320],['单盆版/单盆版平面',1320],
  ['单盆版/两版平面对照',2000],['单盆版/洗衣机开门范围',1600],['单盆版/立面与机电复核',1800]
 ]){
  const base=resolve('..',name)

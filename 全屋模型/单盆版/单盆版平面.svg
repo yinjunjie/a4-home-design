@@ -77,7 +77,8 @@
 <text x="5730" y="5517"  fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 B</text>
 <text x="5730" y="5635"  fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
 <rect  x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<rect  x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<rect id="side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<text x="5700" y="5937"  fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">拉篮 / 封板</text>
 <rect  x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="laundry" x="5580" y="2370" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
 <rect id="washer-body" x="5605" y="2420" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>
@@ -184,8 +185,8 @@
 <text x="8890" y="5760"  fill="#20383f" font-weight="400" font-size="75" text-anchor="middle">暂按深 520</text>
 <text x="8840" y="2290"  fill="#a34c1f" font-weight="700" font-size="92" text-anchor="middle">洗烘预留</text>
 <text x="8840" y="2460"  fill="#526f76" font-weight="400" font-size="75" text-anchor="middle">宽 × 深 × 高</text>
-<text x="8840" y="2630"  fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">650 × 650 × 1850</text>
-<text x="8840" y="2790"  fill="#526f76" font-weight="400" font-size="73" text-anchor="middle">上柜 1850 至 2540</text>
+<text x="8840" y="2630"  fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">650 × 650 × 1756</text>
+<text x="8840" y="2790"  fill="#526f76" font-weight="400" font-size="73" text-anchor="middle">白柜底 1756 · 缝 20</text>
 </g>
 <g id="notes" inkscape:label="图例与限制" inkscape:groupmode="layer"><title>图例与限制</title>
 <path d="M4000 6770H9220" fill="none" stroke="#20383f" stroke-width="8" stroke-dasharray="none"/>

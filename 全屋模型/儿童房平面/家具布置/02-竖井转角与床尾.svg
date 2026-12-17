@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="346.6667mm" height="301.6667mm" viewBox="5360 -515 2080 1810" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif" stroke-linejoin="round"><title>A4 · 竖井转角与床尾</title><defs>
+  <pattern id="shaft-lines" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="84" height="84" fill="#e4ebea"/><path d="M0 0V84" stroke="#708588" stroke-width="20"/>
+  </pattern>
+<pattern id="oak" width="584" height="149" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="584" height="149" fill="#e7bf8b"/><path d="M0 7 q110 -8 278 0 T584 7" stroke="#fff1d8" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 22 q110 -2 278 0 T584 22" stroke="#a46732" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 37 q110 4 278 0 T584 37" stroke="#a46732" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 52 q110 10 278 0 T584 52" stroke="#fff1d8" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 67 q110 -8 278 0 T584 67" stroke="#a46732" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 82 q110 -2 278 0 T584 82" stroke="#a46732" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 97 q110 4 278 0 T584 97" stroke="#fff1d8" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 112 q110 10 278 0 T584 112" stroke="#a46732" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 127 q110 -8 278 0 T584 127" stroke="#a46732" stroke-width="1.5" fill="none" opacity="0.32"/><path d="M0 142 q110 -2 278 0 T584 142" stroke="#fff1d8" stroke-width="1.5" fill="none" opacity="0.32"/></pattern><linearGradient id="linen" x1="0%" x2="14%" y1="0%" y2="100%"><stop offset="0%" stop-color="#edf3eb"/><stop offset="100%" stop-color="#fdfcf5"/></linearGradient><linearGradient id="weave" x1="0%" x2="14%" y1="0%" y2="100%"><stop offset="0%" stop-color="#304d64"/><stop offset="100%" stop-color="#476b80"/></linearGradient><clipPath id="room-cut"><rect x="5430" y="-45" width="1940" height="732" fill="white"/></clipPath></defs>
+<rect x="5360" y="-515" width="2080" height="1810" fill="#fff"/><g id="room-plan" inkscape:label="儿童房平面" inkscape:groupmode="layer" clip-path="url(#room-cut)"><title>儿童房平面</title><g id="floors" inkscape:label="房间地面" inkscape:groupmode="layer"><title>房间地面</title>
+<rect x="0" y="5950" width="4050" height="3600" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-0" inkscape:label="客厅"/>
+<rect x="0" y="5100" width="2100" height="850" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-1" inkscape:label="玄关"/>
+<rect x="2100" y="2600" width="3300" height="3350" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-2" inkscape:label="餐厅"/>
+<rect x="1550" y="0" width="2470" height="2320" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-3" inkscape:label="厨房"/>
+<rect x="4270" y="6180" width="3650" height="3350" fill="#f5ecdf" stroke="none" stroke-width="0" id="floor-4" inkscape:label="主卧"/>
+<rect x="5520" y="4530" width="2400" height="1450" fill="#f5ecdf" stroke="none" stroke-width="0" id="floor-5" inkscape:label="衣帽间"/>
+<rect x="5550" y="2370" width="2370" height="2020" fill="#e6f1ee" stroke="none" stroke-width="0" id="floor-6" inkscape:label="主卫"/>
+<rect x="-3650" y="6075" width="3400" height="3050" fill="#f5ecdf" stroke="none" stroke-width="0" id="floor-7" inkscape:label="次卧"/>
+<rect x="0" y="9800" width="4050" height="1250" fill="#e6f1ee" stroke="none" stroke-width="0" id="floor-10" inkscape:label="南阳台"/>
+<rect x="4270" y="0" width="3650" height="2120" fill="#f8f4ec" id="child-room"/><rect x="4270" y="2370" width="1130" height="230" fill="#faf7f0"/></g>
+<g id="walls" inkscape:label="保留墙体 · 属性待核" inkscape:groupmode="layer"><title>保留墙体 · 属性待核</title>
+<g id="wall-0" inkscape:label="墙 1 · 厚 240 mm" data-axis="x"><title>墙 1 · 厚 240 mm</title>
+<rect x="1320" y="-240" width="730" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-0-from-1320"/>
+<rect x="3530" y="-240" width="1110" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-0-from-3530"/>
+<rect x="5720" y="-240" width="1210" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-0-from-5720"/>
+<rect x="7910" y="-240" width="250" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-0-from-7910"/>
+</g>
+<g id="wall-1" inkscape:label="墙 2 · 厚 230 mm" data-axis="z"><title>墙 2 · 厚 230 mm</title>
+<rect x="1320" y="0" width="230" height="2500" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-1-from-0"/>
+</g>
+<g id="wall-2" inkscape:label="墙 3 · 厚 250 mm" data-axis="z"><title>墙 3 · 厚 250 mm</title>
+<rect x="4020" y="0" width="250" height="2600" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-2-from-0"/>
+</g>
+<g id="wall-3" inkscape:label="墙 4 · 厚 280 mm" data-axis="x"><title>墙 4 · 厚 280 mm</title>
+<rect x="1550" y="2320" width="610" height="280" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-3-from-1550"/>
+<rect x="3050" y="2320" width="970" height="280" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-3-from-3050"/>
+</g>
+<g id="wall-4" inkscape:label="墙 5 · 厚 230 mm" data-axis="z"><title>墙 5 · 厚 230 mm</title>
+<rect x="1870" y="2500" width="230" height="2600" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-4-from-2500"/>
+</g>
+<g id="wall-5" inkscape:label="墙 6 · 厚 240 mm" data-axis="x"><title>墙 6 · 厚 240 mm</title>
+<rect x="-250" y="4860" width="385" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-5-from--250"/>
+<rect x="1365" y="4860" width="505" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-5-from-1365"/>
+</g>
+<g id="wall-8" inkscape:label="墙 9 · 厚 150 mm" data-axis="z"><title>墙 9 · 厚 150 mm</title>
+<rect x="5400" y="2370" width="150" height="2160" fill="#20353c" stroke="#20353c" stroke-width="2" id="main-west"/>
+</g>
+<g id="wall-9" inkscape:label="墙 10 · 厚 250 mm" data-axis="x"><title>墙 10 · 厚 250 mm</title>
+<rect x="5550" y="2120" width="2370" height="250" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-9-from-5550"/>
+</g>
+<g id="wall-10" inkscape:label="墙 11 · 厚 240 mm" data-axis="z"><title>墙 11 · 厚 240 mm</title>
+<rect x="7920" y="0" width="240" height="3030" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-10-from-0"/>
+<rect x="7920" y="4010" width="240" height="5760" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-10-from-4010"/>
+</g>
+<g id="wall-11" inkscape:label="墙 12 · 厚 140 mm" data-axis="x"><title>墙 12 · 厚 140 mm</title>
+<rect x="5550" y="4390" width="690" height="140" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-11-from-5550"/>
+<rect x="7010" y="4390" width="910" height="140" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-11-from-7010"/>
+</g>
+<g id="wall-12" inkscape:label="墙 13 · 厚 120 mm" data-axis="z"><title>墙 13 · 厚 120 mm</title>
+<rect x="5400" y="4530" width="120" height="1450" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-12-from-4530"/>
+</g>
+<g id="wall-13" inkscape:label="墙 14 · 厚 200 mm" data-axis="x"><title>墙 14 · 厚 200 mm</title>
+<rect x="5400" y="5980" width="870" height="200" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-13-from-5400"/>
+<rect x="7050" y="5980" width="870" height="200" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-13-from-7050"/>
+</g>
+<g id="wall-14" inkscape:label="墙 15 · 厚 230 mm" data-axis="x"><title>墙 15 · 厚 230 mm</title>
+<rect x="4050" y="5950" width="300" height="230" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-14-from-4050"/>
+<rect x="5260" y="5950" width="140" height="230" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-14-from-5260"/>
+</g>
+<g id="wall-15" inkscape:label="墙 16 · 厚 220 mm" data-axis="z"><title>墙 16 · 厚 220 mm</title>
+<rect x="4050" y="6180" width="220" height="3620" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-15-from-6180"/>
+</g>
+<g id="wall-16" inkscape:label="墙 17 · 厚 240 mm" data-axis="x"><title>墙 17 · 厚 240 mm</title>
+<rect x="4270" y="9530" width="490" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-16-from-4270"/>
+<rect x="7470" y="9530" width="450" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-16-from-7470"/>
+</g>
+<g id="wall-17" inkscape:label="墙 18 · 厚 250 mm" data-axis="x"><title>墙 18 · 厚 250 mm</title>
+<rect x="0" y="9550" width="775" height="250" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-17-from-0"/>
+<rect x="3555" y="9550" width="495" height="250" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-17-from-3555"/>
+</g>
+<g id="wall-18" inkscape:label="墙 19 · 厚 250 mm" data-axis="z"><title>墙 19 · 厚 250 mm</title>
+<rect x="-250" y="5100" width="250" height="1200" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-18-from-5100"/>
+<rect x="-250" y="7200" width="250" height="2600" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-18-from-7200"/>
+</g>
+<g id="wall-19" inkscape:label="墙 20 · 厚 240 mm" data-axis="x"><title>墙 20 · 厚 240 mm</title>
+<rect x="-3890" y="5835" width="3640" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-19-from--3890"/>
+</g>
+<g id="wall-20" inkscape:label="墙 21 · 厚 240 mm" data-axis="z"><title>墙 21 · 厚 240 mm</title>
+<rect x="-3890" y="6075" width="240" height="3290" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-20-from-6075"/>
+</g>
+<g id="wall-21" inkscape:label="墙 22 · 厚 240 mm" data-axis="x"><title>墙 22 · 厚 240 mm</title>
+<rect x="-3650" y="9125" width="230" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-21-from--3650"/>
+<rect x="-790" y="9125" width="540" height="240" fill="#20353c" stroke="#20353c" stroke-width="2" id="wall-21-from--790"/>
+</g>
+<rect x="5400" y="2120" width="150" height="250" fill="#20353c" id="south-corner"/></g>
+<g id="shafts" inkscape:label="管井 · 按模型估位" inkscape:groupmode="layer"><title>管井 · 按模型估位</title>
+<rect x="1550" y="2020" width="470" height="300" fill="url(#shaft-lines)" stroke="#20353c" stroke-width="20" id="shaft-0"/>
+<rect x="3620" y="0" width="400" height="435" fill="url(#shaft-lines)" stroke="#20353c" stroke-width="20" id="shaft-1"/>
+<rect x="7180" y="4040" width="740" height="350" fill="url(#shaft-lines)" stroke="#20353c" stroke-width="20" id="shaft-2"/>
+<rect x="5960" y="0" width="820" height="410" fill="url(#shaft-lines)" stroke="#956133" stroke-width="5" id="shaft-3"/>
+</g>
+<g id="openings" inkscape:label="门窗、门套及阳台栏杆" inkscape:groupmode="layer"><title>门窗、门套及阳台栏杆</title>
+<g id="opening-0" inkscape:label="厨房窗 · 窗洞 1480 × 1310 mm（暂估）" transform="translate(2050 -240) rotate(0)" data-width-mm="1480" data-sill-mm="960" data-head-mm="2270"><title>厨房窗 · 窗洞 1480 × 1310 mm（暂估）</title>
+<rect x="0" y="0" width="1480" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
+<rect x="0" y="83" width="1480" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
+<rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="722" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1444" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-1" inkscape:label="儿童房西窗 · 窗洞 1080 × 1270 mm（暂估）" transform="translate(4640 -240) rotate(0)" data-width-mm="1080" data-sill-mm="1000" data-head-mm="2270"><title>儿童房西窗 · 窗洞 1080 × 1270 mm（暂估）</title>
+<rect x="0" y="0" width="1080" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
+<rect x="0" y="83" width="1080" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
+<rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1044" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-2" inkscape:label="儿童房东窗 · 窗洞 980 × 1270 mm（暂估）" transform="translate(6930 -240) rotate(0)" data-width-mm="980" data-sill-mm="1000" data-head-mm="2270"><title>儿童房东窗 · 窗洞 980 × 1270 mm（暂估）</title>
+<rect x="0" y="0" width="980" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
+<rect x="0" y="83" width="980" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
+<rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="944" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-3" inkscape:label="厨房 · 门洞 890 × 2220 mm（暂估）" transform="translate(2160 2320) rotate(0)" data-width-mm="890" data-sill-mm="0" data-head-mm="2220"><title>厨房 · 门洞 890 × 2220 mm（暂估）</title>
+<rect x="0" y="0" width="890" height="280" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="300" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="855" y="-10" width="35" height="300" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-4" inkscape:label="入户 · 门洞 1230 × 2260 mm（暂估）" transform="translate(135 4860) rotate(0)" data-width-mm="1230" data-sill-mm="0" data-head-mm="2260"><title>入户 · 门洞 1230 × 2260 mm（暂估）</title>
+<rect x="0" y="0" width="1230" height="240" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="260" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1195" y="-10" width="35" height="260" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="35" y="25" width="1160" height="64" fill="#e6d9c7" stroke="#20353c" stroke-width="18"/>
+<path d="M875 25v64" stroke="#20353c" stroke-width="16" fill="none"/>
+</g>
+<g id="opening-7" inkscape:label="主卫窗 · 窗洞 980 × 1360 mm（暂估）" transform="translate(8160 3030) rotate(90)" data-width-mm="980" data-sill-mm="900" data-head-mm="2260"><title>主卫窗 · 窗洞 980 × 1360 mm（暂估）</title>
+<rect x="0" y="0" width="980" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
+<rect x="0" y="83" width="980" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
+<rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="944" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-8" inkscape:label="主卫 · 门洞 770 × 2200 mm（暂估）" transform="translate(6240 4390) rotate(0)" data-width-mm="770" data-sill-mm="0" data-head-mm="2200"><title>主卫 · 门洞 770 × 2200 mm（暂估）</title>
+<rect x="0" y="0" width="770" height="140" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="160" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="735" y="-10" width="35" height="160" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-9" inkscape:label="衣帽间 · 门洞 780 × 2200 mm（暂估）" transform="translate(6270 5980) rotate(0)" data-width-mm="780" data-sill-mm="0" data-head-mm="2200"><title>衣帽间 · 门洞 780 × 2200 mm（暂估）</title>
+<rect x="0" y="0" width="780" height="200" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="220" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="745" y="-10" width="35" height="220" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-10" inkscape:label="主卧 · 门洞 910 × 2260 mm（暂估）" transform="translate(4350 5950) rotate(0)" data-width-mm="910" data-sill-mm="0" data-head-mm="2260"><title>主卧 · 门洞 910 × 2260 mm（暂估）</title>
+<rect x="0" y="0" width="910" height="230" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="250" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="875" y="-10" width="35" height="250" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-11" inkscape:label="主卧南窗 · 窗洞 2710 × 2020 mm（暂估）" transform="translate(4760 9530) rotate(0)" data-width-mm="2710" data-sill-mm="330" data-head-mm="2350"><title>主卧南窗 · 窗洞 2710 × 2020 mm（暂估）</title>
+<rect x="0" y="0" width="2710" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
+<rect x="0" y="83" width="2710" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
+<rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="885" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1789" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="2674" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-12" inkscape:label="南阳台 · 推拉门洞 2780 × 2300 mm（暂估）" transform="translate(775 9550) rotate(0)" data-width-mm="2780" data-sill-mm="0" data-head-mm="2300"><title>南阳台 · 推拉门洞 2780 × 2300 mm（暂估）</title>
+<rect x="0" y="0" width="2780" height="250" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="270" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="2745" y="-10" width="35" height="270" fill="#20353c" stroke="none" stroke-width="0"/>
+<path d="M0 38H2780M0 212H2780" stroke="#739094" stroke-width="14" fill="none"/>
+<rect x="0" y="66" width="950" height="52" fill="#c5dcde" stroke="#20353c" stroke-width="15"/>
+<rect x="915" y="130" width="950" height="52" fill="#c5dcde" stroke="#20353c" stroke-width="15"/>
+<rect x="1830" y="66" width="950" height="52" fill="#c5dcde" stroke="#20353c" stroke-width="15"/>
+</g>
+<g id="opening-13" inkscape:label="次卧 · 门洞 900 × 2260 mm（暂估）" transform="translate(0 6300) rotate(90)" data-width-mm="900" data-sill-mm="0" data-head-mm="2260"><title>次卧 · 门洞 900 × 2260 mm（暂估）</title>
+<rect x="0" y="0" width="900" height="250" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+<rect x="0" y="-10" width="35" height="270" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="865" y="-10" width="35" height="270" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="opening-14" inkscape:label="次卧南窗 · 窗洞 2630 × 2020 mm（暂估）" transform="translate(-3420 9125) rotate(0)" data-width-mm="2630" data-sill-mm="320" data-head-mm="2340"><title>次卧南窗 · 窗洞 2630 × 2020 mm（暂估）</title>
+<rect x="0" y="0" width="2630" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
+<rect x="0" y="83" width="2630" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
+<rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="859" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1735" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="2594" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+<g id="south-rail" inkscape:label="南阳台栏杆"><title>南阳台栏杆</title>
+<path d="M18 9800V11028H4032V9800" stroke="#20353c" stroke-width="46" fill="none"/>
+<path d="M75 9800V10970H3975V9800" stroke="#739094" stroke-width="12" fill="none"/>
+<rect x="-19" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1313" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="2663" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="3995" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+</g>
+</g>
+<g id="child-door" inkscape:label="儿童房门 · 暂按洞宽 900 mm，西铰内开" inkscape:groupmode="layer" data-opening-mm="900"><title>儿童房门 · 暂按洞宽 900 mm，西铰内开</title><rect x="4270" y="2120" width="1130" height="250" fill="#f7f4eb"/><rect x="4270" y="2120" width="115" height="100" fill="#08776e"/><rect x="5285" y="2120" width="115" height="100" fill="#08776e"/><rect x="4385" y="2110" width="35" height="120" fill="#20353c"/><rect x="5250" y="2110" width="35" height="120" fill="#20353c"/><path d="M5250 2120 A830 830 0 0 0 4420 1290" stroke="#08776e" stroke-width="12" fill="none" stroke-dasharray="46 34"/><rect x="4400" y="1290" width="40" height="830" fill="#d0ebe3" stroke="#08776e" stroke-width="16"/><path d="M4440 1380h48v87" stroke="#20353c" stroke-width="14" fill="none"/><circle cx="4420" cy="2120" r="23" fill="#08776e"/><text x="4835" y="2286" fill="#08776e" font-size="107" font-weight="700" text-anchor="middle">门洞 900</text></g><g id="child-furniture" inkscape:label="儿童房家具平面 · 浅橡木" inkscape:groupmode="layer"><title>儿童房家具平面 · 浅橡木</title><g id="shaft-cover" inkscape:label="可拆木饰面 · 暂按完成厚度 18" inkscape:groupmode="layer"><title>可拆木饰面 · 暂按完成厚度 18</title><path d="M5942 0H5960V410H6780V0H6798V428H5942Z" fill="url(#oak)" stroke="#956133" stroke-width="3"/><text x="6370" y="190" fill="#20353c" font-size="88" font-weight="700" text-anchor="middle">保留竖井</text><text x="6370" y="310" fill="#526e76" font-size="68" font-weight="600" text-anchor="middle">820 × 410</text></g><g id="desk" inkscape:label="北窗书桌 · 1672 × 600" inkscape:groupmode="layer"><title>北窗书桌 · 1672 × 600</title><rect x="4270" y="600" width="1672" height="17" fill="#4b392a" opacity=".10"/><rect x="4270" y="0" width="1672" height="600" fill="url(#oak)" stroke="#956133" stroke-width="5" id="worktop"/><path d="M4270 580H5942" stroke="#956133" stroke-width="3" fill="none"/><rect x="4300" y="23" width="390" height="550" fill="none" stroke="#956133" stroke-width="4" stroke-dasharray="18 13"/><text x="4495" y="330" fill="#956133" font-size="61" font-weight="600" text-anchor="middle">桌下抽屉</text><g transform="translate(5610 315) rotate(-10)"><rect x="-191" y="-126" width="382" height="260" fill="#b06947" rx="13"/><rect x="-178" y="-116" width="178" height="235" fill="#fffdf8" stroke="#ccb99d" stroke-width="3" rx="8"/><path d="M-153 -57h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-153 -33h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-153 -9h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-153 15h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-153 39h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-153 63h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-153 87h88" stroke="#b6bfba" stroke-width="3" fill="none"/><rect x="0" y="-116" width="178" height="235" fill="#fffdf8" stroke="#ccb99d" stroke-width="3" rx="8"/><path d="M25 -57h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M25 -33h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M25 -9h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M25 15h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M25 39h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M25 63h125" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M25 87h88" stroke="#b6bfba" stroke-width="3" fill="none"/><path d="M-146 -86h80" stroke="#235e61" stroke-width="9" fill="none"/><path d="M-4 85v55" stroke="#08776e" stroke-width="9" fill="none"/></g><rect x="5810" y="232" width="13" height="215" fill="#235e61" rx="6" transform="rotate(11 5810 232)"/><circle cx="5840" cy="78" r="26" fill="#ad8554"/><circle cx="5840" cy="78" r="16" fill="#684d30"/><text x="5040" y="275" fill="#20353c" font-size="108" font-weight="700" text-anchor="middle">书桌</text><text x="5040" y="402" fill="#704628" font-size="74" font-weight="600" text-anchor="middle">1672 × 600</text></g><g id="study-chair" inkscape:label="学习椅 · 示意位置" inkscape:groupmode="layer"><title>学习椅 · 示意位置</title><rect x="4910" y="645" width="450" height="430" fill="#273d3f" rx="110" opacity="0.08"/><rect x="4900" y="625" width="450" height="430" fill="#c1d3c7" rx="110" stroke="#235e61" stroke-width="5"/><rect x="4924" y="650" width="402" height="360" fill="none" rx="93" stroke="#90aaa0" stroke-width="3"/><path d="M4895 977 Q5125 1060 5355 977 L5367 1033 Q5125 1126 4883 1033Z" fill="url(#oak)" stroke="#956133" stroke-width="5"/></g><g id="book-ledge" inkscape:label="可拆浅台 · 左 620 绘本槽，右 158 小夜灯" inkscape:groupmode="layer"><title>可拆浅台 · 左 620 绘本槽，右 158 小夜灯</title><rect x="5942" y="428" width="778" height="172" fill="url(#oak)" stroke="#956133" stroke-width="4" id="ledge-top"/><rect x="5942" y="580" width="778" height="20" fill="#e7bf8b" stroke="#956133" stroke-width="3"/><rect x="5960" y="451" width="584" height="103" fill="#b78350" rx="10"/><rect x="5971" y="460" width="562" height="82" fill="#91653e" rx="7"/><rect x="5982" y="465" width="225" height="25" fill="#305e61" rx="3"/><rect x="5990" y="471" width="209" height="10" fill="#fcf1d9"/><rect x="6109" y="501" width="222" height="25" fill="#fff6d9" rx="3"/><rect x="6117" y="507" width="206" height="10" fill="#fcf1d9"/><rect x="6235" y="465" width="287" height="25" fill="#bb643f" rx="3"/><rect x="6243" y="471" width="271" height="10" fill="#fcf1d9"/><rect x="6364" y="496" width="146" height="25" fill="#78908a" rx="3"/><rect x="6372" y="502" width="130" height="10" fill="#fcf1d9"/><rect x="5960" y="535" width="584" height="18" fill="#ecca96" stroke="#956133" stroke-width="2" rx="4"/><circle cx="6641" cy="504" r="56" fill="#956133"/><circle cx="6641" cy="504" r="50" fill="#fff6d3"/><circle cx="6641" cy="504" r="35" fill="#ffe3a0"/></g><g id="tatami" inkscape:label="榻榻米 · 床身宽 1200，床尾避开竖井" inkscape:groupmode="layer"><title>榻榻米 · 床身宽 1200，床尾避开竖井</title><path d="M6798 0H7920V2120H6720V428H6798Z" fill="url(#oak)" stroke="#956133" stroke-width="5" id="platform"/><path d="M6798 105H7920" stroke="#956133" stroke-width="3" fill="none"/><path d="M6798 120 H7920 V2120 H6720 V428 H6798Z" fill="url(#linen)" stroke="#849489" stroke-width="5" id="custom-mat"/><path d="M6822 144H7896V2096H6744V452H6822Z" stroke="#b1b9ac" stroke-width="3" fill="none" stroke-dasharray="12 8"/><path d="M6734 520 Q7010 486 7300 513 T7906 516 V1510 Q7580 1487 7260 1512 T6734 1511Z" fill="#e5ece6" stroke="#99aea8" stroke-width="4"/><path d="M6734 516 Q7050 486 7320 516 T7906 512 V814 Q7620 852 7320 820 T6734 831Z" fill="url(#weave)" stroke="#314d5c" stroke-width="4"/><path d="M6736 542 Q7040 515 7320 542 T7904 536" stroke="#b4c6c8" stroke-width="3" fill="none"/><path d="M6736 564 Q7040 537 7320 564 T7904 558" stroke="#b4c6c8" stroke-width="3" fill="none"/><path d="M6736 779 Q7040 752 7320 779 T7904 773" stroke="#b4c6c8" stroke-width="3" fill="none"/><path d="M6736 801 Q7040 774 7320 801 T7904 795" stroke="#b4c6c8" stroke-width="3" fill="none"/><path d="M6734 1410 Q7000 1430 7350 1403 T7906 1407 V1518 Q7650 1494 7360 1521 T6734 1524Z" fill="#f7f9f3" stroke="#b1beb2" stroke-width="4"/><rect x="6995" y="1634" width="693" height="403" fill="#dae3da" rx="82"/><rect x="6976" y="1615" width="690" height="400" fill="#fffdf8" rx="80" stroke="#9fac9d" stroke-width="5"/><rect x="6999" y="1636" width="644" height="358" fill="none" rx="60" stroke="#d0d8c9" stroke-width="3"/><text x="7320" y="1110" fill="#20353c" font-size="133" font-weight="700" text-anchor="middle">榻榻米</text><text x="7320" y="1270" fill="#08776e" font-size="91" font-weight="600" text-anchor="middle">床宽 1200</text><text x="7320" y="1847" fill="#526e76" font-size="71" font-weight="500" text-anchor="middle">床头朝南</text></g><text x="5960" y="1425" fill="#20353c" font-size="160" font-weight="700" text-anchor="middle">儿童房</text><text x="5960" y="1589" fill="#526e76" font-size="97" font-weight="500" text-anchor="middle">约 7.40 m²</text></g></g><g id="notes" inkscape:label="尺寸与说明 · 单位 mm" inkscape:groupmode="layer"><title>尺寸与说明 · 单位 mm</title><text x="5430" y="-380" fill="#08776e" font-size="74" font-weight="700" text-anchor="start">02</text><text x="5570" y="-382" fill="#20353c" font-size="60" font-weight="700" text-anchor="start">竖井转角与床尾</text><text x="7370" y="-385" fill="#526e76" font-size="35" font-weight="500" text-anchor="end">局部平面   /   单位 mm   /   北 ↑</text><path d="M5430 -320H7370" stroke="#20353c" stroke-width="4" fill="none"/><text x="5675" y="-135" fill="#20353c" font-size="44" font-weight="600" text-anchor="middle">书桌右端</text><text x="6360" y="-155" fill="#08776e" font-size="46" font-weight="700" text-anchor="middle">可拆浅橡木饰面</text><text x="6360" y="-82" fill="#526e76" font-size="37" font-weight="500" text-anchor="middle">包覆厚度暂按 18</text><path d="M6100 -102H5951V112" stroke="#08776e" stroke-width="3" fill="none"/><circle cx="5951" cy="112" r="7" fill="#08776e"/><text x="7090" y="-155" fill="#08776e" font-size="46" font-weight="700" text-anchor="middle">床尾收窄 78</text><text x="7090" y="-82" fill="#526e76" font-size="37" font-weight="500" text-anchor="middle">成品宽约 1122</text><path d="M6860 -146H6759V478" stroke="#08776e" stroke-width="3" fill="none"/><path d="M6720 456H6798M6720 442V470M6798 442V470" stroke="#08776e" stroke-width="3" fill="none"/><rect x="5942" y="428" width="778" height="172" fill="none" stroke="#08776e" stroke-width="6"/><path d="M5908 790H6596" stroke="#08776e" stroke-width="4" fill="none"/><path d="M5942 612V825" stroke="#526e76" stroke-width="3" fill="none"/><path d="M5922 812l40 -44" stroke="#08776e" stroke-width="7" fill="none"/><path d="M6562 612V825" stroke="#526e76" stroke-width="3" fill="none"/><path d="M6542 812l40 -44" stroke="#08776e" stroke-width="7" fill="none"/><text x="6252.0" y="759" fill="#08776e" font-size="37" font-weight="600" text-anchor="middle">绘本槽区 620</text><path d="M6528 790H6754" stroke="#08776e" stroke-width="4" fill="none"/><path d="M6562 612V825" stroke="#526e76" stroke-width="3" fill="none"/><path d="M6542 812l40 -44" stroke="#08776e" stroke-width="7" fill="none"/><path d="M6720 612V825" stroke="#526e76" stroke-width="3" fill="none"/><path d="M6700 812l40 -44" stroke="#08776e" stroke-width="7" fill="none"/><text x="6641.0" y="759" fill="#08776e" font-size="37" font-weight="600" text-anchor="middle">158</text><path d="M5908 900H6754" stroke="#08776e" stroke-width="4" fill="none"/><path d="M5942 829V935" stroke="#526e76" stroke-width="3" fill="none"/><path d="M5922 922l40 -44" stroke="#08776e" stroke-width="7" fill="none"/><path d="M6720 829V935" stroke="#526e76" stroke-width="3" fill="none"/><path d="M6700 922l40 -44" stroke="#08776e" stroke-width="7" fill="none"/><text x="6331.0" y="869" fill="#08776e" font-size="39" font-weight="600" text-anchor="middle">浅台总宽 778</text><path d="M5942 428H5892V600H5942M5879 428H5905M5879 600H5905" stroke="#08776e" stroke-width="3" fill="none"/><text x="5853" y="535" fill="#08776e" font-size="36" font-weight="700" text-anchor="end">172</text><path d="M6641 504H6820L6900 730H6970" stroke="#08776e" stroke-width="3" fill="none"/><text x="6994" y="746" fill="#20353c" font-size="42" font-weight="600" text-anchor="start">小夜灯位</text><path d="M5430 972H7370" stroke="#b9ccc8" stroke-width="3" fill="none"/><text x="5430" y="1060" fill="#20353c" font-size="42" font-weight="500" text-anchor="start">浅台与书桌同高、前沿齐平。左侧设圆角挡条，绘本封面朝外，右侧留给小夜灯。</text><text x="5430" y="1140" fill="#20353c" font-size="42" font-weight="500" text-anchor="start">浅台独立支撑，可先移开再拆饰板。保留检修口，不在竖井壁上打孔。</text><text x="5430" y="1220" fill="#526e76" font-size="40" font-weight="500" text-anchor="start">定制软垫按 1200 × 2000 排布，西北角暂让 78 × 308。下单前按饰面完成尺寸放样。</text></g></svg>

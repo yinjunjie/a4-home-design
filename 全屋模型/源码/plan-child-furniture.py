@@ -1,0 +1,218 @@
+"""基于儿童房空房平面，绘制家具和竖井转角。运行 python3 plan-child-furniture.py。"""
+from pathlib import Path
+from copy import deepcopy
+from lxml import etree as ET
+import runpy
+
+base = runpy.run_path(str(Path(__file__).with_name('plan-child.py')))
+svg, add, attr, get, group, rect, line, text = (base[k] for k in
+    ('svg','add','attr','get','group','rect','line','text'))
+out = base['out'] / '家具布置'
+out.mkdir(exist_ok=True)
+def write(g,name,w):
+    base['write'](g,name,w,out)
+navy, green, grey = base['navy'],base['green'],base['grey']
+wood, trim, oak, teal, linen = 'url(#oak)', '#956133', '#e7bf8b', '#235e61', '#fffdf8'
+# 单位 mm，原图 X 向东，Y 向南。宽 1200 为用户指定，其余为图上推算或设计建议。
+west,east,south = 4270,7920,2120
+sx,ex,sy = 5960,6780,410
+finish,depth,bed_width = 18,600,1200
+left,right,front = sx-finish, ex+finish, sy+finish
+bed = east-bed_width
+assert (left-west,bed-left,depth-front,east-right,right-bed)==(1672,778,172,1122,78)
+def path(g,d,c,stroke=trim,w=4,**kw):
+    return add(g,'path',d=d,fill=c,stroke=stroke,stroke_width=w,**kw)
+def circle(g,x,y,r,c,**kw):return add(g,'circle',cx=x,cy=y,r=r,fill=c,**kw)
+def paint(defs):
+    p=add(defs,'pattern',id='oak',width=584,height=149,patternUnits='userSpaceOnUse')
+    rect(p,0,0,584,149,oak)
+    for i in range(10):
+        y=7+i*15
+        line(p,f'M0 {y} q110 {i%4*6-8} 278 0 T584 {y}', '#a46732' if i%3 else '#fff1d8',1.5,opacity=.32)
+    for i,a,b in [('linen','#edf3eb','#fdfcf5'),('weave','#304d64','#476b80')]:
+        gd=add(defs,'linearGradient',id=i,x1='0%',x2='14%',y1='0%',y2='100%')
+        add(gd,'stop',offset='0%',stop_color=a)
+        add(gd,'stop',offset='100%',stop_color=b)
+def fit(g,detail=False):
+    paint(g.find(svg+'defs'))
+    attr(get(g,'child-room'),fill='#f8f4ec')
+    base['drop'](g,'child-label')
+    base['remove_labels'](get(g,'shafts'),['保留竖井'])
+    attr(get(g,'shaft-3'),stroke=trim,stroke_width=5)
+    f=group(g,'child-furniture','儿童房家具平面 · 浅橡木')
+    # 同色木皮可拆饰板，竖井结构保持原坐标
+    panel=group(f,'shaft-cover','可拆木饰面 · 暂按完成厚度 18')
+    path(panel,'M5942 0H5960V410H6780V0H6798V428H5942Z',wood,trim,3)
+    if detail:
+        text(panel,6370,190,'保留竖井',88,navy,700)
+        text(panel,6370,310,'820 × 410',68,grey,600)
+    else:
+        text(panel,6370,245,'保留竖井',125,navy,700)
+    # 书桌和座椅
+    d=group(f,'desk','北窗书桌 · 1672 × 600')
+    rect(d,4270,600,1672,17,'#4b392a',opacity='.10')
+    rect(d,west,0,left-west,depth,wood,stroke=trim,stroke_width=5,id='worktop')
+    line(d,'M4270 580H5942',trim,3)
+    if detail:
+        rect(d,4300,23,390,550,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
+        text(d,4495,330,'桌下抽屉',61,trim,600)
+        # 摊开的书
+        book=add(d,'g',transform='translate(5610 315) rotate(-10)')
+        rect(book,-191,-126,382,260,'#b06947',rx=13)
+        for x in [-178,0]:
+            rect(book,x,-116,178,235,linen,stroke='#ccb99d',stroke_width=3,rx=8)
+            for y in range(-57,90,24):
+                line(book,f'M{x+25} {y}h{88 if y==87 else 125}', '#b6bfba',3)
+        line(book,'M-146 -86h80',teal,9)
+        line(book,'M-4 85v55',green,9)
+        rect(d,5810,232,13,215,teal,rx=6,transform='rotate(11 5810 232)')
+        circle(d,5840,78,26,'#ad8554')
+        circle(d,5840,78,16,'#684d30')
+        text(d,5040,275,'书桌',108,navy,700)
+        text(d,5040,402,'1672 × 600',74,'#704628',600)
+    else:
+        text(d,5100,336,'书桌',155,navy,700)
+    seat=group(f,'study-chair','学习椅 · 示意位置')
+    rect(seat,4910,645,450,430,'#273d3f',rx=110,opacity=.08)
+    rect(seat,4900,625,450,430,'#c1d3c7',rx=110,stroke=teal,stroke_width=5)
+    rect(seat,4924,650,402,360,'none',rx=93,stroke='#90aaa0',stroke_width=3)
+    path(seat,'M4895 977 Q5125 1060 5355 977 L5367 1033 Q5125 1126 4883 1033Z',wood,trim,5)
+    # 绿框按书桌实际进深收尾，桌前缘同一直线。图中位置为台面俯视。
+    shelf=group(f,'book-ledge','可拆浅台 · 左 620 绘本槽，右 158 小夜灯')
+    rect(shelf,left,front,bed-left,depth-front,wood,stroke=trim,stroke_width=4,id='ledge-top')
+    rect(shelf,5942,580,778,20,oak,stroke=trim,stroke_width=3)
+    rect(shelf,5960,451,584,103,'#b78350',rx=10)
+    rect(shelf,5971,460,562,82,'#91653e',rx=7)
+    for x,y,w,c in [(5982,465,225,'#305e61'),(6109,501,222,'#fff6d9'),(6235,465,287,'#bb643f'),(6364,496,146,'#78908a')]:
+        rect(shelf,x,y,w,25,c,rx=3)
+        rect(shelf,x+8,y+6,w-16,10,'#fcf1d9')
+    rect(shelf,5960,535,584,18,'#ecca96',stroke=trim,stroke_width=2,rx=4)
+    circle(shelf,6641,504,56,trim)
+    circle(shelf,6641,504,50,'#fff6d3')
+    circle(shelf,6641,504,35,'#ffe3a0')
+    # 顺竖井收口，南侧为床头；北侧 120 宽木台占用床尾余量。
+    t=group(f,'tatami','榻榻米 · 床身宽 1200，床尾避开竖井')
+    path(t,'M6798 0H7920V2120H6720V428H6798Z',wood,trim,5,id='platform')
+    line(t,'M6798 105H7920',trim,3)
+    path(t,'M6798 120 H7920 V2120 H6720 V428 H6798Z','url(#linen)','#849489',5,id='custom-mat')
+    if detail:
+        line(t,'M6822 144H7896V2096H6744V452H6822Z','#b1b9ac',3,stroke_dasharray='12 8')
+    path(t,'M6734 520 Q7010 486 7300 513 T7906 516 V1510 Q7580 1487 7260 1512 T6734 1511Z','#e5ece6','#99aea8',4)
+    path(t,'M6734 516 Q7050 486 7320 516 T7906 512 V814 Q7620 852 7320 820 T6734 831Z','url(#weave)','#314d5c',4)
+    for y in (542,564,779,801):
+        line(t,f'M6736 {y} Q7040 {y-27} 7320 {y} T7904 {y-6}','#b4c6c8',3)
+    path(t,'M6734 1410 Q7000 1430 7350 1403 T7906 1407 V1518 Q7650 1494 7360 1521 T6734 1524Z','#f7f9f3','#b1beb2',4)
+    rect(t,6995,1634,693,403,'#dae3da',rx=82)
+    rect(t,6976,1615,690,400,linen,rx=80,stroke='#9fac9d',stroke_width=5)
+    rect(t,6999,1636,644,358,'none',rx=60,stroke='#d0d8c9',stroke_width=3)
+    text(t,7320,1110,'榻榻米',133 if detail else 161,navy,700)
+    text(t,7320,1270,'床宽 1200',91 if detail else 114,green,600)
+    if detail:
+        text(t,7320,1847,'床头朝南',71,grey,500)
+        text(f,5960,1425,'儿童房',160,navy,700)
+        text(f,5960,1589,'约 7.40 m²',97,grey,500)
+    else:
+        text(f,5920,1420,'儿童房',215,navy,700)
+        text(f,5920,1660,'约 7.40 m²',154,grey,500)
+    return g
+
+def dim(g,x1,x2,y,ext,label,size=69):
+    line(g,f'M{x1-34} {y}H{x2+34}',green,4)
+    for x in [x1,x2]:
+        line(g,f'M{x} {ext}V{y-35 if ext>y else y+35}',grey,3)
+        line(g,f'M{x-20} {y+22}l40 -44',green,7)
+    text(g,(x1+x2)/2,y-31,label,size,green,600)
+def vert(g,y1,y2,x,ext,label):
+    h=add(g,'g',transform='rotate(-90)')
+    dim(h,-y2,-y1,x,ext,label)
+def sheet(src,zoom=False):
+    g=ET.Element(svg+'svg',nsmap=src.nsmap)
+    if zoom:
+        x,y,w,h=5360,-515,2080,1810
+        title='竖井转角与床尾'
+        clip=(5430,-45,1940,732)
+    else:
+        x,y,w,h=3470,-1250,5240,4290
+        title='儿童房家具平面图'
+        clip=(4020,-240,4140,2610)
+    attr(g,width=f'{w/(6 if zoom else 15):.4f}mm',height=f'{h/(6 if zoom else 15):.4f}mm',
+         viewBox=f'{x} {y} {w} {h}',font_family=src.get('font-family'),stroke_linejoin='round')
+    add(g,'title').text='A4 · '+title
+    defs=deepcopy(src.find(svg+'defs'))
+    g.append(defs)
+    rect(add(defs,'clipPath',id='room-cut'),*clip,'white')
+    rect(g,x,y,w,h,'#fff')
+    plan=group(g,'room-plan','儿童房平面')
+    attr(plan,clip_path='url(#room-cut)')
+    for i in ('floors','walls','shafts','openings','child-door','child-furniture'):
+        n=deepcopy(get(src,i))
+        if i=='child-door':
+            for e in n.iter(svg+'text'):attr(e,font_size=107,y=2286)
+        plan.append(n)
+    note=group(g,'notes','尺寸与说明 · 单位 mm')
+    if zoom:
+        text(note,5430,-380,'02',74,green,700,'start')
+        text(note,5570,-382,title,60,navy,700,'start')
+        text(note,7370,-385,'局部平面   /   单位 mm   /   北 ↑',35,grey,500,'end')
+        line(note,'M5430 -320H7370',navy,4)
+        # 放大图用浅线展示木饰面与转角。
+        text(note,5675,-135,'书桌右端',44,navy,600)
+        text(note,6360,-155,'可拆浅橡木饰面',46,green,700)
+        text(note,6360,-82,'包覆厚度暂按 18',37,grey)
+        line(note,'M6100 -102H5951V112',green,3)
+        circle(note,5951,112,7,green)
+        text(note,7090,-155,'床尾收窄 78',46,green,700)
+        text(note,7090,-82,'成品宽约 1122',37,grey)
+        line(note,'M6860 -146H6759V478',green,3)
+        line(note,'M6720 456H6798M6720 442V470M6798 442V470',green,3)
+        rect(note,5942,428,778,172,'none',stroke=green,stroke_width=6)
+        dim(note,5942,6562,790,612,'绘本槽区 620',37)
+        dim(note,6562,6720,790,612,'158',37)
+        dim(note,5942,6720,900,829,'浅台总宽 778',39)
+        line(note,'M5942 428H5892V600H5942M5879 428H5905M5879 600H5905',green,3)
+        text(note,5853,535,'172',36,green,700,'end')
+        line(note,'M6641 504H6820L6900 730H6970',green,3)
+        text(note,6994,746,'小夜灯位',42,navy,600,'start')
+        line(note,'M5430 972H7370','#b9ccc8',3)
+        text(note,5430,1060,'浅台与书桌同高、前沿齐平。左侧设圆角挡条，绘本封面朝外，右侧留给小夜灯。',42,navy,500,'start')
+        text(note,5430,1140,'浅台独立支撑，可先移开再拆饰板。保留检修口，不在竖井壁上打孔。',42,navy,500,'start')
+        text(note,5430,1220,'定制软垫按 1200 × 2000 排布，西北角暂让 78 × 308。下单前按饰面完成尺寸放样。',40,grey,500,'start')
+    else:
+        text(note,3680,-955,'01',175,green,700,'start')
+        text(note,3980,-965,title,139,navy,700,'start')
+        text(note,8500,-984,'A4 户型    /    单位 mm    /    北 ↑',75,grey,500,'end')
+        line(note,'M3680 -824H8500',navy,8)
+        dim(note,4270,7920,-633,-493,'净宽 3650',74)
+        for a,b,c in [(4270,5942,'书桌 1672'),(5942,6798,'含饰面 856'),(6798,7920,'床尾 1122')]:
+            dim(note,a,b,-385,-260,c)
+        vert(note,0,600,3870,4000,'桌深 600')
+        vert(note,600,2120,3870,4000,'1520')
+        vert(note,0,2120,8420,8180,'净深 2120')
+        rect(note,5942,428,778,172,'none',stroke=green,stroke_width=9)
+        line(note,'M6300 600V729H6075V792',green,5)
+        circle(note,6300,600,13,green)
+        text(note,6075,914,'绘本浅台',96,green,700)
+        text(note,6075,1023,'778 × 172',76,grey,600)
+        dim(note,6720,7920,2540,2388,'床身 1200',76)
+        line(note,'M3680 2650H8500','#afc6c5',5)
+        text(note,3680,2804,'书桌、浅台、竖井饰面和床台统一用浅橡木。床尾按竖井轮廓定制，转角见图 02。',82,navy,500,'start')
+        text(note,3680,2942,'方案尺寸待复测。两处窗下均可攀爬，须复核防坠、限位及无拉绳窗帘。',74,grey,500,'start')
+    return g
+if __name__=='__main__':
+    src=fit(base['remodel'](),True)
+    write(sheet(src),'01-儿童房家具平面',2096)
+    write(sheet(src,True),'02-竖井转角与床尾',1872)
+    for v in (None,'双盆版','单盆版'):
+        full=fit(base['remodel'](v))
+        name='儿童房家具布置-'+(v or '原图底版')
+        full.find(svg+'title').text=name
+        for n in get(full,'sheet').iter(svg+'text'):
+            if n.text=='儿童房局改平面图':n.text='儿童房家具布置图'
+        write(full,name,2325)
+        if v:
+            full.find(svg+'title').text = v+' · 全屋平面图'
+            for n in get(full,'sheet').iter(svg+'text'):
+                if n.text=='儿童房家具布置图':n.text='全屋平面图'
+                elif n.text.startswith('北侧合并'):n.text=v+'   /   儿童房与主卫局改'
+            text(get(full,'sheet'),9290,-1610,'洗烘机顶净距 20 mm   /   同色白柜接石膏板吊顶',157,green,500,'end')
+            base['write'](full,v+'全屋平面',2480,base['root']/v)
