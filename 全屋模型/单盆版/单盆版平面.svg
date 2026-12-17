@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="3770 1130 5700 6330" width="285mm" height="316.5mm" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" stroke-linejoin="round"><title>A4 局改讨论图 单盆版 · 封闭主卫原门</title>
+<desc>每单位一毫米。上北下南，坐标沿用现状平面图。玻璃与竖管西侧齐平由业主确认，定位尺寸待复测。图中墙体仅作空间推演。</desc>
+<defs><pattern id="hatch" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#e1ebeb"/><path d="M0 0V40" stroke="#95abaf" stroke-width="9"/></pattern></defs>
+<g id="paper" inkscape:label="图名与底色" inkscape:groupmode="layer"><title>图名与底色</title>
+<rect  x="3770" y="1130" width="5700" height="6330" fill="#fff" stroke="none" stroke-width="0" rx="0"/>
+<text x="4010" y="1430"  fill="#0b7169" font-weight="700" font-size="175" text-anchor="start">A4</text>
+<text x="4360" y="1430"  fill="#20383f" font-weight="700" font-size="150" text-anchor="start">单盆与洗烘前沿齐平</text>
+<text x="9170" y="1424"  fill="#0b7169" font-weight="600" font-size="96" text-anchor="end">单盆版   /   局改平面图</text>
+<path d="M4010 1560H9220" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
+<text x="4010" y="1745"  fill="#526f76" font-weight="400" font-size="80" text-anchor="start">上北下南  ·  单位 mm  ·  尺寸待复测</text>
+<text x="9190" y="1745"  fill="#0b7169" font-weight="700" font-size="87" text-anchor="end">北 ↑</text>
+</g>
+<g id="floors" inkscape:label="空间边界" inkscape:groupmode="layer"><title>空间边界</title>
+<rect  x="3990" y="2450" width="1410" height="3500" fill="#faf6ef" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="4270" y="6180" width="3650" height="505" fill="#f6ecdf" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5550" y="2370" width="2370" height="2020" fill="#e8f3f1" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="6150" y="4530" width="1770" height="1450" fill="#e8f3f1" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5400" y="3120" width="150" height="650" fill="#faf6ef" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="6270" y="5980" width="780" height="200" fill="#f6ecdf" stroke="none" stroke-width="0" rx="0"/>
+</g>
+<g id="existing" inkscape:label="保留墙体、管井与窗" inkscape:groupmode="layer"><title>保留墙体、管井与窗</title>
+<rect  x="5400" y="2190" width="2760" height="180" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5400" y="2370" width="150" height="750" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5400" y="3770" width="150" height="760" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5550" y="4390" width="690" height="140" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7010" y="4390" width="910" height="140" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7920" y="2370" width="240" height="660" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7920" y="4010" width="240" height="2675" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5400" y="5980" width="870" height="200" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7050" y="5980" width="870" height="200" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="5260" y="5950" width="140" height="230" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="4070" y="5950" width="280" height="230" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="4070" y="6180" width="200" height="505" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7920" y="3030" width="240" height="980" fill="#f4faff" stroke="#526f76" stroke-width="8" rx="0"/>
+<rect  x="8005" y="3030" width="70" height="980" fill="#bfd9dd" stroke="#20383f" stroke-width="8" rx="0"/>
+<rect id="shaft" x="7180" y="4040" width="740" height="350" fill="url(#hatch)" stroke="#20383f" stroke-width="9" rx="0"/>
+<rect  x="7400" y="4110" width="300" height="190" fill="#e3ebec" stroke="none" stroke-width="0" rx="0"/>
+<text x="7550" y="4240"  fill="#20383f" font-weight="700" font-size="85" text-anchor="middle">竖管</text>
+</g>
+<g id="wet" inkscape:label="主卫保留洁具 · 玻璃与竖管齐平" inkscape:groupmode="layer"><title>主卫保留洁具 · 玻璃与竖管齐平</title>
+<rect id="shower" x="7180" y="2370" width="740" height="1670" fill="#d4e9e9" stroke="#526f76" stroke-width="9" rx="0"/>
+<path d="M7180 2370V4040" fill="none" stroke="#0b7169" stroke-width="13" stroke-dasharray="none"/>
+<path d="M7205 3070V3850" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="32 22"/>
+<path d="M7910 2740H7590" fill="none" stroke="#526f76" stroke-width="14" stroke-dasharray="none"/>
+<circle cx="7580" cy="2740" r="108" fill="#526f76"/>
+<circle cx="7580" cy="2740" r="96" fill="#fff"/>
+<circle cx="7580" cy="2740" r="22" fill="#526f76"/>
+<text x="7550" y="3210"  fill="#20383f" font-weight="700" font-size="94" text-anchor="middle">淋浴区</text>
+<text x="7550" y="3385"  fill="#526f76" font-weight="400" font-size="73" text-anchor="middle">保留</text>
+<rect id="single-vanity" x="6320" y="2370" width="740" height="650" fill="#fff" stroke="#526f76" stroke-width="8" rx="15"/>
+<rect id="basin-bowl" x="6365" y="2584" width="650" height="402" fill="#e6f0ef" stroke="#526f76" stroke-width="5" rx="30"/>
+<circle cx="6690" cy="2820" r="10" fill="#526f76"/>
+<rect  x="6681" y="2538" width="18" height="73" fill="#fff" stroke="#526f76" stroke-width="6" rx="6"/>
+<text x="6690" y="2493"  fill="#0b7169" font-weight="600" font-size="73" text-anchor="middle">台面 740 × 650</text>
+<rect  x="6240" y="2370" width="18" height="650" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="6258" y="2370" width="62" height="650" fill="#fff" stroke="#526f76" stroke-width="6" rx="0"/>
+<text x="6650" y="3200"  fill="#20383f" font-weight="700" font-size="121" text-anchor="middle">主卫</text>
+<text x="6650" y="3360"  fill="#0b7169" font-weight="600" font-size="76" text-anchor="middle">台面与洗烘齐平</text>
+</g>
+<g id="new-wall" inkscape:label="拟建隔墙及预留设备空间" inkscape:groupmode="layer"><title>拟建隔墙及预留设备空间</title>
+<rect id="closed-opening" x="6240" y="4390" width="770" height="140" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<text x="6625" y="4490"  fill="#fff" font-weight="600" font-size="76" text-anchor="middle">封原门洞 770</text>
+<rect  x="6050" y="4530" width="100" height="1450" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<rect id="service-space" x="7180" y="4530" width="740" height="210" fill="#d5e9e4" stroke="#0b7169" stroke-width="4" rx="0"/>
+<rect  x="7180" y="4710" width="740" height="30" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7180" y="4530" width="30" height="180" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<rect id="frame" x="7300" y="4546" width="500" height="158" fill="#fff" stroke="#0b7169" stroke-width="7" rx="10"/>
+<text x="7550" y="4646"  fill="#0b7169" font-weight="600" font-size="66" text-anchor="middle">半高水箱墙</text>
+</g>
+<g id="appliances" inkscape:label="双冰箱、洗烘与两个马桶" inkscape:groupmode="layer"><title>双冰箱、洗烘与两个马桶</title>
+<rect id="fridge-0" x="5400" y="4630" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
+<path d="M5450 4630v600M5425 4730v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
+<text x="5730" y="4917"  fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 A</text>
+<text x="5730" y="5035"  fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
+<rect id="fridge-1" x="5400" y="5230" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
+<path d="M5450 5230v600M5425 5330v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
+<text x="5730" y="5517"  fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 B</text>
+<text x="5730" y="5635"  fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
+<rect  x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<rect  x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<rect  x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
+<rect id="laundry" x="5580" y="2370" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
+<rect id="washer-body" x="5605" y="2420" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>
+<path d="M5660 2978H6150" fill="none" stroke="#a34c1f" stroke-width="12" stroke-dasharray="none"/>
+<text x="5905" y="2550"  fill="#a34c1f" font-weight="700" font-size="86" text-anchor="middle">洗烘叠放</text>
+<text x="5905" y="2660"  fill="#a34c1f" font-weight="600" font-size="70" text-anchor="middle">上设齐平吊柜</text>
+<text x="5905" y="2770"  fill="#a34c1f" font-weight="400" font-size="76" text-anchor="middle">650 × 650</text>
+<text x="5905" y="2875"  fill="#a34c1f" font-weight="400" font-size="73" text-anchor="middle">朝南 ↓</text>
+<path d="M5580 3020H7060" fill="none" stroke="#0b7169" stroke-width="14" stroke-dasharray="none"/>
+<rect  x="5850" y="4250" width="380" height="140" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
+<g id="existing-toilet" transform="translate(6040 4260) rotate(180)">
+<rect  x="-190" y="0" width="380" height="140" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
+<path d="M-169 9H169L176 344A176 176 0 0 1 -176 344Z" fill="#fff" stroke="#526f76" stroke-width="8" stroke-dasharray="none"/>
+<ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>
+<path d="M-133 83H133" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="none"/>
+</g>
+<text x="6040" y="3650"  fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">马桶朝北 ↑</text>
+<path d="M5670 3020V3740m-35 -64l35 64 35 -64M5635 3084l35 -64 35 64" fill="none" stroke="#a34c1f" stroke-width="6" stroke-dasharray="none"/>
+<text x="5880" y="3420"  fill="#a34c1f" font-weight="600" font-size="73" text-anchor="middle">约 720</text>
+<g id="wall-hung" transform="translate(7550 4740) rotate(0)">
+<path d="M-169 9H169L176 344A176 176 0 0 1 -176 344Z" fill="#fff" stroke="#526f76" stroke-width="8" stroke-dasharray="none"/>
+<ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>
+<path d="M-133 83H133" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="none"/>
+</g>
+<text x="7550" y="5082"  fill="#0b7169" font-weight="700" font-size="95" text-anchor="middle">↓</text>
+<rect  x="6250" y="4530" width="450" height="280" fill="#fff" stroke="#526f76" stroke-width="8" rx="19"/>
+<rect  x="6295" y="4594" width="360" height="182" fill="#e6f0ef" stroke="#526f76" stroke-width="5" rx="30"/>
+<circle cx="6475" cy="4698" r="10" fill="#526f76"/>
+<rect  x="6466" y="4548" width="18" height="73" fill="#fff" stroke="#526f76" stroke-width="6" rx="6"/>
+<text x="6475" y="4930"  fill="#0b7169" font-weight="600" font-size="77" text-anchor="middle">小盆贴原墙</text>
+<text x="6475" y="5040"  fill="#526f76" font-weight="400" font-size="72" text-anchor="middle">450 × 280</text>
+<text x="7550" y="5355"  fill="#0b7169" font-weight="600" font-size="69" text-anchor="middle">上设毛巾架</text>
+<text x="7430" y="5560"  fill="#20383f" font-weight="700" font-size="94" text-anchor="middle">主卧厕间</text>
+<text x="7430" y="5690"  fill="#526f76" font-weight="400" font-size="75" text-anchor="middle">仅从主卧进入</text>
+</g>
+<g id="doors" inkscape:label="餐厅移门与主卧内开门" inkscape:groupmode="layer"><title>餐厅移门与主卧内开门</title>
+<rect  x="5325" y="2420" width="44" height="700" fill="#cbe5df" stroke="#0b7169" stroke-width="9" rx="0"/>
+<path d="M5347 3120V3770" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="36 20"/>
+<path d="M5245 3375V2730l-42 70m42 -70l42 70" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
+<text x="5090" y="3000" transform="rotate(-90 5090 3000)" fill="#0b7169" font-weight="500" font-size="72" text-anchor="middle">向北移</text>
+<rect  x="6270" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7015" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<path d="M6308 5980A704 704 0 0 1 7012 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
+<rect id="closet-leaf" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<path d="M6970 5380h-49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="7012" cy="5980" r="16" fill="#0b7169"/>
+<text x="6810" y="6420"  fill="#0b7169" font-weight="600" font-size="83" text-anchor="middle">原衣帽间门 · 右铰内开</text>
+<text x="4690" y="3475"  fill="#0b7169" font-weight="600" font-size="93" text-anchor="middle">门净宽 650</text>
+<path d="M4990 3445H5620l-90 -48m90 48l-90 48" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
+<text x="4640" y="4170"  fill="#20383f" font-weight="700" font-size="128" text-anchor="middle">餐厅</text>
+<text x="4640" y="4350"  fill="#526f76" font-weight="400" font-size="80" text-anchor="middle">冰箱原位腾空</text>
+<text x="5180" y="6510"  fill="#20383f" font-weight="700" font-size="115" text-anchor="middle">主卧</text>
+<text x="6660" y="6115"  fill="#0b7169" font-weight="600" font-size="76" text-anchor="middle">原洞 780</text>
+</g>
+<g id="dims" inkscape:label="推算尺寸与对齐关系" inkscape:groupmode="layer"><title>推算尺寸与对齐关系</title>
+<path d="M5580 1980V2180" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="none"/>
+<path d="M6230 1980V2180" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="none"/>
+<path d="M6320 1980V2180" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="none"/>
+<path d="M7060 1980V2180" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="none"/>
+<path d="M7180 1980V2180" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="none"/>
+<path d="M7920 1980V2180" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="none"/>
+<g transform="translate(5580 2050) rotate(0)">
+<path d="M-28 0H678M-22 28l44 -56M628 28l44 -56" fill="none" stroke="#0b7169" stroke-width="6" stroke-dasharray="none"/>
+<text x="325" y="-33"  fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">洗烘 650</text>
+</g>
+<g transform="translate(6320 2050) rotate(0)">
+<path d="M-28 0H768M-22 28l44 -56M718 28l44 -56" fill="none" stroke="#0b7169" stroke-width="6" stroke-dasharray="none"/>
+<text x="370" y="-33"  fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">单盆 740</text>
+</g>
+<g transform="translate(7180 2050) rotate(0)">
+<path d="M-28 0H768M-22 28l44 -56M718 28l44 -56" fill="none" stroke="#0b7169" stroke-width="6" stroke-dasharray="none"/>
+<text x="370" y="-33"  fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">竖管侧 740</text>
+</g>
+<g transform="translate(7820 5260) rotate(90)">
+<path d="M-28 0H748M-22 28l44 -56M698 28l44 -56" fill="none" stroke="#0b7169" stroke-width="6" stroke-dasharray="none"/>
+<text x="360" y="87" transform="rotate(180 360 87)" fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">约 720</text>
+</g>
+<g transform="translate(4870 4530) rotate(90)">
+<path d="M-28 0H1478M-22 28l44 -56M1428 28l44 -56" fill="none" stroke="#0b7169" stroke-width="6" stroke-dasharray="none"/>
+<text x="725" y="87" transform="rotate(180 725 87)" fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">小盆侧净深 1450</text>
+</g>
+<path d="M4830 4530H5370M4830 5980H5220" fill="none" stroke="#526f76" stroke-width="4" stroke-dasharray="none"/>
+<text x="7430" y="5880"  fill="#0b7169" font-weight="600" font-size="74" text-anchor="middle">净宽 1770</text>
+<path d="M8180 4740H8520M8180 5980H8520" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="none"/>
+<g transform="translate(8450 4740) rotate(90)">
+<path d="M-28 0H1268M-22 28l44 -56M1218 28l44 -56" fill="none" stroke="#0b7169" stroke-width="6" stroke-dasharray="none"/>
+<text x="620" y="87" transform="rotate(180 620 87)" fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">马桶侧净深 1240</text>
+</g>
+<path d="M7010 4460H8180L8530 4110H9230" fill="none" stroke="#0b7169" stroke-width="7" stroke-dasharray="22 12"/>
+<circle cx="7000" cy="4460" r="14" fill="#0b7169"/>
+<text x="8860" y="3720"  fill="#0b7169" font-weight="700" font-size="86" text-anchor="middle">沿原墙封门</text>
+<text x="8860" y="3890"  fill="#20383f" font-weight="400" font-size="76" text-anchor="middle">主卫改从餐厅进</text>
+<text x="8860" y="4020"  fill="#20383f" font-weight="400" font-size="76" text-anchor="middle">主卧门保留</text>
+<text x="8890" y="4435"  fill="#0b7169" font-weight="700" font-size="83" text-anchor="middle">局部半墙</text>
+<text x="8890" y="4590"  fill="#20383f" font-weight="400" font-size="73" text-anchor="middle">宽 740 · 深 210</text>
+<text x="8890" y="4750"  fill="#20383f" font-weight="400" font-size="78" text-anchor="middle">高 1200</text>
+<text x="8890" y="4890"  fill="#526f76" font-weight="400" font-size="71" text-anchor="middle">上设毛巾架</text>
+<text x="8860" y="3030"  fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">台面深 500 → 650</text>
+<text x="8860" y="3180"  fill="#0b7169" font-weight="600" font-size="78" text-anchor="middle">台面加深 150</text>
+<text x="8860" y="3320"  fill="#526f76" font-weight="400" font-size="71" text-anchor="middle">与洗烘前沿齐平</text>
+<text x="8890" y="5170"  fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">马桶前方</text>
+<text x="8890" y="5330"  fill="#0b7169" font-weight="700" font-size="99" text-anchor="middle">约 720</text>
+<text x="8890" y="5620"  fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">壁挂马桶</text>
+<text x="8890" y="5760"  fill="#20383f" font-weight="400" font-size="75" text-anchor="middle">暂按深 520</text>
+<text x="8840" y="2290"  fill="#a34c1f" font-weight="700" font-size="92" text-anchor="middle">洗烘预留</text>
+<text x="8840" y="2460"  fill="#526f76" font-weight="400" font-size="75" text-anchor="middle">宽 × 深 × 高</text>
+<text x="8840" y="2630"  fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">650 × 650 × 1850</text>
+<text x="8840" y="2790"  fill="#526f76" font-weight="400" font-size="73" text-anchor="middle">上柜 1850 至 2540</text>
+</g>
+<g id="notes" inkscape:label="图例与限制" inkscape:groupmode="layer"><title>图例与限制</title>
+<path d="M4000 6770H9220" fill="none" stroke="#20383f" stroke-width="8" stroke-dasharray="none"/>
+<rect  x="4020" y="6910" width="135" height="62" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<text x="4205" y="6975"  fill="#20383f" font-weight="500" font-size="80" text-anchor="start">保留墙体</text>
+<rect  x="5070" y="6910" width="135" height="62" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<text x="5255" y="6975"  fill="#20383f" font-weight="500" font-size="80" text-anchor="start">拟建墙体</text>
+<rect  x="6120" y="6910" width="135" height="62" fill="#305f9d" stroke="none" stroke-width="0" rx="0"/>
+<text x="6305" y="6975"  fill="#20383f" font-weight="500" font-size="80" text-anchor="start">双冰箱</text>
+<rect  x="7170" y="6910" width="135" height="62" fill="#a34c1f" stroke="none" stroke-width="0" rx="0"/>
+<text x="7355" y="6975"  fill="#20383f" font-weight="500" font-size="80" text-anchor="start">洗烘预留</text>
+<text x="9200" y="6975"  fill="#526f76" font-weight="500" font-size="79" text-anchor="end">原大 1∶20</text>
+<text x="4020" y="7175"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">主卫单盆台面深 650 mm，洗烘位置不变。主卧厕间小盆仍为 450 × 280 mm，贴原墙安装。</text>
+<text x="4020" y="7320"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。</text>
+</g>
+</svg>

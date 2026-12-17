@@ -149,13 +149,14 @@ function wardrobe(home){
   m.name=n?'长衣示意':'短衣示意';m.rotation.y=-Math.PI/2;m.position.set(x/1000,1.841,.305);m.castShadow=true;g.add(m)
  }
 }
-export function createFitout(id,home,block){
- const bank=part(home,'帝泽 · 双冰箱',id?5400:3080,0,id?4565:3200)
+export function createFitout(id,home,block,custom=null){
+ const bank=part(home,'帝泽 · 双冰箱',id?5400:3080,0,custom?.start??(id?4565:3200))
  bank.rotation.y=id?-Math.PI/2:0
  const actions=[]
  appliance(bank,0,actions);appliance(bank,1,actions)
  box(bank,'柜顶通长封板',0,2463,-20,1200,47,20,'face')
- if(id){
+ if(custom)custom.build({bank,box,block})
+ else if(id){
   storage(bank,id,actions)
   for(let [x,w] of [[-35,35],[1350,35]])box(bank,'侧收口',x,0,-600,w,2510,595,'ash')
   box(bank,'南侧封板',1385,0,-650,30,2510,650,'ash')
@@ -186,7 +187,7 @@ export function createFitout(id,home,block){
  }
  // 从房屋坐标转到柜面坐标，然后计算门扇与人体的最近距离。
  function obstructs(x,z,r=145){
-  const u=id?z-4565:x-3080,v=id?5400-x:z-3200
+  const u=id?z-(custom?.start??4565):x-3080,v=id?5400-x:z-3200
   return actions.some(a=>{
    if(!a.progress)return false
    if(a.slide)return u>1200-r&&u<1350+r&&v>-r&&v<465*a.progress+r+20

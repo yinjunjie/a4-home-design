@@ -2,11 +2,12 @@ import * as T from 'three'
 import {H,CUT,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
 import {createFitout,schemes} from './fitout.js'
 import {maps,mats} from './finish.js'
-export function createVariant(id){
-const home=new T.Group();home.name='A4 · '+schemes[id]
+export function createVariant(id,addition=null){
+const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])
 const walls=originalWalls.slice(),floors=originalFloors.slice(),spaces=originalRooms.map(o=>({...o})),measures=originalMeasures.slice()
 spaces[1].note='厨房门旁为两台独立嵌入式冰箱，合计柜宽暂估 1200 mm。'
-if(id){
+if(addition) addition.layout({walls,floors,spaces,measures})
+else if(id){
  walls[12]=['z',6050,6150,4530,5980,[]]
  floors[5]=[5400,4530,7920,5980,5,'oak']
  measures[6]=[6150,5320,7320,5320]
@@ -107,14 +108,17 @@ function buildShell(){
   }
   let cursor=start
   for(let [p,q,y,top,kind,name] of holes){
-   wall(cursor,p,0,H);wall(p,q,0,y);wall(p,q,top,H-top);cursor=q
+   // 主卫移门洞按完成面标注。两侧门套各占墙内 35 mm，避免墙体与门框重面。
+   const inset=name==='主卫移门'?35:0
+   wall(cursor,p-inset,0,H);wall(p-inset,q+inset,0,y)
+   wall(p-inset,q+inset,top,H-top);cursor=q+inset
    let mid=(a+b)/2,wide=q-p
    group('门窗')
    if(y===0){
     group('地面');run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
-    for(let u of [p,q-35]){
+    for(let u of [p-inset,q-35+inset]){
      run(u,u+35,0,top,'door',a-20,b+20,name+' · 门套')
      if(name==='衣帽间')block(...rect(u,u+35,a-20,b+20),false)
     }
@@ -181,7 +185,12 @@ function trim(){
  box(4006,6350,11,86,1220,86,'black','客厅开关')
  box(4006,6400,11,94,320,82,'trim','墙插')
  panels(7889,6180,3350,5,'oat')
- if(id){
+ if(addition){
+  const [doorStart,doorEnd]=walls[8][5].at(-1)
+  panels(5365,2054,doorStart-2054,2,'oat','餐厅东墙护墙板')
+  panels(5365,doorEnd,4530-doorEnd,2,'oat','餐厅东墙护墙板')
+  box(5365,doorStart,24,doorEnd-doorStart,2200,H-2200,'oat','餐厅东墙护墙板')
+ }else if(id){
   // 从客卫门套南缘铺到柜端，保证过道和餐厅之间不留断开的白墙。
   box(5389,2054,10,2476,70,H-70,'trim','东墙拼缝底衬')
   panels(5365,2054,2476,4,'oat','餐厅东墙护墙板')
@@ -198,6 +207,7 @@ function trim(){
   }
  }
  for(let [x,z,y] of [[58,7610,320],[4015,8290,340],[7882,6700,340],[7882,6700,634],[7882,8980,340],[7882,8980,634],[5359,3240,350],[-3645,7670,300]]){
+  if(addition&&x===5359)continue
   box(x,z,5,120,y,83,'trim');box(x-1,z+15,7,37,y+12,57,'coal')
  }
  group('顶面')
@@ -285,17 +295,18 @@ function cabinets(){
  box(4360,128,348,415,887,5,'steel','家政池');tap(4330,237,890)
 }
 function bathrooms(){
- function basin(x,z,w,n,sign){
-  box(x,z,w,500,255,538,'coal','悬空浴室柜');block(x,z,w,500)
-  box(x,z-12,w,524,797,109,'white','台盆')
-  let front=z+(sign>0?500:-8)
+ function basin(x,z,w,n,sign,depth=500){
+  const extra=depth-500
+  box(x,z,w,depth-(extra?8:0),255,538,'coal','悬空浴室柜');block(x,z,w,depth)
+  box(x,extra?z:z-12,w,extra?depth:524,797,109,'white','台盆')
+  let front=z+(sign>0?depth-(extra?8:0):-8)
   for(let j=0;j<n;j++){
    let cx=x+(j+.5)*w/n
    for(let k of [-1,0])box(cx+k*w/n/2+3,front,w/n/2-6,8,276,473,'shadow')
-   box(cx-230,z+98,460,314,906,5,'basin')
-   box(cx-200,z+108,400,290,911,2,'sill')
-   round(cx,z+250,913,19,5,'chrome')
-   tap(cx,z+(sign>0?57:443),906,sign)
+   box(cx-230,z+extra+98,460,314,906,5,'basin')
+   box(cx-200,z+extra+108,400,290,911,2,'sill')
+   round(cx,z+extra+250,913,19,5,'chrome')
+   tap(cx,z+extra+(sign>0?57:443),906,sign)
   }
   let mz=z+(sign>0?7:473)
   box(x,mz,w,20,1110,1020,'mirror','镜面')
@@ -327,7 +338,10 @@ function bathrooms(){
   block(x,z,wide,d,false)
  }
  group('主卫 · 洁具')
- basin(5580,2370,1480,2,1);wc(5550,3270);shower(7080,2375,1665,835)
+ const [vanityX,vanityWidth,basinCount]=addition?.vanity??[5580,1480,2]
+ basin(vanityX,2370,vanityWidth,basinCount,1,addition?.vanityDepth)
+ if(addition)shower(7180,2375,1665,735)
+ else {wc(5550,3270);shower(7080,2375,1665,835)}
  group('客卫 · 洁具')
  // 旋转洁具使台盆面向房门，重新登记全局碰撞位置
  function turn(make,x,z,rect){
@@ -355,12 +369,14 @@ function bathrooms(){
  round(7700,770,1,43,5,'steel');box(7010,762,24,25,820,355,'steel')
  for(let [x,z,w,d] of [[5550,2370,2370,2020],[5960,0,1960,1200],[5550,1200,2370,920]]){
   group('墙体')
+  if(addition&&z===2370)continue
   if(z!==1200)box(x,z,9,d,0,H,'bath','墙砖',true);if(z!==2370)box(x+w-9,z,9,d,0,H,'bath','墙砖',true)
   if(z!==0&&z!==1200)box(x,z,w,9,0,H,'bath','墙砖',true)
  }
 }
 buildShell();trim();detail2026();cabinets();bathrooms()
-const motion=createFitout(id,home,block)
+const motion=createFitout(id,home,block,addition?.fridges)
+const fittings=addition?.build({home,box,round,block,group,add,layers,tap})
 ambient()
 
 
@@ -436,5 +452,5 @@ function detail2026(){
  grille(4560,6460,1080,true)
 }
 
-return {id,home,layers,blocks,caps,motion,floors,walls,spaces,measures}
+return {id,home,layers,blocks,caps,motion,fittings,floors,walls,spaces,measures}
 }
