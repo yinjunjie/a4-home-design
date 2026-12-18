@@ -176,5 +176,4 @@ txt(4020,7175,'嵌入柜朝主卫，宽 290、深 300。主卫马桶向西移 50
 txt(4020,7320,'仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。',78,gray,400,'start')
 end()
 a.push('</svg>')
-const file='双盆B'
-writeFileSync(new URL('../双盆版/'+file+'平面.svg',import.meta.url),a.join('\n'))
+writeFileSync(new URL('../双盆版/双盆B局部平面.svg',import.meta.url),a.join('\n'))

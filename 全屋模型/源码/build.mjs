@@ -35,7 +35,7 @@ embed('主卫 · 方案 B',read('../双盆版/主卫-方案B平面.svg'))
 {
  const name='双盆 B',path='双盆版/双盆B'
  const base='../'+path
- embed(name+'平面',read(base+'平面.svg'))
+ embed(name+'平面',read(base+'局部平面.svg'))
  const src=read(base+'全屋平面.svg')
  if(!src.includes('拉篮 / 封板'))throw Error('缺少侧柜选项')
  for(const side of ['窄拉篮','侧封板'])embed(name+'全屋平面 · '+side,src.replace('拉篮 / 封板',side+' 150'))

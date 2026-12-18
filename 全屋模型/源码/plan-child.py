@@ -49,7 +49,7 @@ def remove_labels(g,names):
 def combine(g,name):
     # 原主卫区用已确认的分层局部图替换。保留主卧门、东侧外墙及原窗。
     folder='双盆版'
-    s=ET.parse(str(root/folder/(name+'平面.svg'))).getroot()
+    s=ET.parse(str(root/folder/(name+'局部平面.svg'))).getroot()
     drop(g,'floor-5','floor-6','wall-11','wall-12','fridges','master-vanity','master-wc','master-shower','label-5','label-6','dim-衣帽间进深')
     for i in (8,9):drop(g,f'opening-{i}',f'opening-width-{i}',f'swing-{i}')
     remove_labels(get(g,'dimensions'),['净宽 2400','净宽 2370'])
