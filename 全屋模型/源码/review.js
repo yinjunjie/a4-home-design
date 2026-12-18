@@ -15,7 +15,8 @@ export const views=[
  ['书桌与床',8,[6330,1950,6100,370,1350,-.01,98]],
  ['局部鸟瞰'],['儿童房入口',1,[4860,4270,4850,1480,1420,-.095,64]],
  ['淋浴移门',6,[5750,3570,7180,3250,1140,-.035,84]],
- ['北墙花洒',6,[7420,3860,7330,2370,1190,-.035,94]]
+ ['北墙花洒',6,[7420,3860,7330,2370,1190,-.035,94]],
+ ['儿童房床头',8,[6080,845,7300,1690,1290,-.36,69]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫移门',6],['child','儿童房门',11],
@@ -63,7 +64,7 @@ export function doors(layout,entry){
  return {values,targets,apply,advance,blocks,animation}
 }
 export function review(active,motion,focus,preview,side){
- const order=[0,1,2,3,4,5,12,13,6,7,8,9,10,11]
+ const order=[0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')

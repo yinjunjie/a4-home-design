@@ -89,6 +89,9 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     rect(seat,4924,650,402,360,'none',rx=93,stroke='#90aaa0',stroke_width=3)
     path(seat,'M4895 977 Q5125 1060 5355 977 L5367 1033 Q5125 1126 4883 1033Z',wood,trim,5)
     if full_height_bookcase:
+        panels = group(f,'window-panels','两侧窗下护墙板 · 顶齐窗台板下沿')
+        for start,end in [(west,cover_left),(cover_right,east)]:
+            rect(panels,start,0,end-start,finish,oak,stroke=trim,stroke_width=3)
         # 背面贴竖井完成面，前沿与书桌齐平，右端沿用原浅台边界。
         shelf_back = shaft_depth+finish
         shelf = group(f,'bookcase','到顶书架 · 桌面以下设柜门，桌面以上为开放式层架')
@@ -134,6 +137,10 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     rect(t,6995,1634,693,403,'#dae3da',rx=82)
     rect(t,6976,1615,690,400,linen,rx=80,stroke='#9fac9d',stroke_width=5)
     rect(t,6999,1636,644,358,'none',rx=60,stroke='#d0d8c9',stroke_width=3)
+    if full_height_bookcase:
+        headboard = group(t,'headboard','南墙浅橡木床头板与软靠')
+        rect(headboard,bed,south-24,bed_width,24,oak,rx=8,stroke=trim,stroke_width=3)
+        rect(headboard,bed+36,south-80,bed_width-72,56,'#a8bfb2',rx=24,stroke=teal,stroke_width=3)
     text(t,7320,1110,'矩形床' if rectangular_bed else '榻榻米',133 if detail else 161,navy,700)
     text(t,7320,1270,'1200 × 2000' if rectangular_bed else '床宽 1200',91 if detail else 114,green,600)
     area = ((east-west)*south-(shaft_right-shaft_left)*shaft_depth)/1_000_000
@@ -226,7 +233,8 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
         vert(note,0,2120,8540 if rectangular_bed else 8420,8180,'净深 2120')
         if rectangular_bed:
             vert(note,bed_top,south,8290,8180,f'床长 {bed_length}')
-            text(note,7320,82,f'床尾距北墙 {bed_top}',63,green,600)
+            clearance = f'距护墙板 {bed_top-finish}' if full_height_bookcase else f'床尾距北墙 {bed_top}'
+            text(note,7320,90 if full_height_bookcase else 82,clearance,63,green,600)
             cover_bottom = reduced_depth+finish
             overlap = cover_right-bed
             raw_overlap = reduced_ex-bed
@@ -263,7 +271,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
             text(note,3680,2804,f'竖井北边及中心线不动，左右各收 {shrink}，饰面按 {finish}。红区为含饰面重叠范围 {overlap} × {cover_bottom-bed_top}。',82,navy,500,'start')
             arrangement = '床右侧贴东墙，床头贴南墙。床尺寸为外尺寸，图示尺寸待现场复测。'
             if full_height_bookcase:
-                arrangement = f'书桌向右加长 {desk_width-(left-west)}，接到竖井左侧饰面。书架前沿与书桌齐平。图示尺寸待现场复测。'
+                arrangement = '书架前沿与书桌齐平。窗下护墙板顶齐窗台板下沿（暂按 1000），南墙软包床头顶高暂按 950。尺寸待复测。'
             text(note,3680,2942,arrangement,74,grey,500,'start')
         else:
             text(note,3680,2804,'书桌、浅台、竖井饰面和床台统一用浅橡木。床尾按竖井轮廓定制，转角见图 02。',82,navy,500,'start')

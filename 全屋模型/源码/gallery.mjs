@@ -54,6 +54,7 @@ try{
   if(id===1){
    await capture(common+'儿童房全景',8)
    await capture(common+'书桌与床',9)
+   await capture(common+'儿童房床头',14)
    await capture(common+'儿童房入口',11)
    await capture(common+'窄拉篮',0,{actions:['P0','P1']})
    await capture(common+'冰箱开门',0,{actions:['A1','B2']})

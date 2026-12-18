@@ -139,6 +139,11 @@ for(const [name,range] of [['上拉篮',[824,1905]],['下拉篮',[130,818]]]){
  }
 }
 assert.deepEqual(span(node('书桌台面')),[4270,718,0,5992,750,600])
+assert.deepEqual(span(node('书桌上方护墙板')),[4270,750,0,5992,1000,18])
+assert.deepEqual(span(node('床尾护墙板')),[6748,12,0,7920,1000,18])
+assert.deepEqual(span(node('儿童房床头板')),[6720,450,2096,7920,950,2120])
+assert.deepEqual(span(node('床头软靠')),[6756,478,2040,7884,914,2096])
+assert(!world(node('床头软靠')).intersectsBox(world(node('枕头朝南'))))
 assert.deepEqual(span(node('书架台面')),[5992,718,328,6720,750,600])
 assert.deepEqual(span(node('儿童房 · 开放书架')),[5992,750,328,6720,2700,600])
 assert.equal(nodes.filter(n=>n.name==='开放书架层板').length,6)

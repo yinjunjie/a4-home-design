@@ -11,7 +11,7 @@ const deskWidth=left-4270, bedX=6720, shelfWidth=bedX-left, shelfDepth=600-front
 // 与分层 SVG 共用原点，北窗内沿 Z=0。保留房间 0–9 的编号，合并原房间 8、10、11。
 export function childLayout({walls,floors,spaces,measures}){
  spaces[8]={name:'儿童房',area:'约 7.51 ㎡',size:'3650 × 2120',view:[4930,1950,6170,590,1340,-.13,82],
-  photos:[],note:'桌高 750 mm，下柜有门，上方开放至顶。矩形床试摆时，床尾与竖井饰面重叠 28 × 208 mm。'}
+  photos:[],note:'两段浅橡木护墙板接至窗台，南墙床头配浅绿软靠。床尾与竖井饰面重叠 28 × 208 mm。'}
  spaces.length=10
  spaces[1].photos=[...spaces[1].photos,'餐厅向北阳台视角']
  spaces[5].view=[6700,5540,7100,4720,1320,-.24,90]
@@ -28,7 +28,7 @@ export function childLayout({walls,floors,spaces,measures}){
  measures[12]=[4385,2180,5285,2180]
 }
 
-export function buildChild({home,group,box,block,round,add}){
+export function buildChild({home,group,box,block,round,add,layers},northWindows,skirtingHeight){
  const wood='maple'
  function soft(name,x,z,w,d,y,h,key,r=14){
   return add(new RoundedBoxGeometry(w/1000,h/1000,d/1000,3,r/1000),key,x+w/2,y+h/2,z+d/2,name)
@@ -40,6 +40,21 @@ export function buildChild({home,group,box,block,round,add}){
  box(right-finish,0,finish,shaftDepth,0,H,wood,'竖井东饰面')
  box(left,shaftDepth,right-left,finish,0,H,wood,'竖井可拆饰面')
  block(left,0,right-left,front)
+ // 两侧分别收至窗台板下沿，书桌背后已有背板。每块木饰面间留 3 mm 暗缝。
+ function wainscot(name,x,width,bottom,sillHeight,count){
+  const height=sillHeight-bottom
+  const panels=new T.Group()
+  panels.name=name
+  layers['饰面'].add(panels)
+  const panelWidth=(width-3*(count-1))/count
+  for(let i=0;i<count;i++){
+   const start=x+i*(panelWidth+3)
+   if(i)panels.add(box(start-3,0,3,finish-3,bottom,height,'trim','窗下分缝'))
+   panels.add(box(start,0,panelWidth,finish,bottom,height,wood,'窗下护墙板'))
+  }
+ }
+ wainscot('书桌上方护墙板',4270,deskWidth,750,northWindows[1][2],3)
+ wainscot('床尾护墙板',right,7920-right,skirtingHeight,northWindows[2][2],2)
  group('儿童房 · 书桌')
  box(4270,0,deskWidth,600,718,32,wood,'书桌台面')
  box(4270,0,deskWidth,20,0,718,wood,'书桌背板')
@@ -121,6 +136,9 @@ export function buildChild({home,group,box,block,round,add}){
  for(const z of [521,540,776,795])box(6747,z,1144,5,546,1,'paper')
  soft('翻边',6738,1390,1164,139,505,44,'paper',20)
  soft('枕头朝南',6970,1610,700,410,450,133,'white',64)
+ // 南墙挂装床头，从床垫上沿起，向床内共突出 80 mm。
+ soft('儿童房床头板',bedX,2096,1200,24,450,500,wood,10)
+ soft('床头软靠',bedX+36,2040,1128,56,478,436,'sage',28)
  group('门窗')
  const door=new T.Group()
  door.name='儿童房门轴';door.position.set(4.42,0,2.12)

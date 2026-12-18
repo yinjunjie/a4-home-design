@@ -390,7 +390,7 @@ buildShell();trim();detail2026();cabinets();bathrooms()
 const motion=createFitout(id,home,block,addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
 const fittings=addition?.build(api)
-if(fittings)fittings.child=buildChild(api)
+if(fittings)fittings.child=buildChild(api,walls[0][5],SKIRTING_HEIGHT)
 ambient()
 
 
