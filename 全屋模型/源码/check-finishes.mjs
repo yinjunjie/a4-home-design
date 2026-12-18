@@ -12,7 +12,7 @@ try{
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  // 检查每种布局的封板、饰面边界、门洞两侧碰撞与动线。
- for(const id of [0,1,2]){
+ for(const id of [0,1,2,3]){
   const result=await p.evaluate(id=>{
    a4.choose(id)
    const caps=[],ends=[]
@@ -35,7 +35,7 @@ try{
  const tone=i=>click('[data-tone="'+i+'"]')
  const scheme=i=>click('[data-plan="'+i+'"]')
  const wait=()=>waitForMotion(p)
- for(const id of [1,2]){
+ for(const id of [1,2,3]){
   await scheme(id)
   for(const k of [0,1]){
    await tone(k)

@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Matrix4,Vector3,Quaternion,Box3} from 'three'
 import validator from 'gltf-validator'
-const single=process.argv.includes('--single')
-const bytes=readFileSync(new URL(single?'../A4单盆版.glb':'../A4双盆版.glb',import.meta.url))
+const swapped=process.argv.includes('--swapped'),single=swapped||process.argv.includes('--single')
+const washerX=swapped?6410:5580,basinX=swapped?5580:6320
+const bytes=readFileSync(new URL(swapped?'../A4单盆互换版.glb':single?'../A4单盆版.glb':'../A4双盆版.glb',import.meta.url))
 const {issues}=await validator.validateBytes(bytes,{maxIssues:8,ignoredIssues:['UNUSED_OBJECT']})
 assert.equal(issues.numErrors,0,JSON.stringify(issues.messages))
 const {nodes,meshes,accessors,animations}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
@@ -44,12 +45,21 @@ assert.equal(Math.round(5980-1000*wc.max.z),single?720:670)
 assert(Math.abs(basin.max.z-(single?4.81:5.07))<.001)
 for(const name of ['上层 · 干衣机','下层 · 洗衣机']){
  const b=world(node(name))
- if(single)assert(b.min.z>=2.3699&&b.max.z<=3.021&&b.min.x>=5.5799&&b.max.x<=6.2301&&b.max.y<=1.7361)
+ if(single)assert(b.min.z>=2.3699&&b.max.z<=3.021&&b.min.x*1000>=washerX-.1&&b.max.x*1000<=washerX+650.1&&b.max.y<=1.7361)
  else assert(b.min.z>=4.0399&&b.max.z<=4.691&&b.min.x>=6.53&&b.max.x<=7.18)
 }
 const bath=node('主卫 · 洁具').children.map(id=>nodes[id])
 assert.equal(bath.filter(n=>n.name==='主卫 · 洁具 · basin').length,single?1:2)
 const mm=b=>[...b.min,...b.max].map(x=>Math.round(x*1000)+0)
+// 检查交付模型中的玻璃重叠、导轨错位、入口净宽与北墙出水方向。
+const fixed=mm(world(node('淋浴固定玻璃'))),slide=mm(world(node('淋浴活动玻璃')))
+assert(fixed[3]<slide[0]&&fixed[5]-slide[2]>650)
+assert.equal(4020-mm(world(node('淋浴活动玻璃横档')))[5]-16,710)
+assert(!nodes.some(n=>n.name==='淋浴隔断'))
+const riser=mm(world(node('花洒立杆'))),head=mm(world(node('北墙顶喷')))
+assert.equal(riser[2],2448)
+assert.equal(head[0]+head[3],riser[0]+riser[3])
+assert(head[2]>riser[5]&&head[5]<3030)
 const start=single?3120:2940
 const jambs=nodes.filter(n=>n.name==='主卫移门 · 门套').map(n=>mm(world(n))).sort((a,b)=>a[2]-b[2])
 assert.deepEqual([jambs[0][5],jambs[1][2]],[start,start+650])
@@ -58,7 +68,7 @@ assert.equal(mm(world(node('主卫移门 · 门槛')))[5],start+650)
 if(!single)assert(nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).some(n=>mm(world(n)).join()==='6150,0,4690,7180,2700,4790'))
 else assert.equal(mm(world(bath.find(n=>n.name==='台盆')))[5],3020)
 const cab=mm(world(node('洗烘上柜')))
-assert.deepEqual(cab,single?[5580,1756,2370,6230,2540,3020]:[6530,1756,4040,7180,2540,4690])
+assert.deepEqual(cab,single?[washerX,1756,2370,washerX+650,2540,3020]:[6530,1756,4040,7180,2540,4690])
 assert.equal(cab[4],mm(world(node('主卫吊顶')))[1])
 const fronts=nodes.filter(n=>n.name==='洗烘吊柜门')
 assert.equal(fronts.length,2)
@@ -77,10 +87,12 @@ if(single){
  assert(!nodes.some(n=>n.name==='盆下检修盖'))
  const gap=mm(world(node('主卫 · 朝北马桶')))[2]-cab[5]
  assert(Math.abs(gap-720)<2)
- console.log('Washer to toilet (mm)',gap)
+ console.log('North front to toilet (mm)',gap)
  const empty=new Box3(new Vector3(6.16,.02,4.534),new Vector3(7.179,2.53,4.739))
  for(const n of nodes.filter(n=>n.mesh!==undefined&&['墙体','水箱墙正面'].includes(n.name)))assert(!world(n).intersectsBox(empty))
- assert.deepEqual(mm(world(bath.find(n=>n.name==='悬空浴室柜'))),[6320,255,2370,7060,793,3012])
+ assert.deepEqual(mm(world(bath.find(n=>n.name==='悬空浴室柜'))),[basinX,255,2370,basinX+740,793,3012])
+ assert.deepEqual(mm(world(bath.find(n=>n.name==='镜面'))),[basinX,1110,2377,basinX+740,2130,2397])
+ assert.equal(mm(world(node('镜前灯')))[0],basinX-5)
  const wall=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(n=>mm(world(n)))
  assert(wall.some(b=>b.join()==='5550,0,4390,7920,2700,4530'),'原门洞墙体 '+wall.filter(b=>b[2]===4390))
 

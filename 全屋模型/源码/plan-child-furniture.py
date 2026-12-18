@@ -202,13 +202,13 @@ if __name__=='__main__':
     src=fit(base['remodel'](),True)
     write(sheet(src),'01-儿童房家具平面',2096)
     write(sheet(src,True),'02-竖井转角与床尾',1872)
-    for v in (None,'双盆版','单盆版'):
+    for v in (None,'双盆版','单盆版','单盆互换版'):
         full=fit(base['remodel'](v))
         name='儿童房家具布置-'+(v or '原图底版')
         full.find(svg+'title').text=name
         for n in get(full,'sheet').iter(svg+'text'):
             if n.text=='儿童房局改平面图':n.text='儿童房家具布置图'
-        write(full,name,2325)
+        if v!='单盆互换版':write(full,name,2325)
         if v:
             full.find(svg+'title').text = v+' · 全屋平面图'
             for n in get(full,'sheet').iter(svg+'text'):

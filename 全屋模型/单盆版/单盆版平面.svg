@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="3770 1130 5700 6330" width="285mm" height="316.5mm" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" stroke-linejoin="round"><title>A4 局改讨论图 单盆版 · 封闭主卫原门</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="3770 1130 5700 6330" width="285mm" height="316.5mm" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" stroke-linejoin="round"><title>A4 局改讨论图 单盆 A · 封闭主卫原门</title>
 <desc>每单位一毫米。上北下南，坐标沿用现状平面图。玻璃与竖管西侧齐平由业主确认，定位尺寸待复测。图中墙体仅作空间推演。</desc>
 <defs><pattern id="hatch" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#e1ebeb"/><path d="M0 0V40" stroke="#95abaf" stroke-width="9"/></pattern></defs>
 <g id="paper" inkscape:label="图名与底色" inkscape:groupmode="layer"><title>图名与底色</title>
 <rect  x="3770" y="1130" width="5700" height="6330" fill="#fff" stroke="none" stroke-width="0" rx="0"/>
 <text x="4010" y="1430"  fill="#0b7169" font-weight="700" font-size="175" text-anchor="start">A4</text>
-<text x="4360" y="1430"  fill="#20383f" font-weight="700" font-size="150" text-anchor="start">单盆与洗烘前沿齐平</text>
-<text x="9170" y="1424"  fill="#0b7169" font-weight="600" font-size="96" text-anchor="end">单盆版   /   局改平面图</text>
+<text x="4360" y="1430"  fill="#20383f" font-weight="700" font-size="150" text-anchor="start">左洗烘 · 右台盆</text>
+<text x="9170" y="1424"  fill="#0b7169" font-weight="600" font-size="96" text-anchor="end">单盆 A   /   局改平面图</text>
 <path d="M4010 1560H9220" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
 <text x="4010" y="1745"  fill="#526f76" font-weight="400" font-size="80" text-anchor="start">上北下南  ·  单位 mm  ·  尺寸待复测</text>
 <text x="9190" y="1745"  fill="#0b7169" font-weight="700" font-size="87" text-anchor="end">北 ↑</text>
@@ -38,15 +38,17 @@
 <text x="7550" y="4240"  fill="#20383f" font-weight="700" font-size="85" text-anchor="middle">竖管</text>
 </g>
 <g id="wet" inkscape:label="主卫保留洁具 · 玻璃与竖管齐平" inkscape:groupmode="layer"><title>主卫保留洁具 · 玻璃与竖管齐平</title>
-<rect id="shower" x="7180" y="2370" width="740" height="1670" fill="#d4e9e9" stroke="#526f76" stroke-width="9" rx="0"/>
-<path d="M7180 2370V4040" fill="none" stroke="#0b7169" stroke-width="13" stroke-dasharray="none"/>
-<path d="M7205 3070V3850" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="32 22"/>
-<path d="M7910 2740H7590" fill="none" stroke="#526f76" stroke-width="14" stroke-dasharray="none"/>
-<circle cx="7580" cy="2740" r="108" fill="#526f76"/>
-<circle cx="7580" cy="2740" r="96" fill="#fff"/>
-<circle cx="7580" cy="2740" r="22" fill="#526f76"/>
-<text x="7550" y="3210"  fill="#20383f" font-weight="700" font-size="94" text-anchor="middle">淋浴区</text>
-<text x="7550" y="3385"  fill="#526f76" font-weight="400" font-size="73" text-anchor="middle">保留</text>
+<rect id="shower" x="7180" y="2370" width="740" height="1670" fill="#d4e9e9" stroke="none" stroke-width="0" rx="0"/>
+<path d="M7180 2370V3200M7218 2460V3310M7180 4020V4040" fill="none" stroke="#0b7169" stroke-width="14" stroke-dasharray="none"/>
+<path d="M7190 3310V4020" fill="none" stroke="#526f76" stroke-width="5" stroke-dasharray="18 22"/>
+<path d="M7280 3180V2760m-30 50l30 -50 30 50" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="none"/>
+<path d="M7575 2370V2780M7432 2460H7718" fill="none" stroke="#526f76" stroke-width="14" stroke-dasharray="none"/>
+<circle cx="7575" cy="2780" r="108" fill="#526f76"/>
+<circle cx="7575" cy="2780" r="96" fill="#fff"/>
+<circle cx="7575" cy="2780" r="22" fill="#526f76"/>
+<text x="7575" y="3100"  fill="#526f76" font-weight="600" font-size="82" text-anchor="middle">北墙花洒</text>
+<text x="7550" y="3360"  fill="#0b7169" font-weight="700" font-size="84" text-anchor="middle">移门已开</text>
+<text x="7550" y="3650"  fill="#0b7169" font-weight="600" font-size="84" text-anchor="middle">→ 淋浴区</text>
 <rect id="single-vanity" x="6320" y="2370" width="740" height="650" fill="#fff" stroke="#526f76" stroke-width="8" rx="15"/>
 <rect id="basin-bowl" x="6365" y="2584" width="650" height="402" fill="#e6f0ef" stroke="#526f76" stroke-width="5" rx="30"/>
 <circle cx="6690" cy="2820" r="10" fill="#526f76"/>
@@ -82,7 +84,7 @@
 <rect  x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="laundry" x="5580" y="2370" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
 <rect id="washer-body" x="5605" y="2420" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>
-<path d="M5660 2978H6150" fill="none" stroke="#a34c1f" stroke-width="12" stroke-dasharray="none"/>
+<path d="M5660 2978h490" fill="none" stroke="#a34c1f" stroke-width="12" stroke-dasharray="none"/>
 <text x="5905" y="2550"  fill="#a34c1f" font-weight="700" font-size="86" text-anchor="middle">洗烘叠放</text>
 <text x="5905" y="2660"  fill="#a34c1f" font-weight="600" font-size="70" text-anchor="middle">上设齐平吊柜</text>
 <text x="5905" y="2770"  fill="#a34c1f" font-weight="400" font-size="76" text-anchor="middle">650 × 650</text>
@@ -199,7 +201,7 @@
 <rect  x="7170" y="6910" width="135" height="62" fill="#a34c1f" stroke="none" stroke-width="0" rx="0"/>
 <text x="7355" y="6975"  fill="#20383f" font-weight="500" font-size="80" text-anchor="start">洗烘预留</text>
 <text x="9200" y="6975"  fill="#526f76" font-weight="500" font-size="79" text-anchor="end">原大 1∶20</text>
-<text x="4020" y="7175"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">主卫单盆台面深 650 mm，洗烘位置不变。主卧厕间小盆仍为 450 × 280 mm，贴原墙安装。</text>
+<text x="4020" y="7175"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">主卫单盆台面深 650 mm，与洗烘齐平。主卧厕间小盆仍为 450 × 280 mm，贴原墙安装。</text>
 <text x="4020" y="7320"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。</text>
 </g>
 </svg>

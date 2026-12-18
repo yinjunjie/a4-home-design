@@ -13,7 +13,9 @@ export const views=[
  ['主卧厕间',5,[6980,5963,7020,4650,1165,-.125,94]],
  ['儿童房全景',8,[4830,2090,6280,655,1450,-.32,83]],
  ['书桌与床',8,[6490,1870,5750,410,1380,-.35,92]],
- ['局部鸟瞰'],['儿童房入口',1,[4860,4270,4850,1480,1420,-.095,64]]
+ ['局部鸟瞰'],['儿童房入口',1,[4860,4270,4850,1480,1420,-.095,64]],
+ ['淋浴移门',6,[5750,3570,7180,3250,1140,-.035,84]],
+ ['北墙花洒',6,[7420,3860,7330,2370,1190,-.035,94]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫移门',6],['child','儿童房门',11],
@@ -61,12 +63,13 @@ export function doors(layout,entry){
  return {values,targets,apply,advance,blocks,animation}
 }
 export function review(active,motion,focus,preview,side){
- const buttons=views.map(([label],i)=>active||[0,1,2,3,6].includes(i)?
-  `<button data-focus="${i}" class="${i===focus?'active':''}">${label}</button>`:'').join('')
+ const order=[0,1,2,3,4,5,12,13,6,7,8,9,10,11]
+ const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
+  `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
  const other=fixtures.map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
- <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':active===1?'南侧叠放洗烘，主卧厕间背墙齐平。':'北侧洗烘与台面齐平，厕间局部半高墙。'}</p>
+ <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':active===1?'南侧叠放洗烘，主卧厕间背墙齐平。':active===2?'单盆 A · 面向北墙，左洗烘，右台盆。':'单盆 B · 面向北墙，左台盆，右洗烘。'}</p>
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>

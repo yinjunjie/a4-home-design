@@ -22,7 +22,7 @@ function embed(name,raw){
 for(const path of ['A4原始户型','餐厅双冰箱立面','单盆版/立面与机电复核','单盆版/两版平面对照','儿童房平面/家具布置/01-儿童房家具平面','儿童房平面/家具布置/02-竖井转角与床尾']){
  embed(path.split('/').pop().replace(/^0[12]-/,''),read('../'+path+'.svg'))
 }
-for(const name of ['双盆版','单盆版']){
+for(const name of ['双盆版','单盆版','单盆互换版']){
  const base='../'+name+'/'+name
  embed(name+'平面',read(base+'平面.svg'))
  const src=read(base+'全屋平面.svg')
@@ -43,7 +43,7 @@ try{
  await openModel(page,tmp)
  await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(12000)})
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆版.glb','A4单盆版.glb']
+ const names=['A4精装现状.glb','A4双盆版.glb','A4单盆版.glb','A4单盆互换版.glb']
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>a4.choose(i),id)
   const p=page.waitForEvent('download',{timeout:120000})

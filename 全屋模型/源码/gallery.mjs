@@ -38,12 +38,17 @@ try{
   console.log(file)
  }
  const common='../局改预览/'
- for(const id of [1,2]){
+ for(const id of [3,2,1]){
   await page.evaluate(i=>a4.choose(i),id)
-  const dir=id===1?'../双盆版/':'../单盆版/'
+  const dir=id===1?'../双盆版/':id===2?'../单盆版/':'../单盆互换版/'
+  await capture(dir+'淋浴间',12)
+  await capture(dir+'北墙花洒',13)
+  if(process.argv.includes('--shower'))continue
   const names=['主卫北墙','俯视','主卧看门','主卧厕间',id===1?'主卫洗烘':'主卫南墙','餐厅','全屋','局部鸟瞰']
-  for(const [i,v] of [4,3,2,7,5,6,-1,10].entries())await capture(dir+names[i],v)
-  await capture(dir+'关门',2,{closed:true})
+  for(const [i,v] of [4,3,2,7,5,6,-1,10].entries()){
+   if(id!==3||[4,3,5,10].includes(v))await capture(dir+names[i],v)
+  }
+  if(id!==3)await capture(dir+'关门',2,{closed:true})
   await capture(dir+'吊柜与洗衣机开门',id===1?5:4,{open:true})
   await capture(dir+'洗衣机开门俯视',3,{open:true})
   if(id===1){

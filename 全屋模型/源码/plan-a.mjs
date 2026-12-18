@@ -1,3 +1,4 @@
+import {drawShower} from './plan-shower.mjs'
 import {opening,leaf,entryA as entry,depth,unitDepth,northFront as front} from './laundry.js'
 import {writeFileSync} from 'node:fs'
 const dark='#20383f', gray='#526f76', pale='#e6f0ef', teal='#0b7169',rust='#a34c1f', blue='#305f9d', white='#fff'
@@ -62,13 +63,7 @@ box(7400,4110,300,190,'#e3ebec')
 txt(7550,4240,'竖管',85,dark,700)
 end()
 group('wet','主卫保留洁具 · 玻璃与竖管齐平')
-box(7180,2370,740,1670,'#d4e9e9',gray,9,0,'shower')
-path('M7180 2370V4040',teal,13)
-path('M7205 3070V3850',gray,6,'none','32 22')
-path('M7910 2740H7590',gray,14)
-dot(7580,2740,108,gray);dot(7580,2740,96,white);dot(7580,2740,22,gray)
-txt(7550,3210,'淋浴区',94,dark,700)
-txt(7550,3385,'保留',73,gray)
+drawShower({box,path,txt,dot})
 sink(5580,2370,740,500);sink(6320,2370,740,500)
 txt(6380,3130,'主卫',121,dark,700)
 txt(6380,3290,'保留双盆及淋浴',76,gray)

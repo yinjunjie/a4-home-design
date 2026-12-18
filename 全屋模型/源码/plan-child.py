@@ -77,7 +77,7 @@ def combine(g,name):
     text(get(g,'dimensions'),8730,5310,'厕间净深',125,green)
     text(get(g,'dimensions'),8730,5500,('约 '+str(dep)) if name=='双盆版' else '马桶侧 1240',119,green)
     text(get(g,'dimensions'),6640,6135,'原门 780',112,green,600)
-    if name=='单盆版':text(get(g,'dimensions'),8730,5690,'盆侧 1450',119,green)
+    if name in ('单盆版','单盆互换版'):text(get(g,'dimensions'),8730,5690,'盆侧 1450',119,green)
 def remodel(name=None):
     g=deepcopy(orig)
     g.find(svg+'title').text='A4 儿童房局改平面图 · '+(name or '原图底版')

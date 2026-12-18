@@ -7,8 +7,8 @@ import {schemes} from './fitout.js'
 import {prepareFacade,wallFinishes} from './facade.js'
 import {review,views,doors,fixtures} from './review.js'
 import {schemeA as double} from './scheme-a.js'
-import {schemeA as single} from './scheme-single.js'
-const layouts=[null,double,single].map((plan,i)=>{
+import {schemeA as single,swapped} from './scheme-single.js'
+const layouts=[null,double,single,swapped].map((plan,i)=>{
  const layout=createVariant(i,plan)
  if(plan)layout.doors=doors(layout,plan.entry)
  return layout
@@ -48,7 +48,7 @@ const plane=new T.Plane(new T.Vector3(0,-1,0),CUT/1000)
 const clipped=layouts.flatMap(v=>['墙体','门窗','饰面'].map(key=>v.layers[key]))
 for(const v of layouts.slice(1)){
  const {door,slide,child}=v.fittings
- clipped.push(door,slide,child,v.layers['洗烘上柜'])
+ clipped.push(door,slide,child,v.layers['洗烘上柜'],v.layers['主卫 · 淋浴移门'])
 }
 const altered=new Map()
 for(let g of clipped)g.traverse(m=>{
@@ -374,7 +374,7 @@ function viewDetail(n){
   switchMode('walk',i)
   let pos=v.slice()
   if(!active&&n===0)pos=[3650,5500,3680,3080,1260,-.02,65]
-  if(n===5&&active===2)pos=[6460,2975,6350,4255,1390,-.36,85]
+  if(n===5&&active>=2)pos=[6460,3200,6350,4255,1390,-.36,85]
   if(n===4&&active===1)pos=[6340,3960,6430,2490,1450,-.15,90]
   if(n===6)pos[6]=Math.max(64,Math.min(125,2*Math.atan(2.13/(3.05*eye.aspect*(W<=860?1:1-415/W)))*180/Math.PI+3))
   else if(W<=860)pos[6]=Math.min(119,pos[6]+32)
@@ -386,7 +386,7 @@ function options(){
  $('showPlan').onclick=()=>drawer('drawing')
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
   const i=fixtures.findIndex(([k])=>k===b.dataset.door)
-  const n=i>=3&&active===2?4:fixtures[i][2]
+  const n=i>=3&&active>=2?4:fixtures[i][2]
   if(![3,10,n].includes(focus))viewDetail(n)
   doorState.targets[i]=1-doorState.targets[i];syncActions()
  }

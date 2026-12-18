@@ -16,8 +16,19 @@ try{
    if(!img.naturalWidth)throw Error('平面图加载失败')
   }
   const results=[]
-  for(let i=0;i<3;i++){
+  for(let i=0;i<4;i++){
    a4.choose(i)
+   const trim=[]
+   a4.home.updateMatrixWorld(true)
+   a4.home.traverse(m=>{
+    if(m.name!=='踢脚线')return
+    m.geometry.computeBoundingBox()
+    const b=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)
+    if(Math.abs(b.min.y)>.00001||Math.abs(b.max.y-.012)>.00001)throw Error('踢脚线高度错误 '+i)
+    trim.push(m)
+   })
+   if(!trim.length)throw Error('缺少踢脚线 '+i)
+   console.log('踢脚线',i,trim.length)
    const {allowed,spaces}=a4,q=[[600,5500]],seen=new Set()
    for(let k=0;k<q.length;k++){
     const [x,z]=q[k]
@@ -27,6 +38,7 @@ try{
     }
    }
    const missing=spaces.filter(({view:[x,z]})=>!seen.has(Math.round(x/50)*50+','+Math.round(z/50)*50)).map(s=>s.name)
+   if(i&&(!seen.has('7550,2800')||!allowed(7180,3650)||allowed(7180,3120)))throw Error('淋浴入口或玻璃碰撞错误 '+i)
    const room=a4.home.getObjectByName('儿童房 · 书桌')
    results.push([i,spaces.length,!!room,allowed(3700,2850),allowed(5900,5380),a4.motion.actions.length,missing])
   }
@@ -36,7 +48,7 @@ try{
  for(const [i,...result] of reports)assert.deepEqual(result,[i?10:12,!!i,!!i,!i,i?6:4,[]])
  const states=await p.evaluate(()=>{
   const report=[]
-  for(const id of [1,2])for(const side of [0,1])for(const tone of [0,1]){
+  for(const id of [1,2,3])for(const side of [0,1])for(const tone of [0,1]){
    a4.choose(id);a4.setSide(side);a4.setTone(tone)
    const g=n=>a4.home.getObjectByName(n)
    document.querySelector('#drawing').click()
@@ -48,8 +60,8 @@ try{
   }
   return report
  })
- for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,(id===1?'双盆版':'单盆版')+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
- console.log('All 8 renovation combinations + original OK')
+ for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,(id===1?'双盆版':id===2?'单盆版':'单盆互换版')+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
+ console.log('All 12 renovation combinations + original OK')
  await click('#double');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),0)
  await click('#basket')
@@ -69,6 +81,13 @@ try{
  assert.deepEqual(await camera(),before)
  await click('[data-door=drum]');await settle()
  assert.deepEqual(await p.evaluate(()=>[...a4.fittings.panels,a4.fittings.drum].map(m=>Math.round(m.rotation.y*180/Math.PI))),[90,-90,-90])
+ const open=await camera()
+ await click('#swapped')
+ assert.deepEqual(await camera(),open)
+ for(const view of [12,13]){
+  await click('[data-focus="'+view+'"]')
+  assert(await p.evaluate(()=>a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000)))
+ }
  await click('#shut');await settle()
  for(const id of ['hinge','slider','child']){
   await click('[data-door='+id+']');await settle()

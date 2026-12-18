@@ -16,7 +16,7 @@ export const schemeA={
   floors.push([5400,4530,6150,5980,1,'stone'],[6150,4530,6530,wallFace,5,'bath'],
    [6530,4390,7180,wallBack,6,'bath'],[6530,wallBack,7180,wallFace,5,'bath'],[7180,4530,7920,wallFace,5,'bath'])
   spaces[5]={...spaces[5],name:'主卧厕间',area:'约 2.11 ㎡',size:'1770 × 1190',note:'原衣帽间，保留平开门'}
-  spaces[6]={...spaces[6],note:'从餐厅进入，保留双盆和淋浴，原门封改为洗烘位'}
+  spaces[6]={...spaces[6],note:'从餐厅进入，北墙双盆、南侧洗烘。淋浴移门向北打开。'}
   spaces[1]={...spaces[1],note:'双冰箱移至餐厅东侧'}
   measures[6]=[6150,5520,7920,5520]
   measures.push([7550,5310,7550,5980],[6530,4040,7180,4040])

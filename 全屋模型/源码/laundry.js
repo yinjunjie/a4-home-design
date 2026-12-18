@@ -6,3 +6,9 @@ export const entryA=2940, entrySingle=3120
 export const wallBack=northFront+depth, wallFace=wallBack+100
 export const machineHeight=850, connector=36, top=2*machineHeight+connector
 export const clearance=20, base=top+clearance, ceiling=2540
+
+// 面朝北墙，两套单盆方案共用 1480 mm 的总宽及同一前沿。
+export const singleOptions=[
+ {name:'单盆版',label:'单盆 A',basin:6320,washer:5580,trim:6258,panel:6240},
+ {name:'单盆互换版',label:'单盆 B',basin:5580,washer:6410,trim:6320,panel:6382}
+]

@@ -1,3 +1,4 @@
+import {showerOpen} from './shower.js'
 import {childLayout,buildChild} from './child.js'
 import * as T from 'three'
 import {H,CUT,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
@@ -196,8 +197,8 @@ function trim(){
   box(5389,2054,10,2476,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'trim','东墙拼缝底衬')
   panels(5365,2054,2476,4,'oat','餐厅东墙护墙板')
  }else panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
- box(8,7220,45,2230,12,H-12,'marble','电视墙 · 白色纹理岩板',true)
- for(let z of [7740,8930])box(53,z,3,2,12,H-12,'taupe')
+ box(8,7220,45,2230,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'marble','电视墙 · 白色纹理岩板',true)
+ for(let z of [7740,8930])box(53,z,3,2,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'taupe')
  panels(9,5100,1180,3,'pearl')
  for(let z=5630;z<5930;z+=16)box(33,z,9,13,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat')
  for(let z of [8320,9140])for(let y of z===8320?[305,1070]:[305]){
@@ -350,7 +351,7 @@ function bathrooms(){
  group('主卫 · 洁具')
  const [vanityX,vanityWidth,basinCount]=addition?.vanity??[5580,1480,2]
  basin(vanityX,2370,vanityWidth,basinCount,1,addition?.vanityDepth)
- if(addition)shower(7180,2375,1665,735)
+ if(addition)showerOpen({group,box,round,block,add})
  else {wc(5550,3270);shower(7080,2375,1665,835)}
  if(addition)return
  group('客卫 · 洁具')
@@ -413,14 +414,14 @@ function cove(x,z,w,d){
 function detail2026(){
  group('饰面')
  // 入户门右侧与餐厅之间的包板
- box(1365,5100,735,18,10,2500,'pearl','玄关端板',true)
- for(let x of [1410,2045])box(x,5118,3,3,12,2498,'trim','端板分缝')
- for(let i=0;i<4;i++)box(2100,2600+630*i,16,627,10,2500,'pearl','餐厅西墙面板',true)
+ box(1365,5100,735,18,SKIRTING_HEIGHT,2510-SKIRTING_HEIGHT,'pearl','玄关端板',true)
+ for(let x of [1410,2045])box(x,5118,3,3,SKIRTING_HEIGHT,2510-SKIRTING_HEIGHT,'trim','端板分缝')
+ for(let i=0;i<4;i++)box(2100,2600+630*i,16,627,SKIRTING_HEIGHT,2510-SKIRTING_HEIGHT,'pearl','餐厅西墙面板',true)
  box(38,5410,15,102,1150,144,'black','入户面板')
- box(4100,5925,246,25,9,2495,'veneer','主卧门左饰面')
- box(5261,5925,120,25,9,2495,'veneer','主卧门右饰面')
+ box(4100,5925,246,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧门左饰面')
+ box(5261,5925,120,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧门右饰面')
  box(4346,5925,915,25,2260,244,'veneer','主卧门头饰面')
- box(4050,5925,55,25,9,2495,'veneer')
+ box(4050,5925,55,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer')
  for(let x of [4350,5215])box(x,5913,45,25,0,2260,'wood','主卧 · 门套线')
  box(4350,5913,910,25,2215,45,'wood')
  // 主卧门扇贴西墙开启，门把手朝室内
@@ -431,10 +432,10 @@ function detail2026(){
  box(4400,6780,25,149,988,19,'black','卧室门把手')
  for(let y of [210,1840])round(4348,6182,y,12,120,'brass')
  group('饰面')
- for(let j=0;j<4;j++)box(4270,6180+837.5*j,12,835,15,H-20,'pearl','主卧 · 西墙护墙板')
+ for(let j=0;j<4;j++)box(4270,6180+837.5*j,12,835,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
  // 饰面随衣帽间门洞裁切，避免覆盖门套和通道。
  const [,,northFace,,,[ [closetStart] ]]=walls.find(w=>w[5].some(h=>h[5]==='衣帽间'))
- for(let x of [5420,6000])box(x,northFace,Math.min(560,closetStart-x),14,12,H-18,'pearl','主卧 · 北墙饰面')
+ for(let x of [5420,6000])box(x,northFace,Math.min(560,closetStart-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
  for(let [z,n] of [[7180,1],[7480,3],[8180,2]]){
   for(let y of [340,1040]){
    if(z===7180&&y>500)continue
