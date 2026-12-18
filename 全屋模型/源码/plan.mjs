@@ -70,7 +70,7 @@ layer('floors','房间地面')
 const colors={stone:'#faf7f0',oak:'#f5ecdf',bath:'#e6f1ee'}
 for(const [i,[x,y,r,b,room,material]] of floors.entries()) {
   rect(x,y,r-x,b-y,room===9?'#e6f1ee':colors[material],'none',0,
-    `id="floor-${i}" inkscape:label="${spaces[room].name}"`)
+    `id="floor-${i}" inkscape:label="${room===2?'入户区':spaces[room].name}"`)
 }
 end()
 
@@ -156,7 +156,8 @@ line('M3415 1638L4020 2320M3415 2320L4020 1638',fine,12)
 end()
 group('fridges','厨房门旁 · 原位双冰箱柜（每组暂按 600 × 600 mm）')
 for(let i=0;i<2;i++){
-  const x=3080+600*i
+  // 厨房门洞右沿 3050，墙外沿 4270。两侧各留 10 mm，含 9 mm 半线宽。
+  const x=3060+600*i
   group('fridge-'+i,'冰箱 '+(i?'B':'A'),at(x,2600))
   rect(0,0,600,600,'#d7e0e1',ink,18)
   line('M18 535H582M52 565H210',ink,18)
@@ -232,7 +233,6 @@ function room(i,x,y,size=235,area=true){
 }
 room(0,1850,7670,260)
 room(1,3710,4180,248,false)
-room(2,1020,5650,207,false)
 room(3,2780,1110,201)
 room(4,6100,7770,260)
 room(5,6250,4980,220)
