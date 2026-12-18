@@ -29,7 +29,9 @@ const unit=new T.BoxGeometry()
 function add(geo,key,x,y,z,name){
  let m=new T.Mesh(geo,mats[key]);m.position.set(x/1000,y/1000,z/1000)
  m.name=name||section.name+' · '+key;section.add(m)
- m.castShadow=key!=='glass';m.receiveShadow=true
+ m.castShadow=key!=='glass'
+ // 无窗厕间采用漫射光，保留墙角的环境遮蔽，避开全屋方向光投下的硬阴影。
+ m.receiveShadow=!key.startsWith('wc')
  return m
 }
 // x,z 均为平面坐标，y 为离地高度
@@ -256,10 +258,10 @@ function trim(){
 }
 
 
-function tap(x,z,y,sign=1){
- round(x,z,y,21,215,'chrome');round(x,z+78*sign,y+201,15,163,'chrome','z')
- round(x,z+150*sign,y+165,15,38,'chrome')
- box(x+21,z-10,13,66,y+73,18,'steel')
+function tap(x,z,y,sign=1,finish){
+ round(x,z,y,21,215,finish??'chrome');round(x,z+78*sign,y+201,15,163,finish??'chrome','z')
+ round(x,z+150*sign,y+165,15,38,finish??'chrome')
+ box(x+21,z-10,13,66,y+73,18,finish??'steel')
 }
 function cabinets(){
  // 双冰箱和两款收纳模块由 createFitout 统一构建。

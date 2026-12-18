@@ -14,9 +14,9 @@ export const doubleB={
   walls[12]=['z',6050,6150,4530,5980,[]]
   walls.push(['x',4390,4530,7180,7920,[]],['z',6150,6240,4530,wallBack,[]],
     ['x',wallBack,wallFace,6150,7180,[]])
-  floors[5]=[6150,wallFace,7920,5980,5,'bath']
-  floors.push([5400,4530,6150,5980,1,'stone'],[6150,4530,6530,wallFace,5,'bath'],
-   [6530,4390,7180,wallBack,6,'bath'],[6530,wallBack,7180,wallFace,5,'bath'],[7180,4530,7920,wallFace,5,'bath'])
+  floors[5]=[6150,wallFace,7920,5980,5,'wcStone']
+  floors.push([5400,4530,6150,5980,1,'stone'],[6150,4530,6530,wallFace,5,'wcStone'],
+   [6530,4390,7180,wallBack,6,'bath'],[6530,wallBack,7180,wallFace,5,'wcStone'],[7180,4530,7920,wallFace,5,'wcStone'])
   spaces[5]={...spaces[5],name:'主卧厕间',area:'约 2.11 ㎡',size:'1770 × 1190',note:'小盆保留原位，壁挂马桶后设半高水箱墙、带灯置物格及双门浅柜。'}
   spaces[6]={...spaces[6],note:'马桶向西移 50 mm，中心距西墙 440 mm。嵌入柜宽 290、深 300 mm。'}
   spaces[1]={...spaces[1],note:'双冰箱移至餐厅东侧'}
@@ -64,7 +64,7 @@ export const doubleB={
   box(6246,6179,828,34,2164,58,'wood','原衣帽间 · 上门套')
   for(const [x,w] of [[6270,35],[7015,35]])box(x,5980,w,200,0,2160,'door','原衣帽间 · 门框')
   group('顶面')
-  box(6150,basinWall,1770,5980-basinWall,2540,160,'ivory','厕间吊顶')
+  box(6150,basinWall,1770,5980-basinWall,2540,160,'wcCeiling','厕间吊顶')
   box(5550,2370,2370,2020,2540,160,'gypsum','主卫吊顶')
   box(6300,3240,500,220,2532,8,'light','主卫顶灯')
   box(6795,5200,480,200,2532,8,'light','厕间顶灯')
@@ -77,9 +77,10 @@ export const doubleB={
    // 将墙砖面放在墙体内边界上，避免重复共面。
    const dx=x===5540||x===6140?1:x===7920?-1:0
    const dz=z===2360||z===basinWall-10?1:z===5980||z===4380?-1:0
-   box(x+dx,z+dz,w,d,0,2540,'bath',this.name+' · 墙砖',true)
+   const inWC=z>=basinWall-10
+   box(x+dx,z+dz,w,d,0,2540,inWC?'wcStone':'bath',inWC?'主卧厕间 · 墙砖':this.name+' · 墙砖',true)
   }
-  box(6150,5979,1770,10,2200,340,'bath','厕间门楣')
+  box(6150,5979,1770,10,2200,340,'wcStone','厕间门楣')
   box(5541,entry,10,opening,2200,340,'bath','主卫门楣')
   group('隐藏水箱及管线')
   for(const x of [7300,7760])box(x,4600,40,160,0,1150,'steel','水箱独立支架')
@@ -87,7 +88,7 @@ export const doubleB={
   const storageDoors=buildStorage(api)
   group('顶面')
   box(6240,4390,290,300,2540,160,'gypsum','嵌入柜顶封')
-  box(7180,4530,740,face-4530,2540,160,'ivory','水箱墙顶封')
+  box(7180,4530,740,face-4530,2540,160,'wcCeiling','水箱墙顶封')
   block(6150,4530,380,face-4530)
   // 洁具成品示意。带圆角的实体及陶瓷圈使俯视和近景可辨。
   function rounded(x,z,w,d,y,h,k,r,name){
@@ -113,19 +114,23 @@ export const doubleB={
   wc(mainWC,4390,-1,false);block(mainWC-190,3740,380,650)
   group('主卧厕间 · 洁具')
   wc(7550,4840,1,true);block(7370,face,360,520)
-  box(7420,4842,260,10,948,154,'steel','双档冲水面板')
-  for(const [x,r] of [[7498,46],[7605,32]])round(x,4856,1025,r,12,'chrome','z')
+  box(7420,4842,260,10,948,154,'wcMetal','双档冲水面板')
+  for(const [x,r] of [[7498,46],[7605,32]])round(x,4856,1025,r,12,'wcButton','z')
   layers['主卧厕间 · 洁具'].position.z=(face-4840)/1000
   const nicheDoors=buildNiche(api)
   group('主卧厕间 · 小盆')
-  rounded(6475,4978,436,264,320,477,'wood',12,'壁挂盆柜')
-  for(let j=0;j<2;j++)box(6259,5109,432,10,328+j*231,222,'veneer','盆柜抽面')
+  rounded(6475,4978,436,264,320,477,'wcTrim',12,'壁挂盆柜')
+  for(let j=0;j<2;j++){
+   const drawer=box(6259,5109,432,10,328+j*231,222,'wcOak','盆柜抽面')
+   const uv=drawer.geometry.attributes.uv
+   for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),uv.getX(i)-5.9)
+  }
   rounded(6475,4980,450,280,793,77,'quartz',18,'小盆 · 450 × 280')
   rounded(6475,5003,381,181,866,6,'basin',3,'盆内')
-  round(6475,5003,872,16,2,'chrome')
-  tap(6475,4880,871)
-  box(6220,4842,510,31,1080,994,'brass','镜框')
-  box(6230,4873,490,5,1090,974,'mirror','小盆镜')
+  round(6475,5003,872,16,2,'wcMetal')
+  tap(6475,4880,871,1,'wcMetal')
+  box(6220,4842,510,31,1080,994,'wcMetal','镜框')
+  box(6230,4873,490,5,1090,974,'wcMirror','小盆镜')
   box(6220,4843,510,70,2074,18,'light','镜灯')
   layers['主卧厕间 · 小盆'].position.set(0,0,(basinWall-4840)/1000)
   block(6250,basinWall,450,280)

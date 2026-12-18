@@ -155,6 +155,13 @@ assert.equal(meshes[node('主卫吊顶').mesh].primitives[0].material!==undefine
 const material=name=>meshes[node(name).mesh].primitives[0].material
 const matNames=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12))).materials
 assert.equal(matNames[material('主卫吊顶')].name,'gypsum')
+// 只给主卧独立厕间换色，主卫沿用原墙地砖和白吊顶。
+for(const [key,parts] of Object.entries({
+ wcStone:['主卧厕间 · 墙砖','主卧厕间 · 地面','水箱墙正面','浅柜侧收口'],
+ wcOak:['浅柜门','浅柜层板','盆柜抽面'],wcTop:['半墙台面','置物格石材背板'],
+ wcMetal:['双档冲水面板','镜框'],wcMirror:['小盆镜'],
+ bath:['双盆 B · 墙砖','主卫 · 地面']
+}))for(const part of parts)assert.equal(matNames[material(part)].name,key,part)
 for(const n of ['吊柜底板','吊柜顶板','吊柜侧板','吊柜下沿','洗烘吊柜门','吊柜顶封板','吊柜层板'])assert.equal(matNames[material(n)].name,'white')
 for(const [name,range] of [['上拉篮',[824,1905]],['下拉篮',[130,818]]]){
  const moving=node(name).children.map(i=>nodes[i])
