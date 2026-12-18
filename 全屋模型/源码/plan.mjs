@@ -39,30 +39,73 @@ layer('paper','图纸背景')
 rect(-5600,-2650,15500,16300,paper)
 end()
 
-// 公区仅提供方位参照。按宣传图近似定位，不纳入住宅尺寸。
-layer('common','户外公区示意 · 待核')
-group('stairs','公共楼梯')
-const pale = '#b5c2c5'
-rect(-3880,-240,2900,3970,'#f6f8f8')
-line('M-3780 3670V-130H-1080V1990M-1050 3460V3690M-3770 4780V4970H-250V4860',pale,190)
-line('M-3720 1350H-1140M-2500 1330V3400H-2360V1330ZM-3650 3680H-1100',pale,24)
-for(let n=1;n<=7;n++) {
-  const y=1350+n*285
-  line(`M-3680 ${y}H-2500M-2360 ${y}H-1170`,pale,12)
+// 公区及窗外平台按 A4户型图.png 比例估绘，锚定次卧西墙、厨房西墙和入户门。
+// 仅用于两张全屋平面，不计入套内面积，也不改变模型中的门窗洞口。
+const outline = (x,y,w,h) => rect(x,y,w,h,paper,grey,16)
+const arc = d => line(d,fine,14,'stroke-dasharray="64 40"')
+layer('common','楼梯间与电梯厅 · 按户型图估绘')
+group('stairs','双跑楼梯、北窗与南侧平台')
+rect(-3890,-240,210,3900,ink)
+rect(-3680,-240,500,240,ink)
+rect(-1700,-240,710,240,ink)
+rect(-3180,-240,1480,240,'#f4fbfc',grey,14)
+rect(-3180,-157,1480,74,'#c0d9db',ink,13)
+rect(-1200,0,210,1950,ink)
+outline(-1200,1950,210,1710)
+rect(-3890,4860,2900,240,ink)
+// 两跑各八级，剖断线穿过右跑，箭头标注上下行。
+for(let n=0;n<=8;n++) {
+  const y=1390+n*260
+  line(`M-3680 ${y}H-2550M-2330 ${y}H-1200`,grey,14)
 }
-line('M-3020 3170V665H-1800V1810M-1890 1650L-1800 1810L-1710 1650',fine,16)
-label(-2420,1040,'楼梯',185,fine)
+outline(-2550,1330,220,2200)
+line('M-2490 3470V1390H-2390V3470Z',grey,14)
+emit(`<path d="M-2390 1900L-1830 2215L-1865 2330L-1675 2185L-1700 2290L-1200 2570V2690L-1760 2375L-1730 2265L-1925 2410L-1890 2300L-2390 2020Z" fill="${paper}" stroke="${grey}" stroke-width="16"/>`)
+line('M-3090 3470V610H-1790V1840M-1790 3470V2590',grey,16)
+emit(`<path d="M-1834 1740h88l-44 258ZM-1834 2680h88l-44 -250Z" fill="${ink}"/>`)
+label(-2440,1080,'楼梯',185,grey,500)
 end()
-group('lift','电梯及电梯厅')
-line('M-970 -140H1320M520 -95V1900M-980 1900H-390M405 1900H520',pale,170)
-rect(-750,120,1120,1570,'#f7f9f9',pale,26)
-line('M-750 120L370 1690M-750 1690L370 120',pale,14)
-rect(-480,730,580,330,'#f7f9f9')
-label(-190,967,'电梯',180,fine)
-line('M-3770 4820H-2750M-1040 4820H-2050M-1010 3630V2080M-3880 4860H-250',pale,23)
-line('M-3770 3720Q-2750 3720 -2750 4820M-1040 3720Q-2050 3720 -2050 4820',pale,15,'stroke-dasharray="58 44"')
-label(100,3040,'电梯厅',210,fine)
-label(-2190,5500,'公区示意',165,fine)
+group('stair-doors','楼梯间两侧门 · 向南侧平台开启')
+for(const [x,sign] of [[-3785,1],[-1095,-1]]){
+  group(sign>0?'stair-west':'stair-east',sign>0?'楼梯西门':'楼梯东门',`transform="translate(${x} 4780) scale(${sign} 1)"`)
+  outline(-105,-1120,210,45)
+  outline(-105,35,210,45)
+  outline(0,-25,1050,50)
+  arc('M0 -1050A1050 1050 0 0 1 1050 0')
+  end()
+}
+end()
+group('lift','电梯井、轿厢及南向层门')
+outline(-990,-240,2310,240)
+outline(-565,105,1480,1490)
+line('M-565 188H915M-510 242H860V1450H575V1542H-225V1450H-349L-510 1289ZM-510 242L860 1450M860 242L-434 1365',grey,16)
+outline(-735,410,118,620)
+outline(-300,1542,950,53)
+line('M175 1542V1595M-990 1660H1320',grey,16)
+for(const [x,w] of [[-990,740],[600,720]])outline(x,1660,w,94)
+line('M-990 1950H-295L-269 1754M619 1754L645 1950H1320',grey,20)
+rect(-105,695,560,300,paper)
+label(175,918,'电梯',180,grey,500)
+end()
+group('lift-lobby','电梯厅、厨房外侧凹位及南侧围护')
+line('M-990 4860H-250M-990 5100H-250',grey,16)
+line('M-3890 5100V5835H-3650V5100M-3650 5835L-3520 5230L-250 5100M-250 5100V5835',grey,15)
+line('M1320 2500H1870M1320 2500V3880H1870M1320 3690H1420M1420 2500V3780H1870M1420 3690L1530 2650L1870 2500',grey,17)
+label(120,2980,'电梯厅',210,grey,500)
+end()
+end()
+
+layer('equipment-platform','主卫东侧 · 外挑设备平台及外机（按户型图估绘）')
+rect(8160,2120,800,2090,'#f5f8f8',grey,18)
+rect(8160,2370,600,1640,paper,grey,15)
+group('outdoor-unit','室外机示意 · 型号与尺寸待核')
+rect(8240,3080,345,870,'#e5efef',ink,17,'rx="38"')
+rect(8280,3130,257,767,paper,grey,14,'rx="26"')
+for(const y of [3160,3720]){
+  rect(8215,y,51,132,paper,grey,14)
+  rect(8560,y,51,132,paper,grey,14)
+}
+line('M8440 3400v155m0 -80h40M8160 3975h175v-25',grey,16)
 end()
 end()
 
@@ -85,7 +128,17 @@ for(const [i,[axis,a,b,start,stop,holes]] of walls.entries()) {
     if(to<pos) throw Error('墙体洞口相交或越界')
     if(to===pos) return
     const xywh=horizontal?[pos,a,to-pos,b-a]:[a,pos,b-a,to-pos]
-    rect(...xywh,ink,ink,2,`id="wall-${i}-from-${pos}"`)
+    // 原图中的薄线围护与实墙分段绘制，保留室内侧墙线。
+    const id=`id="wall-${i}-from-${pos}"`
+    if(i===4 && pos===2500) {
+      outline(a,pos,b-a,3450-pos)
+      rect(a,3450,b-a,to-3450,ink,ink,2,id)
+    } else if(i===10 && to===3030) {
+      rect(a,pos,b-a,2370-pos,ink,ink,2,id)
+      outline(a,2370,b-a,to-2370)
+    } else if(i===5 && pos===-250) {
+      line(`M${pos} ${a}H${to}V${b}H${pos}`,grey,16,id)
+    } else rect(...xywh,ink,ink,2,id)
   }
   for(const [p,q,sill,top,kind,name] of holes) {
     piece(p)
@@ -117,10 +170,6 @@ for(const [i,{horizontal,a,b,p,q,sill,top,kind,name}] of openings.entries()) {
     if(name==='南阳台') {
       line(`M0 38H${w}M0 212H${w}`,fine,14)
       for(let j=0;j<3;j++) rect(Math.round(j*(w-35)/3),j===1?130:66,Math.ceil((w-35)/3)+35,52,'#c5dcde',ink,15)
-    }
-    if(name==='入户') {
-      rect(35,25,w-70,64,'#e6d9c7',ink,18)
-      line(`M${w-355} 25v64`,ink,16)
     }
   }
   end()
@@ -207,6 +256,17 @@ const swing={
   '衣帽间':[true,false,1], '主卫':[true,false,1], '客卫':[true,true,1], '北阳台':[false,true,1]
 }
 for(const [i,{horizontal,a,b,p,q,name}] of openings.entries()){
+  if(name==='入户') {
+    // 西侧小扇、东侧大扇，均向电梯厅开。以 1230 洞宽扣两侧门套。
+    group('swing-'+i,'入户子母门 · 外开示意',at(p+35,a))
+    const clear=q-p-70, small=285, large=clear-small
+    for(const [x,sign,w] of [[0,1,small],[clear,-1,large]]){
+      arc(`M${small} 0A${w} ${w} 0 0 ${sign<0?1:0} ${x} ${-w}`)
+      rect(x-22,-w,44,w,'#f6eee3',ink,15)
+    }
+    end()
+    continue
+  }
   if(!swing[name]) continue
   const [reverse,far,side]=swing[name]
   const along=reverse?q-35:p+35, across=far?b:a
@@ -242,8 +302,8 @@ room(8,6840,1365,195)
 room(9,2025,10370,220)
 room(10,5285,381,180)
 room(11,4835,2260,165)
-label(745,4310,'入户',174,teal,500)
-emit(`<path d="M627 4470h236l-118 187Z" fill="${teal}"/>`)
+label(745,3510,'入户',174,teal,500)
+emit(`<path d="M627 3650h236l-118 187Z" fill="${teal}"/>`)
 end()
 
 layer('dimensions','尺寸 · 原图推算净距（mm）')
@@ -251,11 +311,13 @@ layer('dimensions','尺寸 · 原图推算净距（mm）')
 // 外侧延长线在墙边留白。窄间距不标墙厚。
 function dim(id,start,stop,offset,from,vertical=false) {
   const len=stop-start
-  const delta=from==null?0:from-offset
-  const ext=delta-Math.sign(delta)*60
   group('dim-'+id,`${id} · ${len} mm`,vertical?at(offset,stop,-90):at(start,offset))
   line(`M-85 0H${len+85}`,teal,10)
   for(const x of [0,len]){
+    // 竖向标注从下往上绘制，平台上下两端的尺寸界线各自避开平台。
+    const edge=Array.isArray(from)?from[(x===0)===vertical?1:0]:from
+    const delta=edge==null?0:edge-offset
+    const ext=delta-Math.sign(delta)*60
     line(`M${x} ${Math.min(-90,ext)}V${Math.max(90,ext)}`,fine,9)
     line(`M${x-52} 62l104 -124`,teal,20)
   }
@@ -274,9 +336,11 @@ function floorDim(n,vertical,offset,from){
 }
 floorDim(3,false,-810,-240)
 floorDim(10,false,-810,-240)
-floorDim(3,true,930,1320)
+floorDim(3,true,1190,1320)
 floorDim(7,true,-4470,-3890)
-for(const i of [8,6,5,4]) floorDim(i,true,8810,8160)
+floorDim(8,true,9410,[8160,8960])
+floorDim(6,true,9410,[8960,8160])
+for(const i of [5,4]) floorDim(i,true,9410,8160)
 floorDim(9,true,4760,4050)
 for(const [i,edge] of [[7,9365],[9,11050],[4,9770]]) floorDim(i,false,11720,edge)
 floorDim(0,false,8970)

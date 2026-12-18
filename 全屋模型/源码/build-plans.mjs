@@ -1,3 +1,3 @@
 import {execFileSync} from 'node:child_process'
-for(const n of ['plan-b','elevation-b','fridge-elevation','render-plans'])await import('./'+n+'.mjs')
+for(const n of ['plan','plan-b','elevation-b','fridge-elevation','render-plans'])await import('./'+n+'.mjs')
 for(const f of ['plan-child.py','plan-child-furniture.py'])execFileSync(process.env.PYTHON||'python3',[f],{stdio:'inherit'})
