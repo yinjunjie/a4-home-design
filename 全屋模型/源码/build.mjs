@@ -10,8 +10,15 @@ function icons(x){
 }
 const js=await build({stdin:{contents:icons(read('app.js')),resolveDir:process.cwd()},format:"esm",bundle:true,write:false,minify:true,target:'chrome110'})
 const photos={'浅木横纹.png':'data:image/png;base64,'+fs.readFileSync('浅木横纹.png').toString('base64')}
-for(let f of ['A4户型.jpg','A4户型图.png',...spaces.flatMap(s=>s.photos.map(n=>n+'.JPG'))]){
- photos[f]='data:image/'+(/png$/i.test(f)?'png':'jpeg')+';base64,'+fs.readFileSync('../../'+fs.readdirSync('../..').find(name=>name.toLowerCase()===f.toLowerCase())).toString('base64')
+for(const [name,type] of [['A4户型.jpg','jpeg'],['A4户型图.png','png']]){
+ photos[name]='data:image/'+type+';base64,'+fs.readFileSync('../素材/户型图/'+name).toString('base64')
+}
+const photoDir='../素材/室内实拍/'
+const photoNames=new Map(fs.readdirSync(photoDir).map(name=>[name.toLowerCase(),name]))
+for(const name of spaces.flatMap(space=>space.photos.map(photo=>photo+'.JPG'))){
+ const file=photoNames.get(name.toLowerCase())
+ if(!file)throw Error('找不到室内实拍：'+name)
+ photos[name]='data:image/jpeg;base64,'+fs.readFileSync(photoDir+file).toString('base64')
 }
 const target='../打开全屋模型.html'
 const license=['three','lucide-static'].map(x=>read('node_modules/'+x+'/LICENSE')).join('\n')
