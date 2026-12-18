@@ -138,11 +138,17 @@ for(const [name,range] of [['上拉篮',[824,1905]],['下拉篮',[130,818]]]){
   const [l,h]=height(n);assert(l>=range[0]&&h<=range[1],name+n.name+' 超出门板范围')
  }
 }
-assert.deepEqual(span(node('书桌台面')),[4270,718,0,5942,750,600])
-assert.deepEqual(span(node('可拆绘本浅台')),[5942,718,428,6720,750,600])
-assert.deepEqual(span(node('定制床垫 · 床身')),[6720,350,428,7920,450,2120])
-assert.deepEqual(span(node('定制床垫 · 床尾')),[6798,350,120,7920,450,428])
-assert.deepEqual(span(node('竖井可拆饰面')),[5942,0,410,6798,2700,428])
+assert.deepEqual(span(node('书桌台面')),[4270,718,0,5992,750,600])
+assert.deepEqual(span(node('书架台面')),[5992,718,328,6720,750,600])
+assert.deepEqual(span(node('儿童房 · 开放书架')),[5992,750,328,6720,2700,600])
+assert.equal(nodes.filter(n=>n.name==='开放书架层板').length,6)
+assert.deepEqual(nodes.filter(n=>n.name==='书架下柜门').map(span),[
+ [5994,42,582,6354,715,600],[6358,42,582,6718,715,600]
+])
+assert(nodes.some(n=>n.name==='管井'&&span(n).join()==='6010,0,0,6730,2700,310'))
+assert.deepEqual(span(node('竖井可拆饰面')),[5992,0,310,6748,2700,328])
+assert.deepEqual(span(node('矩形床垫')),[6720,350,120,7920,450,2120])
+assert.deepEqual(mm(world(node('矩形床垫')).intersect(world(node('竖井东饰面')))),[6730,350,120,6748,450,310])
 assert(!nodes.some(n=>/客卫|家政台|固定侧封板/.test(n.name)))
 const wallEnds=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(span)
 assert(wallEnds.some(b=>b.join()==='4270,0,2120,4385,2700,2220'))

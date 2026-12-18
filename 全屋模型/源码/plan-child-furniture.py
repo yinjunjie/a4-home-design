@@ -1,4 +1,5 @@
 """基于儿童房空房平面，绘制家具和竖井转角。运行 python3 plan-child-furniture.py。"""
+from argparse import ArgumentParser
 from pathlib import Path
 from copy import deepcopy
 from lxml import etree as ET
@@ -19,6 +20,11 @@ sx,ex,sy = 5960,6780,410
 finish,depth,bed_width = 18,600,1200
 left,right,front = sx-finish, ex+finish, sy+finish
 bed = east-bed_width
+bed_length = 2000
+bed_top = south-bed_length
+reduced_width,reduced_depth = 720,310
+reduced_sx = (sx+ex-reduced_width)//2
+reduced_ex = reduced_sx+reduced_width
 assert (left-west,bed-left,depth-front,east-right,right-bed)==(1672,778,172,1122,78)
 def path(g,d,c,stroke=trim,w=4,**kw):
     return add(g,'path',d=d,fill=c,stroke=stroke,stroke_width=w,**kw)
@@ -33,26 +39,31 @@ def paint(defs):
         gd=add(defs,'linearGradient',id=i,x1='0%',x2='14%',y1='0%',y2='100%')
         add(gd,'stop',offset='0%',stop_color=a)
         add(gd,'stop',offset='100%',stop_color=b)
-def fit(g,detail=False):
+def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     paint(g.find(svg+'defs'))
     attr(get(g,'child-room'),fill='#f8f4ec')
     base['drop'](g,'child-label')
     base['remove_labels'](get(g,'shafts'),['保留竖井'])
-    attr(get(g,'shaft-3'),stroke=trim,stroke_width=5)
+    shaft_left,shaft_right,shaft_depth = (reduced_sx,reduced_ex,reduced_depth) if rectangular_bed else (sx,ex,sy)
+    attr(get(g,'shaft-3'),x=shaft_left,width=shaft_right-shaft_left,height=shaft_depth,
+         stroke=trim,stroke_width=5)
     f=group(g,'child-furniture','儿童房家具平面 · 浅橡木')
-    # 同色木皮可拆饰板，竖井结构保持原坐标
+    # 同色木皮可拆饰板，原方案保留竖井尺寸，新方案固定中心线及北边。
     panel=group(f,'shaft-cover','可拆木饰面 · 暂按完成厚度 18')
-    path(panel,'M5942 0H5960V410H6780V0H6798V428H5942Z',wood,trim,3)
+    cover_left,cover_right = shaft_left-finish,shaft_right+finish
+    path(panel,f'M{cover_left} 0H{shaft_left}V{shaft_depth}H{shaft_right}V0H{cover_right}V{shaft_depth+finish}H{cover_left}Z',wood,trim,3)
     if detail:
-        text(panel,6370,190,'保留竖井',88,navy,700)
-        text(panel,6370,310,'820 × 410',68,grey,600)
+        text(panel,6370,145 if rectangular_bed else 190,'调整后竖井' if rectangular_bed else '保留竖井',88,navy,700)
+        text(panel,6370,252 if rectangular_bed else 310,f'{shaft_right-shaft_left} × {shaft_depth}',68,grey,600)
     else:
-        text(panel,6370,245,'保留竖井',125,navy,700)
+        text(panel,6370,202 if rectangular_bed else 245,'竖井' if rectangular_bed else '保留竖井',125,navy,700)
     # 书桌和座椅
-    d=group(f,'desk','北窗书桌 · 1672 × 600')
-    rect(d,4270,600,1672,17,'#4b392a',opacity='.10')
-    rect(d,west,0,left-west,depth,wood,stroke=trim,stroke_width=5,id='worktop')
-    line(d,'M4270 580H5942',trim,3)
+    desk_right = cover_left if full_height_bookcase else left
+    desk_width = desk_right-west
+    d=group(f,'desk',f'北窗书桌 · {desk_width} × {depth}')
+    rect(d,west,depth,desk_width,17,'#4b392a',opacity='.10')
+    rect(d,west,0,desk_width,depth,wood,stroke=trim,stroke_width=5,id='worktop')
+    line(d,f'M{west} 580H{desk_right}',trim,3)
     if detail:
         rect(d,4300,23,390,550,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
         text(d,4495,330,'桌下抽屉',61,trim,600)
@@ -69,7 +80,7 @@ def fit(g,detail=False):
         circle(d,5840,78,26,'#ad8554')
         circle(d,5840,78,16,'#684d30')
         text(d,5040,275,'书桌',108,navy,700)
-        text(d,5040,402,'1672 × 600',74,'#704628',600)
+        text(d,5040,402,f'{desk_width} × {depth}',74,'#704628',600)
     else:
         text(d,5100,336,'书桌',155,navy,700)
     seat=group(f,'study-chair','学习椅 · 示意位置')
@@ -77,25 +88,43 @@ def fit(g,detail=False):
     rect(seat,4900,625,450,430,'#c1d3c7',rx=110,stroke=teal,stroke_width=5)
     rect(seat,4924,650,402,360,'none',rx=93,stroke='#90aaa0',stroke_width=3)
     path(seat,'M4895 977 Q5125 1060 5355 977 L5367 1033 Q5125 1126 4883 1033Z',wood,trim,5)
-    # 绿框按书桌实际进深收尾，桌前缘同一直线。图中位置为台面俯视。
-    shelf=group(f,'book-ledge','可拆浅台 · 左 620 绘本槽，右 158 小夜灯')
-    rect(shelf,left,front,bed-left,depth-front,wood,stroke=trim,stroke_width=4,id='ledge-top')
-    rect(shelf,5942,580,778,20,oak,stroke=trim,stroke_width=3)
-    rect(shelf,5960,451,584,103,'#b78350',rx=10)
-    rect(shelf,5971,460,562,82,'#91653e',rx=7)
-    for x,y,w,c in [(5982,465,225,'#305e61'),(6109,501,222,'#fff6d9'),(6235,465,287,'#bb643f'),(6364,496,146,'#78908a')]:
-        rect(shelf,x,y,w,25,c,rx=3)
-        rect(shelf,x+8,y+6,w-16,10,'#fcf1d9')
-    rect(shelf,5960,535,584,18,'#ecca96',stroke=trim,stroke_width=2,rx=4)
-    circle(shelf,6641,504,56,trim)
-    circle(shelf,6641,504,50,'#fff6d3')
-    circle(shelf,6641,504,35,'#ffe3a0')
-    # 顺竖井收口，南侧为床头；北侧 120 宽木台占用床尾余量。
-    t=group(f,'tatami','榻榻米 · 床身宽 1200，床尾避开竖井')
-    path(t,'M6798 0H7920V2120H6720V428H6798Z',wood,trim,5,id='platform')
-    line(t,'M6798 105H7920',trim,3)
-    path(t,'M6798 120 H7920 V2120 H6720 V428 H6798Z','url(#linen)','#849489',5,id='custom-mat')
-    if detail:
+    if full_height_bookcase:
+        # 背面贴竖井完成面，前沿与书桌齐平，右端沿用原浅台边界。
+        shelf_back = shaft_depth+finish
+        shelf = group(f,'bookcase','到顶书架 · 桌面以下设柜门，桌面以上为开放式层架')
+        rect(shelf,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,
+             stroke=trim,stroke_width=4,id='bookcase-footprint')
+        rect(shelf,desk_right+24,shelf_back+20,bed-desk_right-48,depth-shelf_back-41,
+             '#efcfaa',stroke=trim,stroke_width=3)
+        for offset,w,h,c in [(63,34,147,'#305e61'),(105,27,125,'#6e8878'),(140,41,154,'#b16a47'),
+                             (189,26,114,'#b18d53'),(405,30,138,'#6b8394'),(444,40,158,'#996348'),
+                             (492,24,120,'#365e60'),(524,35,150,'#879b83')]:
+            rect(shelf,desk_right+offset,shelf_back+35,w,h,c,rx=2)
+        line(shelf,f'M{desk_right} 579H{bed}',trim,3)
+    else:
+        # 浅台沿用原位置和尺寸，桌前缘同一直线。图中位置为台面俯视。
+        shelf=group(f,'book-ledge','可拆浅台 · 左 620 绘本槽，右 158 小夜灯')
+        rect(shelf,left,front,bed-left,depth-front,wood,stroke=trim,stroke_width=4,id='ledge-top')
+        rect(shelf,5942,580,778,20,oak,stroke=trim,stroke_width=3)
+        rect(shelf,5960,451,584,103,'#b78350',rx=10)
+        rect(shelf,5971,460,562,82,'#91653e',rx=7)
+        for x,y,w,c in [(5982,465,225,'#305e61'),(6109,501,222,'#fff6d9'),(6235,465,287,'#bb643f'),(6364,496,146,'#78908a')]:
+            rect(shelf,x,y,w,25,c,rx=3)
+            rect(shelf,x+8,y+6,w-16,10,'#fcf1d9')
+        rect(shelf,5960,535,584,18,'#ecca96',stroke=trim,stroke_width=2,rx=4)
+        circle(shelf,6641,504,56,trim)
+        circle(shelf,6641,504,50,'#fff6d3')
+        circle(shelf,6641,504,35,'#ffe3a0')
+    # 南侧为床头。矩形试摆让床靠紧东、南两墙，旧方案沿竖井收口。
+    t=group(f,'tatami','矩形床 · 外尺寸 1200 × 2000' if rectangular_bed else '榻榻米 · 床身宽 1200，床尾避开竖井')
+    if rectangular_bed:
+        rect(t,bed,bed_top,bed_width,bed_length,'url(#linen)',stroke='#849489',stroke_width=5,id='rectangular-bed')
+        rect(t,bed+24,bed_top+24,bed_width-48,bed_length-48,'none',stroke='#b1b9ac',stroke_width=3,stroke_dasharray='12 8')
+    else:
+        path(t,'M6798 0H7920V2120H6720V428H6798Z',wood,trim,5,id='platform')
+        line(t,'M6798 105H7920',trim,3)
+        path(t,'M6798 120 H7920 V2120 H6720 V428 H6798Z','url(#linen)','#849489',5,id='custom-mat')
+    if detail and not rectangular_bed:
         line(t,'M6822 144H7896V2096H6744V452H6822Z','#b1b9ac',3,stroke_dasharray='12 8')
     path(t,'M6734 520 Q7010 486 7300 513 T7906 516 V1510 Q7580 1487 7260 1512 T6734 1511Z','#e5ece6','#99aea8',4)
     path(t,'M6734 516 Q7050 486 7320 516 T7906 512 V814 Q7620 852 7320 820 T6734 831Z','url(#weave)','#314d5c',4)
@@ -105,15 +134,16 @@ def fit(g,detail=False):
     rect(t,6995,1634,693,403,'#dae3da',rx=82)
     rect(t,6976,1615,690,400,linen,rx=80,stroke='#9fac9d',stroke_width=5)
     rect(t,6999,1636,644,358,'none',rx=60,stroke='#d0d8c9',stroke_width=3)
-    text(t,7320,1110,'榻榻米',133 if detail else 161,navy,700)
-    text(t,7320,1270,'床宽 1200',91 if detail else 114,green,600)
+    text(t,7320,1110,'矩形床' if rectangular_bed else '榻榻米',133 if detail else 161,navy,700)
+    text(t,7320,1270,'1200 × 2000' if rectangular_bed else '床宽 1200',91 if detail else 114,green,600)
+    area = ((east-west)*south-(shaft_right-shaft_left)*shaft_depth)/1_000_000
     if detail:
         text(t,7320,1847,'床头朝南',71,grey,500)
         text(f,5960,1425,'儿童房',160,navy,700)
-        text(f,5960,1589,'约 7.40 m²',97,grey,500)
+        text(f,5960,1589,f'约 {area:.2f} m²',97,grey,500)
     else:
         text(f,5920,1420,'儿童房',215,navy,700)
-        text(f,5920,1660,'约 7.40 m²',154,grey,500)
+        text(f,5920,1660,f'约 {area:.2f} m²',154,grey,500)
     return g
 
 def dim(g,x1,x2,y,ext,label,size=69):
@@ -125,7 +155,7 @@ def dim(g,x1,x2,y,ext,label,size=69):
 def vert(g,y1,y2,x,ext,label):
     h=add(g,'g',transform='rotate(-90)')
     dim(h,-y2,-y1,x,ext,label)
-def sheet(src,zoom=False):
+def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
     g=ET.Element(svg+'svg',nsmap=src.nsmap)
     if zoom:
         x,y,w,h=5360,-515,2080,1810
@@ -133,7 +163,9 @@ def sheet(src,zoom=False):
         clip=(5430,-45,1940,732)
     else:
         x,y,w,h=3470,-1250,5240,4290
-        title='儿童房家具平面图'
+        title='儿童房家具平面图 · 矩形床试摆' if rectangular_bed else '儿童房家具平面图'
+        if full_height_bookcase:
+            title='儿童房家具平面图 · 到顶书架'
         clip=(4020,-240,4140,2610)
     attr(g,width=f'{w/(6 if zoom else 15):.4f}mm',height=f'{h/(6 if zoom else 15):.4f}mm',
          viewBox=f'{x} {y} {w} {h}',font_family=src.get('font-family'),stroke_linejoin='round')
@@ -183,27 +215,69 @@ def sheet(src,zoom=False):
         text(note,8500,-984,'A4 户型    /    单位 mm    /    北 ↑',75,grey,500,'end')
         line(note,'M3680 -824H8500',navy,8)
         dim(note,4270,7920,-633,-493,'净宽 3650',74)
-        for a,b,c in [(4270,5942,'书桌 1672'),(5942,6798,'含饰面 856'),(6798,7920,'床尾 1122')]:
+        cover_left,cover_right = (reduced_sx-finish,reduced_ex+finish) if rectangular_bed else (left,right)
+        desk_width = int(get(src,'worktop').get('width'))
+        side_width = east-cover_right
+        side_label = f'右侧净宽 {side_width}' if rectangular_bed else f'床尾 {side_width}'
+        for a,b,c in [(west,west+desk_width,f'书桌 {desk_width}'),(cover_left,cover_right,f'含饰面 {cover_right-cover_left}'),(cover_right,east,side_label)]:
             dim(note,a,b,-385,-260,c)
         vert(note,0,600,3870,4000,'桌深 600')
         vert(note,600,2120,3870,4000,'1520')
-        vert(note,0,2120,8420,8180,'净深 2120')
-        rect(note,5942,428,778,172,'none',stroke=green,stroke_width=9)
-        line(note,'M6300 600V729H6075V792',green,5)
-        circle(note,6300,600,13,green)
-        text(note,6075,914,'绘本浅台',96,green,700)
-        text(note,6075,1023,'778 × 172',76,grey,600)
+        vert(note,0,2120,8540 if rectangular_bed else 8420,8180,'净深 2120')
+        if rectangular_bed:
+            vert(note,bed_top,south,8290,8180,f'床长 {bed_length}')
+            text(note,7320,82,f'床尾距北墙 {bed_top}',63,green,600)
+            cover_bottom = reduced_depth+finish
+            overlap = cover_right-bed
+            raw_overlap = reduced_ex-bed
+            red = '#a62e37'
+            rect(note,bed,bed_top,overlap,cover_bottom-bed_top,'#e78781',stroke=red,stroke_width=3,id='shaft-bed-overlap')
+            rect(note,bed-92,bed_top-18,overlap+208,cover_bottom-bed_top+72,'none',rx=16,
+                 stroke='#24a742',stroke_width=9,stroke_dasharray='24 14')
+            overlap_y = (bed_top+cover_bottom)//2
+            line(note,f'M{bed+overlap/2} {overlap_y}H6890l65 38h55',red,5)
+            circle(note,bed+overlap/2,overlap_y,9,red)
+            text(note,7036,overlap_y+54,f'含饰面重叠 {overlap}',83,red,700,'start')
+            text(note,7036,overlap_y+148,f'竖井本体重叠 {raw_overlap}',66,red,500,'start')
+        if full_height_bookcase:
+            bookcase = get(src,'bookcase-footprint')
+            bx,by,bw,bd = (int(bookcase.get(key)) for key in ('x','y','width','height'))
+            anchor = bx+bw//2
+            rect(note,bx,by,bw,bd,'none',stroke=green,stroke_width=9)
+            line(note,f'M{anchor} {depth}V723H6075V773',green,5)
+            circle(note,anchor,depth,13,green)
+            text(note,6075,880,'到顶书架',96,green,700)
+            text(note,6075,982,f'{bw} × {bd}',76,grey,600)
+            text(note,6075,1090,'桌面以下设柜门',70,navy,500)
+            text(note,6075,1186,'桌面以上开放至天花板',70,navy,500)
+        else:
+            rect(note,5942,428,778,172,'none',stroke=green,stroke_width=9)
+            line(note,'M6300 600V729H6075V792',green,5)
+            circle(note,6300,600,13,green)
+            text(note,6075,914,'绘本浅台',96,green,700)
+            text(note,6075,1023,'778 × 172',76,grey,600)
         dim(note,6720,7920,2540,2388,'床身 1200',76)
         line(note,'M3680 2650H8500','#afc6c5',5)
-        text(note,3680,2804,'书桌、浅台、竖井饰面和床台统一用浅橡木。床尾按竖井轮廓定制，转角见图 02。',82,navy,500,'start')
-        text(note,3680,2942,'方案尺寸待复测。两处窗下均可攀爬，须复核防坠、限位及无拉绳窗帘。',74,grey,500,'start')
+        if rectangular_bed:
+            shrink = reduced_sx-sx
+            text(note,3680,2804,f'竖井北边及中心线不动，左右各收 {shrink}，饰面按 {finish}。红区为含饰面重叠范围 {overlap} × {cover_bottom-bed_top}。',82,navy,500,'start')
+            arrangement = '床右侧贴东墙，床头贴南墙。床尺寸为外尺寸，图示尺寸待现场复测。'
+            if full_height_bookcase:
+                arrangement = f'书桌向右加长 {desk_width-(left-west)}，接到竖井左侧饰面。书架前沿与书桌齐平。图示尺寸待现场复测。'
+            text(note,3680,2942,arrangement,74,grey,500,'start')
+        else:
+            text(note,3680,2804,'书桌、浅台、竖井饰面和床台统一用浅橡木。床尾按竖井轮廓定制，转角见图 02。',82,navy,500,'start')
+            text(note,3680,2942,'方案尺寸待复测。两处窗下均可攀爬，须复核防坠、限位及无拉绳窗帘。',74,grey,500,'start')
     return g
-if __name__=='__main__':
+
+def write_existing_plans():
     src=fit(base['remodel'](),True)
     write(sheet(src),'01-儿童房家具平面',2096)
     write(sheet(src,True),'02-竖井转角与床尾',1872)
     for v in (None,'双盆版','单盆版','单盆互换版'):
-        full=fit(base['remodel'](v))
+        full=fit(base['remodel'](v),rectangular_bed=True,full_height_bookcase=True)
+        full.find(svg+'desc').text='儿童房到顶书架方案。矩形床与竖井含饰面重叠 28 × 208 mm，详见儿童房家具平面。'
+        rect(get(full,'child-furniture'),bed,bed_top,reduced_ex+finish-bed,reduced_depth+finish-bed_top,'#a62e37')
         name='儿童房家具布置-'+(v or '原图底版')
         full.find(svg+'title').text=name
         for n in get(full,'sheet').iter(svg+'text'):
@@ -216,3 +290,18 @@ if __name__=='__main__':
                 elif n.text.startswith('北侧合并'):n.text=v+'   /   儿童房与主卫局改'
             text(get(full,'sheet'),9290,-1610,'洗烘机顶净距 20 mm   /   同色白柜接石膏板吊顶',157,green,500,'end')
             base['write'](full,v+'全屋平面',2480,base['root']/v)
+
+if __name__=='__main__':
+    parser = ArgumentParser(description='生成儿童房家具平面图')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--rectangular-bed-only',action='store_true',help='只生成竖井调整后的矩形床试摆图')
+    options.add_argument('--bookcase-only',action='store_true',help='只生成竖井调整后的到顶书架平面图')
+    args = parser.parse_args()
+    if not args.rectangular_bed_only and not args.bookcase_only:
+        write_existing_plans()
+    if not args.bookcase_only:
+        src = fit(base['remodel'](),True,rectangular_bed=True)
+        write(sheet(src,rectangular_bed=True),'儿童房家具平面-竖井720×310-矩形床试摆',2096)
+    if not args.rectangular_bed_only:
+        src = fit(base['remodel'](),True,rectangular_bed=True,full_height_bookcase=True)
+        write(sheet(src,rectangular_bed=True,full_height_bookcase=True),'儿童房家具平面-竖井720×310-到顶书架',2096)

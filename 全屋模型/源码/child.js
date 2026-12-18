@@ -1,10 +1,17 @@
+import {H} from './data.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
+// 竖井沿原中心线 X=6370 对称缩窄，北边贴墙。床按平面图试摆，保留已标出的干涉。
+export const childShaft=[6010,0,720,310]
+const [shaftX,,shaftWidth,shaftDepth]=childShaft
+const finish=18, left=shaftX-finish, right=shaftX+shaftWidth+finish, front=shaftDepth+finish
+const deskWidth=left-4270, bedX=6720, shelfWidth=bedX-left, shelfDepth=600-front
+
 // 与分层 SVG 共用原点，北窗内沿 Z=0。保留房间 0–9 的编号，合并原房间 8、10、11。
 export function childLayout({walls,floors,spaces,measures}){
- spaces[8]={name:'儿童房',area:'约 7.40 ㎡',size:'3650 × 2120',view:[4930,1950,6170,590,1450,-.37,78],
-  photos:[],note:'书桌与绘本台高 750，床面高 450。窗下防坠、墙体和楼上卫生间位置待复核。'}
+ spaces[8]={name:'儿童房',area:'约 7.51 ㎡',size:'3650 × 2120',view:[4930,1950,6170,590,1340,-.13,82],
+  photos:[],note:'桌高 750 mm，下柜有门，上方开放至顶。矩形床试摆时，床尾与竖井饰面重叠 28 × 208 mm。'}
  spaces.length=10
  spaces[1].photos=[...spaces[1].photos,'餐厅向北阳台视角']
  spaces[5].view=[6700,5540,7100,4720,1320,-.24,90]
@@ -29,20 +36,20 @@ export function buildChild({home,group,box,block,round,add}){
  group('顶面')
  round(5990,1290,2660,202,39,'light').name='儿童房吸顶灯'
  group('饰面')
- box(5942,0,18,410,0,2700,wood,'竖井西饰面')
- box(6780,0,18,410,0,2700,wood,'竖井东饰面')
- box(5942,410,856,18,0,2700,wood,'竖井可拆饰面')
- block(5942,0,856,428)
+ box(left,0,finish,shaftDepth,0,H,wood,'竖井西饰面')
+ box(right-finish,0,finish,shaftDepth,0,H,wood,'竖井东饰面')
+ box(left,shaftDepth,right-left,finish,0,H,wood,'竖井可拆饰面')
+ block(left,0,right-left,front)
  group('儿童房 · 书桌')
- box(4270,0,1672,600,718,32,wood,'书桌台面')
- box(4270,0,1672,20,0,718,wood,'书桌背板')
- box(5918,20,24,560,0,698,wood,'书桌侧板')
+ box(4270,0,deskWidth,600,718,32,wood,'书桌台面')
+ box(4270,0,deskWidth,20,0,718,wood,'书桌背板')
+ box(left-24,20,24,560,0,718,wood,'书桌侧板')
  box(4280,25,410,534,0,718,wood,'抽屉柜')
  for(let i=0;i<4;i++){
   box(4283,559,404,22,35+169*i,156,wood,'书桌抽面')
   box(4300,559,370,7,192+i*169,10,'trim','抽屉拉槽')
  }
- block(4270,0,1672,600)
+ block(4270,0,deskWidth,600)
  // 书、铅笔和小台灯
  for(let i=0;i<2;i++){
   const book=soft('练习册',4820,186,316,235,750+i*18,17,i?'paper':'sage',4)
@@ -59,35 +66,56 @@ export function buildChild({home,group,box,block,round,add}){
  for(const x of [4940,5300])round(x,1020,460,14,300,wood)
  soft('学习椅靠背',4895,993,460,57,632,170,'sage',26)
  block(4900,625,450,440,false)
- group('儿童房 · 绘本台')
- box(5942,428,778,172,718,32,wood,'可拆绘本浅台')
- for(const x of [5944,6698])box(x,430,20,165,0,718,wood,'浅台支撑')
- soft('圆角挡条',5960,536,584,18,750,46,wood,8)
- const books=['clay','indigo','sage']
- for(let i=0;i<3;i++){
-  const x=5978+i*185,h=[202,241,176][i]
-  soft('绘本封面',x,455,165,22,750,h,books[i],4)
-  box(x+8,458,149,16,750+h,1,'paper')
-  round(x+84,478,750+h*.58,37,3,'paper','z')
-  box(x+37,477,90,3,750+h-27,6,'paper')
+ // 下柜的两扇门与书桌齐平，台面与桌面等高。
+ group('儿童房 · 书架下柜')
+ box(left,front,shelfWidth,shelfDepth-20,0,718,wood,'书架下柜柜体')
+ box(left,580,shelfWidth,2,40,678,'shadow','下柜门缝')
+ for(const side of [0,1]){
+  const x=left+side*shelfWidth/2
+  box(x+2,582,shelfWidth/2-4,18,42,673,wood,'书架下柜门')
+  box(x+(side?15:shelfWidth/2-20),600,5,5,523,121,'brass','下柜拉手')
  }
- round(6641,507,750,56,20,'brass')
- add(new T.SphereGeometry(.052,24,18),'light',6641,814,507,'小夜灯')
- block(5942,428,778,172)
+ box(left,front,shelfWidth,shelfDepth,718,32,wood,'书架台面')
+ block(left,front,shelfWidth,shelfDepth)
 
- group('儿童房 · 榻榻米')
- // 床尾局部避开竖井，西侧抽屉向房间打开。床台总高 350，软垫顶标高 450。
- box(6798,0,1122,428,0,350,wood,'榻榻米床尾')
- box(6740,428,1180,1692,0,350,wood,'储物床箱')
- box(6720,428,20,1692,322,28,wood,'床台收口')
- for(let i=0;i<3;i++){
-  const z=430+i*564
-  box(6720,z,20,558,22,293,wood,'床下储物抽面')
-  soft('暗拉手',6717,z+199,6,160,260,15,'trim',3)
+ group('儿童房 · 开放书架')
+ for(const x of [left,bedX-finish])box(x,front,finish,shelfDepth,750,H-750,wood,'书架侧板')
+ const inner=left+finish,clearWidth=shelfWidth-2*finish
+ box(inner,front,clearWidth,9,750,H-750,wood,'书架背板')
+ // 六格层架，上下错落放置书本，前沿内退。
+ const colors=['indigo','paper','clay','sage','oat','wood']
+ const pitch=(H-750)/6
+ for(let row=0;row<6;row++){
+  const y=750+row*pitch
+  box(inner,front+9,clearWidth,shelfDepth-9,y+pitch-finish,finish,wood,'开放书架层板')
+  let x=inner+[18,332,54,280,32,362][row]
+  for(let i=0;i<[10,7,8,10,9,6][row];i++){
+   const w=20+(i*11+row*5)%19,h=175+(i*31+row*17)%104
+   const z=558+(i*13+row*7)%27
+   const color=colors[(row*3+i)%colors.length]
+   box(x,z-184,w,184,y,h,color,'书脊')
+   box(x+2,z-181,w-4,173,y+h,1,'paper','书页')
+   box(x+3,z,w-6,1,y+h-44,7,color==='paper'?'trim':'paper','书脊标记')
+   x+=w+2
+  }
+  if(row===0||row===3){
+   const stackX=inner+(row===0?450:24)
+   for(let i=0;i<3;i++)box(stackX+i*6,365,196,208,y+i*28,28,colors[i+1],'平放书本')
+  }
  }
- block(6798,0,1122,428);block(6720,428,1200,1692)
- soft('定制床垫 · 床尾',6798,120,1122,308,350,100,'paper',14)
- soft('定制床垫 · 床身',6720,428,1200,1692,350,100,'paper',17)
+
+ group('儿童房 · 矩形床')
+ // 西北角与竖井含饰面重叠 28 × 208，保留完整外尺寸以供复核。
+ box(bedX,120,1200,480,0,350,wood,'床尾底座')
+ box(6740,600,1180,1520,0,350,wood,'储物床箱')
+ box(bedX,600,20,1520,322,28,wood,'床台收口')
+ for(let i=0;i<3;i++){
+  const z=604+i*506
+  box(bedX,z,20,500,22,293,wood,'床下储物抽面')
+  soft('暗拉手',6720,z+170,6,160,260,15,'trim',3)
+ }
+ block(bedX,120,1200,2000)
+ soft('矩形床垫',bedX,120,1200,2000,350,100,'paper',14)
  soft('床被',6734,465,1170,1100,447,73,'sage',35)
  soft('薄毯',6729,491,1180,327,515,31,'indigo')
  for(const z of [521,540,776,795])box(6747,z,1144,5,546,1,'paper')
