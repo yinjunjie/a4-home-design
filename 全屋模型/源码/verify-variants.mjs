@@ -14,6 +14,9 @@ try{
  assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B'])
  const reports=await p.evaluate(async()=>{
   if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A/.test(k))||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
+  for(const name of ['A4侯工户型图.jpg','A4开发商户型图.png']){
+   if(!photos[name])throw Error('缺少图纸 '+name)
+  }
   for(const src of Object.values(sheets)){
    const img=new Image();img.src=src;await img.decode()
    if(!img.naturalWidth)throw Error('平面图加载失败')
@@ -21,6 +24,8 @@ try{
   const results=[]
   for(let i=0;i<2;i++){
    a4.choose(i)
+   if(!!a4.home.getObjectByName('主卧 · 床尾衣柜')!==!!i || !!a4.home.getObjectByName('客厅 · 三人沙发')!==!!i)
+    throw Error('家具与方案不符')
    const trim=[]
    a4.home.updateMatrixWorld(true)
    a4.home.traverse(m=>{
@@ -38,6 +43,14 @@ try{
     for(const [u,v] of [[50,0],[-50,0],[0,50],[0,-50]]){
      const a=x+u,b=z+v,key=a+','+b
      if(!seen.has(key)&&allowed(a,b)){seen.add(key);q.push([a,b])}
+    }
+   }
+   if(i){
+    for(const [x,z] of [[5300,8450],[5300,7400],[5300,9200],[2800,8250],[7000,9250],[2050,9400]]){
+     if(!seen.has(x+','+z))throw Error('家具堵塞动线 '+x+','+z)
+    }
+    for(const [x,z] of [[4700,8000],[6900,8100],[3400,7800],[2300,8000],[1600,6300]]){
+     if(allowed(x,z))throw Error('缺少家具碰撞 '+x+','+z)
     }
    }
    const missing=spaces.filter(({view:[x,z]})=>!seen.has(Math.round(x/50)*50+','+Math.round(z/50)*50)).map(s=>s.name)
@@ -89,15 +102,18 @@ try{
  }
  await click('[data-door=drum]');await settle()
  assert.deepEqual(await p.evaluate(()=>[...a4.fittings.panels,a4.fittings.drum].map(m=>Math.round(m.rotation.y*180/Math.PI))),[90,-90,-90])
- for(const view of [12,13]){
+ for(const view of [12,13,15,16,17,18]){
   await click('[data-focus="'+view+'"]')
   assert(await p.evaluate(()=>a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000)))
  }
+ await click('[data-door=wardrobe]');await settle()
+ assert.equal(await p.evaluate(()=>a4.fittings.wardrobe.position.z),1.03)
  await click('#shut');await settle()
+ assert.equal(await p.evaluate(()=>a4.fittings.wardrobe.position.z),0)
  for(const id of ['hinge','slider','child']){
   await click('[data-door='+id+']');await settle()
  }
- assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0])
+ assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0,0])
  await p.setViewportSize({width:390,height:844})
  await click('#doubleB');await click('#basket')
  await click('[data-focus="8"]')

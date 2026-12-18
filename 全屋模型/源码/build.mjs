@@ -10,7 +10,7 @@ function icons(x){
 }
 const js=await build({stdin:{contents:icons(read('app.js')),resolveDir:process.cwd()},format:"esm",bundle:true,write:false,minify:true,target:'chrome110'})
 const photos={'浅木横纹.png':'data:image/png;base64,'+fs.readFileSync('浅木横纹.png').toString('base64')}
-for(const [name,type] of [['A4户型.jpg','jpeg'],['A4户型图.png','png']]){
+for(const [name,type] of [['A4侯工户型图.jpg','jpeg'],['A4开发商户型图.png','png']]){
  photos[name]='data:image/'+type+';base64,'+fs.readFileSync('../素材/户型图/'+name).toString('base64')
 }
 const photoDir='../素材/室内实拍/'

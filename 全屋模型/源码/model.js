@@ -1,3 +1,4 @@
+import {furnish} from './furniture.js'
 import {showerOpen} from './shower.js'
 import {childLayout,buildChild,childShaft} from './child.js'
 import * as T from 'three'
@@ -239,6 +240,8 @@ function trim(){
   if(x!==-3650)cove(x+depth,z+depth,w-2*depth,d-2*depth)
   if(x===0||x===2100)return
   for(let k of [x+depth/2,x+w-depth/2])for(let u of [.27,.72]){
+   // 衣柜上方原筒灯位与柜身冲突，局改试排取消此点位。
+   if(addition&&x===4270&&k===4410&&u===.72)continue
    round(k,z+u*d,H-191,42,9,'black');round(k,z+u*d,H-194,30,5,'light')
   }
  }
@@ -392,7 +395,10 @@ buildShell();trim();detail2026();cabinets();bathrooms()
 const motion=createFitout(id,home,block,addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
 const fittings=addition?.build(api)
-if(fittings)fittings.child=buildChild(api,walls[0][5],SKIRTING_HEIGHT)
+if(fittings){
+ fittings.child=buildChild(api,walls[0][5],SKIRTING_HEIGHT)
+ fittings.wardrobe=furnish(api,spaces)
+}
 ambient()
 
 

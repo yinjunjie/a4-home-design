@@ -16,17 +16,22 @@ export const views=[
  ['局部鸟瞰'],['儿童房入口',1,[4860,4270,4850,1480,1420,-.095,64]],
  ['淋浴移门',6,[5750,3570,7180,3250,1140,-.035,84]],
  ['北墙花洒',6,[7420,3860,7330,2370,1190,-.035,94]],
- ['儿童房床头',8,[6080,845,7300,1690,1290,-.36,69]]
+ ['儿童房床头',8,[6080,845,7300,1690,1290,-.36,69]],
+ ['客厅看电视',0,[2830,8250,100,8300,1160,-.085,59]],
+ ['客厅看沙发',0,[680,9070,2870,7520,1420,-.25,69]],
+ ['主卧看床',4,[4820,6520,7060,7910,1360,-.20,71]],
+ ['主卧看衣柜',4,[7010,9230,4750,8090,1340,-.06,74]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫移门',6],['child','儿童房门',11],
- ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7]
+ ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7],['wardrobe','床尾衣柜',18]
 ]
 export function doors(layout,entry){
  const {door,slide,child,panels,drum,nicheDoors,storageDoors}=layout.fittings
  const start=(entry-leaf)/1000,end=start+travel/1000
- const values=[1,1,1,0,0,0,0],targets=values.slice()
+ const values=[1,1,1,0,0,0,0,0],targets=values.slice()
  function apply(){
+  layout.fittings.wardrobe.position.z=1.03*values[7]
   door.rotation.y=-Math.PI/2*values[0]
   slide.position.z=start+(end-start)*(1-values[1])
   child.rotation.y=Math.PI/2*values[2]
@@ -66,7 +71,7 @@ export function doors(layout,entry){
  return {values,targets,apply,advance,blocks,animation}
 }
 export function review(active,motion,focus,preview,side){
- const order=[0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
+ const order=[15,16,17,18,0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')

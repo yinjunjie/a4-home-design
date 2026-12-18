@@ -8,12 +8,13 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
- async function capture(file,view,{closed=false,open=false,niche=false,storage=false,side=0,actions=[]}={}){
-  const data=await page.evaluate(({view,closed,open,niche,storage,side,actions})=>{
+ async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[]}={}){
+  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions})=>{
    a4.setSide(side);a4.motion.reset()
    for(const a of a4.motion.actions)if(actions.includes(a.id))a.target=1
    a4.motion.advance(1)
    if(a4.doors){
+    a4.doors.targets[7]=+wardrobe
     a4.doors.targets[5]=+niche
     a4.doors.targets[6]=+storage
     a4.doors.targets.splice(0,5,+!closed,1,1,+open,+open)
@@ -35,7 +36,7 @@ try{
    camera.updateProjectionMatrix()
    a4.paint()
    return document.querySelector('canvas').toDataURL().split(',')[1]
-  },{view,closed,open,niche,storage,side,actions})
+  },{view,closed,open,niche,storage,wardrobe,side,actions})
   fs.writeFileSync(file+'.png',Buffer.from(data,'base64'))
   console.log(file)
  }
@@ -54,6 +55,8 @@ try{
    await capture(dir+'关门',2,{closed:true})
    await capture(dir+'吊柜与洗衣机开门',5,{open:true})
    await capture(dir+'洗衣机开门俯视',3,{open:true})
+   for(const [name,n] of [['客厅看电视',15],['客厅看沙发',16],['主卧看床',17],['主卧看衣柜',18]])await capture(common+name,n)
+   await capture(common+'床尾衣柜开门',18,{wardrobe:true})
    await capture(common+'儿童房全景',8)
    await capture(common+'书桌与床',9)
    await capture(common+'儿童房床头',14)

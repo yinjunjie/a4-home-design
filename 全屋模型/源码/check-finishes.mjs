@@ -67,7 +67,7 @@ try{
   await p.evaluate(()=>{
    a4.choose(1);a4.motion.reset();a4.doors.targets[0]=1;a4.doors.advance(1);a4.viewDetail(2)
    a4.eye.clearViewOffset();a4.eye.fov=63
-   a4.eye.position.set(5.91,1.27,8.42)
+   a4.eye.position.set(5.33,1.32,8.42)
    a4.eye.lookAt(6.66,1.13,6.08)
    a4.eye.updateProjectionMatrix();a4.paint()
   })

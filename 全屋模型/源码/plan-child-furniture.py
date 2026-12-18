@@ -4,6 +4,7 @@ from pathlib import Path
 from copy import deepcopy
 from lxml import etree as ET
 import runpy
+from plan_living import furnish
 
 base = runpy.run_path(str(Path(__file__).with_name('plan-child.py')))
 svg, add, attr, get, group, rect, line, text = (base[k] for k in
@@ -293,10 +294,11 @@ def write_existing_plans():
         write(full,name,2325)
         if v:
             label = '双盆 B'
+            furnish(full,base)
             full.find(svg+'title').text = label+' · 全屋平面图'
             for n in get(full,'sheet').iter(svg+'text'):
                 if n.text=='儿童房家具布置图':n.text='全屋平面图'
-                elif n.text.startswith('北侧合并'):n.text=label+'   /   儿童房与主卫局改'
+                elif n.text.startswith('北侧合并'):n.text=label+'   /   主卧与客厅家具 · 儿童房与主卫局改'
             text(get(full,'sheet'),9290,-1610,'洗烘机顶净距 20 mm   /   同色白柜接石膏板吊顶',157,green,500,'end')
             base['write'](full,v+'全屋平面',2480,base['root']/'双盆版')
 

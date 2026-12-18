@@ -27,7 +27,7 @@ try{
   let photos={},sum=0,plans=0
   for(const [key,src] of Object.entries(original)){
    const plan=key.startsWith('A4'), sample=key==='浅木横纹.png'
-   const value=await page.evaluate(compress,{src,longest:sample?1440:plan?planMax:max,quality:sample?.94:plan?(key==='A4户型.jpg'?.90:planQ):q})
+   const value=await page.evaluate(compress,{src,longest:sample?1440:plan?planMax:max,quality:sample?.94:plan?(key==='A4侯工户型图.jpg'?.90:planQ):q})
    photos[key]=value;sum+=value.length;if(plan)plans+=value.length
   }
   const output=html.slice(0,start)+JSON.stringify(photos)+html.slice(end)

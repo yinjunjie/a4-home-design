@@ -28,7 +28,7 @@ emit(`<?xml version="1.0" encoding="UTF-8"?>
  width="310mm" height="326mm" viewBox="-5600 -2650 15500 16300" xml:lang="zh-CN"
  font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif" stroke-linejoin="round">
 <title>A4 原始户型平面图 · 精装现状</title>
-<desc>上北下南。每单位一毫米，原大打印 1:50。按 A4户型.jpg、A4户型图.png、实景及全屋模型整理。尺寸与面积未经现场复测，墙色不代表承重属性。</desc>
+<desc>上北下南。每单位一毫米，原大打印 1:50。按 A4侯工户型图.jpg、A4开发商户型图.png、实景及全屋模型整理。尺寸与面积未经现场复测，墙色不代表承重属性。</desc>
 <defs>
   <pattern id="shaft-lines" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <rect width="84" height="84" fill="#e4ebea"/><path d="M0 0V84" stroke="#708588" stroke-width="20"/>
@@ -39,7 +39,7 @@ layer('paper','图纸背景')
 rect(-5600,-2650,15500,16300,paper)
 end()
 
-// 公区及窗外平台按 A4户型图.png 比例估绘，锚定次卧西墙、厨房西墙和入户门。
+// 公区及窗外平台按 A4开发商户型图.png 比例估绘，锚定次卧西墙、厨房西墙和入户门。
 // 仅用于两张全屋平面，不计入套内面积，也不改变模型中的门窗洞口。
 const outline = (x,y,w,h) => rect(x,y,w,h,paper,grey,16)
 const arc = d => line(d,fine,14,'stroke-dasharray="64 40"')
