@@ -42,7 +42,6 @@ dialog{padding:0;max-width:94vw;max-height:92vh;border:0;background:#fdfdfb;bord
 #schemebar{top:17px;left:50%;transform:translateX(-50%);padding:5px;gap:3px;z-index:1;border-radius:13px}
 #schemebar button{padding:9px 12px;font-size:13px}
 #schemebar button.active{background:var(--green);color:white}
-#schemebar button span{font:12px Consolas;opacity:.72}
 #trial{background:#f0e7d5;color:#754927}
 #variantTag{font-size:13px}
 #drawer.review{width:308px}
@@ -69,7 +68,7 @@ dialog{padding:0;max-width:94vw;max-height:92vh;border:0;background:#fdfdfb;bord
 #file{max-width:100%;font-size:12px}
 main.review #info,main.review #hint,main.review #pad,main.review #compass{display:none}
 @media(min-width:861px){main.review #schemebar{left:calc(50% - 110px)}main.review #drawer{right:87px;top:14px;max-height:calc(100% - 28px)}}
-@media(max-width:1120px){#schemebar button{font-size:12px;padding:8px 7px}#schemebar button span{display:none}main.review #rooms{display:none}main.review #schemebar{left:33%}}
+@media(max-width:1120px){#schemebar button{font-size:12px;padding:8px 7px}main.review #rooms{display:none}main.review #schemebar{left:33%}}
 @media(max-width:860px){#schemebar,main.review #schemebar{top:8px;left:50%;width:max-content;max-width:98%;gap:1px;padding:3px}#schemebar button{font-size:12px;padding:7px 6px;gap:3px}#schemebar svg{display:none}#tools,#reopen,#rooms{top:56px}#drawer.review{top:auto;bottom:7px;left:8px;width:calc(100% - 16px);max-height:39%;right:auto}main.review #bottom,main.review #tools,main.review #reopen{display:none}#drawer:not(.review){top:54px;max-height:calc(100% - 60px)}#variantTag{font-size:12px}#drawer.review .title{padding:3px 8px 3px 15px}#drawer.review #contents{padding:5px 12px 12px}#drawer.review .choice{grid-template-columns:repeat(4,1fr)}#drawer.review .pair{grid-template-columns:repeat(3,1fr)}#detail .sub{margin:4px 0}}
 #schemebar .swatch{width:14px;height:14px;border-radius:50%;border:1px solid #0001;display:block}
 #schemebar .cream{background:#c5bbae}
@@ -77,7 +76,7 @@ main.review #info,main.review #hint,main.review #pad,main.review #compass{displa
 #schemebar .divider{height:20px;width:1px;background:#d7dbd6;margin:0 3px}
 #schemebar [data-tone].active{color:#235442;background:#e2ede5;box-shadow:inset 0 0 0 1px #77968b}
 .choice [data-focus="6"]{grid-column:1/-1}
-@media(max-width:1300px){#schemebar button{padding:8px 9px;font-size:12px}#schemebar button span{display:none}}
+@media(max-width:1300px){#schemebar button{padding:8px 9px;font-size:12px}}
 @media(min-width:861px) and (max-width:1180px){main.review #rooms{display:none}main.review #schemebar{left:calc(50% - 177px)}}
 @media(max-width:860px){#schemebar,main.review #schemebar{gap:1px;display:grid;grid-template-columns:repeat(3,1fr);width:276px}#schemebar button{padding:5px 7px}#schemebar .divider{display:none}#rooms,#tools,#reopen,#drawer:not(.review){top:79px}#drawer:not(.review){max-height:calc(100% - 85px)}#drawer.review .choice [data-focus="6"]{grid-column:span 2}}
 main.facadeView #rooms,main.facadeView #reopen{display:none}
@@ -88,17 +87,21 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 #drawer.review .choice [data-focus="6"]{grid-column:auto}
 #zoom.full img{width:max(1550px,130vw);height:auto}
 @media(min-width:861px) and (max-width:1420px){main.review #rooms{display:none}main.review #schemebar{left:calc(50% - 188px)}main.review #schemebar button{padding:8px 5px;font-size:12px}}
-@media(min-width:861px) and (max-width:1030px){#schemebar,main.review #schemebar{display:grid;grid-template-columns:repeat(4,1fr);width:390px}#schemebar .divider{display:none}}
-@media(max-width:860px){#schemebar,main.review #schemebar{grid-template-columns:repeat(4,1fr);width:min(350px,97vw)}#schemebar button{padding:6px 3px;gap:3px}#schemebar .swatch{width:10px;height:10px}#rooms,#tools,#reopen,#drawer:not(.review){top:84px}#drawer.review .choice button,#drawer.review .pair button{padding:7px 2px}}
+@media(min-width:861px) and (max-width:1030px){#schemebar,main.review #schemebar{display:grid;grid-template-columns:repeat(5,1fr);width:420px}#schemebar .divider{display:none}}
+@media(max-width:860px){#schemebar,main.review #schemebar{grid-template-columns:repeat(5,1fr);width:min(420px,98vw)}#schemebar button{padding:6px 3px;gap:3px}#schemebar .swatch{width:10px;height:10px}#rooms,#tools,#reopen,#drawer:not(.review){top:84px}#drawer.review .choice button,#drawer.review .pair button{padding:7px 2px}}
 @media(min-width:1031px) and (max-width:1420px){main:not(.review) #schemebar{left:calc(50% + 56px)}}
 #schemebar .oak{background:repeating-linear-gradient(90deg,#c79661,#c79661 1px,#dfb886 2px,#e1b885 4px)}
 @media(max-width:1030px){
- #schemebar,main.review #schemebar{grid-template-columns:repeat(4,1fr) auto;width:min(420px,98vw)}
- #schemebar #trial{grid-column:5;grid-row:1/3;height:100%}
+ #schemebar #trial{grid-column:5;grid-row:2}
  #schemebar button{padding:6px 3px;gap:2px}
 }
 @media(max-width:385px){#schemebar .swatch{display:none}#schemebar button{padding:6px 1px}}
 @media(min-width:1031px) and (max-width:1130px){main.review #schemebar button{padding:8px 3px}}
+@media(min-width:861px) and (max-width:1210px){
+ main.review #schemebar{display:grid;grid-template-columns:repeat(5,1fr);width:412px}
+ main.review #schemebar .divider{display:none}
+}
+@media(max-width:355px){#schemebar button{font-size:11px;padding-inline:0}}
 </style></head><body>
 <header>
 <div class="row"><div class="logo">@icon(box)</div><div><h1>A4 · 全屋模型</h1><small id="summary">二室二厅二卫　约 120 m²</small></div></div>
@@ -107,7 +110,7 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 </header>
 <main>
 <canvas id="stage" tabindex="0"></canvas><div id="labels"></div>
-<div class="card" id="schemebar"><button id="base" data-plan="0"><span>01</span>精装现状</button><button id="double" data-plan="1"><span>02</span>双盆版</button><button id="single" data-plan="2" title="面向北墙，左洗烘、右台盆"><span>03</span>单盆 A</button><button id="swapped" data-plan="3" title="面向北墙，左台盆、右洗烘"><span>04</span>单盆 B</button><i class="divider"></i><button id="basket" data-side="0">窄拉篮</button><button id="cover" data-side="1">侧封板</button><i class="divider"></i><button data-tone="0" title="查看墙面同色版"><i class="swatch cream"></i>墙面同色</button><button data-tone="1" title="整墙浅橡木 · 竖纹"><i class="swatch oak"></i>整墙原木</button><button id="trial">@icon(refrigerator)试开门</button></div>
+<div class="card" id="schemebar"><button id="base" data-plan="0">精装现状</button><button id="double" data-plan="1" title="嵌入柜朝主卧厕间，小盆右移 330 mm">双盆 A</button><button id="doubleB" data-plan="4" title="嵌入柜朝主卫，马桶左移 50 mm">双盆 B</button><button id="single" data-plan="2" title="面向北墙，左洗烘、右台盆">单盆 A</button><button id="swapped" data-plan="3" title="面向北墙，左台盆、右洗烘">单盆 B</button><i class="divider"></i><button id="basket" data-side="0">窄拉篮</button><button id="cover" data-side="1">侧封板</button><i class="divider"></i><button data-tone="0" title="查看墙面同色版"><i class="swatch cream"></i>墙面同色</button><button data-tone="1" title="整墙浅橡木 · 竖纹"><i class="swatch oak"></i>整墙原木</button><button id="trial">@icon(refrigerator)试开门</button></div>
 <section id="rooms" class="panel"><div class="title"><h2>空间导航</h2><button class="ii" id="collapse" aria-label="收起导航">@icon(panel-left-close)</button></div><div id="list"></div></section>
 <button id="reopen" class="card" hidden>@icon(panel-left-open)空间</button>
 <div id="tools" class="card">

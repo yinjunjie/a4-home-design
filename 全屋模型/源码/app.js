@@ -6,9 +6,9 @@ import {createVariant} from './model.js'
 import {schemes} from './fitout.js'
 import {prepareFacade,wallFinishes} from './facade.js'
 import {review,views,doors,fixtures} from './review.js'
-import {schemeA as double} from './scheme-a.js'
+import {schemeA as double,doubleB} from './scheme-a.js'
 import {schemeA as single,swapped} from './scheme-single.js'
-const layouts=[null,double,single,swapped].map((plan,i)=>{
+const layouts=[null,double,single,swapped,doubleB].map((plan,i)=>{
  const layout=createVariant(i,plan)
  if(plan)layout.doors=doors(layout,plan.entry)
  return layout
@@ -48,6 +48,7 @@ const plane=new T.Plane(new T.Vector3(0,-1,0),CUT/1000)
 const clipped=layouts.flatMap(v=>['墙体','门窗','饰面'].map(key=>v.layers[key]))
 for(const v of layouts.slice(1)){
  const {door,slide,child}=v.fittings
+ if(v.layers['嵌入柜'])clipped.push(v.layers['嵌入柜'])
  clipped.push(door,slide,child,v.layers['洗烘上柜'],v.layers['儿童房 · 开放书架'],v.layers['主卫 · 淋浴移门'])
 }
 const altered=new Map()
@@ -137,7 +138,7 @@ function setShell(){
   alternate.traverse(o=>{
    if(o.name==='顶面')o.visible=ceiling
    if(o.name==='吊柜')o.visible=mode==='walk'||wallMode===0
-   if(['墙体','门窗','饰面','儿童房 · 开放书架'].includes(o.name)){
+   if(['墙体','门窗','饰面','嵌入柜','儿童房 · 开放书架'].includes(o.name)){
     o.visible=wallMode!==2
     o.traverse(m=>{if(m.isMesh){m.material.clippingPlanes=wallMode===1?[plane]:null;m.material.needsUpdate=true}})
    }
@@ -251,7 +252,7 @@ function content(){
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'全屋局改对比'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜',side?'150 侧封板':'150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫石膏板平顶','2540'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+'<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜',side?'150 侧封板':'150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫石膏板平顶','2540'],...(active===1?[['厕间嵌入柜','280 × 260，小盆右移 330']]:active===4?[['主卫嵌入柜','290 × 300，马桶中心距西墙 440']]:[]),['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+'<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高','1200 × 600 × 2510']])+
   '<h3>门窗洞口估算 · 宽 × 高</h3>'+table(walls.flatMap(w=>w[5].map(([a,b,c,d,,name])=>[name,(b-a)+' × '+(d-c)])))+
   '<h3>墙段长度 · 模型估算</h3><small>从图纸西侧或北侧起算，扣除门窗洞口。可与原图对照。</small>'+
@@ -266,7 +267,8 @@ function content(){
   if(mode==='walk')out='<b>'+s.name+'</b><p>'+s.note+'</p>'+(s.photos.length?[...s.photos].sort((a,b)=>Number(b===matched)-Number(a===matched)).map(n=>figure(n)).join(''):'<p>暂无独立实景照片，请对照户型图。</p>')+'<button id="all" class="outline">查看全部照片</button>'
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
-  const names=active?[schemes[active]+'全屋平面 · '+(side?'侧封板':'窄拉篮'),schemes[active]+'平面','餐厅双冰箱立面','立面与机电复核','儿童房家具平面 · 到顶书架','两版平面对照','A4原始户型']:['A4原始户型']
+  const detail=active===1?['主卧厕间 · 方案 A']:active===4?['主卫 · 方案 B']:[]
+  const names=active?[schemes[active]+'全屋平面 · '+(side?'侧封板':'窄拉篮'),schemes[active]+'平面',...detail,'餐厅双冰箱立面','立面与机电复核','儿童房家具平面 · 到顶书架','两版平面对照','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4户型','.jpg')+figure('A4户型图','.png')
  }
  else if(panel==='variants')out=review(active,motion,focus,preview,side)
@@ -351,8 +353,9 @@ function choose(id){
    const p=prior.actions.find(b=>a.id===b.id)
    a.progress=p.progress;a.target=p.target;motion.update(a)
   }
-  doorState.targets.splice(0,6,...existing.targets)
-  doorState.values.splice(0,6,...existing.values)
+  for(const key of ['targets','values']){
+   for(let i=0;i<doorState[key].length;i++)doorState[key][i]=existing[key][i]??0
+  }
   doorState.apply()
  }
  if(!spaces[current])current=8
@@ -373,9 +376,13 @@ function viewDetail(n){
   const [,i,v]=views[n]
   switchMode('walk',i)
   let pos=v.slice()
+  if(n===7&&doorState){
+   doorState.targets[0]=0
+   if(active===1||active===4)pos=[7035,5950,7035,4790,1250,-.025,99]
+  }
   if(!active&&n===0)pos=[3650,5500,3680,3080,1260,-.02,65]
-  if(n===5&&active>=2)pos=[6460,3200,6350,4255,1390,-.36,85]
-  if(n===4&&active===1)pos=[6340,3960,6430,2490,1450,-.15,90]
+  if(n===5&&(active===2||active===3))pos=[6460,3200,6350,4255,1390,-.36,85]
+  if(n===4&&(active===1||active===4))pos=[6340,3960,6430,2490,1450,-.15,90]
   if(n===6)pos[6]=Math.max(64,Math.min(125,2*Math.atan(2.13/(3.05*eye.aspect*(W<=860?1:1-415/W)))*180/Math.PI+3))
   else if(W<=860)pos[6]=Math.min(119,pos[6]+32)
   setView(i,pos)
@@ -386,7 +393,9 @@ function options(){
  $('showPlan').onclick=()=>drawer('drawing')
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
   const i=fixtures.findIndex(([k])=>k===b.dataset.door)
-  const n=i>=3&&active>=2?4:fixtures[i][2]
+  let n=fixtures[i][2]
+  if(i>=3&&(active===2||active===3))n=4
+  if(b.dataset.door==='niche'&&active===4)n=5
   if(![3,10,n].includes(focus))viewDetail(n)
   doorState.targets[i]=1-doorState.targets[i];syncActions()
  }

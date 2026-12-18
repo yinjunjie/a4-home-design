@@ -30,8 +30,10 @@ for(const path of ['A4原始户型','餐厅双冰箱立面','单盆版/立面与
  embed(path.split('/').pop(),read('../'+path+'.svg'))
 }
 embed('儿童房家具平面 · 到顶书架',read('../儿童房平面/家具布置/儿童房家具平面-竖井720×310-到顶书架.svg'))
-for(const name of ['双盆版','单盆版','单盆互换版']){
- const base='../'+name+'/'+name
+embed('主卧厕间 · 方案 A',read('../双盆版/主卧厕间-方案A平面.svg'))
+embed('主卫 · 方案 B',read('../双盆版/主卫-方案B平面.svg'))
+for(const [name,path] of [['双盆 A','双盆版/双盆版'],['双盆 B','双盆版/双盆B'],['单盆版','单盆版/单盆版'],['单盆互换版','单盆互换版/单盆互换版']]){
+ const base='../'+path
  embed(name+'平面',read(base+'平面.svg'))
  const src=read(base+'全屋平面.svg')
  if(!src.includes('拉篮 / 封板'))throw Error('缺少侧柜选项')
@@ -51,7 +53,7 @@ try{
  await openModel(page,tmp)
  await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(12000)})
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆版.glb','A4单盆版.glb','A4单盆互换版.glb']
+ const names=['A4精装现状.glb','A4双盆版.glb','A4单盆版.glb','A4单盆互换版.glb','A4双盆B.glb']
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>a4.choose(i),id)
   const p=page.waitForEvent('download',{timeout:120000})

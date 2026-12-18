@@ -4,7 +4,7 @@ import {Box3,Matrix4,Vector3,Quaternion} from 'three'
 import {readFileSync} from 'node:fs'
 import {singleOptions} from './laundry.js'
 
-for(const name of ['精装现状','双盆版',...singleOptions.map(o=>o.name)]){
+for(const name of ['精装现状','双盆版','双盆B',...singleOptions.map(o=>o.name)]){
  const file='A4'+name+'.glb'
  const bytes=readFileSync(new URL('../'+file,import.meta.url))
  const {scenes,scene,nodes,meshes,accessors}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))

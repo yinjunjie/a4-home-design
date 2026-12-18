@@ -2,7 +2,10 @@ import {drawShower} from './plan-shower.mjs'
 import {opening,leaf,entryA as entry,depth,unitDepth,northFront as front} from './laundry.js'
 import {writeFileSync} from 'node:fs'
 const dark='#20383f', gray='#526f76', pale='#e6f0ef', teal='#0b7169',rust='#a34c1f', blue='#305f9d', white='#fff'
-let a=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="3770 1130 5700 6330" width="285mm" height="316.5mm" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" stroke-linejoin="round"><title>A4 局改讨论图 03A · 墙体优化</title>
+for(const mainBath of [false,true]){
+const title=mainBath?'双盆 B':'双盆 A'
+const wcX=mainBath?5990:6040, basinX=mainBath?6475:6805
+let a=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="3770 1130 5700 6330" width="285mm" height="316.5mm" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" stroke-linejoin="round"><title>A4 局改平面图 · ${title}</title>
 <desc>每单位一毫米。上北下南，坐标沿用现状平面图。玻璃与竖管西侧齐平由业主确认，定位尺寸待复测。图中墙体仅作空间推演。</desc>
 <defs><pattern id="hatch" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#e1ebeb"/><path d="M0 0V40" stroke="#95abaf" stroke-width="9"/></pattern></defs>`]
 function group(id,name){a.push(`<g id="${id}" inkscape:label="${name}" inkscape:groupmode="layer"><title>${name}</title>`)}
@@ -36,8 +39,8 @@ function toilet(x,y,north=false){
 group('paper','图名与底色')
 box(3770,1130,5700,6330,white)
 txt(4010,1430,'A4',175,teal,700,'start')
-txt(4360,1430,'洗烘背墙北移 50 mm',150,dark,700,'start')
-txt(9170,1424,'双盆版   /   局改平面图',96,teal,600,'end')
+txt(4360,1430,mainBath?'主卫嵌入柜':'主卧厕间嵌入柜',150,dark,700,'start')
+txt(9170,1424,title+'   /   局改平面图',96,teal,600,'end')
 path('M4010 1560H9220',dark,9)
 txt(4010,1745,'上北下南  ·  单位 mm  ·  尺寸待复测',80,gray,400,'start')
 txt(9190,1745,'北 ↑',87,teal,700,'end')
@@ -69,19 +72,20 @@ txt(6380,3130,'主卫',121,dark,700)
 txt(6380,3290,'保留双盆及淋浴',76,gray)
 end()
 group('new-wall','拟建隔墙及预留设备空间')
-box(6240,4390,290,140,teal)
+if(!mainBath)box(6240,4390,290,140,teal)
 box(6050,4530,100,1450,teal)
-// 两侧短墙均在预留的 650 mm 以外。管线与水箱空间按完成面估算。
-box(6150,4530,280,back-4530,'#d5e9e4',teal,4,0,'service-space')
-box(6430,4530,100,back-4530,teal,'none',0,0,'west-return')
-box(6150,back,1030,wall,teal,'none',0,0,'washer-wall')
+const wallStart=mainBath?6150:6430
+box(wallStart,4530,mainBath?90:100,back-4530,teal,'none',0,0,'west-return')
+box(wallStart,back,7180-wallStart,wall,teal,'none',0,0,'washer-wall')
 box(7180,4530,100,face-4530,teal,'none',0,0,'east-return')
 box(7280,4530,640,face-4530,'#d5e9e4',teal,4,0,'tank-zone')
 box(7180,face-30,740,30,teal)
 box(axis-250,face-194,500,158,white,teal,7,10,'frame')
 txt(axis,face-94,'独立支架',68,teal,600)
-txt(6290,(4530+back)/2+23,'管线',68,teal,600)
-path('M6180 '+(finish-3)+'H6405','#e4b35a',18)
+const [nx,nz,nw,nd]=mainBath?[6240,4390,290,300]:[6150,4530,280,260]
+box(nx,nz,nw,nd,'#fae7cc',rust,6,0,'niche')
+txt(nx+nw/2,nz+nd/2+23,mainBath?'柜 ↑':'柜 ↓',68,rust,600)
+path('M'+(basinX-255)+' '+(finish-12)+'h510','#e4b35a',12)
 end()
 group('appliances','双冰箱、洗烘与两个马桶')
 for(let k=0;k<2;k++){
@@ -102,14 +106,13 @@ txt(6855,front+194,'↑ 朝北',74,rust)
 txt(6855,front+330,'洗烘叠放',92,rust,700)
 txt(6855,front+458,'650 × '+depth,76,rust)
 txt(6855,front+572,'上设齐平吊柜',70,rust,600)
-box(5850,4250,380,140,white,gray,8,18)
-toilet(6040,4260,true)
-txt(6040,3670,'原马桶 ↑',78,teal,600)
+box(wcX-190,4250,380,140,white,gray,8,18)
+toilet(wcX,4260,true)
+txt(wcX,3670,mainBath?'左移 50 ↑':'原马桶 ↑',74,teal,600)
 toilet(axis,face)
 txt(axis,face+342,'↓',95,teal,700)
-sink(6250,finish,450,280)
-txt(6475,finish+400,'小洗手盆',77,teal,600)
-txt(6475,finish+509,'450 × 280',72,gray)
+sink(basinX-225,finish,450,280)
+txt(basinX,finish+400,mainBath?'小洗手盆':'右移 330',72,teal,600)
 txt(7430,5560,'主卧厕间',94,dark,700)
 txt(7430,5690,'仅从主卧进入',75,gray)
 end()
@@ -171,8 +174,10 @@ for(let [col,t] of [[dark,'保留墙体'],[teal,'拟建墙体'],[blue,'双冰箱
  box(x,6910,135,62,col);txt(x+185,6975,t,80,dark,500,'start');x+=1050
 }
 txt(9200,6975,'原大 1∶20',79,gray,500,'end')
-txt(4020,7175,'洗烘正面不变，取消机位外另留的 50 mm。水箱墙与洗烘背墙保持齐平，主卧厕间净深增至 1190 mm。',78,gray,400,'start')
+txt(4020,7175,mainBath?'嵌入柜朝主卫，宽 290、深 300。马桶向西移 50，中心距西墙 440。':'嵌入柜朝主卧厕间，宽 280、深 260。小洗手盆和镜子右移 330。',78,gray,400,'start')
 txt(4020,7320,'仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。',78,gray,400,'start')
 end()
 a.push('</svg>')
-writeFileSync(new URL('../双盆版/双盆版平面.svg',import.meta.url),a.join('\n'))
+const file=mainBath?'双盆B':'双盆版'
+writeFileSync(new URL('../双盆版/'+file+'平面.svg',import.meta.url),a.join('\n'))
+}

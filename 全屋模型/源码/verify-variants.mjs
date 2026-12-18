@@ -16,7 +16,7 @@ try{
    if(!img.naturalWidth)throw Error('平面图加载失败')
   }
   const results=[]
-  for(let i=0;i<4;i++){
+  for(let i=0;i<5;i++){
    a4.choose(i)
    const trim=[]
    a4.home.updateMatrixWorld(true)
@@ -48,7 +48,7 @@ try{
  for(const [i,...result] of reports)assert.deepEqual(result,[i?10:12,!!i,!!i,!i,i?6:4,[]])
  const states=await p.evaluate(()=>{
   const report=[]
-  for(const id of [1,2,3])for(const side of [0,1])for(const tone of [0,1]){
+  for(const id of [1,2,3,4])for(const side of [0,1])for(const tone of [0,1]){
    a4.choose(id);a4.setSide(side);a4.setTone(tone)
    const g=n=>a4.home.getObjectByName(n)
    document.querySelector('#drawing').click()
@@ -60,8 +60,8 @@ try{
   }
   return report
  })
- for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,(id===1?'双盆版':id===2?'单盆版':'单盆互换版')+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
- console.log('All 12 renovation combinations + original OK')
+ for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,['','双盆 A','单盆版','单盆互换版','双盆 B'][id]+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
+ console.log('All 16 renovation combinations + original OK')
  await click('#double');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),0)
  await click('#basket')
@@ -77,8 +77,18 @@ try{
  await click('[data-door=upper]');await settle()
  const camera=()=>p.evaluate(()=>[...a4.eye.position.toArray(),...a4.eye.quaternion.toArray(),a4.eye.fov,a4.tone,a4.side,...a4.doors.values])
  const before=await camera()
- await click('#single')
+ await click('#doubleB')
  assert.deepEqual(await camera(),before)
+ for(const button of ['#doubleB','#double']){
+  await click(button)
+  await click('[data-door=niche]');await settle()
+  assert.deepEqual(await p.evaluate(()=>a4.fittings.nicheDoors.map(m=>Math.round(m.rotation.y*180/Math.PI))),[-90,-90])
+  await click('[data-door=niche]');await settle()
+ }
+ await click('[data-focus="5"]')
+ const prior=await camera()
+ await click('#single')
+ assert.deepEqual(await camera(),prior.slice(0,-1))
  await click('[data-door=drum]');await settle()
  assert.deepEqual(await p.evaluate(()=>[...a4.fittings.panels,a4.fittings.drum].map(m=>Math.round(m.rotation.y*180/Math.PI))),[90,-90,-90])
  const open=await camera()

@@ -10,7 +10,7 @@ function panel(x,single){
  const begin=svg.indexOf('<g id="floors"'),end=svg.indexOf('<g id="dims"')
  if(begin<0||end<=begin)throw Error('须有空间边界和尺寸图层')
  const body=svg.slice(begin,end).replaceAll(/id="([^"]+)"/g,`id="${single?'s':'a'}-$1"`)
- const title=single?'单盆版':'双盆版'
+ const title=single?'单盆版':'双盆 A'
  const note=single?'台面深 500 → 650，与洗烘齐平':'背墙北移 50，借位 310 → 260'
  return `<g transform="translate(${x},0)">
  ${label(0,697,title,167,single?green:ink,700)}
@@ -34,7 +34,7 @@ ${label(8930,298,'主卫门净宽 650　 /　单位 mm　 /　北 ↑',105,green
 <path d="M4580 545V5800" stroke="#aec3c1" stroke-width="5"/>
 ${panel(230,false)}${panel(4790,true)}
 <path d="M230 5895H8930" stroke="${ink}" stroke-width="7"/>
-${label(230,6100,'双盆版 的洗烘正面仍与竖管北边齐平，主卧厕间净深增加 50。单盆版仅加深主卫台面，厕间小盆不变。',100,gray)}
+${label(230,6100,'双盆 A 嵌入柜朝主卧厕间，小盆右移 330。单盆版主卫台面加深到 650，厕间小盆贴原墙。',100,gray)}
 ${label(8930,6100,'尺寸待复测',100,gray,500,'end')}
 </svg>`
 writeFileSync(out+'两版平面对照.svg',svg)
