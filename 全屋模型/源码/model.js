@@ -3,6 +3,10 @@ import * as T from 'three'
 import {H,CUT,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
 import {createFitout,schemes} from './fitout.js'
 import {maps,mats} from './finish.js'
+
+// 按主卧实景估算，墙板与格栅下沿齐踢脚线顶。单位 mm。
+const SKIRTING_HEIGHT=12
+
 export function createVariant(id,addition=null){
 const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])
 const walls=originalWalls.slice(),floors=originalFloors.slice(),spaces=originalRooms.map(o=>({...o})),measures=originalMeasures.slice()
@@ -99,7 +103,7 @@ function buildShell(){
    }
    if(y===0){
     block(...coords)
-    if(!(id&&a===6050))run(p,q,0,67,'trim',a-7,b+7,'踢脚线')
+    if(!(id&&a===6050))run(p,q,0,SKIRTING_HEIGHT,'trim',a-7,b+7,'踢脚线')
     if(!(id&&a===6050)){group('地面');run(p,q,-160,160,'base')}
    }
   }
@@ -174,7 +178,7 @@ function buildShell(){
 function trim(){
  group('饰面')
  function panels(x,z,d,n,key,label='墙板'){
-  for(let j=0;j<n;j++)box(x,z+j*d/n,24,d/n-4,70,H-70,key,label,true)
+  for(let j=0;j<n;j++)box(x,z+j*d/n,24,d/n-4,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,key,label,true)
  }
  panels(4020,6710,2840,4,'oat')
  panels(4016,5950,745,1,'veneer')
@@ -189,13 +193,13 @@ function trim(){
   box(5365,doorStart,24,doorEnd-doorStart,2200,H-2200,'oat','餐厅东墙护墙板')
  }else if(id){
   // 从客卫门套南缘铺到柜端，保证过道和餐厅之间不留断开的白墙。
-  box(5389,2054,10,2476,70,H-70,'trim','东墙拼缝底衬')
+  box(5389,2054,10,2476,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'trim','东墙拼缝底衬')
   panels(5365,2054,2476,4,'oat','餐厅东墙护墙板')
  }else panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
  box(8,7220,45,2230,12,H-12,'marble','电视墙 · 白色纹理岩板',true)
  for(let z of [7740,8930])box(53,z,3,2,12,H-12,'taupe')
  panels(9,5100,1180,3,'pearl')
- for(let z=5630;z<5930;z+=16)box(33,z,9,13,70,H-70,'oat')
+ for(let z=5630;z<5930;z+=16)box(33,z,9,13,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat')
  for(let z of [8320,9140])for(let y of z===8320?[305,1070]:[305]){
   box(54,z-190,8,376,y,84,'ash','电视墙插座排')
   for(let i=0;i<5;i++){
