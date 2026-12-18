@@ -39,7 +39,7 @@
 </g>
 <g id="floors" inkscape:label="房间地面" inkscape:groupmode="layer"><title>房间地面</title>
 <rect x="0" y="5950" width="4050" height="3600" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-0" inkscape:label="客厅"/>
-<rect x="0" y="5100" width="2100" height="850" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-1" inkscape:label="玄关"/>
+<rect x="0" y="5100" width="2100" height="850" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-1" inkscape:label="入户区"/>
 <rect x="2100" y="2600" width="3300" height="3350" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-2" inkscape:label="餐厅"/>
 <rect x="1550" y="0" width="2470" height="2320" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-3" inkscape:label="厨房"/>
 <rect x="4270" y="6180" width="3650" height="3350" fill="#f5ecdf" stroke="none" stroke-width="0" id="floor-4" inkscape:label="主卧"/>
@@ -347,9 +347,6 @@
 </g>
 <g id="label-1" inkscape:label="餐厅 · 客餐厅共 27.42 ㎡"><title>餐厅 · 客餐厅共 27.42 ㎡</title>
 <text x="3710" y="4180" font-size="248" fill="#20353c" text-anchor="middle" font-weight="700">餐厅</text>
-</g>
-<g id="label-2" inkscape:label="玄关 · 计入客餐厅"><title>玄关 · 计入客餐厅</title>
-<text x="1020" y="5650" font-size="207" fill="#20353c" text-anchor="middle" font-weight="700">玄关</text>
 </g>
 <g id="label-3" inkscape:label="厨房 · 5.40 ㎡"><title>厨房 · 5.40 ㎡</title>
 <text x="2780" y="1110" font-size="201" fill="#20353c" text-anchor="middle" font-weight="700">厨房</text>
