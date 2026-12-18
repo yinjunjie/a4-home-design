@@ -12,7 +12,7 @@ try{
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  // 检查每种布局的封板、饰面边界、门洞两侧碰撞与动线。
- for(const id of [0,1,2,3,4]){
+ for(const id of [0,1]){
   const result=await p.evaluate(id=>{
    a4.choose(id)
    const caps=[],ends=[]
@@ -35,7 +35,7 @@ try{
  const tone=i=>click('[data-tone="'+i+'"]')
  const scheme=i=>click('[data-plan="'+i+'"]')
  const wait=()=>waitForMotion(p)
- for(const id of [1,2,3,4]){
+ for(const id of [1]){
   await scheme(id)
   for(const k of [0,1]){
    await tone(k)
@@ -76,7 +76,7 @@ try{
   for(const id of [1,2])for(const k of [0,1]){
    const label=(id===1?'窄拉篮':'侧封板')+'-'+(k?'整墙原木':'墙面同色')
    await p.evaluate(([id,k])=>{
-    a4.choose(id);a4.setSide(id-1);a4.motion.reset();a4.doors.targets[1]=0;a4.doors.advance(1);a4.setTone(k);a4.viewDetail(6)
+    a4.choose(1);a4.setSide(id-1);a4.motion.reset();a4.doors.targets[1]=0;a4.doors.advance(1);a4.setTone(k);a4.viewDetail(6)
     a4.eye.clearViewOffset();a4.eye.fov=51;a4.eye.position.set(2.315,1.26,4.00)
     a4.eye.rotation.set(0,-Math.PI/2,0,'YXZ');a4.eye.updateProjectionMatrix()
     a4.paint()

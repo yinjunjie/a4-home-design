@@ -1,16 +1,16 @@
 import * as T from 'three'
 
-// 柜口为局部 Z=0，正 Z 朝使用者。两版均将门轴放在面对柜体的左侧。
-export function buildNiche({group,box,round,layers,block},mainBath){
- const width=mainBath?290:280
- const depth=mainBath?300:260
- const x=mainBath?6240:6150
- const back=mainBath?4390:4530
+// 柜口为局部 Z=0，正 Z 朝使用者。门轴位于面对柜体的左侧。
+export function buildNiche({group,box,round,layers,block}){
+ const width=290
+ const depth=300
+ const x=6240
+ const back=4390
  const name='嵌入柜'
  group(name)
  const cabinet=layers[name]
- cabinet.position.set((mainBath?x+width:x)/1000,0,(mainBath?back:back+depth)/1000)
- if(mainBath)cabinet.rotation.y=Math.PI
+ cabinet.position.set((x+width)/1000,0,back/1000)
+ cabinet.rotation.y=Math.PI
  block(x,back,width,depth)
  const inner=width-36
  const hinges=[]

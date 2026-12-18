@@ -20,20 +20,20 @@ export const views=[
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫移门',6],['child','儿童房门',11],
- ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',7]
+ ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7]
 ]
 export function doors(layout,entry){
- const {door,slide,child,panels,drum,nicheDoors}=layout.fittings
+ const {door,slide,child,panels,drum,nicheDoors,storageDoors}=layout.fittings
  const start=(entry-leaf)/1000,end=start+travel/1000
- const values=[1,1,1,0,0],targets=values.slice()
- if(nicheDoors){values.push(0);targets.push(0)}
+ const values=[1,1,1,0,0,0,0],targets=values.slice()
  function apply(){
   door.rotation.y=-Math.PI/2*values[0]
   slide.position.z=start+(end-start)*(1-values[1])
   child.rotation.y=Math.PI/2*values[2]
   panels.forEach((m,i)=>m.rotation.y=(i?-1:1)*Math.PI/2*values[3])
   drum.rotation.y=-Math.PI/2*values[4]
-  if(nicheDoors)for(const hinge of nicheDoors)hinge.rotation.y=-Math.PI/2*values[5]
+  for(const hinge of nicheDoors)hinge.rotation.y=-Math.PI/2*values[5]
+  storageDoors.forEach((m,i)=>m.rotation.y=(i?1:-1)*Math.PI/2*values[6])
  }
  apply()
  function advance(dt){
@@ -70,9 +70,9 @@ export function review(active,motion,focus,preview,side){
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
- const other=fixtures.filter(([id])=>id!=='niche'||active===1||active===4).map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
+ const other=fixtures.map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
- <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':active===1?'柜口朝主卧厕间，小盆和镜子右移 330 mm。':active===4?'柜口朝主卫。马桶左移 50 mm，中心距西墙 440 mm。':active===2?'单盆 A · 面向北墙，左洗烘，右台盆。':'单盆 B · 面向北墙，左台盆，右洗烘。'}</p>
+ <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。嵌入柜朝主卫开启，马桶左移 50 mm。'}</p>
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>

@@ -3,10 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Matrix4,Vector3,Quaternion,Box3} from 'three'
 import validator from 'gltf-validator'
-const swapped=process.argv.includes('--swapped'),single=swapped||process.argv.includes('--single')
-const doubleB=process.argv.includes('--double-b')
-const washerX=swapped?6410:5580,basinX=swapped?5580:6320
-const bytes=readFileSync(new URL(doubleB?'../A4双盆B.glb':swapped?'../A4单盆互换版.glb':single?'../A4单盆版.glb':'../A4双盆版.glb',import.meta.url))
+const bytes=readFileSync(new URL('../A4双盆B.glb',import.meta.url))
 const {issues}=await validator.validateBytes(bytes,{maxIssues:8,ignoredIssues:['UNUSED_OBJECT']})
 assert.equal(issues.numErrors,0,JSON.stringify(issues.messages))
 const {nodes,meshes,accessors,animations}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
@@ -42,15 +39,14 @@ function bounds(n,parent=new Matrix4(),angle){
  return b
 }
 const basin=world(node('小盆 · 450 × 280')),wc=world(node('壁挂马桶 · 520'))
-assert.equal(Math.round(5980-1000*wc.max.z),single?720:670)
-assert(Math.abs(basin.max.z-(single?4.81:5.07))<.001)
+assert.equal(Math.round(5980-1000*wc.max.z),670)
+assert(Math.abs(basin.max.z-5.07)<.001)
 for(const name of ['上层 · 干衣机','下层 · 洗衣机']){
  const b=world(node(name))
- if(single)assert(b.min.z>=2.3699&&b.max.z<=3.021&&b.min.x*1000>=washerX-.1&&b.max.x*1000<=washerX+650.1&&b.max.y<=1.7361)
- else assert(b.min.z>=4.0399&&b.max.z<=4.691&&b.min.x>=6.53&&b.max.x<=7.18)
+ assert(b.min.z>=4.0399&&b.max.z<=4.691&&b.min.x>=6.53&&b.max.x<=7.18)
 }
 const bath=node('主卫 · 洁具').children.map(id=>nodes[id])
-assert.equal(bath.filter(n=>n.name==='主卫 · 洁具 · basin').length,single?1:2)
+assert.equal(bath.filter(n=>n.name==='主卫 · 洁具 · basin').length,2)
 const mm=b=>[...b.min,...b.max].map(x=>Math.round(x*1000)+0)
 // 检查交付模型中的玻璃重叠、导轨错位、入口净宽与北墙出水方向。
 const fixed=mm(world(node('淋浴固定玻璃'))),slide=mm(world(node('淋浴活动玻璃')))
@@ -61,25 +57,25 @@ const riser=mm(world(node('花洒立杆'))),head=mm(world(node('北墙顶喷')))
 assert.equal(riser[2],2448)
 assert.equal(head[0]+head[3],riser[0]+riser[3])
 assert(head[2]>riser[5]&&head[5]<3030)
-const start=single?3120:2940
+const start=2940
 const jambs=nodes.filter(n=>n.name==='主卫移门 · 门套').map(n=>mm(world(n))).sort((a,b)=>a[2]-b[2])
 assert.deepEqual([jambs[0][5],jambs[1][2]],[start,start+650])
 assert.equal(mm(world(node('主卫 · 移门')))[5],start)
 assert.equal(mm(world(node('主卫移门 · 门槛')))[5],start+650)
-if(!single){
- const start=doubleB?6150:6430
+{
+ const start=6150
  const walls=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(world)
  assert(walls.some(b=>mm(b).join()===start+',0,4690,7180,2700,4790'))
  assert.equal(parents.get(node('嵌入柜顶封')).name,'顶面')
  const cabinet=world(node('嵌入柜'))
- assert.deepEqual(mm(cabinet),doubleB?[6240,0,4390,6530,2540,4690]:[6150,0,4530,6430,2540,4790])
+ assert.deepEqual(mm(cabinet),[6240,0,4390,6530,2540,4690])
  assert.equal(nodes.filter(n=>n.name==='开放格灯带').length,3)
  const inside=cabinet.clone().expandByScalar(-.002)
  assert(!walls.some(b=>b.intersectsBox(inside)))
  for(const name of ['小盆 · 450 × 280','小盆镜','壁挂盆柜']){
-  assert.equal(Math.round(world(node(name)).getCenter(new Vector3()).x*1000),doubleB?6475:6805)
+  assert.equal(Math.round(world(node(name)).getCenter(new Vector3()).x*1000),6475)
  }
- if(doubleB){
+ {
   const tank=mm(world(node('原马桶 · 水箱')))
   assert.deepEqual([tank[0]-5550,6240-tank[3]],[250,60])
  }
@@ -94,38 +90,40 @@ if(!single){
   hinge.matrix=start.toArray()
  }
 }
-else assert.equal(mm(world(bath.find(n=>n.name==='台盆')))[5],3020)
 const cab=mm(world(node('洗烘上柜')))
-assert.deepEqual(cab,single?[washerX,1756,2370,washerX+650,2540,3020]:[6530,1756,4040,7180,2540,4690])
+assert.deepEqual(cab,[6530,1756,4040,7180,2540,4690])
 assert.equal(cab[4],mm(world(node('主卫吊顶')))[1])
 const fronts=nodes.filter(n=>n.name==='洗烘吊柜门')
 assert.equal(fronts.length,2)
-const front=single?5:2
+const front=2
 for(const appliance of ['上层 · 干衣机','下层 · 洗衣机']){
  const shape=mm(world(node(appliance)))
  assert.equal(shape[5]-shape[2],600)
  const face=shape[front]
  for(const door of fronts)assert.equal(mm(world(door))[front],face)
 }
-assert.equal(Math.round(world(node('主卫马桶 · 朝北')).getCenter(new Vector3()).x*1000),doubleB?5990:6040)
-if(single){
- assert.deepEqual(mm(world(node('壁挂马桶 · 半高水箱墙'))),[7180,0,4530,7920,1200,4740])
- assert.equal(mm(world(node('毛巾杆')))[1],1750)
- assert.equal(mm(basin)[2],4530)
- assert(!nodes.some(n=>n.name==='盆下检修盖'))
- const gap=mm(world(node('主卫 · 朝北马桶')))[2]-cab[5]
- assert(Math.abs(gap-720)<2)
- console.log('North front to toilet (mm)',gap)
- const empty=new Box3(new Vector3(6.16,.02,4.534),new Vector3(7.179,2.53,4.739))
- for(const n of nodes.filter(n=>n.mesh!==undefined&&['墙体','水箱墙正面'].includes(n.name)))assert(!world(n).intersectsBox(empty))
- assert.deepEqual(mm(world(bath.find(n=>n.name==='悬空浴室柜'))),[basinX,255,2370,basinX+740,793,3012])
- assert.deepEqual(mm(world(bath.find(n=>n.name==='镜面'))),[basinX,1110,2377,basinX+740,2130,2397])
- assert.equal(mm(world(node('镜前灯')))[0],basinX-5)
- const wall=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(n=>mm(world(n)))
- assert(wall.some(b=>b.join()==='5550,0,4390,7920,2700,4530'),'原门洞墙体 '+wall.filter(b=>b[2]===4390))
-
+assert.equal(Math.round(world(node('主卫马桶 · 朝北')).getCenter(new Vector3()).x*1000),5990)
+const storage=world(node('主卧厕间 · 浅柜'))
+assert.deepEqual(mm(storage),[7210,1440,4530,7890,2460,4760])
+assert.deepEqual(mm(world(node('壁挂马桶 · 半高水箱墙'))),[7180,0,4530,7920,1200,4790])
+assert.deepEqual(mm(world(node('置物格石材背板'))),[7210,1200,4530,7890,1440,4546])
+assert.equal(nodes.filter(n=>n.name==='浅柜门').length,2)
+assert.equal(nodes.filter(n=>n.name==='浅柜层板').length,4)
+for(const n of ['置物格灯带','浅柜顶灯带'])node(n)
+const recess=new Box3(new Vector3(7.211,1.202,4.56),new Vector3(7.889,1.432,4.80))
+for(const n of nodes.filter(n=>n.mesh!==undefined))assert(!world(n).intersectsBox(recess),'置物格被遮挡 '+n.name)
+const sides=nodes.filter(n=>n.name==='浅柜侧收口').map(world)
+for(const [name,dir] of [['浅柜左门轴',-1],['浅柜右门轴',1]]){
+ const pivot=node(name),rest=transform(pivot)
+ for(let a=0;a<=90;a++){
+  pivot.matrix=rest.clone().multiply(new Matrix4().makeRotationY(dir*a*Math.PI/180)).toArray()
+  const leaf=world(pivot)
+  assert(!sides.some(b=>b.intersectsBox(leaf)),name+' 与收口干涉 '+a)
+  assert(leaf.max.z<5.276&&leaf.min.z>=4.741,name+' 超出开启范围 '+a)
+ }
+ pivot.matrix=rest.toArray()
 }
-const fixtures=['小盆 · 450 × 280','壁挂马桶 · 520','小盆镜','壁挂盆柜','镜灯','双档冲水面板'].map(n=>world(node(n)))
+const fixtures=['主卧厕间 · 浅柜','壁挂马桶 · 半高水箱墙','小盆 · 450 × 280','壁挂马桶 · 520','小盆镜','壁挂盆柜','镜灯','双档冲水面板'].map(n=>world(node(n)))
 let minZ=Infinity
 for(let deg=0;deg<=90;deg++){
  const b=bounds(door,undefined,deg*Math.PI/180)
@@ -186,7 +184,7 @@ assert(!nodes.some(n=>/客卫|家政台|固定侧封板/.test(n.name)))
 const wallEnds=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(span)
 assert(wallEnds.some(b=>b.join()==='4270,0,2120,4385,2700,2220'))
 assert(wallEnds.some(b=>b.join()==='5285,0,2120,5400,2700,2220'))
-assert.equal(span(node('主卫 · 移门'))[2]-2220,single?200:20)
+assert.equal(span(node('主卫 · 移门'))[2]-2220,20)
 const child=node('儿童房门轴'),pivot=transform(child)
 for(let deg=0;deg<=90;deg++){
  child.matrix=new Matrix4().copyPosition(pivot).multiply(new Matrix4().makeRotationY(deg*Math.PI/180)).toArray()

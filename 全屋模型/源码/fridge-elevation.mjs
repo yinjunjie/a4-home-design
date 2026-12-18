@@ -3,7 +3,7 @@ const a=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4300 3570" width=
 function text(x,y,t,s=55,c='#20353c',anchor='middle'){a.push(`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${anchor}">${t}</text>`)}
 function rect(x,y,w,h,c='#e6ded1'){a.push(`<rect x="${x}" y="${3050-y-h}" width="${w}" height="${h}" fill="${c}" stroke="#526267" stroke-width="2"/>`)}
 text(125,155,'A4   /   餐厅双冰箱立面',94,'#116b63','start')
-text(4170,154,'双盆版与单盆版共用    /    单位 mm',58,'#526267','end')
+text(4170,154,'双盆 B    /    单位 mm',58,'#526267','end')
 for(const [i,x] of [240,2610].entries()){
  text(x+725,303,i?'侧封板':'上下窄拉篮',75)
  rect(x,2510,1450,190)

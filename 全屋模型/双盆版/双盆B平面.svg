@@ -4,7 +4,7 @@
 <g id="paper" inkscape:label="图名与底色" inkscape:groupmode="layer"><title>图名与底色</title>
 <rect  x="3770" y="1130" width="5700" height="6330" fill="#fff" stroke="none" stroke-width="0" rx="0"/>
 <text x="4010" y="1430"  fill="#0b7169" font-weight="700" font-size="175" text-anchor="start">A4</text>
-<text x="4360" y="1430"  fill="#20383f" font-weight="700" font-size="150" text-anchor="start">主卫嵌入柜</text>
+<text x="4360" y="1430"  fill="#20383f" font-weight="700" font-size="150" text-anchor="start">主卫与主卧厕间</text>
 <text x="9170" y="1424"  fill="#0b7169" font-weight="600" font-size="96" text-anchor="end">双盆 B   /   局改平面图</text>
 <path d="M4010 1560H9220" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
 <text x="4010" y="1745"  fill="#526f76" font-weight="400" font-size="80" text-anchor="start">上北下南  ·  单位 mm  ·  尺寸待复测</text>
@@ -64,11 +64,13 @@
 <rect  x="6050" y="4530" width="100" height="1450" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
 <rect id="west-return" x="6150" y="4530" width="90" height="160" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
 <rect id="washer-wall" x="6150" y="4690" width="1030" height="100" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
-<rect id="east-return" x="7180" y="4530" width="100" height="260" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
-<rect id="tank-zone" x="7280" y="4530" width="640" height="260" fill="#d5e9e4" stroke="#0b7169" stroke-width="4" rx="0"/>
+<rect id="tank-zone" x="7180" y="4530" width="740" height="260" fill="#d5e9e4" stroke="#0b7169" stroke-width="4" rx="0"/>
+<rect  x="7180" y="4530" width="30" height="260" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<rect  x="7890" y="4530" width="30" height="260" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
 <rect  x="7180" y="4760" width="740" height="30" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
-<rect id="frame" x="7300" y="4596" width="500" height="158" fill="#fff" stroke="#0b7169" stroke-width="7" rx="10"/>
-<text x="7550" y="4696"  fill="#0b7169" font-weight="600" font-size="68" text-anchor="middle">独立支架</text>
+<rect id="frame" x="7300" y="4600" width="500" height="158" fill="#fff" stroke="#0b7169" stroke-width="7" rx="10"/>
+<text x="7550" y="4696"  fill="#0b7169" font-weight="600" font-size="68" text-anchor="middle">半墙 1200</text>
+<path d="M7210 4530V4760H7890V4530" fill="none" stroke="#a34c1f" stroke-width="8" stroke-dasharray="25 15"/>
 <rect id="niche" x="6240" y="4390" width="290" height="300" fill="#fae7cc" stroke="#a34c1f" stroke-width="6" rx="0"/>
 <text x="6385" y="4563"  fill="#a34c1f" font-weight="600" font-size="68" text-anchor="middle">柜 ↑</text>
 <path d="M6220 4778h510" fill="none" stroke="#e4b35a" stroke-width="12" stroke-dasharray="none"/>
@@ -175,9 +177,9 @@
 <path d="M6855 3810V3990l-40 -58m40 58l40 -58" fill="none" stroke="#a34c1f" stroke-width="9" stroke-dasharray="none"/>
 <path d="M7860 4790H8250L8490 4560H9200" fill="none" stroke="#0b7169" stroke-width="7" stroke-dasharray="none"/>
 <circle cx="7860" cy="4790" r="20" fill="#0b7169"/>
-<text x="8830" y="4210"  fill="#0b7169" font-weight="700" font-size="86" text-anchor="middle">齐平墙北移 50</text>
-<text x="8830" y="4380"  fill="#20383f" font-weight="400" font-size="78" text-anchor="middle">借位 310 → 260</text>
-<text x="8830" y="4502"  fill="#526f76" font-weight="400" font-size="69" text-anchor="middle">含隔墙厚 100</text>
+<text x="8830" y="4210"  fill="#0b7169" font-weight="700" font-size="86" text-anchor="middle">水箱半墙高 1200</text>
+<text x="8830" y="4380"  fill="#20383f" font-weight="400" font-size="78" text-anchor="middle">上设浅柜 680 × 230</text>
+<text x="8830" y="4502"  fill="#526f76" font-weight="400" font-size="69" text-anchor="middle">柜底高 1440 · 带灯</text>
 <text x="8890" y="5170"  fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">马桶前方</text>
 <text x="8890" y="5330"  fill="#0b7169" font-weight="700" font-size="99" text-anchor="middle">约 670</text>
 <text x="8890" y="5620"  fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">壁挂马桶</text>
@@ -198,7 +200,7 @@
 <rect  x="7170" y="6910" width="135" height="62" fill="#a34c1f" stroke="none" stroke-width="0" rx="0"/>
 <text x="7355" y="6975"  fill="#20383f" font-weight="500" font-size="80" text-anchor="start">洗烘预留</text>
 <text x="9200" y="6975"  fill="#526f76" font-weight="500" font-size="79" text-anchor="end">原大 1∶20</text>
-<text x="4020" y="7175"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">嵌入柜朝主卫，宽 290、深 300。马桶向西移 50，中心距西墙 440。</text>
+<text x="4020" y="7175"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">嵌入柜朝主卫，宽 290、深 300。主卫马桶向西移 50，中心距西墙 440。</text>
 <text x="4020" y="7320"  fill="#526f76" font-weight="400" font-size="78" text-anchor="start">仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。</text>
 </g>
 </svg>

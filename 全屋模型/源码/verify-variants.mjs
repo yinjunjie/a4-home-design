@@ -10,13 +10,16 @@ try{
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  const click=s=>p.locator(s).click(),settle=()=>p.waitForFunction(()=>a4.doors.values.every((v,i)=>v===a4.doors.targets[i]))
+ assert.equal(await p.evaluate(()=>a4.active),1)
+ assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B'])
  const reports=await p.evaluate(async()=>{
+  if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A/.test(k))||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
   for(const src of Object.values(sheets)){
    const img=new Image();img.src=src;await img.decode()
    if(!img.naturalWidth)throw Error('平面图加载失败')
   }
   const results=[]
-  for(let i=0;i<5;i++){
+  for(let i=0;i<2;i++){
    a4.choose(i)
    const trim=[]
    a4.home.updateMatrixWorld(true)
@@ -48,7 +51,7 @@ try{
  for(const [i,...result] of reports)assert.deepEqual(result,[i?10:12,!!i,!!i,!i,i?6:4,[]])
  const states=await p.evaluate(()=>{
   const report=[]
-  for(const id of [1,2,3,4])for(const side of [0,1])for(const tone of [0,1]){
+  for(const id of [1])for(const side of [0,1])for(const tone of [0,1]){
    a4.choose(id);a4.setSide(side);a4.setTone(tone)
    const g=n=>a4.home.getObjectByName(n)
    document.querySelector('#drawing').click()
@@ -60,9 +63,9 @@ try{
   }
   return report
  })
- for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,['','双盆 A','单盆版','单盆互换版','双盆 B'][id]+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
- console.log('All 16 renovation combinations + original OK')
- await click('#double');await click('#trial')
+ for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,'双盆 B'+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
+ console.log('All 4 renovation combinations + original OK')
+ await click('#doubleB');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),0)
  await click('#basket')
  const operate=async id=>{await click('[data-move='+id+']');await waitForMotion(p)}
@@ -79,21 +82,13 @@ try{
  const before=await camera()
  await click('#doubleB')
  assert.deepEqual(await camera(),before)
- for(const button of ['#doubleB','#double']){
-  await click(button)
-  await click('[data-door=niche]');await settle()
-  assert.deepEqual(await p.evaluate(()=>a4.fittings.nicheDoors.map(m=>Math.round(m.rotation.y*180/Math.PI))),[-90,-90])
-  await click('[data-door=niche]');await settle()
+ for(const [id,key,angles] of [['niche','nicheDoors',[-90,-90]],['storage','storageDoors',[-90,90]]]){
+  await click('[data-door='+id+']');await settle()
+  assert.deepEqual(await p.evaluate(k=>a4.fittings[k].map(m=>Math.round(m.rotation.y*180/Math.PI)),key),angles)
+  await click('[data-door='+id+']');await settle()
  }
- await click('[data-focus="5"]')
- const prior=await camera()
- await click('#single')
- assert.deepEqual(await camera(),prior.slice(0,-1))
  await click('[data-door=drum]');await settle()
  assert.deepEqual(await p.evaluate(()=>[...a4.fittings.panels,a4.fittings.drum].map(m=>Math.round(m.rotation.y*180/Math.PI))),[90,-90,-90])
- const open=await camera()
- await click('#swapped')
- assert.deepEqual(await camera(),open)
  for(const view of [12,13]){
   await click('[data-focus="'+view+'"]')
   assert(await p.evaluate(()=>a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000)))
@@ -102,9 +97,9 @@ try{
  for(const id of ['hinge','slider','child']){
   await click('[data-door='+id+']');await settle()
  }
- assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0])
+ assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0])
  await p.setViewportSize({width:390,height:844})
- await click('#double');await click('#basket')
+ await click('#doubleB');await click('#basket')
  await click('[data-focus="8"]')
  await p.screenshot({path:'output/playwright/mobile-review.jpg'})
  assert(await p.evaluate(()=>Array.from(document.querySelectorAll('#schemebar button')).every(b=>{

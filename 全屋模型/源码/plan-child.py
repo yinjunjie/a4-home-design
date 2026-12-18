@@ -48,7 +48,7 @@ def remove_labels(g,names):
         if n.text in names:g.remove(n)
 def combine(g,name):
     # 原主卫区用已确认的分层局部图替换。保留主卧门、东侧外墙及原窗。
-    folder='双盆版' if name=='双盆B' else name
+    folder='双盆版'
     s=ET.parse(str(root/folder/(name+'平面.svg'))).getroot()
     drop(g,'floor-5','floor-6','wall-11','wall-12','fridges','master-vanity','master-wc','master-shower','label-5','label-6','dim-衣帽间进深')
     for i in (8,9):drop(g,f'opening-{i}',f'opening-width-{i}',f'swing-{i}')
@@ -74,11 +74,9 @@ def combine(g,name):
             elif n.text in ('小洗手盆','小盆贴原墙','冰箱 A','冰箱 B','洗烘叠放'):
                 attr(n,font_size=95)
         g.insert(g.index(get(g,'rooms')),layer)
-    dep=1190 if folder=='双盆版' else 1240
     text(get(g,'dimensions'),8730,5310,'厕间净深',125,green)
-    text(get(g,'dimensions'),8730,5500,('约 '+str(dep)) if folder=='双盆版' else '马桶侧 1240',119,green)
+    text(get(g,'dimensions'),8730,5500,'约 1190',119,green)
     text(get(g,'dimensions'),6640,6135,'原门 780',112,green,600)
-    if name in ('单盆版','单盆互换版'):text(get(g,'dimensions'),8730,5690,'盆侧 1450',119,green)
 def remodel(name=None):
     g=deepcopy(orig)
     g.find(svg+'title').text='A4 儿童房局改平面图 · '+(name or '原图底版')
@@ -180,6 +178,6 @@ def comparison():
     return page
 
 if __name__=='__main__':
-    for name in (None,'双盆版','单盆版'):
+    for name in (None,'双盆B'):
         write(remodel(name),'儿童房-'+(name or '原图底版'),1860)
     write(comparison(),'儿童房改造对照',1924)

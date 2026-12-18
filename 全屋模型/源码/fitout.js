@@ -1,7 +1,6 @@
 import * as T from 'three'
 import {mats} from './finish.js'
-import {singleOptions} from './laundry.js'
-export const schemes=['精装现状','双盆 A',...singleOptions.map(o=>o.name),'双盆 B']
+export const schemes=['精装现状','双盆 B']
 const doors=[['冷冻',130,688],['冷藏',824,1081]]
 const cube=new T.BoxGeometry()
 const colors={face:0x78797b,edge:0x414344,case:0xbfc6c5,bin:0xbed2d3,seal:0x515b61,

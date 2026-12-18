@@ -14,7 +14,10 @@ function texture(kind){
  let ctx=c.getContext('2d'),img=ctx.createImageData(s,s)
  for(let y=0;y<s;y++)for(let x=0;x<s;x++){
   let i=(y*s+x)*4,col,d
-  if(kind==='maple'){col=[223,184,139];d=14*n(x/133,y/4)+8*n(x/112,y/11)+6*rand()-14}
+  if(kind==='walnut'){
+   const u=x+5*n(x/130,y/230)+2*n(x/50,y/120)
+   col=[161,103,69];d=21*n(u/32,y/480)+16*n(u/4,y/136)+6*rand()-21
+  }else if(kind==='maple'){col=[223,184,139];d=14*n(x/133,y/4)+8*n(x/112,y/11)+6*rand()-14}
   else if(kind==='marble'){
    let s=x-y*.62+56*n(x/240,y/189)+24*n(x/70,y/43)+9*n(x/19,y/16)+3*n(x/4,y/4)
    let r=Math.abs((s+1400)%355-176)
@@ -40,17 +43,17 @@ function texture(kind){
  ctx.putImageData(img,0,0)
  let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t
 }
-export const maps={maple:1250,stone:3200,bath:2400,oak:2880,marble:2630}
+export const maps={walnut:1060,maple:1250,stone:3200,bath:2400,oak:2880,marble:2630}
 export const mats={}
 for(let [name,color] of Object.entries({
- maple:0xffffff,gypsum:0xffffff,indigo:0x34556a,sage:0x9fb6aa,clay:0xc47449,paper:0xfff7e7,plaster:0xe5e0d6,ivory:0xf6f4ef,ash:0xafa195,oat:0xc5bbae,trim:0x78675b,wood:0x927967,shadow:0x4d4843,
+ walnut:0xffffff,maple:0xffffff,gypsum:0xffffff,indigo:0x34556a,sage:0x9fb6aa,clay:0xc47449,paper:0xfff7e7,plaster:0xe5e0d6,ivory:0xf6f4ef,ash:0xafa195,oat:0xc5bbae,trim:0x78675b,wood:0x927967,shadow:0x4d4843,
  steel:0x9c9a94,brass:0xb7a083,coal:0x302f2e,black:0x1c2024,screen:0x333c40,sill:0xd6d1c6,
  white:0xfdfbf5,door:0x8f8174,gray:0x76767a,quartz:0xf3f0e9,kitchen:0xd3d1c9,taupe:0xb8b2a8,
  basin:0xe1dfd9,chrome:0xbebebe,glass:0x96c1c4,mirror:0xb7c6c8,light:0xffefce,
  marble:0xffffff,cove:0xffefcf,veneer:0xb3997b,entry:0x544036,pearl:0xd5d2ca,cap:0x514e48,base:0xb2a99a,stone:0xffffff,bath:0xffffff,oak:0xffffff
 })){
  const m=mats[name]=new T.MeshStandardMaterial({color,roughness:.78,metalness:0})
- if(maps[name]){m.map=texture(name);m.roughness=name==='oak'?.55:.32}
+ if(maps[name]){m.map=texture(name);m.roughness=name==='walnut'?.69:name==='oak'?.55:.32}
  if(['steel','chrome','brass','black'].includes(name)){m.roughness=.28;m.metalness=.35}
  if(name==='cove'){m.emissive.setHex(0xffd49b);m.emissiveIntensity=.62}
  if(name==='light'){m.emissive.setHex(0xffedcd);m.emissiveIntensity=1.4}
