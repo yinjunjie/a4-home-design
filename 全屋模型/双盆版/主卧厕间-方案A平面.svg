@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 4200 2970" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linejoin="round">
+<title>双台盆版 · 主卧厕间平面图 · 方案 A</title>
+<desc>上北下南，尺寸单位毫米。主卧厕间净宽1770，净深1190。西北角嵌入柜占原预留位，小盆中心距西墙655。A3原大打印，左图1∶10，右图1∶20。</desc>
+<defs>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffeece"/><stop offset=".7" stop-color="#b58f67"/><stop offset="1" stop-color="#967454"/></linearGradient>
+<linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b2c6c5"/><stop offset=".53" stop-color="#eff3ee"/><stop offset="1" stop-color="#bdcfcd"/></linearGradient>
+<linearGradient id="porcelain" x1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ece9e0"/></linearGradient>
+<pattern id="grain" width="50" height="36" patternUnits="userSpaceOnUse"><rect width="50" height="36" fill="#d7ae81"/><path d="M0 6H50M0 26H50" stroke="#ba8654" opacity=".26" stroke-width="2"/></pattern>
+<pattern id="pipe" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" fill="#edf1f2"/><path d="M0 0V28" stroke="#b4c6c7" stroke-width="6"/></pattern>
+</defs>
+<rect  x="0" y="0" width="4200" height="2970" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<g id="heading">
+<text x="140" y="164" font-size="94" font-weight="700" fill="#0b7169" text-anchor="start" transform="rotate(0 140 164)">方案 A</text>
+<text x="520" y="164" font-size="94" font-weight="700" fill="#20383f" text-anchor="start" transform="rotate(0 520 164)">主卧厕间平面图</text>
+<text x="4070" y="157" font-size="58" font-weight="600" fill="#0b7169" text-anchor="end" transform="rotate(0 4070 157)">双台盆版   /   开放格＋上下柜</text>
+<path d="M140 232H4070" stroke="#20383f" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<text x="150" y="348" font-size="53" font-weight="700" fill="#0b7169" text-anchor="start" transform="rotate(0 150 348)">平面   1∶10</text>
+<text x="2880" y="348" font-size="53" font-weight="700" fill="#0b7169" text-anchor="end" transform="rotate(0 2880 348)">北 ↑</text>
+<path d="M3105 304V2700" stroke="#cedbd9" stroke-width="3" fill="none" stroke-dasharray="none"/>
+</g>
+<g id="boundaries">
+<rect  x="150" y="390" width="1130" height="350" rx="0" fill="#f1f6f5" stroke="none" stroke-width="0"/>
+<rect id="wc-floor" x="900" y="1140" width="1770" height="1190" rx="0" fill="#edf6f4" stroke="none" stroke-width="0"/>
+<rect  x="150" y="2530" width="2520" height="210" rx="0" fill="#fcf6ed" stroke="none" stroke-width="0"/>
+<rect  x="1020" y="2330" width="780" height="200" rx="0" fill="#fcf6ed" stroke="none" stroke-width="0"/>
+<rect  x="150" y="740" width="840" height="140" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<rect  x="990" y="740" width="290" height="140" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
+<rect  x="800" y="880" width="100" height="1450" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
+<rect  x="1180" y="880" width="100" height="160" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
+<rect id="washer-wall" x="1180" y="1040" width="750" height="100" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
+<rect  x="1930" y="740" width="740" height="140" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<rect  x="2670" y="390" width="240" height="2140" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<rect  x="150" y="2330" width="870" height="200" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<rect  x="1800" y="2330" width="870" height="200" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<text x="462" y="590" font-size="63" font-weight="600" fill="#526f76" text-anchor="middle" transform="rotate(0 462 590)">主卫侧</text>
+<rect  x="1930" y="390" width="740" height="350" rx="0" fill="url(#pipe)" stroke="#20383f" stroke-width="5"/>
+<rect  x="2135" y="505" width="330" height="110" rx="0" fill="#edf1f2" stroke="none" stroke-width="0"/>
+<text x="2300" y="586" font-size="62" font-weight="600" fill="#20383f" text-anchor="middle" transform="rotate(0 2300 586)">原竖管</text>
+</g>
+<g id="appliances">
+<rect  x="150" y="880" width="600" height="1450" rx="0" fill="#eaf0f8" stroke="#507395" stroke-width="4"/>
+<rect  x="750" y="880" width="50" height="1450" rx="0" fill="#d7e1ec" stroke="#507395" stroke-width="3"/>
+<rect  x="150" y="980" width="600" height="600" rx="10" fill="#e4edf8" stroke="#507395" stroke-width="5"/>
+<path d="M197 980v600M172 1070v150" stroke="#507395" stroke-width="7" fill="none" stroke-dasharray="none"/>
+<text x="463" y="1276" font-size="64" font-weight="600" fill="#507395" text-anchor="middle" transform="rotate(0 463 1276)">冰箱 A</text>
+<text x="463" y="1370" font-size="44" font-weight="500" fill="#507395" text-anchor="middle" transform="rotate(0 463 1370)">← 朝餐厅</text>
+<rect  x="150" y="1580" width="600" height="600" rx="10" fill="#e4edf8" stroke="#507395" stroke-width="5"/>
+<path d="M197 1580v600M172 1670v150" stroke="#507395" stroke-width="7" fill="none" stroke-dasharray="none"/>
+<text x="463" y="1876" font-size="64" font-weight="600" fill="#507395" text-anchor="middle" transform="rotate(0 463 1876)">冰箱 B</text>
+<text x="463" y="1970" font-size="44" font-weight="500" fill="#507395" text-anchor="middle" transform="rotate(0 463 1970)">← 朝餐厅</text>
+<text x="450" y="2277" font-size="48" font-weight="600" fill="#507395" text-anchor="middle" transform="rotate(0 450 2277)">拉篮 / 封板</text>
+<rect id="laundry" x="1280" y="390" width="650" height="650" rx="10" fill="#faede0" stroke="#b87646" stroke-width="6"/>
+<rect  x="1305" y="390" width="600" height="600" rx="18" fill="none" stroke="#b87646" stroke-width="3"/>
+<path d="M1370 419H1840" stroke="#b87646" stroke-width="10" fill="none" stroke-dasharray="none"/>
+<text x="1605" y="583" font-size="47" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 1605 583)">↑ 朝北</text>
+<text x="1605" y="716" font-size="70" font-weight="700" fill="#955322" text-anchor="middle" transform="rotate(0 1605 716)">洗烘叠放</text>
+<text x="1605" y="805" font-size="53" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 1605 805)">650 × 650</text>
+<text x="1605" y="1099" font-size="42" font-weight="500" fill="#fff" text-anchor="middle" transform="rotate(0 1605 1099)">洗烘背墙</text>
+<rect  x="1930" y="880" width="740" height="260" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
+<rect  x="2030" y="880" width="640" height="230" rx="0" fill="#d9ece6" stroke="none" stroke-width="0"/>
+<rect  x="2050" y="946" width="500" height="134" rx="8" fill="#fff" stroke="#0b7169" stroke-width="5"/>
+<text x="2300" y="1031" font-size="47" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 2300 1031)">水箱独立支架</text>
+</g>
+<g id="recessed-storage">
+<rect id="cabinet-opening" x="900" y="880" width="280" height="260" rx="0" fill="url(#grain)" stroke="#955322" stroke-width="5"/>
+<rect  x="918" y="898" width="244" height="242" rx="0" fill="#fce8cc" stroke="#955322" stroke-width="3"/>
+<path d="M918 1140H1162" stroke="#955322" stroke-width="4" fill="none" stroke-dasharray="14 9"/>
+<text x="1040" y="999" font-size="49" font-weight="700" fill="#955322" text-anchor="middle" transform="rotate(0 1040 999)">嵌入柜</text>
+<text x="1040" y="1067" font-size="44" font-weight="600" fill="#955322" text-anchor="middle" transform="rotate(0 1040 1067)">280×260</text>
+<path d="M1040 907V586" stroke="#955322" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<circle cx="1040" cy="907" r="10" fill="#955322"/>
+<text x="1035" y="484" font-size="46" font-weight="600" fill="#955322" text-anchor="middle" transform="rotate(0 1035 484)">原预留位</text>
+<text x="1035" y="551" font-size="44" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 1035 551)">向厕间开口</text>
+</g>
+<g id="basin">
+<rect id="basin-450" x="1330" y="1140" width="450" height="280" rx="21" fill="#fff" stroke="#0b7169" stroke-width="6"/>
+<rect  x="1365" y="1206" width="380" height="181" rx="30" fill="#e1efed" stroke="#526f76" stroke-width="4"/>
+<rect  x="1546" y="1156" width="18" height="72" rx="6" fill="white" stroke="#526f76" stroke-width="5"/>
+<circle cx="1555" cy="1249" r="10" fill="#526f76"/>
+<path d="M1300 1127H1810" stroke="#f5deb2" stroke-width="12" fill="none" stroke-dasharray="none"/>
+<text x="1555" y="1350" font-size="48" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1555 1350)">450 × 280</text>
+<path d="M1180 1155V1310M1330 1155V1310M1780 1155V1320M2121 1155V1320" stroke="#96adaa" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M1180 1285H1330M1168 1300l24 -30M1318 1300l24 -30" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="1255" y="1265" font-size="42" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1255 1265)">150</text>
+<path d="M1780 1285H2121M1768 1300l24 -30M2109 1300l24 -30" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="1950.5" y="1265" font-size="46" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1950.5 1265)">341</text>
+<path d="M1225 1515H1555l-49 -23m49 23l-49 23" stroke="#955322" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<text x="1390" y="1479" font-size="46" font-weight="600" fill="#955322" text-anchor="middle" transform="rotate(0 1390 1479)">右移 330</text>
+<path d="M1780 1420H1935M1762 1626H1935" stroke="#96adaa" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M1895 1420V1626M1880 1408l30 24M1880 1614l30 24" stroke="#955322" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="1873" y="1523" font-size="43" font-weight="600" fill="#955322" text-anchor="middle" transform="rotate(-90 1873 1523)">206</text>
+</g>
+<g id="wall-hung-wc">
+<path d="M2138 1146H2462L2479 1481A179 179 0 0 1 2121 1481Z" stroke="#526f76" stroke-width="6" fill="#fff" stroke-dasharray="none"/>
+<path d="M2133 1227H2467" stroke="#526f76" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<ellipse cx="2300" cy="1436" rx="123" ry="157" stroke="#789297" stroke-width="5" fill="#f1f6f5"/>
+<text x="2300" y="1450" font-size="72" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 2300 1450)">↓</text>
+<text x="2250" y="1780" font-size="53" font-weight="600" fill="#20383f" text-anchor="middle" transform="rotate(0 2250 1780)">壁挂马桶</text>
+<text x="2250" y="1854" font-size="47" font-weight="500" fill="#526f76" text-anchor="middle" transform="rotate(0 2250 1854)">外伸 520</text>
+<path d="M2300 1660H2620M2590 2300V2330" stroke="#96adaa" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M2590 1660V2330M2575 1648l30 24M2575 2318l30 24" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="2568" y="1995" font-size="47" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(-90 2568 1995)">前方净距 670</text>
+<path d="M2918 1140H3050M2918 2330H3050" stroke="#526f76" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M3014 1140V2330M2999 1128l30 24M2999 2318l30 24" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="2992" y="1735" font-size="53" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(-90 2992 1735)">净深 1190</text>
+</g>
+<g id="bedroom-door">
+<rect  x="1020" y="2320" width="35" height="220" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<rect  x="1765" y="2320" width="35" height="220" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
+<path d="M1058 2330A704 704 0 0 1 1762 1626" stroke="#0b7169" stroke-width="5" fill="none" stroke-dasharray="21 13"/>
+<rect id="open-leaf" x="1722" y="1626" width="40" height="704" rx="0" fill="#bcdfd8" stroke="#0b7169" stroke-width="5"/>
+<path d="M1720 1715h-51v95" stroke="#20383f" stroke-width="7" fill="none" stroke-dasharray="none"/>
+<circle cx="1762" cy="2330" r="13" fill="#0b7169"/>
+<text x="1410" y="2448" font-size="51" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1410 2448)">原门洞 780</text>
+<text x="1400" y="2142" font-size="47" font-weight="500" fill="#0b7169" text-anchor="middle" transform="rotate(0 1400 2142)">右铰内开</text>
+<text x="1400" y="2210" font-size="42" font-weight="500" fill="#526f76" text-anchor="middle" transform="rotate(0 1400 2210)">门扇 704</text>
+<text x="2180" y="2070" font-size="71" font-weight="700" fill="#20383f" text-anchor="middle" transform="rotate(0 2180 2070)">主卧厕间</text>
+<text x="2180" y="2160" font-size="50" font-weight="500" fill="#526f76" text-anchor="middle" transform="rotate(0 2180 2160)">约 2.11 ㎡</text>
+<text x="548" y="2664" font-size="64" font-weight="600" fill="#20383f" text-anchor="middle" transform="rotate(0 548 2664)">主卧</text>
+<path d="M900 2540V2700M2670 2540V2700" stroke="#526f76" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M900 2658H2670M888 2673l24 -30M2658 2673l24 -30" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<text x="1785" y="2638" font-size="54" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1785 2638)">净宽 1770</text>
+</g>
+<g id="north-elevation">
+<text x="3183" y="348" font-size="52" font-weight="700" fill="#0b7169" text-anchor="start" transform="rotate(0 3183 348)">北墙正立面   1∶20</text>
+<g transform="translate(3183 414) scale(.5)"><rect x="0" y="0" width="1770" height="2540" rx="0" fill="#ebe6dd" stroke="#566d66" stroke-width="5"/><path d="M280 140H1770" stroke="#d4cec4" stroke-width="2" fill="none"/><path d="M280 740H1770" stroke="#d4cec4" stroke-width="2" fill="none"/><path d="M280 1340H1770" stroke="#d4cec4" stroke-width="2" fill="none"/><path d="M280 1940H1770" stroke="#d4cec4" stroke-width="2" fill="none"/><path d="M600 0V2540" stroke="#d4cec4" stroke-width="2" fill="none"/><path d="M1200 0V2540" stroke="#d4cec4" stroke-width="2" fill="none"/><rect x="0" y="0" width="280" height="2540" rx="0" fill="#816749" stroke="#233734" stroke-width="3"/><rect x="10" y="9" width="260" height="638" rx="0" fill="#d7ae81" stroke="#8a6842" stroke-width="3"/><rect x="10" y="1670" width="260" height="860" rx="0" fill="#d7ae81" stroke="#8a6842" stroke-width="3"/><rect x="15" y="662" width="250" height="318" rx="0" fill="url(#light)" stroke="none" stroke-width="3"/><rect x="14" y="977" width="252" height="16" rx="0" fill="#d7ae81" stroke="none" stroke-width="3"/><rect x="22" y="665" width="236" height="9" rx="0" fill="#fff7d5" stroke="none" stroke-width="3"/><rect x="15" y="1000" width="250" height="318" rx="0" fill="url(#light)" stroke="none" stroke-width="3"/><rect x="14" y="1315" width="252" height="16" rx="0" fill="#d7ae81" stroke="none" stroke-width="3"/><rect x="22" y="1003" width="236" height="9" rx="0" fill="#fff7d5" stroke="none" stroke-width="3"/><rect x="15" y="1338" width="250" height="318" rx="0" fill="url(#light)" stroke="none" stroke-width="3"/><rect x="14" y="1653" width="252" height="16" rx="0" fill="#d7ae81" stroke="none" stroke-width="3"/><rect x="22" y="1341" width="236" height="9" rx="0" fill="#fff7d5" stroke="none" stroke-width="3"/><rect x="74" y="831" width="132" height="139" rx="22" fill="#f1e8d7" stroke="#917753" stroke-width="3"/><rect x="70" y="824" width="140" height="18" rx="8" fill="#dfd4bf" stroke="#917753" stroke-width="3"/><rect x="50" y="1152" width="72" height="161" rx="15" fill="#805233" stroke="#4f3926" stroke-width="3"/><rect x="72" y="1127" width="28" height="26" rx="0" fill="#233734" stroke="none" stroke-width="3"/><path d="M86 1134v-19h38" stroke="#233734" stroke-width="8" fill="none"/><rect x="150" y="1152" width="72" height="161" rx="15" fill="#805233" stroke="#4f3926" stroke-width="3"/><rect x="172" y="1127" width="28" height="26" rx="0" fill="#233734" stroke="none" stroke-width="3"/><path d="M186 1134v-19h38" stroke="#233734" stroke-width="8" fill="none"/><circle cx="88" cy="1604" r="50" fill="#fcf6ea" stroke="#c1ad92" stroke-width="3"/><circle cx="88" cy="1604" r="32" fill="none" stroke="#dac7ac" stroke-width="3"/><circle cx="88" cy="1604" r="15" fill="none" stroke="#dac7ac" stroke-width="3"/><circle cx="192" cy="1604" r="50" fill="#fcf6ea" stroke="#c1ad92" stroke-width="3"/><circle cx="192" cy="1604" r="32" fill="none" stroke="#dac7ac" stroke-width="3"/><circle cx="192" cy="1604" r="15" fill="none" stroke="#dac7ac" stroke-width="3"/><circle cx="140" cy="1511" r="50" fill="#fcf6ea" stroke="#c1ad92" stroke-width="3"/><circle cx="140" cy="1511" r="32" fill="none" stroke="#dac7ac" stroke-width="3"/><circle cx="140" cy="1511" r="15" fill="none" stroke="#dac7ac" stroke-width="3"/><rect x="400" y="466" width="510" height="994" rx="3" fill="url(#mirror)" stroke="#a68d67" stroke-width="7"/><rect x="400" y="448" width="510" height="18" rx="2" fill="#fffde9" stroke="#b4956a" stroke-width="3"/><rect x="640" y="1525" width="30" height="145" rx="0" fill="#a9a99f" stroke="#566d66" stroke-width="3"/><rect x="636" y="1518" width="73" height="11" rx="4" fill="#8b8e85" stroke="#566d66" stroke-width="3"/><circle cx="655" cy="1564" r="17" fill="#b3b4aa" stroke="#566d66" stroke-width="3"/><rect x="437" y="1743" width="436" height="477" rx="10" fill="url(#grain)" stroke="#876b50" stroke-width="4"/><rect x="439" y="1971" width="432" height="11" rx="0" fill="#75583d" stroke="none" stroke-width="3"/><rect x="430" y="1670" width="450" height="77" rx="15" fill="url(#porcelain)" stroke="#888880" stroke-width="4"/><rect x="1270" y="1438" width="260" height="154" rx="6" fill="#b7ad9d" stroke="#867f70" stroke-width="3"/><circle cx="1348" cy="1515" r="46" fill="#c6bcaf" stroke="#6e7067" stroke-width="3"/><circle cx="1455" cy="1515" r="32" fill="#c6bcaf" stroke="#6e7067" stroke-width="3"/><path d="M1221 2164H1579Q1568 2366 1500 2366H1300Q1232 2366 1221 2164Z" stroke="#8e9089" stroke-width="4" fill="url(#porcelain)"/><rect x="1221" y="2117" width="358" height="40" rx="17" fill="white" stroke="#8d8f87" stroke-width="4"/><rect x="1222" y="2157" width="356" height="13" rx="5" fill="#f8f8f4" stroke="#868981" stroke-width="3"/><path d="M0 2540H1770" stroke="#233734" stroke-width="9" fill="none"/></g>
+<text x="3183" y="1782" font-size="55" font-weight="700" fill="#20383f" text-anchor="start" transform="rotate(0 3183 1782)">左侧嵌入柜</text>
+<text x="3183" y="1866" font-size="43" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 3183 1866)">开口宽 280，毛深 260，含原墙厚 100。</text>
+<text x="3183" y="1939" font-size="43" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 3183 1939)">中段开放，设三格，上下加柜门。</text>
+<text x="3183" y="2057" font-size="55" font-weight="700" fill="#20383f" text-anchor="start" transform="rotate(0 3183 2057)">小洗手盆与镜子</text>
+<text x="3183" y="2140" font-size="43" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 3183 2140)">镜盆同轴，距左墙 655，盆沿高 870。</text>
+<text x="3183" y="2213" font-size="43" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 3183 2213)">盆右侧至马桶最宽处横向相距 341。</text>
+<text x="3183" y="2331" font-size="55" font-weight="700" fill="#20383f" text-anchor="start" transform="rotate(0 3183 2331)">开门净距</text>
+<text x="3183" y="2414" font-size="43" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 3183 2414)">门开至 90°，门扇前端距盆前沿 206。</text>
+<text x="3183" y="2487" font-size="43" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 3183 2487)">现场需复核进门、转身和关门的空间。</text>
+</g>
+<path d="M140 2780H4070" stroke="#20383f" stroke-width="5" fill="none" stroke-dasharray="none"/>
+<text x="140" y="2885" font-size="45" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 140 2885)">A3 原大打印   /   单位 mm   /   方案推算尺寸，柜体净空需扣除板材和饰面。</text>
+<text x="4070" y="2885" font-size="45" font-weight="600" fill="#0b7169" text-anchor="end" transform="rotate(0 4070 2885)">主卧厕间   ·   方案 A</text>
+</svg>
