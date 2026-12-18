@@ -17,7 +17,7 @@
 
 ## 在 Codex Cloud 继续
 
-私有项目 `yinjunjie/a4-home-design`，主分支 `main`。原图、历史版本和交付物都在仓库内，Google 云盘另存迁移时的快照。Git 与云盘不会自动互相更新。跨设备时继续打开同一云端任务，换任务前将需要保留的变更提交并推送到自己的分支。
+私有项目 `yinjunjie/a4-home-design`，只在 `main` 分支上修改、提交和推送。每次开始修改前先确认当前分支，若云端任务默认进入 `work`，先保留已有改动并切换到 `main`。原图、历史版本和交付物都在仓库内，Google 云盘另存迁移时的快照。Git 与云盘不会自动互相更新。跨设备时继续打开同一云端任务，换任务前将需要保留的变更提交并推送到 `origin/main`。
 
 在有网络的环境准备阶段从项目根目录运行 `bash cloud-setup.sh`。已有依赖后，在 `全屋模型/源码` 运行 `npm run verify` 可测试现有交付物。只做接续检查时不必重建。改动模型后运行 `npm run build`、`npm run verify`、`node gallery.mjs` 和 `node check-finishes.mjs`。Linux 默认使用已安装的 Chromium，也可通过 CHROMIUM_PATH 指定。中文截图需要系统有中文字体。
 
