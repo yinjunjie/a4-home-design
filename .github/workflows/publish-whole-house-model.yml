@@ -1,0 +1,54 @@
+name: Publish whole-house model
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '全屋模型/打开全屋模型.html'
+      - '.github/workflows/publish-whole-house-model.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-whole-house-model
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the model from main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            /全屋模型/打开全屋模型.html
+          sparse-checkout-cone-mode: false
+
+      - name: Check out the public site
+        uses: actions/checkout@v6
+        with:
+          repository: yinjunjie/a4-home-model-viewer
+          ref: main
+          path: site
+          ssh-key: ${{ secrets.A4_MODEL_SITE_DEPLOY_KEY }}
+
+      - name: Publish the HTML
+        shell: bash
+        run: |
+          git -C source show 'HEAD:全屋模型/打开全屋模型.html' > "$RUNNER_TEMP/a4-model.html"
+          test -s "$RUNNER_TEMP/a4-model.html"
+          install -m 644 "$RUNNER_TEMP/a4-model.html" site/index.html
+          git -C site add -- index.html
+          if git -C site diff --cached --quiet; then
+            exit 0
+          fi
+          git -C site -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update the whole-house model'
+          git -C site push origin HEAD:main
