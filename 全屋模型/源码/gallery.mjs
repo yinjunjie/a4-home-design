@@ -8,8 +8,9 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
- async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[],doorStyle=null}={}){
-  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions,doorStyle})=>{
+ async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
+  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions,doorStyle,bath,bathOpen})=>{
+   if(bath)a4.setBathStyle(bath)
    if(doorStyle)a4.setChildStyle(doorStyle)
    a4.setSide(side);a4.motion.reset()
    for(const a of a4.motion.actions)if(actions.includes(a.id))a.target=1
@@ -19,6 +20,7 @@ try{
     a4.doors.targets[5]=+niche
     a4.doors.targets[6]=+storage
     a4.doors.targets.splice(0,5,+!closed,+!doorStyle,+!doorStyle,+open,+open)
+    if(bath)a4.doors.targets.splice(1,2,+bathOpen,0)
     a4.doors.advance(1)
    }
    if(view===-1)a4.switchMode('bird')
@@ -26,7 +28,7 @@ try{
    const camera=a4.camera
    camera.clearViewOffset()
    if(camera.isOrthographicCamera){
-    const height=view===-1?15.3:view===3?5.35:6.5
+    const height=view===22?3.25:view===-1?15.3:view===3?5.35:6.5
     camera.top=height/2;camera.bottom=-height/2
     camera.right=height/2*a4.eye.aspect;camera.left=-camera.right;camera.zoom=1
    }
@@ -37,13 +39,22 @@ try{
    camera.updateProjectionMatrix()
    a4.paint()
    return document.querySelector('canvas').toDataURL().split(',')[1]
-  },{view,closed,open,niche,storage,wardrobe,side,actions,doorStyle})
+  },{view,closed,open,niche,storage,wardrobe,side,actions,doorStyle,bath,bathOpen})
   fs.writeFileSync(file+'.png',Buffer.from(data,'base64'))
   console.log(file)
  }
  const common='../局改预览/'
  const dir='../双盆版/'
  if(!process.argv.includes('--wc')&&!process.argv.includes('--shower')){
+  const bathDir=common+'主卫门/'
+  fs.mkdirSync(bathDir,{recursive:true})
+  for(const [bath,name] of [['swing','隐形门'],['inside','内移门']]){
+   for(const [tag,view,bathOpen] of [['餐厅关门',20,false],['餐厅开门',20,true],['主卫内看',21,true],['开门俯视',22,true]]){
+    await capture(bathDir+name+'-'+tag,view,{bath,bathOpen})
+   }
+  }
+  await import('./bath-comparison.mjs')
+  await page.evaluate(()=>a4.setBathStyle('original'))
   const dest=common+'儿童房门/'
   fs.mkdirSync(dest,{recursive:true})
   for(const [doorStyle,label] of [['wood','原木门'],['C','方案C']]){

@@ -1,0 +1,132 @@
+import * as T from 'three'
+import {CUT} from './data.js'
+import {bathEntry,opening,leaf,travel} from './laundry.js'
+
+// 从餐厅向东看，右为南（+Z）。原墙体毛洞为 Z 2905–3625，不移动洁具。
+export const entries={
+ original:{title:'原外移门',note:'餐厅侧向左滑 · 净宽 650 mm'},
+ swing:{title:'1 隐形门',note:'右铰内推 · 净宽约 652 mm · 开到位距马桶前沿约 129 mm'},
+ inside:{title:'2 内移门',note:'从餐厅看向右滑 · 净宽 650 mm · 收在马桶旁'}
+}
+export function buildBathEntry({group,layers,box},node,local){
+ group('门窗')
+ const root=layers['门窗']
+ function part(name){
+  const g=new T.Group()
+  g.name=name;root.add(g)
+  return g
+ }
+ const standard=part('主卫 · 移门框及墙板')
+ const outer=part('主卫 · 外移门组件'),hidden=part('主卫 · 隐形门组件'),inner=part('主卫 · 内移门组件')
+ const parts={original:outer,swing:hidden,inside:inner}
+ const faces=[]
+ const closed=bathEntry-(leaf-opening)/2
+ function slider(container,name,label,x,direction){
+  const pivot=node(name,x,closed)
+  container.add(pivot)
+  faces.push(local(pivot,label,0,1103,leaf/2,38,2190,leaf,'oat'))
+  const z=direction===1?88:leaf-88
+  for(const side of [-1,1]){
+   local(pivot,'嵌入式拉手',side*20,1040,z,4,300,36,'coal')
+   local(pivot,'拉手内框',side*23,1040,z,3,274,19,'brass')
+  }
+  if(direction===1){
+   // 门扇全开时餐厅一面被门垛挡住，门边留回拉扣。
+   local(pivot,'内移门 · 端面拉扣',0,1040,1,20,95,2,'coal')
+   container.add(box(5551,closed,20,leaf*2,2210,39,'steel','内移门 · 吊轨背座'))
+   container.add(box(x-29,closed,58,leaf*2,2200,55,'steel','主卫 · 内侧吊轨'))
+  }else container.add(box(5305,closed-travel,58,leaf*2,2200,55,'wood','主卫 · 吊轨'))
+  return {pivot,from:closed,to:closed+direction*travel}
+ }
+ const original=slider(outer,'BathroomSlider_A','主卫 · 移门',5330,-1)
+ const inside=slider(inner,'主卫内移门轴','主卫 · 内移门',5600,1)
+ // 暗框每边 15，框内 690，左右各留 4。转轴在主卫侧后缘，外表面与墙板 X=5365 齐平。
+ const pivot=node('主卫隐形门轴',5403,3610)
+ hidden.add(pivot)
+ // 门扇下留 12，上沿 2180，开启时从 2185 高的暗框下通过。
+ faces.push(local(pivot,'主卫 · 隐形门',-19,1096,-345,38,2168,682,'oat'))
+ for(const x of [-38.5,.5]){
+  local(pivot,'隐形门 · 嵌入拉手',x,1040,-619,1,180,24,'trim')
+  local(pivot,'隐形门 · 指槽',x<0?-39.2:1.2,1040,-619,.5,164,13,'coal')
+ }
+ for(const z of [2905,3610]){
+  hidden.add(box(5389,z,162,15,0,2185,'trim','主卫 · 隐藏门框'))
+ }
+ hidden.add(box(5389,2920,162,690,2185,15,'trim','主卫 · 暗框门楣'))
+ for(const z of [2920,3590])hidden.add(box(5400,z,150,20,-160,160,'sill','暗框门槛收口'))
+ // 两套门框共用毛洞。门头、两侧板按各自的门缝收口，关闭后木纹连续。
+ for(const [g,lo,hi,top] of [[standard,2940,3590,2200],[hidden,2920,3610,2184]]){
+  const name=g===standard?'餐厅东墙护墙板':'主卫 · 隐形门墙板'
+  const panel=(z,d,y)=>{
+   const m=box(5365,z,24,d,y,2700-y,'oat',name,g===standard&&y===12)
+   g.add(m);faces.push(m)
+  }
+  for(const [a,b] of [[2240,lo],[hi,4530]]){
+   const span=(b-a)/2
+   for(let i=0;i<2;i++)panel(a+i*span,span-4,12)
+  }
+  panel(lo,hi-lo,top)
+ }
+ for(const z of [2905,3590])standard.add(box(5380,z,190,35,0,2200,'door','主卫移门 · 门套'))
+ standard.add(box(5380,2940,190,650,2155,45,'door','主卫移门 · 上门套'))
+ // 截面仅显示在半墙视图，跟随实际门轴，不导出到 GLB。
+ const section=new T.Group(),guides=new T.Group()
+ const fill=new T.MeshBasicMaterial({color:0x087a71})
+ const cut=new T.Mesh(new T.BoxGeometry(.038,.003,1),fill)
+ section.add(cut)
+ const configs={original,inside,swing:{pivot}}
+ for(const [key,config] of Object.entries(configs)){
+  const points=[]
+  for(let i=0;i<=48;i++){
+   const t=i/48,r=t*Math.PI/2
+   points.push(key==='swing'?new T.Vector3(5.403+.686*Math.sin(r),1.125,3.610-.686*Math.cos(r)):
+    new T.Vector3(key==='inside'?5.71:5.21,1.125,(config.from+350+(config.to-config.from)*t)/1000))
+  }
+  const path=new T.Line(new T.BufferGeometry().setFromPoints(points),
+    new T.LineDashedMaterial({color:0x006659,dashSize:.045,gapSize:.025}))
+  path.computeLineDistances()
+  const end=points.at(-1),arrow=new T.Mesh(new T.ConeGeometry(.04,.086,3),fill)
+  arrow.position.copy(end)
+  arrow.rotation.x=key==='original'?-Math.PI/2:Math.PI/2
+  config.guide=new T.Group()
+  config.guide.add(path,arrow)
+  guides.add(config.guide)
+ }
+ let style='original'
+ function select(key){
+  if(!Object.hasOwn(entries,key))throw Error('未知主卫门款式')
+  style=key
+  for(const [id,g] of Object.entries(parts))g.visible=id===key
+  for(const [id,config] of Object.entries(configs))config.guide.visible=id===key
+  standard.visible=key!=='swing'
+ }
+ select(style)
+ function apply(progress){
+  const {pivot,from,to}=configs[style]
+  if(style==='swing')pivot.rotation.y=-Math.PI/2*progress
+  else pivot.position.z=T.MathUtils.lerp(from,to,progress)/1000
+  cut.position.set(style==='swing'?-.019:0,CUT/1000,style==='swing'?-.345:leaf/2000)
+  cut.scale.z=style==='swing'?.682:leaf/1000
+  section.position.copy(pivot.position);section.rotation.copy(pivot.rotation)
+ }
+ function blocks(x,z,r){
+  const hinged=style==='swing'
+  const lo=hinged?2920:2940,hi=hinged?3610:3590
+  if(x>5365-r&&x<5570+r&&z>2905-r&&z<3625+r&&(z<lo+r||z>hi-r))return true
+  const p=configs[style].pivot,dx=x-p.position.x*1000,dz=z-p.position.z*1000
+  const c=Math.cos(p.rotation.y),s=Math.sin(p.rotation.y)
+  const u=c*dx-s*dz,v=s*dx+c*dz
+  const [x1,x2,z1,z2]=hinged?[-38,0,-686,-4]:[-19,19,0,leaf]
+  return Math.hypot(u-T.MathUtils.clamp(u,x1,x2),v-T.MathUtils.clamp(v,z1,z2))<r
+ }
+ function track(model,times){
+  const {pivot,from,to}=configs[style],id=model.getObjectByName(pivot.name).uuid
+  if(style==='swing')return new T.QuaternionKeyframeTrack(id+'.quaternion',times,
+   [-Math.PI/2,0,0,-Math.PI/2].flatMap(a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a).toArray()))
+  return new T.VectorKeyframeTrack(id+'.position',times,[to,from,from,to].flatMap(z=>[pivot.position.x,0,z/1000]))
+ }
+ function prune(model){
+  for(const g of [standard,...Object.values(parts)])if(!g.visible)model.getObjectByName(g.name).removeFromParent()
+ }
+ return {get style(){return style},get pivot(){return configs[style].pivot},faces,section,guides,select,apply,blocks,track,prune}
+}

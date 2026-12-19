@@ -123,6 +123,7 @@ function buildShell(){
     group('地面');run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
+    if(name==='主卫移门')continue // 由各门款的门框单独收口
     for(let u of [p-inset,q-35+inset]){
      run(u,u+35,0,top,'door',a-20,b+20,name+' · 门套')
      if(name==='衣帽间'||name==='儿童房')block(...rect(u,u+35,a-20,b+20),false)
@@ -190,16 +191,11 @@ function trim(){
  box(4006,6350,11,86,1220,86,'black','客厅开关')
  box(4006,6400,11,94,320,82,'trim','墙插')
  panels(7889,6180,3350,5,'oat')
- if(addition){
-  const [doorStart,doorEnd]=walls[8][5].at(-1)
-  panels(5365,2240,doorStart-2240,2,'oat','餐厅东墙护墙板')
-  panels(5365,doorEnd,4530-doorEnd,2,'oat','餐厅东墙护墙板')
-  box(5365,doorStart,24,doorEnd-doorStart,2200,H-2200,'oat','餐厅东墙护墙板')
- }else if(id){
+ if(id&&!addition){
   // 从客卫门套南缘铺到柜端，保证过道和餐厅之间不留断开的白墙。
   box(5389,2054,10,2476,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'trim','东墙拼缝底衬')
   panels(5365,2054,2476,4,'oat','餐厅东墙护墙板')
- }else panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
+ }else if(!addition)panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
  box(8,7220,45,2230,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'marble','电视墙 · 白色纹理岩板',true)
  for(let z of [7740,8930])box(53,z,3,2,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'taupe')
  panels(9,5100,1180,3,'pearl')

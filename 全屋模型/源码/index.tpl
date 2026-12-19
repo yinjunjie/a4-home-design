@@ -106,6 +106,10 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 #drawer.review .doorCompare .choice{grid-template-columns:1fr 1fr}
 #detail .doorCompare strong{font-size:13px}
 #detail .doorCompare .sub{margin-bottom:0}
+#drawer.review .doorCompare .bathOptions{grid-template-columns:repeat(3,1fr)}
+#drawer.review .bathOptions button{padding:7px 1px}
+#detail .doorCompare .grid button{border:1px solid #b3c3bd;background:#fff;padding:5px 9px}
+#detail .doorCompare .grid button.active{background:#205442;color:white}
 </style></head><body>
 <header>
 <div class="row"><div class="logo">@icon(box)</div><div><h1>A4 · 全屋模型</h1><small id="summary">二室二厅二卫　约 120 m²</small></div></div>

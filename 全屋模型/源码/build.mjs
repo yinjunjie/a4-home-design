@@ -35,10 +35,13 @@ embed('主卫 · 方案 B',read('../双盆版/主卫-方案B平面.svg'))
 {
  const name='双盆 B',path='双盆版/双盆B'
  const base='../'+path
- embed(name+'平面',read(base+'局部平面.svg'))
- const src=read(base+'全屋平面.svg')
- if(!src.includes('拉篮 / 封板'))throw Error('缺少侧柜选项')
- for(const side of ['窄拉篮','侧封板'])embed(name+'全屋平面 · '+side,src.replace('拉篮 / 封板',side+' 150'))
+ for(const kind of ['','隐形门','内移门']){
+  const suffix=kind?'-主卫'+kind:''
+  embed(name+kind+'平面',read(base+suffix+'局部平面.svg'))
+  const src=read((kind?'output/build/双盆B':base)+suffix+'全屋平面.svg')
+  if(!src.includes('拉篮 / 封板'))throw Error('缺少侧柜选项')
+  for(const side of ['窄拉篮','侧封板'])embed(name+kind+'全屋平面 · '+side,src.replace('拉篮 / 封板',side+' 150'))
+ }
 }
 const bundled=icons(read('index.tpl')).replace('/*APP*/',()=> 'const photos='+JSON.stringify(photos)+';const sheets='+JSON.stringify(sheets)+';(async()=>{'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'\n})().catch(e=>{window.onerror(e.message);console.error(e)})')+'\n<!--\n'+license+'\n-->'
 const stage='output/build/'
@@ -54,13 +57,14 @@ try{
  await openModel(page,tmp)
  await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(12000)})
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb']
+ const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb','A4双盆B-主卫隐形门.glb','A4双盆B-主卫内移门.glb']
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>{
    a4.choose(i===0?0:1)
-   if(i===2){
-    a4.setChildStyle('C')
-    a4.doors.targets[2]=0
+   if(i>=2){
+    a4.setChildStyle(i===2?'C':'wood')
+    a4.setBathStyle(['original','swing','inside'][i-2])
+    a4.doors.targets[2]=i===2?0:1
     a4.doors.advance(1)
    }
   },id)

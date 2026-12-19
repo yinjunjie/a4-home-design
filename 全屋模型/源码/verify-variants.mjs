@@ -78,6 +78,27 @@ try{
  })
  for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,'双盆 B'+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
  console.log('All 4 renovation combinations + original OK')
+ // 在离线网页中交叉验证 3 个主卫门 × 2 个儿童房门 × 2 种侧柜 × 2 种饰面。
+ const combinations=await p.evaluate(()=>{
+  let count=0
+  for(const bath of ['original','swing','inside'])for(const child of ['wood','C'])
+  for(const side of [0,1])for(const tone of [0,1]){
+   a4.setTone(tone);a4.setSide(side);a4.setChildStyle(child);a4.setBathStyle(bath)
+   const {bathDoor,childDoor}=a4.fittings
+   if(childDoor.style!==child||bathDoor.style!==bath||!bathDoor.pivot.parent.visible)throw Error('门款联动异常')
+   const finish=a4.home.getObjectByName('冰箱门板').material.name
+   if(!bathDoor.faces.every(face=>face.material.name===finish))throw Error('入口饰面未同步')
+   a4.doors.targets[1]=0;a4.doors.advance(1)
+   if(a4.allowed(bath==='inside'?5600:5380,3265))throw Error('关门穿越 '+bath)
+   a4.doors.targets[1]=1;a4.doors.advance(1)
+   for(let x=5150;x<=6200;x+=25)if(!a4.allowed(x,3265))throw Error('开门通行受阻 '+bath+' '+x)
+   count++
+  }
+  a4.setBathStyle('original');a4.setChildStyle('wood')
+  return count
+ })
+ assert.equal(combinations,24)
+ console.log('主卫与儿童房门、侧柜、饰面 24 组搭配通过')
  await click('#doubleB');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),0)
  await click('#basket')
@@ -141,7 +162,22 @@ try{
  await click('[data-door=child]');await settle()
  assert(await p.evaluate(()=>a4.allowed(4835,2170)))
  assert.equal(await p.evaluate(()=>a4.eye.position.x),3.65)
+ await click('[data-bath-style=swing]');await settle()
+ assert.equal(await p.evaluate(()=>a4.doors.values[1]),0)
+ await p.screenshot({path:'output/playwright/bath-mobile.jpg'})
+ await click('[data-door=slider]');await settle()
+ assert.equal(await p.evaluate(()=>a4.fittings.bathDoor.pivot.rotation.y),-Math.PI/2)
+ await click('[data-focus="21"]')
+ const bathroom=await camera()
+ await click('[data-bath-style=inside]')
+ assert.deepEqual(await camera(),bathroom)
+ assert.equal(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.z),3.59)
+ assert.equal(await p.evaluate(()=>a4.fittings.childDoor.style),'C')
+ await click('[data-focus="22"]')
+ await p.screenshot({path:'output/playwright/bath-top.jpg'})
+ assert(await p.evaluate(()=>a4.camera.isOrthographicCamera&&a4.fittings.bathDoor.guides.visible))
  await click('#showPlan')
+ assert.deepEqual(await p.locator('figure figcaption').evaluateAll(ns=>ns.slice(0,2).map(n=>n.textContent.split(' · 点击')[0])),['双盆 B内移门全屋平面 · 窄拉篮','双盆 B内移门平面'])
  await p.locator('figure img').first().click()
  assert(await p.locator('#zoom').isVisible())
  assert.deepEqual(errors,[])

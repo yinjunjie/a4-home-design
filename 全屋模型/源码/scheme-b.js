@@ -1,5 +1,6 @@
+import {buildBathEntry} from './bath-entry.js'
 import {buildStorage} from './wc-storage.js'
-import {base,ceiling,machineHeight,connector,depth,unitDepth,northFront,opening,bathEntry,leaf,wallBack,wallFace} from './laundry.js'
+import {base,ceiling,machineHeight,connector,depth,unitDepth,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {buildNiche} from './niche.js'
@@ -51,14 +52,7 @@ export const doubleB={
    local(door,'把手底座',-624,1010,20+side*44,19,20,42,'brass')
    local(door,'门把手',-572,1010,20+side*64,126,20,18,'coal')
   }
-  const slide=node('BathroomSlider_A',5330,entry-leaf)
-  local(slide,'主卫 · 移门',0,1103,leaf/2,38,2190,leaf,'oat')
-  for(const side of [-1,1]){
-   local(slide,'嵌入式拉手',side*20,1040,leaf-88,4,300,36,'coal')
-   local(slide,'拉手内框',side*23,1040,leaf-88,3,274,19,'brass')
-  }
-  group('门窗')
-  box(5305,entry-leaf,58,leaf*2,2200,55,'wood','主卫 · 吊轨')
+  const bathDoor=buildBathEntry(api,node,local)
   for(const y of [210,1110,1920])round(7012,5979,y,8,79,'brass')
   for(const x of [6246,7015])box(x,6179,59,34,0,2220,'wood','原衣帽间 · 门套')
   box(6246,6179,828,34,2164,58,'wood','原衣帽间 · 上门套')
@@ -189,6 +183,6 @@ export const doubleB={
   }
   box(6530,4040,650,depth,ceiling-40,40,'white','吊柜顶封板')
   block(6530,northFront,650,depth)
-  return {door,slide,panels,drum,nicheDoors,storageDoors}
+  return {door,bathDoor,get slide(){return bathDoor.pivot},panels,drum,nicheDoors,storageDoors}
  }
 }

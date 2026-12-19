@@ -1,5 +1,4 @@
 import * as T from 'three'
-import {travel} from './laundry.js'
 import {mats} from './finish.js'
 
 // 从单文件网页中解码用户提供的横纹样板。固定立面 UV，开门时纹理随门板旋转。
@@ -26,18 +25,21 @@ export function prepareFacade(layout){
  const root=layout.home,bank=root.getObjectByName('帝泽 · 双冰箱')
  root.updateMatrixWorld(true)
  const p=new T.Vector3()
- function register(m,isWall,closedOffset=0){
+ function register(m,isWall){
   const geo=m.geometry=m.geometry.clone(),{position,uv}=geo.attributes
   for(let i=0;i<position.count;i++){
    p.fromBufferAttribute(position,i).applyMatrix4(m.matrixWorld)
-   uv.setXY(i,p.y/2.7,1-(p.z+closedOffset-1.645+(p.x-5.40)*.34)/4.8)
+   uv.setXY(i,p.y/2.7,1-(p.z-1.645+(p.x-5.40)*.34)/4.8)
   }
   const inset=['侧板','背板','浅格背衬','木层板','底座'].includes(m.name)
   panels.push([m,isWall?wallFinishes:[inset?m.material:neutral,wood]])
  }
- layout.layers['饰面'].traverse(m=>{if(m.name==='餐厅东墙护墙板')register(m,true)})
- // 装配时移门已推开。按关门后的墙面坐标排纹，开门时木纹随门扇移动。
- register(layout.fittings.slide.getObjectByName('主卫 · 移门'),true,travel/1000)
+ // 先按三款门的关闭位置排纹，随后恢复初始开度。
+ const {bathDoor}=layout.fittings
+ bathDoor.apply(0)
+ root.updateMatrixWorld(true)
+ for(const face of bathDoor.faces)register(face,true)
+ bathDoor.apply(layout.doors.values[1])
  const faces=new Set(['冰箱门板','顶柜','门板','侧收口','南侧封板','过门封板','踢脚上沿','踢脚下沿','进风收口','柜顶通长封板','底座','侧板','背板','浅格背衬','木层板'])
  bank.traverse(m=>{if(m.isMesh&&faces.has(m.name))register(m,false)})
  return tone=>{
