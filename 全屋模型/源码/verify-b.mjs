@@ -251,17 +251,19 @@ for(let deg=0;deg<=90;deg++){
 }
 console.log('Cabinet clearance, aligned faces, child furniture and swing OK')
 
-// 由导出的网格核对家具净距、有效屏幕尺寸及标高。
-const wardrobe=world(node('主卧 · 床尾衣柜')),frame=world(node('床架'))
-assert.deepEqual(mm(wardrobe),[4310,0,7200,4910,2700,9300])
-assert.equal(Math.round((frame.min.x-wardrobe.max.x)*1000),830)
-assert.deepEqual(mm(world(node('主卧 · 床垫'))),[5762,312,6955,7762,534,8755])
+// 所有门款均保留原电视，只加入三联电视柜。
+assert.deepEqual(nodes.map(n=>n.name).filter(n=>/^(客厅|主卧) · (三人沙发|几何地毯|床头柜|床尾衣柜|床垫|双人床|悬浮电视柜|玻璃茶几|弯管单椅|圆几)/.test(n)),[])
 const screen=world(node('75 英寸 · 16∶9'))
 const size=screen.getSize(new Vector3()),center=screen.getCenter(new Vector3())
 assert(Math.abs(Math.hypot(size.z,size.y)*1000/25.4-75)<.01)
 assert(Math.abs(size.z/size.y-16/9)<.001)
 assert(Math.abs(center.y-1.05)<.001&&Math.abs(center.z-8.335)<.001)
-// 管架比图示外沿内收 3 mm。
-const aisle=(world(node('客厅 · 三人沙发')).min.x-world(node('客厅 · 玻璃茶几')).max.x)*1000
-assert(aisle>=480 && aisle<=485, '沙发至茶几净距 '+aisle)
-console.log('卧室衣柜、床尾净距、75 英寸电视及客厅家具间距通过')
+const cabinet=world(node('客厅 · 三联电视柜'))
+assert.deepEqual(mm(cabinet),[95,0,7285,462,480,9385])
+assert.equal(Math.round(1000*cabinet.getCenter(new Vector3()).z),8335)
+assert.equal(mm(world(node('电视机身')))[1]-mm(cabinet)[4],95)
+for(const part of ['白色门板','方拉手','开放格底板','开放格背板']){
+ const spans=nodes.filter(n=>n.name==='电视柜 · '+part).map(n=>mm(world(n))).sort((a,b)=>a[2]-b[2])
+ assert.deepEqual(spans.map(a=>(a[2]+a[5])/2),[7639,8335,9031])
+}
+console.log('主卧清空、75 英寸电视与三联柜对中、三个开放格及电视下沿净距通过')

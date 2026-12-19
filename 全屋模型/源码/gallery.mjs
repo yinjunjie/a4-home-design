@@ -8,15 +8,14 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
- async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
-  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions,doorStyle,bath,bathOpen})=>{
+ async function capture(file,view,{closed=false,open=false,niche=false,storage=false,side=0,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
+  const data=await page.evaluate(({view,closed,open,niche,storage,side,actions,doorStyle,bath,bathOpen})=>{
    if(bath)a4.setBathStyle(bath)
    if(doorStyle)a4.setChildStyle(doorStyle)
    a4.setSide(side);a4.motion.reset()
    for(const a of a4.motion.actions)if(actions.includes(a.id))a.target=1
    a4.motion.advance(1)
    if(a4.doors){
-    a4.doors.targets[7]=+wardrobe
     a4.doors.targets[5]=+niche
     a4.doors.targets[6]=+storage
     a4.doors.targets.splice(0,5,+!closed,+!doorStyle,+!doorStyle,+open,+open)
@@ -33,13 +32,15 @@ try{
     camera.right=height/2*a4.eye.aspect;camera.left=-camera.right;camera.zoom=1
    }
    if(view===6)camera.fov=54
+   if(view===15)camera.fov=47
+   if(view===16)camera.fov=44
    if(view===7&&a4.doors){
     a4.doors.targets[0]=0;a4.doors.advance(1)
    }
    camera.updateProjectionMatrix()
    a4.paint()
    return document.querySelector('canvas').toDataURL().split(',')[1]
-  },{view,closed,open,niche,storage,wardrobe,side,actions,doorStyle,bath,bathOpen})
+  },{view,closed,open,niche,storage,side,actions,doorStyle,bath,bathOpen})
   fs.writeFileSync(file+'.png',Buffer.from(data,'base64'))
   console.log(file)
  }
@@ -75,8 +76,7 @@ try{
    await capture(dir+'关门',2,{closed:true})
    await capture(dir+'吊柜与洗衣机开门',5,{open:true})
    await capture(dir+'洗衣机开门俯视',3,{open:true})
-   for(const [name,n] of [['客厅看电视',15],['客厅看沙发',16],['主卧看床',17],['主卧看衣柜',18]])await capture(common+name,n)
-   await capture(common+'床尾衣柜开门',18,{wardrobe:true})
+   for(const [name,n] of [['客厅看电视',15],['电视柜近景',16],['主卧看东墙',17],['主卧看西墙',18]])await capture(common+name,n)
    await capture(common+'儿童房全景',8)
    await capture(common+'书桌与床',9)
    await capture(common+'儿童房床头',14)

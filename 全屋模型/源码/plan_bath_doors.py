@@ -33,7 +33,7 @@ def render(kind, full):
             t.getparent().remove(t)
         if t.text == '双盆 B   /   局改平面图':
             t.text = '双盆 B   /   ' + title
-        if t.text and '主卧与客厅家具 · 儿童房与主卫局改' in t.text:
+        if t.text and '客厅电视柜 · 儿童房与主卫局改' in t.text:
             t.text = '双盆 B   /   ' + title
     layer = ET.SubElement(doors,svg+'g',id='bath-entry')
     def line(d, dashed=False, color=teal):

@@ -24,7 +24,8 @@ try{
   const results=[]
   for(let i=0;i<2;i++){
    a4.choose(i)
-   if(!!a4.home.getObjectByName('主卧 · 床尾衣柜')!==!!i || !!a4.home.getObjectByName('客厅 · 三人沙发')!==!!i)
+   if(a4.home.getObjectByName('主卧 · 床尾衣柜')||a4.home.getObjectByName('客厅 · 三人沙发')||
+      !!a4.home.getObjectByName('客厅 · 三联电视柜')!==!!i || !!a4.home.getObjectByName('客厅 · 75 英寸电视')!==!!i)
     throw Error('家具与方案不符')
    const trim=[]
    a4.home.updateMatrixWorld(true)
@@ -46,10 +47,10 @@ try{
     }
    }
    if(i){
-    for(const [x,z] of [[5300,8450],[5300,7400],[5300,9200],[2800,8250],[7000,9250],[2050,9400]]){
+    for(const [x,z] of [[5300,8450],[5300,7400],[5300,9200],[2800,8250],[7000,9250],[2050,9400],[4700,8000],[6900,8100],[3400,7800],[2300,8000],[1600,6300],[650,8350]]){
      if(!seen.has(x+','+z))throw Error('家具堵塞动线 '+x+','+z)
     }
-    for(const [x,z] of [[4700,8000],[6900,8100],[3400,7800],[2300,8000],[1600,6300]]){
+    for(const [x,z] of [[400,7350],[400,8300],[400,9300]]){
      if(allowed(x,z))throw Error('缺少家具碰撞 '+x+','+z)
     }
    }
@@ -127,14 +128,12 @@ try{
   await click('[data-focus="'+view+'"]')
   assert(await p.evaluate(()=>a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000)))
  }
- await click('[data-door=wardrobe]');await settle()
- assert.equal(await p.evaluate(()=>a4.fittings.wardrobe.position.z),1.03)
+ assert.equal(await p.locator('[data-door=wardrobe]').count(),0)
  await click('#shut');await settle()
- assert.equal(await p.evaluate(()=>a4.fittings.wardrobe.position.z),0)
  for(const id of ['hinge','slider','child']){
   await click('[data-door='+id+']');await settle()
  }
- assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0,0])
+ assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0])
  await p.setViewportSize({width:390,height:844})
  await click('#doubleB');await click('#basket')
  await click('[data-focus="8"]')

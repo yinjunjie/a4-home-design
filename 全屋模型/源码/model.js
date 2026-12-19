@@ -236,8 +236,6 @@ function trim(){
   if(x!==-3650)cove(x+depth,z+depth,w-2*depth,d-2*depth)
   if(x===0||x===2100)return
   for(let k of [x+depth/2,x+w-depth/2])for(let u of [.27,.72]){
-   // 衣柜上方原筒灯位与柜身冲突，局改试排取消此点位。
-   if(addition&&x===4270&&k===4410&&u===.72)continue
    round(k,z+u*d,H-191,42,9,'black');round(k,z+u*d,H-194,30,5,'light')
   }
  }
@@ -394,7 +392,7 @@ const fittings=addition?.build(api)
 if(fittings){
  fittings.childDoor=buildChild(api,walls[0][5],SKIRTING_HEIGHT)
  fittings.child=fittings.childDoor.pivot
- fittings.wardrobe=furnish(api,spaces)
+ furnish(api,spaces)
 }
 ambient()
 
