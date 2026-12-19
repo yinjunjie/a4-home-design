@@ -1,6 +1,6 @@
 # 局改设计 · Codex 接续说明
 
-这是私人住宅的 A4 户型项目。用中文沟通，用户希望由 Codex 修改模型，自己用浏览器查看并反馈。项目包含住宅布局、人物照片和内嵌照片的网页，保留在用户指定的私人空间。
+这是私人住宅的 A4 户型项目。用中文沟通，用户希望由 Codex 修改模型，自己用浏览器查看并反馈。项目源文件、室内原片、独立模型与备份保留在私有仓库。用户已指定将全屋模型网页同步到公开查看站，网页内嵌的户型图和室内实拍也随网页公开。
 
 ## 从哪里开始
 
@@ -21,6 +21,14 @@
 ## 在 Codex Cloud 继续
 
 私有项目 `yinjunjie/a4-home-design`，只在 `main` 分支上修改、提交和推送。每次开始前先检查 `git status -sb`，用 `git fetch origin main` 更新远端记录。若云端任务自动创建了临时分支，先保留已有改动，再切换到跟踪 `origin/main` 的本地 `main`。在 `main` 上执行 `git merge --ff-only origin/main`，核对主分支已包含远端最新修改后再编辑或重建。若有分叉，先核对并保留双方改动。不要主动创建或推送 `work` 分支。原图、历史版本和交付物都在仓库内，Google 云盘另存迁移时的快照。Git 与云盘不会自动互相更新。跨设备时继续打开同一云端任务，换任务前将需要保留的变更提交并推送到 `origin/main`。
+
+### 推送后同步公开发布
+
+每次推送到 `origin/main` 后，由 GitHub Actions 工作流 `publish-whole-house-model.yml` 将 `全屋模型/打开全屋模型.html` 同步为公开仓库 `yinjunjie/a4-home-model-viewer` 的 `index.html`。内容相同时工作流会正常结束，无需重复提交。模型修改后先构建和验证，将更新的网页一起提交。除非用户另有要求，提交信息中不要使用 `[skip ci]` 等跳过发布的标记。
+
+推送后检查发布工作流和公开仓库的 `index.html`，确认与主分支网页一致。向用户提供[公开查看地址](https://yinjunjie.github.io/a4-home-model-viewer/)。如果发布失败或仍在部署，说明实际状态。
+
+### 环境与验证
 
 在有网络的环境准备阶段从项目根目录运行 `bash cloud-setup.sh`。已有依赖后，在 `全屋模型/源码` 运行 `npm run verify` 可测试现有交付物。只做接续检查时不必重建。改动模型后运行 `npm run build`、`npm run verify`、`node gallery.mjs` 和 `node check-finishes.mjs`。Linux 默认使用已安装的 Chromium，也可通过 CHROMIUM_PATH 指定。中文截图需要系统有中文字体。
 

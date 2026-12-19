@@ -3,9 +3,6 @@ name: Publish whole-house model
 on:
   push:
     branches: [main]
-    paths:
-      - '全屋模型/打开全屋模型.html'
-      - '.github/workflows/publish-whole-house-model.yml'
   workflow_dispatch:
 
 permissions:
