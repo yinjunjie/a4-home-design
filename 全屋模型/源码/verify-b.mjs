@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Matrix4,Vector3,Quaternion,Box3} from 'three'
 import validator from 'gltf-validator'
-const bytes=readFileSync(new URL('../A4双盆B.glb',import.meta.url))
+const glazed=process.argv.includes('--door-c')
+const bytes=readFileSync(new URL(glazed?'../A4双盆B-儿童房门C.glb':'../A4双盆B.glb',import.meta.url))
 const {issues}=await validator.validateBytes(bytes,{maxIssues:8,ignoredIssues:['UNUSED_OBJECT']})
 assert.equal(issues.numErrors,0,JSON.stringify(issues.messages))
 const {nodes,meshes,accessors,animations}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
@@ -195,6 +196,19 @@ assert.equal(span(node('主卫 · 移门'))[2]-2220,20)
 const child=node('儿童房门轴'),pivot=transform(child)
 for(let deg=0;deg<=90;deg++){
  child.matrix=new Matrix4().copyPosition(pivot).multiply(new Matrix4().makeRotationY(deg*Math.PI/180)).toArray()
+ if(!deg){
+  const glass='儿童房 · 雾面长虹夹层玻璃'
+  assert.equal(nodes.filter(n=>n.name===glass).length,+glazed)
+  assert.equal(nodes.filter(n=>n.name==='儿童房 · 门扇').length,+!glazed)
+  assert.equal(nodes.filter(n=>n.name==='门框加宽条').length,glazed?2:0)
+  if(glazed){
+   assert.deepEqual(span(node(glass)),[4565,270,2135,4765,2030,2145])
+   assert.deepEqual(span(child),[4435,10,2100,5235,2146,2180])
+   assert.equal(nodes.filter(n=>n.name==='儿童房 · C 木框').length,4)
+   for(const m of nodes.filter(n=>n.name==='儿童房 · C 木框'))
+    assert(!world(m).intersectsBox(world(node(glass))))
+  }else assert.deepEqual(span(node('儿童房 · 门扇')),[4420,10,2121,5250,2146,2159])
+ }
  const swept=world(child)
  for(const k of ['书桌台面','学习椅坐垫','学习椅靠背','主卫 · 移门','主卫 · 吊轨'])assert(!swept.intersectsBox(world(node(k))),k+' 干涉儿童房门 '+deg)
 }

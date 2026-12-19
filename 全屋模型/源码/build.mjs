@@ -54,9 +54,16 @@ try{
  await openModel(page,tmp)
  await page.waitForFunction(()=>!!window.a4,null,{timeout:renderTimeout(12000)})
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆B.glb']
+ const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb']
  for(const [id,name] of names.entries()){
-  await page.evaluate(i=>a4.choose(i),id)
+  await page.evaluate(i=>{
+   a4.choose(i===0?0:1)
+   if(i===2){
+    a4.setChildStyle('C')
+    a4.doors.targets[2]=0
+    a4.doors.advance(1)
+   }
+  },id)
   const p=page.waitForEvent('download',{timeout:120000})
   await page.evaluate(()=>a4.glb())
   await (await p).saveAs(stage+name)

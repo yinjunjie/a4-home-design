@@ -8,8 +8,9 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
- async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[]}={}){
-  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions})=>{
+ async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[],doorStyle=null}={}){
+  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions,doorStyle})=>{
+   if(doorStyle)a4.setChildStyle(doorStyle)
    a4.setSide(side);a4.motion.reset()
    for(const a of a4.motion.actions)if(actions.includes(a.id))a.target=1
    a4.motion.advance(1)
@@ -17,7 +18,7 @@ try{
     a4.doors.targets[7]=+wardrobe
     a4.doors.targets[5]=+niche
     a4.doors.targets[6]=+storage
-    a4.doors.targets.splice(0,5,+!closed,1,1,+open,+open)
+    a4.doors.targets.splice(0,5,+!closed,+!doorStyle,+!doorStyle,+open,+open)
     a4.doors.advance(1)
    }
    if(view===-1)a4.switchMode('bird')
@@ -36,12 +37,20 @@ try{
    camera.updateProjectionMatrix()
    a4.paint()
    return document.querySelector('canvas').toDataURL().split(',')[1]
-  },{view,closed,open,niche,storage,wardrobe,side,actions})
+  },{view,closed,open,niche,storage,wardrobe,side,actions,doorStyle})
   fs.writeFileSync(file+'.png',Buffer.from(data,'base64'))
   console.log(file)
  }
  const common='../局改预览/'
  const dir='../双盆版/'
+ if(!process.argv.includes('--wc')&&!process.argv.includes('--shower')){
+  const dest=common+'儿童房门/'
+  fs.mkdirSync(dest,{recursive:true})
+  for(const [doorStyle,label] of [['wood','原木门'],['C','方案C']]){
+   for(const [name,view] of [['入口',11],['餐厅',19]])await capture(dest+'3D-'+label+'-'+name,view,{doorStyle})
+  }
+  await page.evaluate(()=>a4.setChildStyle('wood'))
+ }
  if(!process.argv.includes('--shower')){
   await capture(dir+'双盆B主卧厕间',7)
   await capture(dir+'双盆B浅柜开门',7,{storage:true})

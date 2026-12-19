@@ -251,7 +251,7 @@ function content(){
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'局改详情'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜',side?'150 侧封板':'150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜',side?'150 侧封板':'150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active?'<h3>客厅与主卧 · 家具试摆</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['沙发 / 茶几','2300 × 900 / 1100 × 600'],['主卧床垫','1800 × 2000'],['床尾衣柜','2100 × 600，前封板至 2700'],['床尾净距','830，柜后插座及筒灯需复核']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高','1200 × 600 × 2510']])+
@@ -271,7 +271,7 @@ function content(){
   const names=active?[schemes[active]+'全屋平面 · '+(side?'侧封板':'窄拉篮'),schemes[active]+'平面','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
- else if(panel==='variants')out=review(active,motion,focus,preview,side)
+ else if(panel==='variants')out=review(active,motion,focus,preview,side,layouts[active].fittings?.childDoor.style)
  else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。局改详情可操作主卫、厕间、儿童房的门及柜体。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
  $('contents').innerHTML=out
  $('drawer').scrollTop=0
@@ -379,12 +379,24 @@ function viewDetail(n){
  }
  focus=n;content();annotations();invalidate()
 }
+function setChildStyle(key,compare=false){
+ if(!active)return
+ layouts[active].fittings.childDoor.select(key)
+ if(compare){
+  // 仅关闭影响对比的两扇门，保留其他柜体和饰面状态。
+  doorState.targets[1]=doorState.targets[2]=0
+  if(preview||![11,19].includes(focus))return viewDetail(11)
+ }
+ if(panel)content()
+ invalidate()
+}
 function options(){
+ for(const b of document.querySelectorAll('[data-child-style]'))b.onclick=()=>setChildStyle(b.dataset.childStyle,true)
  $('showPlan').onclick=()=>drawer('drawing')
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
   const i=fixtures.findIndex(([k])=>k===b.dataset.door)
   const n=fixtures[i][2]
-  if(![3,10,n].includes(focus))viewDetail(n)
+  if(![3,10,n].includes(focus)&&!(n===11&&focus===19))viewDetail(n)
   doorState.targets[i]=1-doorState.targets[i];syncActions()
  }
  for(const b of document.querySelectorAll('[data-focus]'))b.onclick=()=>viewDetail(+b.dataset.focus)
@@ -512,10 +524,11 @@ $('trial').onclick=()=>viewDetail(0)
 selectOther(false)
 if(innerWidth<720)fold(true)
 resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)
-window.a4={allowed,setTone,setSide,ortho,get doors(){return doorState},get side(){return side},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
+window.a4={allowed,setChildStyle,setTone,setSide,ortho,get doors(){return doorState},get side(){return side},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
  async glb(){
   motion.reset();syncActions()
   let model=home.clone(true)
+  if(active)layouts[active].fittings.childDoor.prune(model)
   model.getObjectByName(side?'双层窄拉篮':'固定侧封板')?.removeFromParent()
   model.traverse(m=>m.visible=true)
   model.visible=true;model.children.forEach(m=>m.visible=true)

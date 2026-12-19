@@ -140,13 +140,74 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  soft('儿童房床头板',bedX,2096,1200,24,450,500,wood,10)
  soft('床头软靠',bedX+36,2040,1128,56,478,436,'sage',28)
  group('门窗')
- const door=new T.Group()
- door.name='儿童房门轴';door.position.set(4.42,0,2.12)
- home.add(door)
- for(const m of [
+ const pivot=new T.Group()
+ pivot.name='儿童房门轴';pivot.position.set(4.42,0,2.12)
+ home.add(pivot)
+ const original=[
   box(4420,2121,830,38,10,2136,wood,'儿童房 · 门扇'),
   box(5090,2100,108,21,998,18,'coal','儿童房内把手'),
   box(5090,2159,108,21,998,18,'coal','儿童房外把手')
- ])door.attach(m)
- return door
+ ]
+ for(const m of original)pivot.attach(m)
+
+ // 方案 C 沿用 900 门洞，两侧各加 15 收口。固定收口不随门扇转动。
+ const casing=new T.Group()
+ casing.name='儿童房 · C 门框收口';layers['门窗'].add(casing)
+ for(const x of [4420,5235])casing.add(box(x,2100,15,140,0,2155,'door','门框加宽条'))
+ const glazed=new T.Group()
+ glazed.name='儿童房 · C 窄竖窗';glazed.position.set(4.435,0,2.12)
+ home.add(glazed)
+ // 从门扇中实际留出玻璃和压条的位置。按整扇门对齐浅橡木竖纹。
+ for(const [x,y,w,h] of [[4435,10,120,2136],[4775,10,460,2136],[4555,10,220,250],[4555,2040,220,106]]){
+  const m=box(x,2121,w,38,y,h,wood,'儿童房 · C 木框')
+  const {uv}=m.geometry.attributes
+  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),uv.getX(i))
+  glazed.attach(m)
+ }
+ for(const x of [4555,4765])glazed.attach(box(x,2119,10,42,260,1780,'door','竖窗压条'))
+ for(const y of [260,2030])glazed.attach(box(4565,2119,200,42,y,10,'door','竖窗压条'))
+ const pane=box(4565,2135,200,10,270,1760,'glass','儿童房 · 雾面长虹夹层玻璃')
+ pane.material=reededGlass()
+ pane.castShadow=pane.receiveShadow=false
+ glazed.attach(pane)
+ for(const z of [2100,2159])glazed.attach(box(5051,z,118,21,998,18,'coal',z===2100?'C 门内把手':'C 门外把手'))
+ pivot.position.x=4.435
+ pivot.attach(glazed)
+ let style
+ function select(key){
+  if(!['wood','C'].includes(key))throw Error('未知儿童房门款式')
+  style=key
+  const useC=key==='C'
+  pivot.position.x=useC?4.435:4.42
+  for(const m of original)m.visible=!useC
+  glazed.visible=casing.visible=useC
+ }
+ select('wood')
+ return {pivot,select,get style(){return style},get width(){return style==='C'?800:830},
+  // 导出器会恢复所有隐藏图层，先从副本中移除未选门款。
+  prune(model){
+   const door=model.getObjectByName(pivot.name)
+   for(const m of [...door.children])if(!m.visible)door.remove(m)
+   if(style==='wood')model.getObjectByName(casing.name).removeFromParent()
+  }
+ }
+}
+
+// 用低透明度和明暗渐变近似雾面散射。内嵌纹理也可在普通 GLB 查看器中显示。
+function reededGlass(){
+ const c=document.createElement('canvas')
+ c.width=512;c.height=256
+ const ctx=c.getContext('2d'),g=ctx.createLinearGradient(0,0,0,c.height)
+ for(const [y,color] of [[0,'#e1edf2'],[.28,'#f6fcff'],[.6,'#dae0dc'],[1,'#b7a992']])g.addColorStop(y,color)
+ ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height)
+ for(let x=0;x<c.width;x+=32){
+  const ridge=ctx.createLinearGradient(x,0,x+32,0)
+  ridge.addColorStop(0,'#384d553d');ridge.addColorStop(.16,'#43546224')
+  ridge.addColorStop(.62,'#ffffff10');ridge.addColorStop(.92,'#ffffffa8');ridge.addColorStop(1,'#ffffff00')
+  ctx.fillStyle=ridge;ctx.fillRect(x,0,32,c.height)
+ }
+ const map=new T.CanvasTexture(c)
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+ return new T.MeshStandardMaterial({name:'雾面长虹 · 透光示意',map,roughness:.62,
+  transparent:true,opacity:.93,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.42})
 }

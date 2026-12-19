@@ -122,6 +122,25 @@ try{
   const r=b.getBoundingClientRect()
   return r.left>=0&&r.right<=innerWidth&&b.scrollWidth<=b.clientWidth+1
  })))
+ // 手机上用两个门款按钮切换，检查关门对比、开门通行与餐厅机位保留。
+ const compare=async key=>{
+  await click('[data-child-style='+key+']');await settle()
+  assert.equal(await p.locator('[data-child-style='+key+']').getAttribute('aria-pressed'),'true')
+  assert.deepEqual(await p.evaluate(()=>{
+   const c=a4.fittings.childDoor
+   return [c.width,Math.round(c.pivot.position.x*1000),a4.allowed(4835,2170),a4.doors.values[1]]
+  }),[key==='C'?800:830,key==='C'?4435:4420,false,0])
+ }
+ await compare('C')
+ await p.screenshot({path:'output/playwright/mobile-door.jpg'})
+ await click('[data-focus="19"]')
+ const dining=await camera()
+ await compare('wood')
+ assert.deepEqual(await camera(),dining)
+ await compare('C')
+ await click('[data-door=child]');await settle()
+ assert(await p.evaluate(()=>a4.allowed(4835,2170)))
+ assert.equal(await p.evaluate(()=>a4.eye.position.x),3.65)
  await click('#showPlan')
  await p.locator('figure img').first().click()
  assert(await p.locator('#zoom').isVisible())

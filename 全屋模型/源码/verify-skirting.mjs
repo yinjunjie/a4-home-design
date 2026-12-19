@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {Box3,Matrix4,Vector3,Quaternion} from 'three'
 import {readFileSync} from 'node:fs'
 
-for(const name of ['精装现状','双盆B']){
+for(const name of ['精装现状','双盆B','双盆B-儿童房门C']){
  const file='A4'+name+'.glb'
  const bytes=readFileSync(new URL('../'+file,import.meta.url))
  const {scenes,scene,nodes,meshes,accessors}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))

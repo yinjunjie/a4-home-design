@@ -20,14 +20,15 @@ export const views=[
  ['客厅看电视',0,[2830,8250,100,8300,1160,-.085,59]],
  ['客厅看沙发',0,[680,9070,2870,7520,1420,-.25,69]],
  ['主卧看床',4,[4820,6520,7060,7910,1360,-.20,71]],
- ['主卧看衣柜',4,[7010,9230,4750,8090,1340,-.06,74]]
+ ['主卧看衣柜',4,[7010,9230,4750,8090,1340,-.06,74]],
+ ['餐厅看房门',1,[3650,5490,4520,2210,1450,-.08,61]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫移门',6],['child','儿童房门',11],
  ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7],['wardrobe','床尾衣柜',18]
 ]
 export function doors(layout,entry){
- const {door,slide,child,panels,drum,nicheDoors,storageDoors}=layout.fittings
+ const {door,slide,child,childDoor,panels,drum,nicheDoors,storageDoors}=layout.fittings
  const start=(entry-leaf)/1000,end=start+travel/1000
  const values=[1,1,1,0,0,0,0,0],targets=values.slice()
  function apply(){
@@ -52,7 +53,9 @@ export function doors(layout,entry){
   return changed
  }
  function blocks(x,z,r){
-  for(const [pivot,dx,dz,len] of [[child,1,0,830],[door,-1,0,704],[slide,0,1,700]]){
+  if(childDoor.style==='C'&&z>2100-r&&z<2240+r&&
+     ((x>4420-r&&x<4435+r)||(x>5235-r&&x<5250+r)))return true
+  for(const [pivot,dx,dz,len] of [[child,1,0,childDoor.width],[door,-1,0,704],[slide,0,1,700]]){
    const p=pivot.position,t=pivot.rotation.y
    const u=dx*Math.cos(t)+dz*Math.sin(t),v=dz*Math.cos(t)-dx*Math.sin(t)
    const a=x-p.x*1000,b=z-p.z*1000,d=T.MathUtils.clamp(a*u+b*v,0,len)
@@ -70,14 +73,21 @@ export function doors(layout,entry){
  }
  return {values,targets,apply,advance,blocks,animation}
 }
-export function review(active,motion,focus,preview,side){
+export function review(active,motion,focus,preview,side,childStyle){
  const order=[15,16,17,18,0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
- const other=fixtures.map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
+ const other=fixtures.filter(([id])=>id!=='child').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
  <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。嵌入柜朝主卫开启，马桶左移 50 mm。'}</p>
+ ${active?`<section class="doorCompare">
+ <strong>儿童房门对比</strong>
+ <div class="choice">${[['wood','原木门 · 830'],['C','C 竖窗 · 800']].map(([key,label])=>
+  `<button data-child-style="${key}" aria-pressed="${childStyle===key}" class="${childStyle===key?'active':''}">${label}</button>`).join('')}
+ <button data-focus="19" class="${focus===19?'active':''}">餐厅看房门</button><button data-door="child"></button></div>
+ <p class="sub">选门款后关门对比 · 门洞宽 900 mm<br>${childStyle==='C'?'雾面长虹 200 × 1760 mm，离地 270 mm':'原木门保持原尺寸与横纹饰面'}</p>
+ </section>`:''}
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>

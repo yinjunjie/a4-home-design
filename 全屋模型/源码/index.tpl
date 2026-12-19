@@ -103,6 +103,9 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
  main.review #schemebar #trial{grid-column:span 2}
 }
 @media(max-width:355px){#schemebar button{font-size:11px;padding-inline:0}}
+#drawer.review .doorCompare .choice{grid-template-columns:1fr 1fr}
+#detail .doorCompare strong{font-size:13px}
+#detail .doorCompare .sub{margin-bottom:0}
 </style></head><body>
 <header>
 <div class="row"><div class="logo">@icon(box)</div><div><h1>A4 · 全屋模型</h1><small id="summary">二室二厅二卫　约 120 m²</small></div></div>
