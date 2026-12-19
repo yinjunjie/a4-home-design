@@ -251,8 +251,8 @@ for(let deg=0;deg<=90;deg++){
 }
 console.log('Cabinet clearance, aligned faces, child furniture and swing OK')
 
-// 所有门款均保留原电视，只加入三联电视柜。
-assert.deepEqual(nodes.map(n=>n.name).filter(n=>/^(客厅|主卧) · (三人沙发|几何地毯|床头柜|床尾衣柜|床垫|双人床|悬浮电视柜|玻璃茶几|弯管单椅|圆几)/.test(n)),[])
+// 所有门款均保留原电视，增加三联电视柜和床尾衣柜。
+assert.deepEqual(nodes.map(n=>n.name).filter(n=>/^(客厅|主卧) · (三人沙发|几何地毯|床头柜|床垫|双人床|悬浮电视柜|玻璃茶几|弯管单椅|圆几)/.test(n)),[])
 const screen=world(node('75 英寸 · 16∶9'))
 const size=screen.getSize(new Vector3()),center=screen.getCenter(new Vector3())
 assert(Math.abs(Math.hypot(size.z,size.y)*1000/25.4-75)<.01)
@@ -266,4 +266,26 @@ for(const part of ['白色门板','方拉手','开放格底板','开放格背板
  const spans=nodes.filter(n=>n.name==='电视柜 · '+part).map(n=>mm(world(n))).sort((a,b)=>a[2]-b[2])
  assert.deepEqual(spans.map(a=>(a[2]+a[5])/2),[7639,8335,9031])
 }
-console.log('主卧清空、75 英寸电视与三联柜对中、三个开放格及电视下沿净距通过')
+console.log('75 英寸电视与三联柜对中、三个开放格及电视下沿净距通过')
+
+// 对照成品 GLB 量取房门、窗帘、柜门扫掠和原试摆床架之间的净距。
+const wardrobe=node('主卧 · 床尾衣柜'),extent=mm(world(wardrobe))
+assert.deepEqual(extent,[4310,0,7130,4933,2500,9330]) // 含 23 mm 黄铜拉手
+assert.equal(extent[2]-mm(world(node('主卧 · 内开木门')))[5],125)
+assert.equal(9530-extent[5],200)
+for(const [part,count] of [['奶白门扇',4],['黄铜拉手',4],['烟灰抽面',2],['临时挂杆',1]])
+ assert.equal(nodes.filter(n=>n.name==='衣柜 · '+part).length,count)
+const leaves=[1,2,3,4].map(i=>node('衣柜门轴 '+i))
+const pivots=leaves.map(n=>transform(n))
+const bedFoot=5740
+let minGap=Infinity
+for(let angle=0;angle<=85;angle++){
+ const boxes=leaves.map((p,i)=>{
+  p.matrix=new Matrix4().copyPosition(pivots[i]).multiply(new Matrix4().makeRotationY((i%2?-1:1)*angle*Math.PI/180)).toArray()
+  return world(p)
+ })
+ for(const b of boxes)minGap=Math.min(minGap,bedFoot-b.max.x*1000)
+ for(let j=1;j<4;j++)assert(boxes[j-1].max.z<boxes[j].min.z,'柜门相碰 '+angle)
+}
+assert.equal(Math.round(minGap),411)
+console.log('床尾衣柜宽 2200，门侧 125，窗侧 200，四门 0–85° 通过')

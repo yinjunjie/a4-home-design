@@ -5,5 +5,8 @@
   "console": [95, 7285, 350, 2100],
   "consoleHeight": 480,
   "shelfHeight": 144,
-  "handleProjection": 17
+  "handleProjection": 17,
+  "wardrobe": [4310, 7130, 600, 2200],
+  "entryBay": 500,
+  "wardrobeHeight": 2500
 }

@@ -1,3 +1,4 @@
+import {buildWardrobe} from './wardrobe.js'
 import {furnish} from './furniture.js'
 import {showerOpen} from './shower.js'
 import {childLayout,buildChild,childShaft} from './child.js'
@@ -236,6 +237,8 @@ function trim(){
   if(x!==-3650)cove(x+depth,z+depth,w-2*depth,d-2*depth)
   if(x===0||x===2100)return
   for(let k of [x+depth/2,x+w-depth/2])for(let u of [.27,.72]){
+   // 西侧南端的原筒灯在衣柜上方，试排隐藏，现场需移位。
+   if(addition&&x===4270&&k===4410&&u===.72)continue
    round(k,z+u*d,H-191,42,9,'black');round(k,z+u*d,H-194,30,5,'light')
   }
  }
@@ -393,6 +396,7 @@ if(fittings){
  fittings.childDoor=buildChild(api,walls[0][5],SKIRTING_HEIGHT)
  fittings.child=fittings.childDoor.pivot
  furnish(api,spaces)
+ fittings.wardrobe=buildWardrobe(api)
 }
 ambient()
 

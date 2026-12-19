@@ -20,20 +20,21 @@ export const views=[
  ['客厅看电视',0,[2830,8335,100,8335,1040,-.09,47]],
  ['电视柜近景',0,[2050,9290,300,8480,960,-.36,44]],
  ['主卧看东墙',4,[4820,6520,7060,7910,1360,-.20,71]],
- ['主卧看西墙',4,[7010,9230,4750,8090,1340,-.06,74]],
+ ['床尾衣柜',4,[7510,8210,4900,8230,1260,-.005,65]],
  ['餐厅看房门',1,[3650,5490,4520,2210,1450,-.08,61]],
  ['餐厅正面',1,[3110,3370,5400,3370,1300,-.055,64]],
  ['主卫内看',6,[6960,3330,5550,3330,1280,-.115,85]],
- ['门口俯视']
+ ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
- ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7]
+ ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7],['wardrobe','床尾衣柜',18]
 ]
 export function doors(layout){
  const {door,bathDoor,child,childDoor,panels,drum,nicheDoors,storageDoors}=layout.fittings
- const values=[1,1,1,0,0,0,0],targets=values.slice()
+ const values=[1,1,1,0,0,0,0,0],targets=values.slice()
  function apply(){
+  layout.fittings.wardrobe.apply(values[7])
   door.rotation.y=-Math.PI/2*values[0]
   bathDoor.apply(values[1])
   child.rotation.y=Math.PI/2*values[2]
@@ -54,7 +55,7 @@ export function doors(layout){
   return changed
  }
  function blocks(x,z,r){
-  if(bathDoor.blocks(x,z,r))return true
+  if(bathDoor.blocks(x,z,r)||layout.fittings.wardrobe.blocks(x,z,r))return true
   if(childDoor.style==='C'&&z>2100-r&&z<2240+r&&
      ((x>4420-r&&x<4435+r)||(x>5235-r&&x<5250+r)))return true
   for(const [pivot,dx,dz,len] of [[child,1,0,childDoor.width],[door,-1,0,704]]){
@@ -76,14 +77,19 @@ export function doors(layout){
  return {values,targets,apply,advance,blocks,animation}
 }
 export function review(active,motion,focus,preview,side,childStyle,bathStyle){
- const order=[15,16,17,18,0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
+ const order=[15,16,17,0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
- const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
+ const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider'&&id!=='wardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
  <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。嵌入柜朝主卫开启，马桶左移 50 mm。'}</p>
  ${active?`<section class="doorCompare">
+ <div class="grid"><strong>主卧床尾衣柜</strong><button data-door="wardrobe"></button></div>
+ <div class="choice">${[18,23].map(i=>`<button data-focus="${i}" class="${focus===i?'active':''}">${views[i][0]}</button>`).join('')}</div>
+ <p class="sub">宽 2200 × 深 600 mm · 挂衣双抽 500<br>房门全开后余 125 · 窗帘侧留 200 mm</p>
+ </section>
+ <section class="doorCompare">
  <div class="grid"><strong>主卫门对比</strong><button data-door="slider"></button></div>
  <div class="choice bathOptions">
  ${Object.entries(entries).map(([id,{title}])=>`<button data-bath-style="${id}" aria-pressed="${bathStyle===id}" class="${bathStyle===id?'active':''}">${title}</button>`).join('')}
