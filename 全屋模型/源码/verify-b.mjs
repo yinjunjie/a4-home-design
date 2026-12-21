@@ -201,8 +201,19 @@ for(const [key,parts] of Object.entries({
  bath:['双盆 B · 墙砖','主卫 · 地面']
 }))for(const part of parts)assert.equal(matNames[material(part)].name,key,part)
 for(const n of ['吊柜底板','吊柜顶板','吊柜侧板','吊柜下沿','洗烘吊柜门','吊柜顶封板','吊柜层板'])assert.equal(matNames[material(n)].name,'white')
+// 核对导出的实际材质，两侧同名顶柜按所属模块区分。
+const original=readFileSync(new URL('../A4精装现状.glb',import.meta.url))
+const base=JSON.parse(original.subarray(20,20+original.readUInt32LE(12)))
+const gray=base.materials[base.meshes[base.nodes.find(n=>n.name==='冰箱门板').mesh].primitives[0].material]
+const wall=matNames[material(swing?'主卫 · 隐形门墙板':'餐厅东墙护墙板')]
+const finish=n=>matNames[meshes[n.mesh].primitives[0].material]
+for(const n of nodes.filter(n=>['冰箱门板','柜顶通长封板','顶柜','踢脚上沿','踢脚下沿','进风收口','侧收口','过门封板'].includes(n.name))){
+ const followsWall=parents.get(n)===node('双层窄拉篮')||['侧收口','过门封板'].includes(n.name)
+ assert.deepEqual(finish(n),followsWall?wall:gray,n.name)
+}
 for(const [name,range] of [['上拉篮',[824,1905]],['下拉篮',[130,818]]]){
  const moving=node(name).children.map(i=>nodes[i])
+ assert.deepEqual(finish(moving.find(n=>n.name==='门板')),wall,name)
  assert.deepEqual(height(moving.find(n=>n.name==='门板')),range)
  assert.equal(nodes.filter(n=>n.name==='冰箱门板'&&height(n).join()===range.join()).length,2)
  for(const n of moving){

@@ -1,88 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4300 3570" width="430mm" height="357mm" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#20353c"><rect width="4300" height="3570" fill="white"/><title>双冰箱立面 · 侧柜对照</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4300 3570" width="430mm" height="357mm" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#20353c"><title>双冰箱立面 · 精装灰柜与随墙窄拉篮</title>
+<defs><pattern id="oak" width="90" height="1080" patternUnits="userSpaceOnUse">
+<rect width="90" height="1080" fill="#d9b896"/>
+<path d="M9 0V1080M34 0C34 300 8 560 34 1080M56 0Q78 380 56 1080M81 0V1080" stroke="#be9975" stroke-width="3" fill="none"/>
+</pattern></defs><rect width="4300" height="3570" fill="white"/>
 <text x="125" y="155" font-size="94" fill="#116b63" text-anchor="start">A4   /   餐厅双冰箱立面</text>
 <text x="4170" y="154" font-size="58" fill="#526267" text-anchor="end">双盆 B    /    单位 mm</text>
-<text x="965" y="303" font-size="75" fill="#20353c" text-anchor="middle">上下窄拉篮</text>
-<rect x="240" y="350" width="1450" height="190" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="240" y="540" width="100" height="2510" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="340" y="2920" width="600" height="130" fill="#b3aea5" stroke="#526267" stroke-width="2"/>
-<rect x="390" y="3009" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="390" y="2998" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="390" y="2987" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="390" y="2976" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="390" y="2965" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="343" y="587" width="594" height="552" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="640" y="892" font-size="55" fill="#20353c" text-anchor="middle">顶柜</text>
-<rect x="342" y="2232" width="596" height="688" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="640" y="2576" font-size="55" fill="#20353c" text-anchor="middle">冷冻  688</text>
-<rect x="540" y="2275" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="342" y="1145" width="596" height="1081" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="640" y="1685.5" font-size="55" fill="#20353c" text-anchor="middle">冷藏  1081</text>
-<rect x="540" y="2162" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="940" y="2920" width="600" height="130" fill="#b3aea5" stroke="#526267" stroke-width="2"/>
-<rect x="990" y="3009" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="990" y="2998" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="990" y="2987" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="990" y="2976" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="990" y="2965" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="943" y="587" width="594" height="552" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="1240" y="892" font-size="55" fill="#20353c" text-anchor="middle">顶柜</text>
-<rect x="942" y="2232" width="596" height="688" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="1240" y="2576" font-size="55" fill="#20353c" text-anchor="middle">冷冻  688</text>
-<rect x="1140" y="2275" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="942" y="1145" width="596" height="1081" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="1240" y="1685.5" font-size="55" fill="#20353c" text-anchor="middle">冷藏  1081</text>
-<rect x="1140" y="2162" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="340" y="540" width="1200" height="47" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="1540" y="2927" width="150" height="123" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="1542" y="544" width="146" height="595" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="1542" y="2232" width="146" height="688" fill="#c7dfd8" stroke="#526267" stroke-width="2"/>
-<rect x="1589" y="2275" width="52" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="1542" y="1145" width="146" height="1081" fill="#c7dfd8" stroke="#526267" stroke-width="2"/>
-<rect x="1589" y="2162" width="52" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
+<text x="965" y="303" font-size="70" fill="#20353c" text-anchor="middle">墙面与窄拉篮 · 暖灰米色</text>
+<rect x="240" y="350" width="1450" height="190" fill="#c5bbae" stroke="#47565b" stroke-width="2"/>
+<rect x="240" y="540" width="100" height="2510" fill="#c5bbae" stroke="#47565b" stroke-width="2"/>
+<rect x="340" y="2920" width="600" height="130" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<rect x="390" y="3009" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="390" y="2998" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="390" y="2987" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="390" y="2976" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="390" y="2965" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="343" y="587" width="594" height="552" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="640" y="892" font-size="55" fill="white" text-anchor="middle">顶柜</text>
+<rect x="545" y="1090" width="190" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="342" y="2232" width="596" height="688" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="640" y="2576" font-size="55" fill="white" text-anchor="middle">冷冻  688</text>
+<rect x="540" y="2277" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="342" y="1145" width="596" height="1081" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="640" y="1685.5" font-size="55" fill="white" text-anchor="middle">冷藏  1081</text>
+<rect x="540" y="2164" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="940" y="2920" width="600" height="130" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<rect x="990" y="3009" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="990" y="2998" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="990" y="2987" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="990" y="2976" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="990" y="2965" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="943" y="587" width="594" height="552" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="1240" y="892" font-size="55" fill="white" text-anchor="middle">顶柜</text>
+<rect x="1145" y="1090" width="190" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="942" y="2232" width="596" height="688" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="1240" y="2576" font-size="55" fill="white" text-anchor="middle">冷冻  688</text>
+<rect x="1140" y="2277" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="942" y="1145" width="596" height="1081" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="1240" y="1685.5" font-size="55" fill="white" text-anchor="middle">冷藏  1081</text>
+<rect x="1140" y="2164" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="340" y="540" width="1200" height="47" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<rect x="1540" y="2927" width="150" height="123" fill="#c5bbae" stroke="#47565b" stroke-width="2"/>
+<rect x="1542" y="544" width="146" height="595" fill="#c5bbae" stroke="#47565b" stroke-width="2"/>
+<rect x="1542" y="2232" width="146" height="688" fill="#c5bbae" stroke="#47565b" stroke-width="2"/>
+<rect x="1589" y="2275" width="52" height="12" fill="#977d55" stroke="#47565b" stroke-width="2"/>
+<rect x="1542" y="1145" width="146" height="1081" fill="#c5bbae" stroke="#47565b" stroke-width="2"/>
+<rect x="1589" y="2162" width="52" height="12" fill="#977d55" stroke="#47565b" stroke-width="2"/>
 <text x="965" y="3160" font-size="55" fill="#20353c" text-anchor="middle">100   +   600   +   600   +   150   =   1450</text>
-<text x="3335" y="303" font-size="75" fill="#20353c" text-anchor="middle">侧封板</text>
-<rect x="2610" y="350" width="1450" height="190" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="2610" y="540" width="100" height="2510" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="2710" y="2920" width="600" height="130" fill="#b3aea5" stroke="#526267" stroke-width="2"/>
-<rect x="2760" y="3009" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="2760" y="2998" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="2760" y="2987" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="2760" y="2976" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="2760" y="2965" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="2713" y="587" width="594" height="552" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="3010" y="892" font-size="55" fill="#20353c" text-anchor="middle">顶柜</text>
-<rect x="2712" y="2232" width="596" height="688" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="3010" y="2576" font-size="55" fill="#20353c" text-anchor="middle">冷冻  688</text>
-<rect x="2910" y="2275" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="2712" y="1145" width="596" height="1081" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="3010" y="1685.5" font-size="55" fill="#20353c" text-anchor="middle">冷藏  1081</text>
-<rect x="2910" y="2162" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="3310" y="2920" width="600" height="130" fill="#b3aea5" stroke="#526267" stroke-width="2"/>
-<rect x="3360" y="3009" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="3360" y="2998" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="3360" y="2987" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="3360" y="2976" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="3360" y="2965" width="500" height="3" fill="#47565b" stroke="#526267" stroke-width="2"/>
-<rect x="3313" y="587" width="594" height="552" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="3610" y="892" font-size="55" fill="#20353c" text-anchor="middle">顶柜</text>
-<rect x="3312" y="2232" width="596" height="688" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="3610" y="2576" font-size="55" fill="#20353c" text-anchor="middle">冷冻  688</text>
-<rect x="3510" y="2275" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="3312" y="1145" width="596" height="1081" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<text x="3610" y="1685.5" font-size="55" fill="#20353c" text-anchor="middle">冷藏  1081</text>
-<rect x="3510" y="2162" width="200" height="12" fill="#977d55" stroke="#526267" stroke-width="2"/>
-<rect x="2710" y="540" width="1200" height="47" fill="#e6ded1" stroke="#526267" stroke-width="2"/>
-<rect x="3910" y="540" width="150" height="2510" fill="#d2c4b2" stroke="#526267" stroke-width="2"/>
+<text x="3335" y="303" font-size="70" fill="#20353c" text-anchor="middle">墙面与窄拉篮 · 浅橡木竖纹</text>
+<rect x="2610" y="350" width="1450" height="190" fill="url(#oak)" stroke="#47565b" stroke-width="2"/>
+<rect x="2610" y="540" width="100" height="2510" fill="url(#oak)" stroke="#47565b" stroke-width="2"/>
+<rect x="2710" y="2920" width="600" height="130" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<rect x="2760" y="3009" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="2760" y="2998" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="2760" y="2987" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="2760" y="2976" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="2760" y="2965" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="2713" y="587" width="594" height="552" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="3010" y="892" font-size="55" fill="white" text-anchor="middle">顶柜</text>
+<rect x="2915" y="1090" width="190" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="2712" y="2232" width="596" height="688" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="3010" y="2576" font-size="55" fill="white" text-anchor="middle">冷冻  688</text>
+<rect x="2910" y="2277" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="2712" y="1145" width="596" height="1081" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="3010" y="1685.5" font-size="55" fill="white" text-anchor="middle">冷藏  1081</text>
+<rect x="2910" y="2164" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="3310" y="2920" width="600" height="130" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<rect x="3360" y="3009" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="3360" y="2998" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="3360" y="2987" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="3360" y="2976" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="3360" y="2965" width="500" height="3" fill="#303338" stroke="#47565b" stroke-width="2"/>
+<rect x="3313" y="587" width="594" height="552" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="3610" y="892" font-size="55" fill="white" text-anchor="middle">顶柜</text>
+<rect x="3515" y="1090" width="190" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="3312" y="2232" width="596" height="688" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="3610" y="2576" font-size="55" fill="white" text-anchor="middle">冷冻  688</text>
+<rect x="3510" y="2277" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="3312" y="1145" width="596" height="1081" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<text x="3610" y="1685.5" font-size="55" fill="white" text-anchor="middle">冷藏  1081</text>
+<rect x="3510" y="2164" width="200" height="10" fill="#e1e2e2" stroke="#47565b" stroke-width="2"/>
+<rect x="2710" y="540" width="1200" height="47" fill="#78797b" stroke="#47565b" stroke-width="2"/>
+<rect x="3910" y="2927" width="150" height="123" fill="url(#oak)" stroke="#47565b" stroke-width="2"/>
+<rect x="3912" y="544" width="146" height="595" fill="url(#oak)" stroke="#47565b" stroke-width="2"/>
+<rect x="3912" y="2232" width="146" height="688" fill="url(#oak)" stroke="#47565b" stroke-width="2"/>
+<rect x="3959" y="2275" width="52" height="12" fill="#977d55" stroke="#47565b" stroke-width="2"/>
+<rect x="3912" y="1145" width="146" height="1081" fill="url(#oak)" stroke="#47565b" stroke-width="2"/>
+<rect x="3959" y="2162" width="52" height="12" fill="#977d55" stroke="#47565b" stroke-width="2"/>
 <text x="3335" y="3160" font-size="55" fill="#20353c" text-anchor="middle">100   +   600   +   600   +   150   =   1450</text>
-<path d="M1690 3050H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
-<text x="2150" y="3020" font-size="58" fill="#116b63" text-anchor="middle">完成地面</text>
-<path d="M1690 2920H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
-<text x="2150" y="2890" font-size="58" fill="#116b63" text-anchor="middle">门底 130</text>
-<path d="M1690 2229H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
-<text x="2150" y="2199" font-size="58" fill="#116b63" text-anchor="middle">818 – 824</text>
-<path d="M1690 1145H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
-<text x="2150" y="1115" font-size="58" fill="#116b63" text-anchor="middle">门顶 1905</text>
-<path d="M1690 540H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
-<text x="2150" y="510" font-size="58" fill="#116b63" text-anchor="middle">柜高 2510</text>
-<text x="2150" y="3370" font-size="64" fill="#20353c" text-anchor="middle">上下拉篮与冰箱门对缝，中缝 6 mm。切换侧封板后，两台冰箱的位置保持不变。</text>
-<text x="2150" y="3480" font-size="50" fill="#526267" text-anchor="middle">柜体尺寸为模型估算，安装前请复核铰链、拉手、拉篮导轨和顶部排风。</text></svg>
+<path d="M1690 3050H1930M2370 3050H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
+<text x="2150" y="3070" font-size="58" fill="#116b63" text-anchor="middle">完成地面</text>
+<path d="M1690 2920H1930M2370 2920H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
+<text x="2150" y="2940" font-size="58" fill="#116b63" text-anchor="middle">门底 130</text>
+<path d="M1690 2229H1930M2370 2229H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
+<text x="2150" y="2249" font-size="58" fill="#116b63" text-anchor="middle">818 – 824</text>
+<path d="M1690 1145H1930M2370 1145H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
+<text x="2150" y="1165" font-size="58" fill="#116b63" text-anchor="middle">门顶 1905</text>
+<path d="M1690 540H1930M2370 540H2610" fill="none" stroke="#128178" stroke-width="4" stroke-dasharray="18 14"/>
+<text x="2150" y="560" font-size="58" fill="#116b63" text-anchor="middle">柜高 2510</text>
+<text x="2150" y="3350" font-size="62" fill="#20353c" text-anchor="middle">双冰箱柜沿用精装灰。右侧 150 mm 窄拉篮与墙面同色，上下门板与冰箱对缝，中缝 6 mm。</text>
+<text x="2150" y="3480" font-size="50" fill="#526267" text-anchor="middle">饰面颜色及木纹为示意。柜体尺寸为模型估算，安装前请复核铰链、拉手、拉篮导轨和顶部排风。</text></svg>

@@ -96,7 +96,6 @@ function storage(bank,actions){
   for(let x of [23,126])box(bin,'支架',x,32,-531,4,height-106,6,'steel')
   actions.push({id:'P'+j,label:j?'上拉篮':'下拉篮',node:bin,slide:true})
  }
- return g
 }
 function jar(g,x,y,z,i){
  let h=[153,187,132,175,144][i],k=['sage','ivory','clay','honey','blue'][i]
@@ -110,19 +109,10 @@ export function createFitout(id,home,block,custom=null){
  const actions=[]
  appliance(bank,0,actions);appliance(bank,1,actions)
  box(bank,'柜顶通长封板',0,2463,-20,1200,47,20,'face')
- let basket,cover
  if(custom){
   custom.build({bank,box,block})
-  basket=storage(bank,actions)
-  cover=part(bank,'固定侧封板',1200)
-  box(cover,'南侧封板',0,0,-600,150,2510,598,'face')
-  cover.visible=false
+  storage(bank,actions)
  }else block(3080,2600,1200,600)
- function setSide(n){
-  if(!basket)return
-  for(const a of actions.filter(a=>a.slide)){a.progress=a.target=0;update(a)}
-  basket.visible=!n;cover.visible=!!n
- }
  function update(a){
   if(a.slide)a.node.position.z=.465*a.progress
   else a.node.rotation.y=-a.side*a.progress*Math.PI/2
@@ -150,5 +140,5 @@ export function createFitout(id,home,block,custom=null){
    return along>-r&&along<596+r&&across>-119-r&&across<r+26
   })
  }
- return {actions,reset,advance,obstructs,setSide,update}
+ return {actions,reset,advance,obstructs,update}
 }

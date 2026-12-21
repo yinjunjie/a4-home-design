@@ -8,11 +8,11 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
- async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,side=0,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
-  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,side,actions,doorStyle,bath,bathOpen})=>{
+ async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
+  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,actions,doorStyle,bath,bathOpen})=>{
    if(bath)a4.setBathStyle(bath)
    if(doorStyle)a4.setChildStyle(doorStyle)
-   a4.setSide(side);a4.motion.reset()
+   a4.motion.reset()
    for(const a of a4.motion.actions)if(actions.includes(a.id))a.target=1
    a4.motion.advance(1)
    if(a4.doors){
@@ -43,7 +43,7 @@ try{
    camera.updateProjectionMatrix()
    a4.paint()
    return document.querySelector('canvas').toDataURL().split(',')[1]
-  },{view,closed,open,niche,storage,wardrobe,side,actions,doorStyle,bath,bathOpen})
+  },{view,closed,open,niche,storage,wardrobe,actions,doorStyle,bath,bathOpen})
   fs.writeFileSync(file+'.png',Buffer.from(data,'base64'))
   console.log(file)
  }

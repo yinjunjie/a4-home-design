@@ -47,8 +47,14 @@ try{
      if(m.name.startsWith('底部进风'))bottom++
      if(m.name==='主卫 · 移门')mats.add(m.material.name)
      if(m.name==='餐厅东墙护墙板'){panels++;mats.add(m.material.name)}
-     if(m.name==='冰箱门板'){doors++;mats.add(m.material.name)}
+     if(m.name==='冰箱门板')doors++
     })
+    const bank=a4.home.getObjectByName('帝泽 · 双冰箱')
+    const wall=a4.home.getObjectByName('餐厅东墙护墙板').material
+    const basket=bank.getObjectByName('双层窄拉篮')
+    const matching=['侧收口','过门封板'].map(n=>bank.getObjectByName(n))
+    matching.push(basket.getObjectByName('顶柜'),...basket.getObjectsByProperty('name','门板'))
+    if(matching.length!==5||matching.some(({material:m})=>m.map!==wall.map||!m.color.equals(wall.color)||m.roughness!==wall.roughness))throw Error('拉篮或收口与墙面材质不一致')
     return [a4.tone,tops,bottom,doors,panels,...mats]
    })
    console.log(id,info)
@@ -73,19 +79,19 @@ try{
   })
   await p.locator('#stage').screenshot({path:out+'主卧看向厕间.png'})
   const images=[]
-  for(const id of [1,2])for(const k of [0,1]){
-   const label=(id===1?'窄拉篮':'侧封板')+'-'+(k?'整墙原木':'墙面同色')
-   await p.evaluate(([id,k])=>{
-    a4.choose(1);a4.setSide(id-1);a4.motion.reset();a4.doors.targets[1]=0;a4.doors.advance(1);a4.setTone(k);a4.viewDetail(6)
+  for(const k of [0,1]){
+   const label='窄拉篮-'+(k?'浅橡木竖纹':'暖灰米色')
+   await p.evaluate(k=>{
+    a4.choose(1);a4.motion.reset();a4.doors.targets[1]=0;a4.doors.advance(1);a4.setTone(k);a4.viewDetail(6)
     a4.eye.clearViewOffset();a4.eye.fov=51;a4.eye.position.set(2.315,1.26,4.00)
     a4.eye.rotation.set(0,-Math.PI/2,0,'YXZ');a4.eye.updateProjectionMatrix()
     a4.paint()
-   },[id,k])
+   },k)
    const data=await p.locator('#stage').screenshot({path:out+label+'.png'})
    images.push(data.toString('base64'))
   }
-  await p.setViewportSize({width:1660,height:1220})
-  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>左　墙面同色　　　右　浅木竖纹</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i<2?'窄拉篮':'侧封板')+'　·　'+(i%2?'整墙原木':'墙面同色')+'</figcaption></figure>').join('')+'</main>')
+  await p.setViewportSize({width:1660,height:660})
+  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>双冰箱柜沿用精装灰　 /　 150 mm 窄拉篮随墙面换色</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i?'浅橡木竖纹':'暖灰米色')+'</figcaption></figure>').join('')+'</main>')
   await p.screenshot({path:out+'餐厅饰面对比.png',fullPage:true})
  }
  console.log('Errors',errors);assert.deepEqual(errors,[])

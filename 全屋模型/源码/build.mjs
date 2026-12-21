@@ -40,8 +40,8 @@ embed('主卫 · 方案 B',read('../双盆版/主卫-方案B平面.svg'))
   const suffix=kind?'-主卫'+kind:''
   embed(name+kind+'平面',read(base+suffix+'局部平面.svg'))
   const src=read((kind?'output/build/双盆B':base)+suffix+'全屋平面.svg')
-  if(!src.includes('拉篮 / 封板'))throw Error('缺少侧柜选项')
-  for(const side of ['窄拉篮','侧封板'])embed(name+kind+'全屋平面 · '+side,src.replace('拉篮 / 封板',side+' 150'))
+  if(!src.includes('窄拉篮 150'))throw Error('缺少窄拉篮标注')
+  embed(name+kind+'全屋平面 · 窄拉篮',src)
  }
 }
 const bundled=icons(read('index.tpl')).replace('/*APP*/',()=> 'const photos='+JSON.stringify(photos)+';const sheets='+JSON.stringify(sheets)+';(async()=>{'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'\n})().catch(e=>{window.onerror(e.message);console.error(e)})')+'\n<!--\n'+license+'\n-->'

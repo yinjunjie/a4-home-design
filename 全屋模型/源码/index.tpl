@@ -82,25 +82,24 @@ main.review #info,main.review #hint,main.review #pad,main.review #compass{displa
 main.facadeView #rooms,main.facadeView #reopen{display:none}
 @media(min-width:861px) and (max-width:1270px){main.review #schemebar{left:calc(50% - 158px)}main.review #schemebar button{padding:8px 6px}}
 #schemebar{white-space:nowrap;width:max-content}
-#schemebar [data-side].active{color:#78531d;background:#f6e9d3;box-shadow:inset 0 0 0 1px #c29962}
 #schemebar button:disabled{opacity:.42;cursor:default}
 #drawer.review .choice [data-focus="6"]{grid-column:auto}
 #zoom.full img{width:max(1550px,130vw);height:auto}
 @media(min-width:861px) and (max-width:1420px){main.review #rooms{display:none}main.review #schemebar{left:calc(50% - 188px)}main.review #schemebar button{padding:8px 5px;font-size:12px}}
-@media(min-width:861px) and (max-width:1030px){#schemebar,main.review #schemebar{display:grid;grid-template-columns:repeat(4,1fr);width:420px}#schemebar .divider{display:none}}
-@media(max-width:860px){#schemebar,main.review #schemebar{grid-template-columns:repeat(4,1fr);width:min(420px,98vw)}#schemebar button{padding:6px 3px;gap:3px}#schemebar .swatch{width:10px;height:10px}#rooms,#tools,#reopen,#drawer:not(.review){top:84px}#drawer.review .choice button,#drawer.review .pair button{padding:7px 2px}}
+@media(min-width:861px) and (max-width:1030px){#schemebar,main.review #schemebar{display:grid;grid-template-columns:repeat(3,1fr);width:342px}#schemebar .divider{display:none}}
+@media(max-width:860px){#schemebar,main.review #schemebar{grid-template-columns:repeat(3,1fr);width:min(342px,98vw)}#schemebar button{padding:6px 3px;gap:3px}#schemebar .swatch{width:10px;height:10px}#rooms,#tools,#reopen,#drawer:not(.review){top:84px}#drawer.review .choice button,#drawer.review .pair button{padding:7px 2px}}
 @media(min-width:1031px) and (max-width:1420px){main:not(.review) #schemebar{left:calc(50% + 56px)}}
 #schemebar .oak{background:repeating-linear-gradient(90deg,#c79661,#c79661 1px,#dfb886 2px,#e1b885 4px)}
 @media(max-width:1030px){
- #schemebar #trial{grid-column:span 2}
+ #schemebar #trial{grid-column:3;grid-row:1 / span 2;align-self:stretch;justify-content:center}
  #schemebar button{padding:6px 3px;gap:2px}
 }
 @media(max-width:385px){#schemebar .swatch{display:none}#schemebar button{padding:6px 1px}}
 @media(min-width:1031px) and (max-width:1130px){main.review #schemebar button{padding:8px 3px}}
 @media(min-width:861px) and (max-width:1210px){
- main.review #schemebar{display:grid;grid-template-columns:repeat(4,1fr);width:412px}
+ main.review #schemebar{display:grid;grid-template-columns:repeat(3,1fr);width:342px}
  main.review #schemebar .divider{display:none}
- main.review #schemebar #trial{grid-column:span 2}
+ main.review #schemebar #trial{grid-column:3;grid-row:1 / span 2;align-self:stretch;justify-content:center}
 }
 @media(max-width:355px){#schemebar button{font-size:11px;padding-inline:0}}
 #drawer.review .doorCompare .choice{grid-template-columns:1fr 1fr}
@@ -118,7 +117,7 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 </header>
 <main>
 <canvas id="stage" tabindex="0"></canvas><div id="labels"></div>
-<div class="card" id="schemebar"><button id="base" data-plan="0">精装现状</button><button id="doubleB" data-plan="1" title="嵌入柜朝主卫，主卧厕间半高水箱墙上设浅柜">双盆 B</button><i class="divider"></i><button id="basket" data-side="0">窄拉篮</button><button id="cover" data-side="1">侧封板</button><i class="divider"></i><button data-tone="0" title="查看墙面同色版"><i class="swatch cream"></i>墙面同色</button><button data-tone="1" title="整墙浅橡木 · 竖纹"><i class="swatch oak"></i>整墙原木</button><button id="trial">@icon(refrigerator)试开门</button></div>
+<div class="card" id="schemebar"><button id="base" data-plan="0">精装现状</button><button id="doubleB" data-plan="1" title="嵌入柜朝主卫，主卧厕间半高水箱墙上设浅柜">双盆 B</button><i class="divider"></i><button data-tone="0" title="餐厅墙面与窄拉篮 · 暖灰米色"><i class="swatch cream"></i>暖灰米色</button><button data-tone="1" title="餐厅墙面与窄拉篮 · 浅橡木竖纹"><i class="swatch oak"></i>浅橡木竖纹</button><button id="trial">@icon(refrigerator)试开门</button></div>
 <section id="rooms" class="panel"><div class="title"><h2>空间导航</h2><button class="ii" id="collapse" aria-label="收起导航">@icon(panel-left-close)</button></div><div id="list"></div></section>
 <button id="reopen" class="card" hidden>@icon(panel-left-open)空间</button>
 <div id="tools" class="card">

@@ -76,11 +76,11 @@ export function doors(layout){
  }
  return {values,targets,apply,advance,blocks,animation}
 }
-export function review(active,motion,focus,preview,side,childStyle,bathStyle){
+export function review(active,motion,focus,preview,childStyle,bathStyle){
  const order=[15,16,17,0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
- const moves=motion.actions.filter(a=>!a.slide||!side).map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
+ const moves=motion.actions.map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
  const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider'&&id!=='wardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
  <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。嵌入柜朝主卫开启，马桶左移 50 mm。'}</p>

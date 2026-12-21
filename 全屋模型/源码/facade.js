@@ -31,8 +31,7 @@ export function prepareFacade(layout){
    p.fromBufferAttribute(position,i).applyMatrix4(m.matrixWorld)
    uv.setXY(i,p.y/2.7,1-(p.z-1.645+(p.x-5.40)*.34)/4.8)
   }
-  const inset=['侧板','背板','浅格背衬','木层板','底座'].includes(m.name)
-  panels.push([m,isWall?wallFinishes:[inset?m.material:neutral,wood]])
+  panels.push([m,isWall?wallFinishes:[neutral,wood]])
  }
  // 先按三款门的关闭位置排纹，随后恢复初始开度。
  const {bathDoor}=layout.fittings
@@ -40,8 +39,12 @@ export function prepareFacade(layout){
  root.updateMatrixWorld(true)
  for(const face of bathDoor.faces)register(face,true)
  bathDoor.apply(layout.doors.values[1])
- const faces=new Set(['冰箱门板','顶柜','门板','侧收口','南侧封板','过门封板','踢脚上沿','踢脚下沿','进风收口','柜顶通长封板','底座','侧板','背板','浅格背衬','木层板'])
- bank.traverse(m=>{if(m.isMesh&&faces.has(m.name))register(m,false)})
+ // 独立柜和拉篮都有顶柜。只给拉篮与墙边收口换饰面，双冰箱保留精装灰。
+ for(const name of ['侧收口','过门封板'])register(bank.getObjectByName(name),false)
+ const basket=bank.getObjectByName('双层窄拉篮')
+ basket.traverse(m=>{
+  if(m.isMesh&&['门板','顶柜','底座','侧板'].includes(m.name))register(m,false)
+ })
  return tone=>{
   for(const [m,pair] of panels)m.material=pair[tone]
   root.userData.finish=tone?'原木护墙':'墙面同色'

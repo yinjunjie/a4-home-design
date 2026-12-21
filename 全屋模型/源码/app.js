@@ -17,7 +17,7 @@ const layouts=[null,doubleB].map((plan,i)=>{
  }
  return layout
 })
-let active=1,focus=-1,tone=0,side=0
+let active=1,focus=-1,tone=0
 let {home,layers,blocks,caps,walls,floors,spaces,measures,motion,doors:doorState}=layouts[active]
 import {H,CUT,photoViews} from './data.js'
 const $=id=>document.getElementById(id),canvas=$('stage')
@@ -220,7 +220,7 @@ function annotations(){
   if(local){
    pin('背部 50',6025,1200,4680)
    pin('新墙 100',6100,1200,5810)
-   pin(side?'侧封板':'窄拉篮',5720,1200,5900)
+   pin('窄拉篮',5720,1200,5900)
   }
   let geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pts,3))
   let line=new T.LineSegments(geom,new T.LineBasicMaterial({color:0x1a654c,depthTest:false}));line.renderOrder=101;dimensionLines.add(line)
@@ -262,7 +262,7 @@ function content(){
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'局改详情'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜',side?'150 侧封板':'150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜','150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active?'<h3>客厅与主卧</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['主卧床尾衣柜','总宽 2200 × 深 600 × 高 2500，拉手另凸 23'],['柜内分配','挂衣双抽 500，四扇平开门共 1700'],['两端预留','房门全开后 125，窗帘侧 200，均需复测']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高','1200 × 600 × 2510']])+
@@ -280,10 +280,10 @@ function content(){
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
   const suffix=bathStyle==='swing'?'隐形门':bathStyle==='inside'?'内移门':''
-  const names=active?[schemes[active]+suffix+'全屋平面 · '+(side?'侧封板':'窄拉篮'),schemes[active]+suffix+'平面','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
+  const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
- else if(panel==='variants')out=review(active,motion,focus,preview,side,layouts[active].fittings?.childDoor.style,bathStyle)
+ else if(panel==='variants')out=review(active,motion,focus,preview,layouts[active].fittings?.childDoor.style,bathStyle)
  else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。局改详情可操作主卫、厕间、儿童房的门及柜体。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
  $('contents').innerHTML=out
  $('drawer').scrollTop=0
@@ -333,11 +333,7 @@ function selectOther(state){
 }
 function syncTone(){
  $('summary').textContent=(active?'三室二厅二卫':'二室二厅二卫')+'　约 120 m²'
- for(const b of document.querySelectorAll('[data-side],[data-tone]'))b.disabled=!active||preview
- for(const b of document.querySelectorAll('[data-side]')){
-  const on=!!active&&!preview&&side===+b.dataset.side
-  b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
- }
+ for(const b of document.querySelectorAll('[data-tone]'))b.disabled=!active||preview
  for(const b of document.querySelectorAll('[data-tone]')){
   const on=active!==0&&!preview&&tone===+b.dataset.tone
   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
@@ -347,12 +343,6 @@ function setTone(n,show=false){
  tone=n
  for(const apply of diningFinishes)apply(n)
  syncTone();invalidate()
-}
-function setSide(n){
- if(n!==side)for(const v of layouts)v.motion.setSide(n)
- side=n;syncTone()
- if(panel)content()
- annotations();invalidate()
 }
 function choose(id){
  if(!layouts[id])return
@@ -563,14 +553,13 @@ function frame(t){
  last=t;if(dirty)paint()
  requestAnimationFrame(frame)
 }
-for(const b of document.querySelectorAll('[data-side]'))b.onclick=()=>setSide(+b.dataset.side)
 for(const b of document.querySelectorAll('[data-tone]'))b.onclick=()=>setTone(+b.dataset.tone,true)
 for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>choose(+b.dataset.plan)
 $('trial').onclick=()=>viewDetail(0)
 selectOther(false)
 if(innerWidth<720)fold(true)
 resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)
-window.a4={allowed,setBathStyle,setChildStyle,setTone,setSide,ortho,get doors(){return doorState},get side(){return side},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
+window.a4={allowed,setBathStyle,setChildStyle,setTone,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
  async glb(){
   motion.reset();syncActions()
   let model=home.clone(true)
@@ -578,7 +567,6 @@ window.a4={allowed,setBathStyle,setChildStyle,setTone,setSide,ortho,get doors(){
    layouts[active].fittings.childDoor.prune(model)
    layouts[active].fittings.bathDoor.prune(model)
   }
-  model.getObjectByName(side?'双层窄拉篮':'固定侧封板')?.removeFromParent()
   model.traverse(m=>m.visible=true)
   model.visible=true;model.children.forEach(m=>m.visible=true)
   let buffer=await new GLTFExporter().parseAsync(model,{binary:true,onlyVisible:false,animations:doorState?[doorState.animation(model)]:[]})

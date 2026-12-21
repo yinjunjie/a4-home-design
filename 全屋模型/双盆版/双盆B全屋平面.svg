@@ -348,7 +348,7 @@
 <text x="5730" y="5635" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
 <rect x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
 <rect id="side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<text x="5700" y="5937" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">拉篮 / 封板</text>
+<text x="5700" y="5937" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 150</text>
 <rect x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="laundry" x="6530" y="4040" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
 <rect id="washer-body" x="6555" y="4040" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>

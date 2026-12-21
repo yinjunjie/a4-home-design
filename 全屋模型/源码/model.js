@@ -264,7 +264,7 @@ function tap(x,z,y,sign=1,finish){
  box(x+21,z-10,13,66,y+73,18,finish??'steel')
 }
 function cabinets(){
- // 双冰箱和两款收纳模块由 createFitout 统一构建。
+ // 双冰箱和窄拉篮由 createFitout 统一构建。
  group('厨房 · 橱柜')
  function lower(x,z,w,d,n,side){
   block(x,z,w,d)

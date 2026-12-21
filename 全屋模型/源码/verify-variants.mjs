@@ -13,7 +13,7 @@ try{
  assert.equal(await p.evaluate(()=>a4.active),1)
  assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B'])
  const reports=await p.evaluate(async()=>{
-  if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A/.test(k))||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
+  if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A|侧封板/.test(k))||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
   for(const name of ['A4侯工户型图.jpg','A4开发商户型图.png']){
    if(!photos[name])throw Error('缺少图纸 '+name)
   }
@@ -63,31 +63,37 @@ try{
  })
  console.log('Rooms',JSON.stringify(reports))
  for(const [i,...result] of reports)assert.deepEqual(result,[i?10:12,!!i,!!i,!i,i?6:4,[]])
+ assert.equal(await p.locator('[data-side]').count(),0)
  const states=await p.evaluate(()=>{
   const report=[]
-  for(const id of [1])for(const side of [0,1])for(const tone of [0,1]){
-   a4.choose(id);a4.setSide(side);a4.setTone(tone)
+  a4.choose(0)
+  const gray=a4.home.getObjectByName('冰箱门板').material
+  a4.choose(1)
+  for(const tone of [0,1]){
+   a4.setTone(tone)
    const g=n=>a4.home.getObjectByName(n)
    document.querySelector('#drawing').click()
    const src=document.querySelector('figure img').src
    const svg=Object.keys(sheets).find(k=>sheets[k]===src)
    document.querySelector('#close').click()
-   report.push([a4.active,a4.side,a4.tone,g('双层窄拉篮').visible,g('固定侧封板').visible,
-    g('冰箱门板').material.name,g('洗烘吊柜门').material.color.getHex()===g('干衣机').material.color.getHex(),svg])
+   const bank=g('帝泽 · 双冰箱')
+   const grayParts=bank.getObjectsByProperty('name','冰箱门板')
+   grayParts.push(g('柜顶通长封板'),...['A','B'].map(id=>g('独立柜 '+id).getObjectByName('顶柜')))
+   if(grayParts.length!==7||grayParts.some(m=>m.material!==gray))throw Error('冰箱柜未沿用精装灰')
+   report.push([g('双层窄拉篮').visible,!!g('固定侧封板'),g('洗烘吊柜门').material.color.getHex()===g('干衣机').material.color.getHex(),svg])
   }
   return report
  })
- for(const [id,s,t,...v] of states)assert.deepEqual(v,[!s,!!s,t?'原木色 · 浅木竖纹':'墙面同色 · 暖灰米色',true,'双盆 B'+'全屋平面 · '+(s?'侧封板':'窄拉篮')+'.svg'])
- console.log('All 4 renovation combinations + original OK')
- // 在离线网页中交叉验证 3 个主卫门 × 2 个儿童房门 × 2 种侧柜 × 2 种饰面。
+ for(const v of states)assert.deepEqual(v,[true,false,true,'双盆 B全屋平面 · 窄拉篮.svg'])
+ // 在离线网页中交叉验证 3 个主卫门 × 2 个儿童房门 × 2 种饰面。
  const combinations=await p.evaluate(()=>{
   let count=0
   for(const bath of ['original','swing','inside'])for(const child of ['wood','C'])
-  for(const side of [0,1])for(const tone of [0,1]){
-   a4.setTone(tone);a4.setSide(side);a4.setChildStyle(child);a4.setBathStyle(bath)
+  for(const tone of [0,1]){
+   a4.setTone(tone);a4.setChildStyle(child);a4.setBathStyle(bath)
    const {bathDoor,childDoor}=a4.fittings
    if(childDoor.style!==child||bathDoor.style!==bath||!bathDoor.pivot.parent.visible)throw Error('门款联动异常')
-   const finish=a4.home.getObjectByName('冰箱门板').material.name
+   const finish=a4.home.getObjectByName('上拉篮').getObjectByName('门板').material.name
    if(!bathDoor.faces.every(face=>face.material.name===finish))throw Error('入口饰面未同步')
    a4.doors.targets[1]=0;a4.doors.advance(1)
    if(a4.allowed(bath==='inside'?5600:5380,3265))throw Error('关门穿越 '+bath)
@@ -98,11 +104,10 @@ try{
   a4.setBathStyle('original');a4.setChildStyle('wood')
   return count
  })
- assert.equal(combinations,24)
- console.log('主卫与儿童房门、侧柜、饰面 24 组搭配通过')
+ assert.equal(combinations,12)
+ console.log('主卫与儿童房门、窄拉篮、饰面 12 组搭配通过')
  await click('#doubleB');await click('#trial')
- assert.equal(await p.locator('[data-move=P0]').count(),0)
- await click('#basket')
+ assert.equal(await p.locator('[data-move=P0]').count(),1)
  const operate=async id=>{await click('[data-move='+id+']');await waitForMotion(p)}
  await operate('P0');await operate('P1')
  assert.equal(await p.evaluate(()=>a4.allowed(5130,5840)),false)
@@ -110,10 +115,10 @@ try{
  assert.deepEqual(await p.evaluate(()=>a4.motion.actions.filter(a=>a.progress).map(a=>a.id)),['B1'])
  await operate('P0')
  assert.deepEqual(await p.evaluate(()=>a4.motion.actions.filter(a=>a.progress).map(a=>a.id)),['P0'])
- await click('#cover')
+ await operate('P0')
  assert.equal(await p.evaluate(()=>a4.motion.actions.some(a=>a.progress)),false)
  await click('[data-door=upper]');await settle()
- const camera=()=>p.evaluate(()=>[...a4.eye.position.toArray(),...a4.eye.quaternion.toArray(),a4.eye.fov,a4.tone,a4.side,...a4.doors.values])
+ const camera=()=>p.evaluate(()=>[...a4.eye.position.toArray(),...a4.eye.quaternion.toArray(),a4.eye.fov,a4.tone,...a4.doors.values])
  const before=await camera()
  await click('#doubleB')
  assert.deepEqual(await camera(),before)
@@ -140,7 +145,7 @@ try{
  }
  assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0,0])
  await p.setViewportSize({width:390,height:844})
- await click('#doubleB');await click('#basket')
+ await click('#doubleB')
  await click('[data-focus="8"]')
  await p.screenshot({path:'output/playwright/mobile-review.jpg'})
  assert(await p.evaluate(()=>Array.from(document.querySelectorAll('#schemebar button')).every(b=>{

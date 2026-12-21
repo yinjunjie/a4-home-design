@@ -95,7 +95,7 @@ for(let k=0;k<2;k++){
 }
 box(5400,4530,600,100,'#b7cce6',blue,6)
 box(5400,5830,600,150,'#b7cce6',blue,6,0,'side-module')
-txt(5700,5937,'拉篮 / 封板',80,dark,600)
+txt(5700,5937,'窄拉篮 150',80,dark,600)
 box(6000,4530,50,1450,'#e1e8ee',gray,4)
 box(6530,front,650,depth,'#fae6d6',rust,10,10,'laundry')
 box(6555,front,600,unitDepth,'none',rust,5,20,'washer-body')
