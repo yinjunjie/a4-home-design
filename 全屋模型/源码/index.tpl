@@ -53,6 +53,10 @@ dialog{padding:0;max-width:94vw;max-height:92vh;border:0;background:#fdfdfb;bord
 .pair button.active,.choice button.active{border-color:#90aea0}
 .minor{width:100%;margin-top:6px}
 #detail .sub{font-size:12px;color:#63716b;margin:7px 0}
+/* 说明共用同一个网格，按最长文案预留高度，换款时下方按钮不跳动。 */
+#detail .alternatives{display:grid}
+#detail .alternatives>span{grid-area:1/1;visibility:hidden}
+#detail .alternatives>span.active{visibility:visible}
 #detail strong{font-size:15px}
 #detail .diagram{width:100%;height:auto;display:block;stroke:none}
 #detail summary{cursor:pointer;color:var(--green);font-weight:600;padding:7px 0}

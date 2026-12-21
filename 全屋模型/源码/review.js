@@ -77,41 +77,41 @@ export function doors(layout){
  }
  return {values,targets,apply,advance,blocks,animation}
 }
-export function review(active,motion,focus,preview,childStyle,bathStyle){
+export function review(active,motion,preview){
  const order=[15,16,17,0,1,2,3,4,5,12,13,6,7,8,9,14,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
-  `<button data-focus="${i}" class="${i===focus?'active':''}">${views[i][0]}</button>`:'').join('')
+  `<button data-focus="${i}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
  const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider'&&id!=='wardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
  <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。嵌入柜朝主卫开启，马桶左移 50 mm。'}</p>
  ${active?`<section class="doorCompare">
  <div class="grid"><strong>主卧床尾衣柜</strong><button data-door="wardrobe"></button></div>
- <div class="choice">${[18,23].map(i=>`<button data-focus="${i}" class="${focus===i?'active':''}">${views[i][0]}</button>`).join('')}</div>
+ <div class="choice">${[18,23].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
  <p class="sub">宽 2200 × 深 600 mm · 挂衣双抽 500<br>房门全开后余 125 · 窗帘侧留 200 mm</p>
  </section>
  <section class="doorCompare">
  <div class="grid"><strong>主卫门对比</strong><button data-door="slider"></button></div>
  <div class="choice">
- ${Object.entries(entries).map(([id,{title}])=>`<button data-bath-style="${id}" aria-pressed="${bathStyle===id}" class="${bathStyle===id?'active':''}">${title}</button>`).join('')}
+ ${Object.entries(entries).map(([id,{title}])=>`<button data-bath-style="${id}">${title}</button>`).join('')}
  </div>
  <div class="choice bathOptions">
- ${[20,21,22].map(i=>`<button data-focus="${i}" class="${focus===i?'active':''}">${views[i][0]}</button>`).join('')}
+ ${[20,21,22].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}
  </div>
- <p class="sub">${entries[bathStyle].note}</p>
+ <p class="sub alternatives">${Object.entries(entries).map(([id,{note}])=>`<span data-bath-note="${id}">${note}</span>`).join('')}</p>
  </section>
  <section class="doorCompare">
  <strong>儿童房门对比</strong>
  <div class="choice">${[['wood','原木门 · '+bedroomDoor.leaf],['C','C 竖窗 · '+bedroomDoor.leaf]].map(([key,label])=>
-  `<button data-child-style="${key}" aria-pressed="${childStyle===key}" class="${childStyle===key?'active':''}">${label}</button>`).join('')}
- <button data-focus="19" class="${focus===19?'active':''}">餐厅看房门</button><button data-door="child"></button></div>
- <p class="sub">与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br>${childStyle==='C'?'雾面长虹 200 × 1760 mm，离地 270 mm':'原木门保留横纹饰面'}</p>
+  `<button data-child-style="${key}">${label}</button>`).join('')}
+ <button data-focus="19">餐厅看房门</button><button data-door="child"></button></div>
+ <p class="sub">与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">原木门保留横纹饰面</span></span></p>
  </section>`:''}
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>
- <p class="sub" id="operation">点击试开，再次点击关闭。</p>
+ <p class="sub alternatives" id="operation"><span class="active">点击试开，再次点击关闭。</span><span>B 门拉手可能挡住拉篮，演示先收起相邻部件。</span></p>
  ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房约 7.51 ㎡ · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
  <button class="outline minor" id="showPlan">查看全屋平面图</button>
- <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"></div><input id="file" type="file" accept=".glb"></details></div>`
+ <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"><button id="other" hidden></button></div><input id="file" type="file" accept=".glb"></details></div>`
 }

@@ -90,9 +90,36 @@ export async function quickCheck(page,scopes){
    get('双层窄拉篮')
    for(const tone of [1,0]){a4.setTone(tone);check(a4.tone===tone,'餐厅饰面切换失败')}
   }
+  if(!scopes.length){
+   document.querySelector('#variants').click()
+   const drawer=document.querySelector('#drawer'),details=drawer.querySelector('details')
+   details.open=true
+   function clickOption(selector){
+    const button=drawer.querySelector(selector)
+    button.scrollIntoView({block:'center'})
+    button.focus({preventScroll:true})
+    const top=drawer.scrollTop,height=drawer.scrollHeight
+    button.click()
+    check(button===document.activeElement&&details.isConnected&&details.open,'局改面板被重建 '+selector)
+    check(drawer.scrollTop===top&&drawer.scrollHeight===height,'局改面板滚动位置或高度改变 '+selector)
+    check(button.getAttribute('aria-pressed')==='true','局改选项未同步 '+selector)
+   }
+   clickOption('[data-bath-style=bus]')
+   clickOption('[data-bath-style=inside]')
+   check(a4.fittings.bathDoor.style==='inside','主卫门款未切换')
+   clickOption('[data-child-style=C]')
+   check(a4.fittings.childDoor.style==='C','儿童房门款未切换')
+   clickOption('[data-focus="3"]')
+   check(a4.camera===a4.ortho,'局部俯视机位未切换')
+   clickOption('[data-door=wardrobe]')
+   check(a4.doors.targets[7]===1,'衣柜门未开启')
+   clickOption('[data-move=B1]')
+   clickOption('[data-move=P0]')
+   check(a4.motion.actions.filter(a=>a.target).map(a=>a.id).join()==='P0','冰箱与拉篮联动失效')
+  }
   return [plans.length,Object.keys(photos).length]
  },{scopes,bedroomDoor,unitWidth,unitDepth,northFront,top,sideGap,clearance})
- console.log('离线检查通过，图纸 %d，素材 %d，局部检查 %s',...report,scopes.join(' ')||'未指定')
+ console.log('离线检查通过，图纸 %d，素材 %d，局部检查 %s',...report,scopes.join(' ')||'局改面板')
 }
 
 export async function previewAreas(page,scopes){

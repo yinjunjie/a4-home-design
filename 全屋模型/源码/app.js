@@ -183,8 +183,8 @@ function selection(){
  $('ref').onclick=()=>drawer(s.photos.length?'photo':'drawing')
  if(panel==='photo')content()
 }
-function switchMode(next,i=current){
- mode=next;keys.clear();focus=-1
+function switchMode(next,i=current,detail=-1){
+ mode=next;keys.clear();focus=detail
  let walking=mode==='walk'
  if(walking&&innerWidth<1000)fold(true)
  camera=walking?eye:ortho;orbit.enabled=!walking;orbit.enableRotate=mode==='bird'
@@ -201,7 +201,7 @@ function switchMode(next,i=current){
   ortho.zoom=1;orbit.target.copy(center);ortho.position.copy(center).add(mode==='plan'?new T.Vector3(0,28,.03):new T.Vector3(6.3,22,12.3))
   fit();orbit.update();selection()
  }
- if(panel==='variants')content()
+ if(panel==='variants')syncReview()
  annotations();invalidate()
 }
 function enter(i){
@@ -295,7 +295,7 @@ function content(){
   const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
- else if(panel==='variants')out=review(active,motion,focus,preview,layouts[active].fittings?.childDoor.style,bathStyle)
+ else if(panel==='variants')out=review(active,motion,preview)
  else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。局改详情可操作主卫、厕间、儿童房的门及柜体。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
  $('contents').innerHTML=out
  $('drawer').scrollTop=0
@@ -318,23 +318,46 @@ function content(){
  if(panel==='variants')options()
 }
 let alternate=null,otherName='',preview=false
-function syncActions(){
+// 同一方案内保留局改面板和控件，只更新发生变化的状态。
+function syncButton(b,on,label){
+ if(b.getAttribute('aria-pressed')!==String(on)){
+  b.classList.toggle('active',on)
+  b.setAttribute('aria-pressed',String(on))
+ }
+ if(label!==undefined&&b.textContent!==label)b.textContent=label
+}
+function syncReview(){
+ for(const b of document.querySelectorAll('[data-focus]'))syncButton(b,+b.dataset.focus===focus)
+ if(active){
+  const {bathDoor,childDoor}=layouts[active].fittings
+  for(const b of document.querySelectorAll('[data-bath-style]'))syncButton(b,b.dataset.bathStyle===bathDoor.style)
+  for(const b of document.querySelectorAll('[data-child-style]'))syncButton(b,b.dataset.childStyle===childDoor.style)
+  for(const el of document.querySelectorAll('[data-bath-note]'))el.classList.toggle('active',el.dataset.bathNote===bathDoor.style)
+  for(const el of document.querySelectorAll('[data-child-note]'))el.classList.toggle('active',el.dataset.childNote===childDoor.style)
+ }
+ syncActions()
+}
+function syncActions(conflict=false){
  document.querySelectorAll('[data-door]').forEach(b=>{
   const i=fixtures.findIndex(([id])=>id===b.dataset.door)
   const on=!!doorState?.targets[i]
-  b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
-  b.textContent=(on?'关':'开')+fixtures[i][1]
+  syncButton(b,on,(on?'关':'开')+fixtures[i][1])
  })
- for(let el of document.querySelectorAll('[data-move]')){
-  let a=motion.actions.find(item=>item.id===el.dataset.move)
-  let pressed=!!a?.target
-  el.classList.toggle('active',pressed);el.setAttribute('aria-pressed',String(pressed))
-  if(a)el.textContent=a.label+(pressed?' · 收起':'')
+ for(const el of document.querySelectorAll('[data-move]')){
+  const a=motion.actions.find(item=>item.id===el.dataset.move)
+  if(a)syncButton(el,!!a.target,a.label+(a.target?' · 收起':''))
  }
+ document.querySelectorAll('#operation span').forEach((el,i)=>el.classList.toggle('active',i===Number(conflict)))
+}
+function syncOther(){
+ if(!alternate||!$('other'))return
+ $('other').hidden=false
+ syncButton($('other'),preview,'外部　'+otherName.slice(0,18))
 }
 function selectOther(state){
  preview=state;home.visible=!state
  if(alternate)alternate.visible=state
+ syncOther()
  syncTone()
  $('variantTag').textContent=state?'外部预览':'局改详情'
  document.querySelectorAll('[data-plan]').forEach(el=>{
@@ -367,14 +390,16 @@ function choose(id){
  if(!active&&focus>3&&focus!==6)focus=-1
  listRooms();selectOther(false)
  if(mode==='walk'&&(!old||!id)&&!allowed(eye.position.x*1000,eye.position.z*1000))setView(current)
- selection();if(panel)content();annotations();invalidate()
+ selection()
+ if(panel&&(panel!=='variants'||old!==id))content()
+ annotations();invalidate()
 }
 function viewDetail(n){
  if(preview)selectOther(false)
  if(panel!=='variants')drawer('variants')
  if(n===22){
   doorState.targets[1]=1
-  switchMode('plan')
+  switchMode('plan',current,n)
   tags=false
   orbit.target.set(5.86,.35,3.385)
   ortho.position.copy(orbit.target).add(new T.Vector3(0,28,.03))
@@ -382,18 +407,16 @@ function viewDetail(n){
   ortho.zoom=Math.min((ortho.top-ortho.bottom)*factor/2.72,(ortho.right-ortho.left)*(W<=860?.92:1-430/W)/3.15)
   ortho.updateProjectionMatrix();orbit.update()
  }else if(n===3||n===10){
-  switchMode(n===3?'plan':'bird')
+  switchMode(n===3?'plan':'bird',current,n)
   orbit.target.set(active?6.33:4.18,.35,active?4.22:4.4)
   ortho.position.copy(orbit.target).add(n===3?new T.Vector3(0,28,.03):new T.Vector3(-2.2,10,3.15))
   ortho.zoom=W<=860?2.75:3.15;ortho.updateProjectionMatrix();orbit.update()
  }else{
   const [,i,v]=views[n]
-  switchMode('walk',i)
+  if(n===7&&doorState)doorState.targets[0]=0
+  switchMode('walk',i,n)
   let pos=v.slice()
-  if(n===7&&doorState){
-   doorState.targets[0]=0
-   pos=[7035,5950,7035,4790,1330,-.015,109]
-  }
+  if(n===7&&doorState)pos=[7035,5950,7035,4790,1330,-.015,109]
   if(!active&&n===0)pos=[3650,5500,3680,3080,1260,-.02,65]
   if(n===2&&active)pos=[5320,8400,6610,6000,1380,-.13,70]
   if(n===4&&active)pos=[6340,3960,6430,2490,1450,-.15,90]
@@ -411,7 +434,7 @@ function viewDetail(n){
   else if(W<=860)pos[6]=Math.min(119,pos[6]+32)
   setView(i,pos)
  }
- focus=n;content();annotations();invalidate()
+ annotations();invalidate()
 }
 function setBathStyle(key,compare=false){
  if(!active)return
@@ -421,7 +444,8 @@ function setBathStyle(key,compare=false){
  if(jump)doorState.values[1]=doorState.targets[1]=0
  doorState.apply()
  if(jump)return viewDetail(20)
- if(panel)content()
+ if(panel==='variants')syncReview()
+ else if(panel)content()
  invalidate()
 }
 function setChildStyle(key,compare=false){
@@ -432,15 +456,13 @@ function setChildStyle(key,compare=false){
   doorState.targets[1]=doorState.targets[2]=0
   if(preview||![11,19].includes(focus))return viewDetail(11)
  }
- if(panel)content()
+ if(panel==='variants')syncReview()
+ else if(panel)content()
  invalidate()
 }
 function options(){
  for(const b of document.querySelectorAll('[data-bath-style]'))b.onclick=()=>setBathStyle(b.dataset.bathStyle,true)
- for(const b of document.querySelectorAll('[data-child-style]'))b.onclick=()=>{
-  setChildStyle(b.dataset.childStyle,true)
-  if(W<=860)document.querySelector('[data-child-style]').closest('section').scrollIntoView({block:'nearest'})
- }
+ for(const b of document.querySelectorAll('[data-child-style]'))b.onclick=()=>setChildStyle(b.dataset.childStyle,true)
  $('showPlan').onclick=()=>drawer('drawing')
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
   const i=fixtures.findIndex(([k])=>k===b.dataset.door)
@@ -453,21 +475,20 @@ function options(){
   let a=motion.actions.find(a=>a.id===b.dataset.move)
   if(preview||![0,3].includes(focus))viewDetail(0)
   a.target=1-a.target
+  let blocked=false
   if(a.target&&active&&(a.slide||a.id.startsWith('B'))){
    const conflict=motion.actions.filter(o=>a.slide?o.id.startsWith('B'):o.slide)
    if(conflict.some(o=>o.progress||o.target)){
     for(const o of conflict)o.target=0
-    $('operation').textContent='B 门拉手可能挡住拉篮，演示先收起相邻部件。'
+    blocked=true
    }
   }
-  syncActions()
+  syncActions(blocked)
  }
  $('shut').onclick=()=>{for(const a of motion.actions)a.target=0;doorState?.targets.fill(0);syncActions()}
- syncActions()
- if(alternate){
-  let b=document.createElement('button');b.id='other';b.textContent='外部　'+otherName.slice(0,18);b.onclick=()=>{selectOther(true);content()}
-  $('options').append(b);b.classList.toggle('active',preview)
- }
+ syncReview()
+ syncOther()
+ $('other').onclick=()=>selectOther(true)
  $('file').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
   try{
@@ -478,7 +499,7 @@ function options(){
    alternate=model.scene
    alternate.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.receiveShadow=true;o.castShadow=o.parent.name!=='顶面'&&!o.material.transparent;o.material.clipShadows=true}})
    scene.add(alternate);otherName=f.name
-   selectOther(true);if(panel==='variants')content()
+   selectOther(true)
   }catch{alert('无法加载，请使用资源内嵌的 GLB 模型。')}
  }
 }
