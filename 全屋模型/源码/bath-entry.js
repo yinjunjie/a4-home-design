@@ -6,8 +6,16 @@ import {bathEntry,opening,leaf,travel} from './laundry.js'
 export const entries={
  original:{title:'原外移门',note:'餐厅侧向左滑 · 净宽 650 mm'},
  swing:{title:'1 隐形门',note:'右铰内推 · 净宽约 652 mm · 开到位距马桶前沿约 129 mm'},
- inside:{title:'2 内移门',note:'从餐厅看向右滑 · 净宽 650 mm · 收在马桶旁'}
+ inside:{title:'2 内移门',note:'从餐厅看向右滑 · 净宽 650 mm · 收在马桶旁'},
+ bus:{title:'3 巴士移门',note:'关门与餐厅墙板齐平 · 先退入主卫 216 mm，再向右滑 690 mm · 净宽约 690 mm。内退行程待厂家复核。'}
 }
+// 门心坐标以毫米计。先穿过暗框，门背越过墙砖后才允许侧移。
+export const busTurn=1/3
+function busPosition(t){
+ const inward=Math.min(t/busTurn,1),right=Math.max(0,(t-busTurn)/(1-busTurn))
+ return [(5384+216*inward)/1000,0,(3265+690*right)/1000]
+}
+
 export function buildBathEntry({group,layers,box},node,local){
  group('门窗')
  const root=layers['门窗']
@@ -18,7 +26,8 @@ export function buildBathEntry({group,layers,box},node,local){
  }
  const standard=part('主卫 · 移门框及墙板')
  const outer=part('主卫 · 外移门组件'),hidden=part('主卫 · 隐形门组件'),inner=part('主卫 · 内移门组件')
- const parts={original:outer,swing:hidden,inside:inner}
+ const flush=part('主卫 · 暗框及墙板'),bus=part('主卫 · 巴士移门组件')
+ const parts={original:outer,swing:hidden,inside:inner,bus}
  const faces=[]
  const closed=bathEntry-(leaf-opening)/2
  function slider(container,name,label,x,direction){
@@ -49,13 +58,31 @@ export function buildBathEntry({group,layers,box},node,local){
   local(pivot,'隐形门 · 嵌入拉手',x,1040,-619,1,180,24,'trim')
   local(pivot,'隐形门 · 指槽',x<0?-39.2:1.2,1040,-619,.5,164,13,'coal')
  }
+ // 在门板中开出双面指槽，槽底和端面回拉扣均不突出餐厅完成面。
+ const carriage=node('主卫巴士移门轴',5384,3265)
+ bus.add(carriage)
+ const slab=local(carriage,'主卫 · 巴士移门',0,1096,0,38,2168,682,'oat')
+ const shape=new T.Shape()
+ shape.moveTo(-.341,-1.084).lineTo(.341,-1.084).lineTo(.341,1.084).lineTo(-.341,1.084).closePath()
+ const slot=new T.Path()
+ slot.moveTo(.255,-.146).lineTo(.255,.034).lineTo(.279,.034).lineTo(.279,-.146).closePath()
+ shape.holes.push(slot)
+ slab.geometry.dispose()
+ slab.geometry=new T.ExtrudeGeometry(shape,{depth:.038,bevelEnabled:false}).translate(0,0,-.019).rotateY(Math.PI/2)
+ faces.push(slab)
+ local(carriage,'巴士移门 · 暗拉手',0,1040,-267,8,180,24,'coal')
+ for(const z of [-278,-256])local(carriage,'巴士移门 · 指槽收边',0,1040,z,38,180,2,'trim')
+ local(carriage,'巴士移门 · 端面回拉扣',0,1040,-340.5,20,95,1.2,'coal')
+ // 主卫侧吊轨只示意安装空间，横向伸缩机构需按实际五金深化。
+ bus.add(box(5551,2920,20,1380,2205,40,'steel','巴士移门 · 吊轨背座'))
+ bus.add(box(5571,2920,58,1380,2190,60,'steel','巴士移门 · 内侧吊轨'))
  for(const z of [2905,3610]){
-  hidden.add(box(5389,z,162,15,0,2185,'trim','主卫 · 隐藏门框'))
+  flush.add(box(5389,z,162,15,0,2185,'trim','主卫 · 隐藏门框'))
  }
- hidden.add(box(5389,2920,162,690,2185,15,'trim','主卫 · 暗框门楣'))
- for(const z of [2920,3590])hidden.add(box(5400,z,150,20,-160,160,'sill','暗框门槛收口'))
+ flush.add(box(5389,2920,162,690,2185,15,'trim','主卫 · 暗框门楣'))
+ for(const z of [2920,3590])flush.add(box(5400,z,150,20,-160,160,'sill','暗框门槛收口'))
  // 两套门框共用毛洞。门头、两侧板按各自的门缝收口，关闭后木纹连续。
- for(const [g,lo,hi,top] of [[standard,2940,3590,2200],[hidden,2920,3610,2184]]){
+ for(const [g,lo,hi,top] of [[standard,2940,3590,2200],[flush,2920,3610,2184]]){
   const name=g===standard?'餐厅东墙护墙板':'主卫 · 隐形门墙板'
   const panel=(z,d,y)=>{
    const m=box(5365,z,24,d,y,2700-y,'oat',name,g===standard&&y===12)
@@ -63,7 +90,7 @@ export function buildBathEntry({group,layers,box},node,local){
   }
   for(const [a,b] of [[2240,lo],[hi,4530]]){
    const span=(b-a)/2
-   for(let i=0;i<2;i++)panel(a+i*span,span-4,12)
+   for(let i=0;i<2;i++)panel(a+i*span,g===flush&&b===lo&&i===1?span:span-4,12)
   }
   panel(lo,hi-lo,top)
  }
@@ -74,10 +101,16 @@ export function buildBathEntry({group,layers,box},node,local){
  const fill=new T.MeshBasicMaterial({color:0x087a71})
  const cut=new T.Mesh(new T.BoxGeometry(.038,.003,1),fill)
  section.add(cut)
- const configs={original,inside,swing:{pivot}}
+ const configs={original,inside,swing:{pivot},bus:{pivot:carriage}}
  for(const [key,config] of Object.entries(configs)){
   const points=[]
-  for(let i=0;i<=48;i++){
+  if(key==='bus'){
+   // 跟随门心，转角处显式留一个顶点，避免斜穿门垛。
+   for(const t of [0,busTurn,1]){
+    const [x,,z]=busPosition(t)
+    points.push(new T.Vector3(x,1.125,z))
+   }
+  }else for(let i=0;i<=48;i++){
    const t=i/48,r=t*Math.PI/2
    points.push(key==='swing'?new T.Vector3(5.403+.686*Math.sin(r),1.125,3.610-.686*Math.cos(r)):
     new T.Vector3(key==='inside'?5.71:5.21,1.125,(config.from+350+(config.to-config.from)*t)/1000))
@@ -98,35 +131,42 @@ export function buildBathEntry({group,layers,box},node,local){
   style=key
   for(const [id,g] of Object.entries(parts))g.visible=id===key
   for(const [id,config] of Object.entries(configs))config.guide.visible=id===key
-  standard.visible=key!=='swing'
+  flush.visible=key==='swing'||key==='bus'
+  standard.visible=!flush.visible
  }
  select(style)
  function apply(progress){
   const {pivot,from,to}=configs[style]
   if(style==='swing')pivot.rotation.y=-Math.PI/2*progress
+  else if(style==='bus')pivot.position.fromArray(busPosition(progress))
   else pivot.position.z=T.MathUtils.lerp(from,to,progress)/1000
-  cut.position.set(style==='swing'?-.019:0,CUT/1000,style==='swing'?-.345:leaf/2000)
-  cut.scale.z=style==='swing'?.682:leaf/1000
+  cut.position.set(style==='swing'?-.019:0,CUT/1000,style==='swing'?-.345:style==='bus'?0:leaf/2000)
+  cut.scale.z=flush.visible?.682:leaf/1000
   section.position.copy(pivot.position);section.rotation.copy(pivot.rotation)
  }
  function blocks(x,z,r){
   const hinged=style==='swing'
-  const lo=hinged?2920:2940,hi=hinged?3610:3590
+  const lo=flush.visible?2920:2940,hi=flush.visible?3610:3590
   if(x>5365-r&&x<5570+r&&z>2905-r&&z<3625+r&&(z<lo+r||z>hi-r))return true
   const p=configs[style].pivot,dx=x-p.position.x*1000,dz=z-p.position.z*1000
   const c=Math.cos(p.rotation.y),s=Math.sin(p.rotation.y)
   const u=c*dx-s*dz,v=s*dx+c*dz
-  const [x1,x2,z1,z2]=hinged?[-38,0,-686,-4]:[-19,19,0,leaf]
+  const [x1,x2,z1,z2]=hinged?[-38,0,-686,-4]:style==='bus'?[-19,19,-341,341]:[-19,19,0,leaf]
   return Math.hypot(u-T.MathUtils.clamp(u,x1,x2),v-T.MathUtils.clamp(v,z1,z2))<r
  }
  function track(model,times){
   const {pivot,from,to}=configs[style],id=model.getObjectByName(pivot.name).uuid
   if(style==='swing')return new T.QuaternionKeyframeTrack(id+'.quaternion',times,
    [-Math.PI/2,0,0,-Math.PI/2].flatMap(a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a).toArray()))
+  if(style==='bus'){
+   const [a,b,c,d]=times
+   return new T.VectorKeyframeTrack(id+'.position',[a,b-(b-a)*busTurn,b,c,c+(d-c)*busTurn,d],
+    [1,busTurn,0,0,busTurn,1].flatMap(busPosition))
+  }
   return new T.VectorKeyframeTrack(id+'.position',times,[to,from,from,to].flatMap(z=>[pivot.position.x,0,z/1000]))
  }
  function prune(model){
-  for(const g of [standard,...Object.values(parts)])if(!g.visible)model.getObjectByName(g.name).removeFromParent()
+  for(const g of [standard,flush,...Object.values(parts)])if(!g.visible)model.getObjectByName(g.name).removeFromParent()
  }
  return {get style(){return style},get pivot(){return configs[style].pivot},faces,section,guides,select,apply,blocks,track,prune}
 }

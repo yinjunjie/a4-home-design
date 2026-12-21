@@ -13,6 +13,7 @@ teal, clay = '#0b7169', '#a34c1f'
 
 def render(kind, full):
     swing = kind == '隐形门'
+    bus = kind == '巴士移门'
     size = '全屋' if full else '局部'
     title = '主卫' + kind
     doc = ET.parse(out / ('双盆B' + size + '平面.svg'))
@@ -27,8 +28,8 @@ def render(kind, full):
             break
         doors.remove(item)
     for t in root.iter(svg + 'text'):
-        if t.text == '门净宽 650' and swing:
-            t.text = '门净宽约 652'
+        if t.text == '门净宽 650' and (swing or bus):
+            t.text = '净宽约 690' if bus else '门净宽约 652'
         if t.text == '左移 50 ↑':
             t.getparent().remove(t)
         if t.text == '双盆 B   /   局改平面图':
@@ -47,11 +48,31 @@ def render(kind, full):
     def text(x,y,s,sz=84,color=teal):
         ET.SubElement(layer,svg+'text',x=str(x),y=str(y),fill=color,
                       **{'font-size':str(sz),'font-weight':'600','text-anchor':'middle'}).text=s
-    if swing:
+    if swing or bus:
         # 洞口浅色底图放在指引线下方。
         rect(5400,2920,150,690,'#faf6ef','none')
         doors.insert(1,layer[0])
         line('M5384 2924V3606',True)
+    if bus:
+        for item in list(doors):
+            if item.get('d','').startswith('M4990 '):
+                doors.remove(item)
+        rect(5365,2924,38,682,'none')
+        layer[-1].set('stroke-dasharray','26 18')
+        line('M5600 2924V3606',True)
+        rect(5581,3614,38,682)
+        line('M5384 3265H5600V3955',False,clay)
+        line('M5480 3232l56 33-56 33M5561 3887l39 68 39-68',False,clay)
+        if not full:
+            text(4660,2700,'关门与餐厅墙板齐平',92)
+            text(4660,2870,'先内退 216，再右滑 690',80,clay)
+            text(4660,3050,'门扇 682 × 38')
+            line('M4990 3265H5350')
+            text(4660,3660,'全开距水箱盖约 180',82)
+            text(4660,3800,'距南墙饰面约 83',82)
+            line('M5619 4240H5799M5619 4210V4270M5799 4210V4270',False,clay)
+            line('M5530 4296V4379M5510 4296H5550M5510 4379H5550',False,clay)
+    elif swing:
         line('M5403 2924A686 686 0 0 1 6089 3610',True)
         rect(5407,3572,682,38)
         ET.SubElement(layer,svg+'circle',cx='5403',cy='3610',r='17',fill=teal)
@@ -61,7 +82,7 @@ def render(kind, full):
         rect(5581,3590,38,700)
         line('M5600 2915V3590',True)
         line('M5705 3300V3975l-39 -68m39 68l39 -68')
-    if not full:
+    if not full and not bus:
         text(4660,2775,'右铰内推，靠马桶' if swing else '主卫内侧，向右滑',94)
         text(4660,2970,'门扇 682 × 38' if swing else '门宽 700，行程 675')
         text(4660,3650,'门板距马桶前沿约 129' if swing else '全开距南墙饰面约 89',82,clay)
@@ -71,6 +92,6 @@ def render(kind, full):
         subprocess.run(['inkscape',str(path),'-w','1580','-o',str(path.with_suffix('.png'))],check=True)
 
 
-for kind in ('隐形门','内移门'):
+for kind in ('隐形门','内移门','巴士移门'):
     for full in (False,True):
         render(kind,full)

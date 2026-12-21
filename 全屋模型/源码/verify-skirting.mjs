@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {Box3,Matrix4,Vector3,Quaternion} from 'three'
 import {readFileSync} from 'node:fs'
 
-for(const name of ['精装现状','双盆B','双盆B-儿童房门C','双盆B-主卫隐形门','双盆B-主卫内移门']){
+for(const name of ['精装现状','双盆B','双盆B-儿童房门C','双盆B-主卫隐形门','双盆B-主卫内移门','双盆B-主卫巴士移门']){
  const file='A4'+name+'.glb'
  const bytes=readFileSync(new URL('../'+file,import.meta.url))
  const {scenes,scene,nodes,meshes,accessors}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
@@ -13,7 +13,7 @@ for(const name of ['精装现状','双盆B','双盆B-儿童房门C','双盆B-主
   const local=n.matrix?new Matrix4().fromArray(n.matrix):new Matrix4().compose(
    new Vector3(...(n.translation??[])),new Quaternion(...(n.rotation??[0,0,0,1])),new Vector3(...(n.scale??[1,1,1])))
   const world=parent.clone().multiply(local)
-  if(n.name==='踢脚线'||['墙板','餐厅东墙护墙板','玄关端板','餐厅西墙面板','主卧 · 西墙护墙板','主卧 · 北墙饰面','主卧门左饰面','主卧门右饰面','电视墙 · 白色纹理岩板'].includes(n.name)){
+  if(n.name==='踢脚线'||['墙板','主卫 · 隐形门墙板','餐厅东墙护墙板','玄关端板','餐厅西墙面板','主卧 · 西墙护墙板','主卧 · 北墙饰面','主卧门左饰面','主卧门右饰面','电视墙 · 白色纹理岩板'].includes(n.name)){
    const b=new Box3()
    for(const prim of meshes[n.mesh].primitives){
     const {min,max}=accessors[prim.attributes.POSITION]
@@ -24,6 +24,8 @@ for(const name of ['精装现状','双盆B','双盆B-儿童房门C','双盆B-主
    if(n.name==='踢脚线'){
     assert(Math.abs(bottom)<.01&&Math.abs(top-12)<.01,note)
     count++
+   }else if(n.name==='主卫 · 隐形门墙板'&&bottom>2000){
+    assert(Math.abs(bottom-2184)<.01,note)
    }else if(n.name!=='餐厅东墙护墙板'||bottom<2199){ // 移门上方另有一块门头板
     assert(Math.abs(bottom-12)<.01,note)
     panels++

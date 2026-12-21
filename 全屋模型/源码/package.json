@@ -12,7 +12,7 @@
     "browser:install": "playwright-core install chromium --no-shell",
     "build": "node build-plans.mjs && node build.mjs && node verify-skirting.mjs",
     "test": "node check.mjs auto ../打开全屋模型.html",
-    "verify": "node verify-skirting.mjs && node verify-b.mjs && node verify-b.mjs --door-c && node verify-b.mjs --swing && node verify-b.mjs --inside && npm test && node verify-variants.mjs && node check-finishes.mjs auto",
+    "verify": "node verify-skirting.mjs && node verify-b.mjs && node verify-b.mjs --door-c && node verify-b.mjs --swing && node verify-b.mjs --inside && node verify-b.mjs --bus && npm test && node verify-variants.mjs && node check-finishes.mjs auto",
     "gallery": "node gallery.mjs && node overview-b.mjs && node check-finishes.mjs"
   }
 }

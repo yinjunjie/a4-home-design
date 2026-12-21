@@ -1,6 +1,7 @@
 // 直接从离线入口捕获场景，统一主卫、儿童房与餐厅的机位。
 import {launchBrowser,openModel,renderTimeout} from './browser.mjs'
 import fs from 'node:fs'
+import {busTurn} from './bath-entry.js'
 const browser=await launchBrowser()
 try{
  const page=await browser.newPage({viewport:process.argv.includes('--shower')?{width:1280,height:940}:{width:1128,height:1200},offline:true})
@@ -21,7 +22,7 @@ try{
     a4.doors.targets[6]=+storage
     a4.doors.targets.splice(0,5,+!closed,+!doorStyle,+!doorStyle,+open,+open)
     if(bath)a4.doors.targets.splice(1,2,+bathOpen,0)
-    a4.doors.advance(1)
+    a4.doors.advance(2)
    }
    if(view===-1)a4.switchMode('bird')
    else a4.viewDetail(view)
@@ -38,7 +39,7 @@ try{
    if(view===15)camera.fov=47
    if(view===16)camera.fov=44
    if(view===7&&a4.doors){
-    a4.doors.targets[0]=0;a4.doors.advance(1)
+    a4.doors.targets[0]=0;a4.doors.advance(2)
    }
    camera.updateProjectionMatrix()
    a4.paint()
@@ -52,11 +53,15 @@ try{
  if(!process.argv.includes('--wc')&&!process.argv.includes('--shower')){
   const bathDir=common+'主卫门/'
   fs.mkdirSync(bathDir,{recursive:true})
-  for(const [bath,name] of [['swing','隐形门'],['inside','内移门']]){
+  for(const [bath,name] of [['swing','隐形门'],['inside','内移门'],['bus','巴士移门']]){
    for(const [tag,view,bathOpen] of [['餐厅关门',20,false],['餐厅开门',20,true],['主卫内看',21,true],['开门俯视',22,true]]){
     await capture(bathDir+name+'-'+tag,view,{bath,bathOpen})
    }
   }
+  await capture(bathDir+'巴士移门-向内退出',20,{bath:'bus',bathOpen:busTurn})
+  await page.evaluate(()=>a4.setTone(1))
+  await capture(bathDir+'巴士移门-浅橡木关门',20,{bath:'bus'})
+  await page.evaluate(()=>a4.setTone(0))
   await import('./bath-comparison.mjs')
   await page.evaluate(()=>a4.setBathStyle('original'))
   const dest=common+'儿童房门/'

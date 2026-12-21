@@ -33,7 +33,7 @@ export function prepareFacade(layout){
   }
   panels.push([m,isWall?wallFinishes:[neutral,wood]])
  }
- // 先按三款门的关闭位置排纹，随后恢复初始开度。
+ // 先按各款门的关闭位置排纹，随后恢复初始开度。
  const {bathDoor}=layout.fittings
  bathDoor.apply(0)
  root.updateMatrixWorld(true)

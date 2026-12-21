@@ -85,27 +85,55 @@ try{
   return report
  })
  for(const v of states)assert.deepEqual(v,[true,false,true,'双盆 B全屋平面 · 窄拉篮.svg'])
- // 在离线网页中交叉验证 3 个主卫门 × 2 个儿童房门 × 2 种饰面。
+ // 在离线网页中交叉验证 4 个主卫门 × 2 个儿童房门 × 2 种饰面 × 拉篮开合。
  const combinations=await p.evaluate(()=>{
   let count=0
-  for(const bath of ['original','swing','inside'])for(const child of ['wood','C'])
-  for(const tone of [0,1]){
+  for(const bath of ['original','swing','inside','bus'])for(const child of ['wood','C'])
+  for(const tone of [0,1])for(const basket of [0,1]){
+   const drawers=a4.motion.actions.filter(a=>a.slide)
+   for(const a of drawers)a.target=basket
+   a4.motion.advance(1)
+   if(drawers.length!==2||drawers.some(a=>a.progress!==basket))throw Error('拉篮状态不符')
    a4.setTone(tone);a4.setChildStyle(child);a4.setBathStyle(bath)
+   if(!basket&&!tone&&child==='wood'){
+    const suffix={original:'',swing:'隐形门',inside:'内移门',bus:'巴士移门'}[bath]
+    document.querySelector('#drawing').click()
+    const drawings=Array.from(document.querySelectorAll('figure img')).slice(0,2)
+    const names=['全屋平面 · 窄拉篮','平面'].map(s=>'双盆 B'+suffix+s+'.svg')
+    if(names.some((n,i)=>drawings[i]?.src!==sheets[n]))throw Error('主卫门图纸不符 '+bath)
+    document.querySelector('#close').click()
+   }
    const {bathDoor,childDoor}=a4.fittings
    if(childDoor.style!==child||bathDoor.style!==bath||!bathDoor.pivot.parent.visible)throw Error('门款联动异常')
    const finish=a4.home.getObjectByName('上拉篮').getObjectByName('门板').material.name
    if(!bathDoor.faces.every(face=>face.material.name===finish))throw Error('入口饰面未同步')
-   a4.doors.targets[1]=0;a4.doors.advance(1)
+   a4.doors.targets[1]=0;a4.doors.advance(2)
    if(a4.allowed(bath==='inside'?5600:5380,3265))throw Error('关门穿越 '+bath)
-   a4.doors.targets[1]=1;a4.doors.advance(1)
+   if(bath==='bus'){
+    const position=()=>bathDoor.pivot.position.toArray().map(v=>Math.round(v*1000)).join()
+    if(position()!=='5384,0,3265')throw Error('关门未齐平')
+    const slab=bathDoor.pivot.getObjectByName('主卫 · 巴士移门')
+    const {position:xyz,uv}=slab.geometry.attributes
+    for(let i=0;i<xyz.count;i++){
+     const y=xyz.getY(i)+1.096,z=xyz.getZ(i)+3.265,x=xyz.getX(i)+5.384
+     if(Math.abs(uv.getX(i)-y/2.7)>1e-5||Math.abs(uv.getY(i)-(1-(z-1.645+(x-5.40)*.34)/4.8))>1e-5)
+      throw Error('主卫门木纹未按关门位置对齐')
+    }
+    a4.doors.targets[1]=1;a4.doors.advance(.4)
+    if(position()!=='5600,0,3265'||a4.allowed(5600,3265))throw Error('内退阶段异常')
+    a4.doors.advance(.4)
+    if(position()!=='5600,0,3610'||a4.allowed(5600,3610))throw Error('右滑阶段异常')
+   }
+   a4.doors.targets[1]=1;a4.doors.advance(2)
    for(let x=5150;x<=6200;x+=25)if(!a4.allowed(x,3265))throw Error('开门通行受阻 '+bath+' '+x)
    count++
   }
+  a4.motion.reset()
   a4.setBathStyle('original');a4.setChildStyle('wood')
   return count
  })
- assert.equal(combinations,12)
- console.log('主卫与儿童房门、窄拉篮、饰面 12 组搭配通过')
+ assert.equal(combinations,32)
+ console.log('主卫与儿童房门、窄拉篮、饰面 32 组搭配通过')
  await click('#doubleB');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),1)
  const operate=async id=>{await click('[data-move='+id+']');await waitForMotion(p)}
@@ -182,11 +210,17 @@ try{
  assert.deepEqual(await camera(),bathroom)
  assert.equal(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.z),3.59)
  assert.equal(await p.evaluate(()=>a4.fittings.childDoor.style),'C')
- await click('[data-focus="22"]')
+ await click('[data-bath-style=bus]')
+ assert.deepEqual(await camera(),bathroom)
+ await click('[data-door=slider]');await settle()
+ assert.deepEqual(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.toArray()),[5.384,0,3.265])
+ await p.screenshot({path:'output/playwright/bus-mobile.jpg'})
+ await click('[data-focus="22"]');await settle()
+ assert.deepEqual(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.toArray()),[5.6,0,3.955])
  await p.screenshot({path:'output/playwright/bath-top.jpg'})
  assert(await p.evaluate(()=>a4.camera.isOrthographicCamera&&a4.fittings.bathDoor.guides.visible))
  await click('#showPlan')
- assert.deepEqual(await p.locator('figure figcaption').evaluateAll(ns=>ns.slice(0,2).map(n=>n.textContent.split(' · 点击')[0])),['双盆 B内移门全屋平面 · 窄拉篮','双盆 B内移门平面'])
+ assert.deepEqual(await p.locator('figure figcaption').evaluateAll(ns=>ns.slice(0,2).map(n=>n.textContent.split(' · 点击')[0])),['双盆 B巴士移门全屋平面 · 窄拉篮','双盆 B巴士移门平面'])
  await p.locator('figure img').first().click()
  assert(await p.locator('#zoom').isVisible())
  assert.deepEqual(errors,[])

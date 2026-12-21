@@ -48,7 +48,8 @@ export function doors(layout){
   let changed=false
   values.forEach((v,i)=>{
    if(v===targets[i])return
-   values[i]=v<targets[i]?Math.min(targets[i],v+dt*1.8):Math.max(targets[i],v-dt*1.8)
+   const step=i===1&&bathDoor.style==='bus'?dt/1.2:dt*1.8
+   values[i]=v<targets[i]?Math.min(targets[i],v+step):Math.max(targets[i],v-step)
    changed=true
   })
   if(changed)apply()
@@ -91,8 +92,10 @@ export function review(active,motion,focus,preview,childStyle,bathStyle){
  </section>
  <section class="doorCompare">
  <div class="grid"><strong>主卫门对比</strong><button data-door="slider"></button></div>
- <div class="choice bathOptions">
+ <div class="choice">
  ${Object.entries(entries).map(([id,{title}])=>`<button data-bath-style="${id}" aria-pressed="${bathStyle===id}" class="${bathStyle===id?'active':''}">${title}</button>`).join('')}
+ </div>
+ <div class="choice bathOptions">
  ${[20,21,22].map(i=>`<button data-focus="${i}" class="${focus===i?'active':''}">${views[i][0]}</button>`).join('')}
  </div>
  <p class="sub">${entries[bathStyle].note}</p>
