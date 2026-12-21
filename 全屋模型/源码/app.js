@@ -281,7 +281,7 @@ function content(){
   (active?'<h3>客厅与主卧</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['主卧床尾衣柜','总宽 2200 × 深 600 × 高 2500，拉手另凸 23'],['柜内分配','挂衣双抽 500，四扇平开门共 1700'],['两端预留','房门全开后 125，窗帘侧 200，均需复测']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高',(active?'1450':'1200')+' × 600 × 2510']])+
-  '<h3>门窗洞口估算 · 宽 × 高</h3>'+table(walls.flatMap(w=>w[5].map(([a,b,c,d,,name])=>name==='主卫移门'&&['swing','bus'].includes(bathStyle)?[bathStyle==='bus'?'主卫巴士移门 · 框内':'主卫隐形门 · 框内','690 × 2185']:[name,(b-a)+' × '+(d-c)])))+
+  '<h3>门窗洞口估算 · 宽 × 高</h3>'+table(walls.flatMap(w=>w[5].map(([a,b,c,d,,name])=>name==='主卫移门'&&['swing','bus'].includes(bathStyle)?[bathStyle==='bus'?'主卫巴士移门 · 框内':'主卫隐形门 · 框内','690 × 2185']:name==='主卫移门'&&bathStyle==='ghost'?['主卫幽灵门 · 框内','650 × 2155']:[name,(b-a)+' × '+(d-c)])))+
   '<h3>墙段长度 · 模型估算</h3><small>从图纸西侧或北侧起算，扣除门窗洞口。可与原图对照。</small>'+
   table(walls.map(([axis,a,b,l,r,holes],i)=>{
    let q=l,segments=[]
@@ -294,7 +294,7 @@ function content(){
   if(mode==='walk')out='<b>'+s.name+'</b><p>'+s.note+'</p>'+(s.photos.length?[...s.photos].sort((a,b)=>Number(b===matched)-Number(a===matched)).map(n=>figure(n)).join(''):'<p>暂无独立实景照片，请对照户型图。</p>')+'<button id="all" class="outline">查看全部照片</button>'
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
-  const suffix=bathStyle==='swing'?'隐形门':bathStyle==='inside'?'内移门':bathStyle==='bus'?'巴士移门':''
+  const suffix=bathStyle==='swing'?'隐形门':bathStyle==='inside'?'内移门':bathStyle==='bus'?'巴士移门':bathStyle==='ghost'?'幽灵门':''
   const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }

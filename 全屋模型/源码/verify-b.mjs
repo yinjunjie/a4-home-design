@@ -6,8 +6,9 @@ import validator from 'gltf-validator'
 const glazed=process.argv.includes('--door-c')
 const swing=process.argv.includes('--swing'),outer=process.argv.includes('--original')
 const bus=process.argv.includes('--bus'),flush=swing||bus
-const inside=!flush&&!outer
-const suffix=outer?'-主卫原外移门':bus?'-主卫巴士移门':swing?'-主卫隐形门':process.argv.includes('--inside')?'-主卫内移门':glazed?'-儿童房门C':''
+const ghost=process.argv.includes('--ghost')
+const inside=!flush&&!outer&&!ghost
+const suffix=ghost?'-主卫幽灵门':outer?'-主卫原外移门':bus?'-主卫巴士移门':swing?'-主卫隐形门':process.argv.includes('--inside')?'-主卫内移门':glazed?'-儿童房门C':''
 const bytes=readFileSync(new URL('../A4双盆B'+suffix+'.glb',import.meta.url))
 const {issues}=await validator.validateBytes(bytes,{maxIssues:8,ignoredIssues:['UNUSED_OBJECT']})
 assert.equal(issues.numErrors,0,JSON.stringify(issues.messages))
@@ -60,10 +61,10 @@ assert.equal(head[0]+head[3],riser[0]+riser[3])
 assert(head[2]>riser[5]&&head[5]<3030)
 const jambs=nodes.filter(n=>n.name===(flush?'主卫 · 隐藏门框':'主卫移门 · 门套')).map(n=>mm(world(n))).sort((a,b)=>a[2]-b[2])
 assert.deepEqual([jambs[0][5],jambs[1][2]],flush?[2920,3610]:[2940,3590])
-const entryName=bus?'主卫 · 巴士移门':swing?'主卫 · 隐形门':inside?'主卫 · 内移门':'主卫 · 移门'
+const entryName=ghost?'主卫 · 幽灵门':bus?'主卫 · 巴士移门':swing?'主卫 · 隐形门':inside?'主卫 · 内移门':'主卫 · 移门'
 const entryNode=node(entryName),axis=parents.get(entryNode)
-assert.deepEqual(nodes.filter(n=>['主卫 · 巴士移门','主卫 · 隐形门','主卫 · 内移门','主卫 · 移门'].includes(n.name)),[entryNode])
-assert.equal(nodes.some(n=>n.name==='主卫 · 吊轨'),!flush&&!inside)
+assert.deepEqual(nodes.filter(n=>['主卫 · 幽灵门','主卫 · 巴士移门','主卫 · 隐形门','主卫 · 内移门','主卫 · 移门'].includes(n.name)),[entryNode])
+assert.equal(nodes.some(n=>n.name==='主卫 · 吊轨'),outer)
 assert.equal(nodes.some(n=>n.name==='主卫 · 内侧吊轨'),inside)
 assert(animations[0].channels.some(c=>nodes[c.target.node]===axis&&c.target.path===(swing?'rotation':'translation')))
 assert.equal(nodes.some(n=>n.name==='巴士移门 · 内侧吊轨'),bus)
@@ -124,6 +125,10 @@ if(flush||inside){
   assert.equal(mm(world(node('水箱盖')))[0]-panel[3],130)
  }
  console.log(entryName,'开合、拉手、门框、台盆、马桶及通行净宽通过')
+}else if(ghost){
+ assert.deepEqual(mm(world(entryNode)),[5308,10,3590,5352,2350,4440])
+ assert.equal(nodes.filter(n=>n.name==='幽灵门 · 背轨').length,2)
+ assert.equal(4530-mm(world(entryNode))[5],90)
 }else{
  assert.deepEqual(mm(world(entryNode)),[5311,8,3590,5349,2198,4290])
  assert.equal(4530-mm(world(entryNode))[5],240)
@@ -295,7 +300,7 @@ const original=readFileSync(new URL('../A4精装现状.glb',import.meta.url))
 const base=JSON.parse(original.subarray(20,20+original.readUInt32LE(12)))
 const gray=base.materials[base.meshes[base.nodes.find(n=>n.name==='冰箱门板').mesh].primitives[0].material]
 const wall=matNames[material(flush?'主卫 · 隐形门墙板':'餐厅东墙护墙板')]
-if(bus)assert.deepEqual(matNames[material(entryName)],wall)
+if(bus||ghost)assert.deepEqual(matNames[material(entryName)],wall)
 const finish=n=>matNames[meshes[n.mesh].primitives[0].material]
 for(const n of nodes.filter(n=>['冰箱门板','柜顶通长封板','顶柜','踢脚上沿','踢脚下沿','进风收口','过门封板'].includes(n.name))){
  const followsWall=parents.get(n)===node('双层窄拉篮')||n.name==='过门封板'
@@ -351,7 +356,7 @@ for(let deg=0;deg<=90;deg++){
   }else assert.deepEqual(span(node('儿童房 · 门扇')),[4421,10,2562,5248,2146,2600])
  }
  const swept=world(child)
- for(const k of ['书桌台面','学习椅坐垫','学习椅靠背',entryName,...(swing?[]:[bus?'巴士移门 · 内侧吊轨':inside?'主卫 · 内侧吊轨':'主卫 · 吊轨'])])assert(!swept.intersectsBox(world(node(k))),k+' 干涉儿童房门 '+deg)
+ for(const k of ['书桌台面','学习椅坐垫','学习椅靠背',entryName,...(swing?[]:[ghost?'幽灵门 · 背轨':bus?'巴士移门 · 内侧吊轨':inside?'主卫 · 内侧吊轨':'主卫 · 吊轨'])])assert(!swept.intersectsBox(world(node(k))),k+' 干涉儿童房门 '+deg)
 }
 console.log('Cabinet clearance, aligned faces, child furniture and swing OK')
 

@@ -56,7 +56,7 @@ try{
  if(!process.argv.includes('--wc')&&!process.argv.includes('--shower')){
   const bathDir=common+'主卫门/'
   fs.mkdirSync(bathDir,{recursive:true})
-  for(const [bath,name] of [['swing','隐形门'],['inside','内移门'],['bus','巴士移门']]){
+  for(const [bath,name] of [['swing','隐形门'],['inside','内移门'],['bus','巴士移门'],['ghost','幽灵门']]){
    for(const [tag,view,bathOpen] of [['餐厅关门',20,false],['餐厅开门',20,true],['主卫内看',21,true],['开门俯视',22,true]]){
     await capture(bathDir+name+'-'+tag,view,{bath,bathOpen})
    }

@@ -86,10 +86,10 @@ try{
   return report
  })
  for(const v of states)assert.deepEqual(v,[true,false,true,'双盆 B内移门全屋平面 · 窄拉篮.svg'])
- // 在离线网页中交叉验证 4 个主卫门 × 2 个儿童房门 × 2 种饰面 × 拉篮开合。
+ // 在离线网页中交叉验证 5 个主卫门 × 2 个儿童房门 × 2 种饰面 × 拉篮开合。
  const combinations=await p.evaluate(()=>{
   let count=0
-  for(const bath of ['original','swing','inside','bus'])for(const child of ['wood','C'])
+  for(const bath of ['original','swing','inside','bus','ghost'])for(const child of ['wood','C'])
   for(const tone of [0,1])for(const basket of [0,1]){
    const drawers=a4.motion.actions.filter(a=>a.slide)
    for(const a of drawers)a.target=basket
@@ -97,7 +97,7 @@ try{
    if(drawers.length!==2||drawers.some(a=>a.progress!==basket))throw Error('拉篮状态不符')
    a4.setTone(tone);a4.setChildStyle(child);a4.setBathStyle(bath)
    if(!basket&&!tone&&child==='wood'){
-    const suffix={original:'',swing:'隐形门',inside:'内移门',bus:'巴士移门'}[bath]
+    const suffix={original:'',swing:'隐形门',inside:'内移门',bus:'巴士移门',ghost:'幽灵门'}[bath]
     document.querySelector('#drawing').click()
     const drawings=Array.from(document.querySelectorAll('figure img')).slice(0,2)
     const names=['全屋平面 · 窄拉篮','平面'].map(s=>'双盆 B'+suffix+s+'.svg')
@@ -133,8 +133,8 @@ try{
   a4.setBathStyle('original');a4.setChildStyle('wood')
   return count
  })
- assert.equal(combinations,32)
- console.log('主卫与儿童房门、窄拉篮、饰面 32 组搭配通过')
+ assert.equal(combinations,40)
+ console.log('主卫与儿童房门、窄拉篮、饰面 40 组搭配通过')
  await click('#doubleB');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),1)
  const laundryInfo=await p.locator('#detail').innerText()

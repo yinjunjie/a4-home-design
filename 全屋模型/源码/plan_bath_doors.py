@@ -19,6 +19,7 @@ teal, clay = '#0b7169', '#a34c1f'
 def render(kind, full):
     swing = kind == '隐形门'
     bus = kind == '巴士移门'
+    ghost = kind == '幽灵门'
     size = '全屋' if full else '局部'
     title = '主卫' + kind
     doc = ET.parse(out / ('双盆B-主卫原外移门' + size + '平面.svg'))
@@ -75,6 +76,19 @@ def render(kind, full):
             text(4660,3800,'距南墙饰面约 83',82)
             line('M5619 4240H5749M5619 4210V4270M5749 4210V4270',False,clay)
             line('M5530 4296V4379M5510 4296H5550M5510 4379H5550',False,clay)
+    elif ghost:
+        # 餐厅侧，虚线关门，实线全开。墙座与背轨的搭接位置不变。
+        rect(5308,2900,44,850,'none')
+        layer[-1].set('stroke-dasharray','26 18')
+        rect(5308,3590,44,850)
+        line('M5210 3340V4030l-39 -68m39 68l39 -68',False,clay)
+        if not full:
+            text(4660,2720,'餐厅侧 · 门背藏轨',92)
+            text(4660,2880,'向南滑 690',86,clay)
+            text(4660,3030,'门扇 850 × 44')
+            text(4660,3670,'距冰箱柜约 90',88,clay)
+            text(4660,3820,'五金尺寸待复核',77)
+            line('M5260 4440V4530M5230 4440H5310M5230 4530H5310',False,clay)
     elif swing:
         line('M5403 2924A686 686 0 0 1 6089 3610',True)
         rect(5407,3572,682,38)
@@ -85,7 +99,7 @@ def render(kind, full):
         rect(5581,3590,38,700)
         line('M5600 2915V3590',True)
         line('M5705 3300V3975l-39 -68m39 68l39 -68')
-    if not full and not bus:
+    if not full and not (bus or ghost):
         text(4660,2775,'右铰内推，靠马桶' if swing else '主卫内侧，向右滑',94)
         text(4660,2970,'门扇 682 × 38' if swing else '门宽 700，行程 675')
         text(4660,3650,'门板距马桶前沿约 129' if swing else '全开距南墙饰面约 89',82,clay)
@@ -100,7 +114,7 @@ def render(kind, full):
         subprocess.run(['inkscape',str(path),'-w','1580','-o',str(path.with_suffix('.png'))],check=True)
 
 
-for kind in ('隐形门','内移门','巴士移门'):
+for kind in ('隐形门','内移门','巴士移门','幽灵门'):
     for full in (False,True):
         render(kind,full)
 

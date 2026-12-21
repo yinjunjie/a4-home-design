@@ -107,6 +107,7 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 }
 @media(max-width:355px){#schemebar button{font-size:11px;padding-inline:0}}
 #drawer.review .doorCompare .choice{grid-template-columns:1fr 1fr}
+#drawer.review [data-bath-style="ghost"]{grid-column:1/-1}
 #detail .doorCompare strong{font-size:13px}
 #detail .doorCompare .sub{margin-bottom:0}
 #drawer.review .doorCompare .bathOptions{grid-template-columns:repeat(3,1fr)}

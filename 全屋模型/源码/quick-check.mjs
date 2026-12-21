@@ -54,7 +54,7 @@ export async function quickCheck(page,scopes){
    const door=bounds(entries[0]),x=(door[0]+door[3])/2
    check(door[2]===2500&&door[5]===2600&&door[3]-door[0]===bedroomDoor.opening,'儿童房墙位或门洞错误')
    const drawings=Object.entries(sheets).filter(([name])=>/全屋平面|儿童房家具平面/.test(name))
-   check(drawings.length===5,'儿童房图纸数量异常')
+   check(drawings.length===6,'儿童房图纸数量异常')
    for(const [name,src] of drawings){
     const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
     check(svg.includes('齐厨房南墙')&&svg.includes('约 7.94 m²'),'儿童房门位或面积错误 '+name)
@@ -115,15 +115,38 @@ export async function quickCheck(page,scopes){
   if(scopes.includes('bath')){
    const tank=bounds('原马桶 · 水箱'),lid=bounds('水箱盖'),bowl=bounds('主卫马桶 · 朝北')
    check((tank[0]+tank[3])/2-5550===390&&tank[0]-5550===200&&6170-tank[3]===40,'马桶定位错误')
-   for(const [style,label] of [['original','移门'],['swing','隐形门'],['bus','巴士移门'],['inside','内移门']]){
+   for(const [style,label] of [['original','移门'],['swing','隐形门'],['bus','巴士移门'],['ghost','幽灵门'],['inside','内移门']]){
     a4.setBathStyle(style)
     for(let i=0;i<=90;i++){
      move(1,i/90)
      const panel=bounds('主卫 · '+label)
      check(![bowl,tank,lid].some(b=>overlap(b,panel)),'主卫门与马桶干涉 '+style)
-     if(i===90&&style!=='original')check(style==='swing'?bowl[2]-panel[5]===129:lid[0]-panel[3]===130,'主卫门净距异常 '+style)
+     if(i===90&&style!=='original'&&style!=='ghost')check(style==='swing'?bowl[2]-panel[5]===129:lid[0]-panel[3]===130,'主卫门净距异常 '+style)
     }
    }
+   a4.setBathStyle('ghost')
+   check(!get('主卫 · 吊轨').parent.visible&&!get('主卫 · 内侧吊轨').parent.visible,'幽灵门有外露吊轨')
+   const seats=parts('幽灵门 · 墙座')
+   const obstacles=['餐厅东墙护墙板','主卫移门 · 门套','主卫移门 · 上门套','过门封板','儿童房 · 门扇'].flatMap(parts)
+   const fridge=a4.motion.actions.find(a=>a.id==='A1')
+   for(let i=0;i<=90;i++){
+    move(1,i/90)
+    const panel=bounds('主卫 · 幽灵门'),start=2900+690*i/90
+    check(panel[0]===5308&&panel[3]===5352&&Math.abs(panel[2]-start)<=.5&&panel[5]-panel[2]===850,'幽灵门行程异常')
+    check(!obstacles.some(b=>overlap(b,panel))&&!a4.allowed(5330,start+425),'幽灵门碰撞异常')
+    const rails=parts('幽灵门 · 背轨')
+    check(rails.length===2&&seats.length===2&&seats.every(b=>rails.some(r=>r[3]===b[0]&&r[1]<=b[1]&&r[4]>=b[4]&&r[2]<=b[2]&&r[5]>=b[5])),'幽灵门墙座超出背轨')
+   }
+   check(bounds('过门封板')[2]-bounds('主卫 · 幽灵门')[5]===90,'幽灵门距冰箱柜异常')
+   for(let i=0;i<=90;i++){
+    fridge.progress=i/90;a4.motion.update(fridge)
+    fridge.node.traverse(m=>{if(m.isMesh)check(!overlap(bounds(m),bounds('主卫 · 幽灵门')),'冰箱门与幽灵门干涉')})
+   }
+   a4.motion.reset()
+   for(let x=5150;x<=6200;x+=25)check(a4.allowed(x,3265),'幽灵门打开后通行异常 '+x)
+   move(1,0)
+   for(let z=2940;z<=3590;z+=25)check(!a4.allowed(5330,z),'幽灵门关闭后可穿越 '+z)
+   for(const key of ['双盆 B幽灵门全屋平面 · 窄拉篮.svg','双盆 B幽灵门平面.svg'])check(sheets[key],'缺少图纸 '+key)
    a4.setBathStyle('original')
    check(bounds('主卫 · 吊轨').join()==='5305,2200,2915,5363,2255,4315','外移门吊轨位置异常')
    for(const state of [0,.5,1]){
@@ -174,6 +197,7 @@ export async function quickCheck(page,scopes){
     check(drawer.scrollTop===top&&drawer.scrollHeight===height,'局改面板滚动位置或高度改变 '+selector)
     check(button.getAttribute('aria-pressed')==='true','局改选项未同步 '+selector)
    }
+   clickOption('[data-bath-style=ghost]')
    clickOption('[data-bath-style=bus]')
    clickOption('[data-bath-style=inside]')
    check(a4.fittings.bathDoor.style==='inside','主卫门款未切换')

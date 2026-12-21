@@ -19,7 +19,7 @@ const combinedInputs=[...combined,'plan_living.py','furniture.json','../A4原始
 const combinedOutputs=[
  '../儿童房平面/家具布置/儿童房家具平面-竖井720×310-到顶书架.svg',base+'全屋平面.svg',
  bath+'双盆B全屋平面.svg',bath+'双盆B局部平面.svg',
- ...['隐形门','内移门','巴士移门'].flatMap(s=>[bath+'双盆B-主卫'+s+'局部平面.svg','output/build/双盆B-主卫'+s+'全屋平面.svg'])
+ ...['隐形门','内移门','巴士移门','幽灵门'].flatMap(s=>[bath+'双盆B-主卫'+s+'局部平面.svg','output/build/双盆B-主卫'+s+'全屋平面.svg'])
 ]
 
 function fingerprint(files){
