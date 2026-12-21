@@ -167,10 +167,33 @@ export async function quickCheck(page,scopes){
   if(scopes.includes('shower'))check(a4.allowed(7180,3650)&&!a4.allowed(7180,3120),'淋浴移门通行异常')
   if(scopes.includes('wc'))for(const i of [0,6]){move(i,1);move(i,0)}
   if(scopes.includes('wardrobe')){
-   for(const state of [1,0]){
-    move(7,state)
-    check(a4.allowed(5200,7632)===!state,'衣柜开门碰撞异常')
+   const {wardrobe}=a4.fittings
+   check(parts('衣柜 · 荔枝纹门面').length===24&&parts('衣柜 · 皮纹拉手').length===8,'衣柜立面异常')
+   check(!parts('衣柜 · 层板').length&&!parts('衣柜 · 烟灰抽面').length,'衣柜内部分隔未清空')
+   const grain=get('衣柜 · 荔枝纹门面').material
+   check(grain.map&&grain.normalMap&&grain===get('衣柜 · 皮纹拉手').material,'皮纹材质缺失')
+   const extent=group=>{
+    const boxes=[]
+    group.traverse(m=>{if(m.isMesh)boxes.push(bounds(m))})
+    return Array.from({length:6},(_,i)=>(i<3?Math.min:Math.max)(...boxes.map(b=>b[i])))
    }
+   for(const [i,name,unit,expected,pt] of [
+    [7,'主卧 · 床尾衣柜',wardrobe,[4310,0,7130,4938,2500,9330],[5200,8230]],
+    [8,'次卧 · 西北角衣柜',wardrobe.guest,[-3610,0,6100,-1410,2500,6728],[-2510,7000]]
+   ]){
+    const box=extent(get(name))
+    check(box.join()===expected.join(),name+' 外廓异常 '+box)
+    check(!a4.allowed((box[0]+box[3])/2,(box[2]+box[5])/2)&&a4.allowed(...pt),name+' 闭门碰撞异常')
+    const limit=i===7?bounds('主卧 · 内开木门'):[-1080,0,6300,-250,2260,7200]
+    for(let a=0;a<=85;a++){
+     move(i,a/85)
+     const leaves=unit.pivots.map(extent)
+     check(leaves.length===4&&leaves.every((l,j)=>!overlap(l,limit)&&l[0]>-3650&&l[5]<9530&&leaves.slice(j+1).every(b=>!overlap(l,b))),name+' 开门干涉 '+a)
+    }
+    check(!a4.allowed(...pt)&&a4.doors.values[15-i]===0,name+' 独立开门异常')
+    move(i,0)
+   }
+   check(a4.allowed(-850,6760)&&sheets['两卧衣柜尺寸与立面.svg'],'次卧入口或衣柜图纸异常')
   }
   if(scopes.includes('living')){get('客厅 · 三联电视柜');get('客厅 · 75 英寸电视')}
   if(scopes.includes('dining')){
@@ -210,6 +233,8 @@ export async function quickCheck(page,scopes){
    check(a4.camera===a4.ortho,'局部俯视机位未切换')
    clickOption('[data-focus="25"]')
    check(a4.doors.targets[5]===1,'检修柜未自动打开')
+   clickOption('[data-door=guestWardrobe]')
+   check(a4.doors.targets[8]===1,'次卧衣柜门未开启')
    clickOption('[data-door=wardrobe]')
    check(a4.doors.targets[7]===1,'衣柜门未开启')
    clickOption('[data-move=B1]')

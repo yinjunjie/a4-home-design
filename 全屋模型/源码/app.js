@@ -66,7 +66,7 @@ const clipped=layouts.flatMap(v=>['墙体','门窗','饰面'].map(key=>v.layers[
 for(const v of layouts.slice(1)){
  const {door,child}=v.fittings
  clipped.push(v.layers['检修管线'],v.layers['嵌入柜'],v.layers['主卧厕间 · 浅柜'],v.layers['主卧厕间 · 置物格'])
- clipped.push(v.layers['主卧 · 床尾衣柜'],door,child,v.layers['洗烘上柜'],v.layers['儿童房 · 开放书架'],v.layers['主卫 · 淋浴移门'])
+ clipped.push(v.layers['主卧 · 床尾衣柜'],v.layers['次卧 · 西北角衣柜'],door,child,v.layers['洗烘上柜'],v.layers['儿童房 · 开放书架'],v.layers['主卫 · 淋浴移门'])
 }
 const altered=new Map()
 for(let g of clipped)g.traverse(m=>{
@@ -155,7 +155,7 @@ function setShell(){
   alternate.traverse(o=>{
    if(o.name==='顶面')o.visible=ceiling
    if(o.name==='吊柜')o.visible=mode==='walk'||wallMode===0
-   if(['墙体','门窗','饰面','检修管线','嵌入柜','主卧厕间 · 浅柜','主卧厕间 · 置物格','儿童房 · 开放书架','主卧 · 床尾衣柜'].includes(o.name)){
+   if(['墙体','门窗','饰面','检修管线','嵌入柜','主卧厕间 · 浅柜','主卧厕间 · 置物格','儿童房 · 开放书架','主卧 · 床尾衣柜','次卧 · 西北角衣柜'].includes(o.name)){
     o.visible=wallMode!==2
     o.traverse(m=>{if(m.isMesh){m.material.clippingPlanes=wallMode===1?[plane]:null;m.material.needsUpdate=true}})
    }
@@ -278,7 +278,7 @@ function content(){
  $('heading').textContent=names[panel]
  if(panel==='size'){
   out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','600 + 600 + 250 = 1450'],['背部预留 / 隔墙',fridgeGap+' / '+partition],['侧柜','250 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','360 × 300，下柜为洗烘检修区'],['洗烘水电','2 个电源、进水阀、排水口'],['柜侧管线位','75 × 160'],['主卫马桶','中心距西墙 390'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门位','齐厨房南墙，入口 1130 × 380'],['儿童房门扇','宽 '+layouts[active].fittings.childDoor.width+(layouts[active].fittings.childDoor.style==='C'?'，竖窗 200 × 1760，离地 270':'，原木门')],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
-  (active?'<h3>客厅与主卧</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['主卧床尾衣柜','总宽 2200 × 深 600 × 高 2500，拉手另凸 23'],['柜内分配','挂衣双抽 500，四扇平开门共 1700'],['两端预留','房门全开后 125，窗帘侧 200，均需复测']]):'')+
+  (active?'<h3>客厅与卧室</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['两卧衣柜','各宽 2200 × 深 600 × 高 2500，拉手另凸 28'],['柜门','Poliform Cover 风格 · 奶咖荔枝皮纹，四扇各占 550，内部待定'],['主卧西墙','房门全开后余 125，窗帘侧留 200'],['次卧西北角','沿北墙，门朝南，距全开的房门约 330']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高',(active?'1450':'1200')+' × 600 × 2510']])+
   '<h3>门窗洞口估算 · 宽 × 高</h3>'+table(walls.flatMap(w=>w[5].map(([a,b,c,d,,name])=>name==='主卫移门'&&['swing','bus'].includes(bathStyle)?[bathStyle==='bus'?'主卫巴士移门 · 框内':'主卫隐形门 · 框内','690 × 2185']:name==='主卫移门'&&bathStyle==='ghost'?['主卫幽灵门 · 框内','650 × 2155']:[name,(b-a)+' × '+(d-c)])))+
@@ -295,7 +295,7 @@ function content(){
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
   const suffix=bathStyle==='swing'?'隐形门':bathStyle==='inside'?'内移门':bathStyle==='bus'?'巴士移门':bathStyle==='ghost'?'幽灵门':''
-  const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
+  const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','两卧衣柜尺寸与立面','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
  else if(panel==='variants')out=review(active,motion,preview)
@@ -420,6 +420,7 @@ function viewDetail(n){
  }else{
   const [,i,v]=views[n]
   if(n===7&&doorState)doorState.targets[0]=0
+  if(n===27&&doorState){doorState.targets[7]=doorState.values[7]=0;doorState.apply()}
   if(n===25&&doorState)doorState.targets[5]=1
   switchMode('walk',i,n)
   let pos=v.slice()
@@ -427,7 +428,7 @@ function viewDetail(n){
   if(!active&&n===0)pos=[3650,5500,3680,3080,1260,-.02,65]
   if(n===2&&active)pos=[5320,8400,6610,6000,1380,-.13,70]
   if(n===4&&active)pos=[6340,3960,6430,2490,1450,-.15,90]
-  if(n===18||n===23){
+  if(n===18||n===23||n===26){
    const aspect=eye.aspect*(W<=860?1:1-425/W)
    pos[6]=Math.max(pos[6],2*Math.atan(Math.max(W<=860?1.14:0,(n===18?.65:.7)/aspect))*180/Math.PI)
   }else if(n===15||n===16){

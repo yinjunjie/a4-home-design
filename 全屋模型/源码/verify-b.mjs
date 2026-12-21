@@ -377,24 +377,29 @@ for(const part of ['白色门板','方拉手','开放格底板','开放格背板
 }
 console.log('75 英寸电视与三联柜对中、三个开放格及电视下沿净距通过')
 
-// 对照成品 GLB 量取房门、窗帘、柜门扫掠和原试摆床架之间的净距。
-const wardrobe=node('主卧 · 床尾衣柜'),extent=mm(world(wardrobe))
-assert.deepEqual(extent,[4310,0,7130,4933,2500,9330]) // 含 23 mm 黄铜拉手
-assert.equal(extent[2]-mm(world(node('主卧 · 内开木门')))[5],125)
-assert.equal(9530-extent[5],200)
-for(const [part,count] of [['奶白门扇',4],['黄铜拉手',4],['烟灰抽面',2],['临时挂杆',1]])
+// 两柜同款，拉手突出 28 mm。次卧沿北墙向南开，向西排列。
+for(const [part,count] of [['荔枝纹门面',24],['皮纹拉手',8],['香槟金门框',8],['烟灰抽面',0],['层板',0],['内挂杆',0]])
  assert.equal(nodes.filter(n=>n.name==='衣柜 · '+part).length,count)
-const leaves=[1,2,3,4].map(i=>node('衣柜门轴 '+i))
-const pivots=leaves.map(n=>transform(n))
-const bedFoot=5740
-let minGap=Infinity
-for(let angle=0;angle<=85;angle++){
- const boxes=leaves.map((p,i)=>{
-  p.matrix=new Matrix4().copyPosition(pivots[i]).multiply(new Matrix4().makeRotationY((i%2?-1:1)*angle*Math.PI/180)).toArray()
-  return world(p)
- })
- for(const b of boxes)minGap=Math.min(minGap,bedFoot-b.max.x*1000)
- for(let j=1;j<4;j++)assert(boxes[j-1].max.z<boxes[j].min.z,'柜门相碰 '+angle)
+const grain=matNames[material('衣柜 · 荔枝纹门面')]
+assert(grain.normalTexture&&grain.pbrMetallicRoughness.baseColorTexture)
+for(const [room,name,expected] of [
+ ['主卧','主卧 · 床尾衣柜',[4310,0,7130,4938,2500,9330]],
+ ['次卧','次卧 · 西北角衣柜',[-3610,0,6100,-1410,2500,6728]]
+]){
+ const extent=mm(world(node(name)))
+ assert.deepEqual(extent,expected)
+ if(room==='主卧'){
+  assert.equal(extent[2]-mm(world(node('主卧 · 内开木门')))[5],125)
+  assert.equal(9530-extent[5],200)
+ }else assert.equal(-250-830-extent[3],330)
+ const leaves=[1,2,3,4].map(i=>node(room+'衣柜门轴 '+i))
+ const pivots=leaves.map(n=>transform(n))
+ for(let angle=0;angle<=85;angle++){
+  const boxes=leaves.map((p,i)=>{
+   p.matrix=new Matrix4().copyPosition(pivots[i]).multiply(new Matrix4().makeRotationY((i%2?-1:1)*angle*Math.PI/180)).toArray()
+   return world(p)
+  })
+  for(let j=1;j<4;j++)assert(!boxes[j-1].intersectsBox(boxes[j]),name+' 柜门相碰 '+angle)
+ }
 }
-assert.equal(Math.round(minGap),411)
-console.log('床尾衣柜宽 2200，门侧 125，窗侧 200，四门 0–85° 通过')
+console.log('两卧衣柜定位、皮纹和四扇柜门 0–85° 通过')

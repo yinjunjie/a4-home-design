@@ -26,17 +26,20 @@ export const views=[
  ['餐厅看房门',1,[3650,5490,4520,2210,1450,-.08,61]],
  ['餐厅正面',1,[3110,3370,5400,3370,1300,-.055,64]],
  ['主卫内看',6,[6960,3330,5550,3330,1280,-.115,85]],
- ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]],['两门俯视'],['水电检修柜',6,[6350,3610,6350,4480,640,-.21,72]]
+ ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]],['两门俯视'],['水电检修柜',6,[6350,3610,6350,4480,640,-.21,72]],
+ ['次卧衣柜',7,[-2290,8870,-2490,6700,1260,-.005,74]],
+ ['皮纹与拉手',4,[5310,7870,4910,7680,917,-.05,47]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
- ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7],['wardrobe','床尾衣柜',18]
+ ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7],['wardrobe','床尾衣柜',18],['guestWardrobe','次卧衣柜',26]
 ]
 export function doors(layout){
  const {door,bathDoor,child,childDoor,panels,drum,nicheDoors,storageDoors}=layout.fittings
- const values=[1,1,1,0,0,0,0,0],targets=values.slice()
+ const values=[1,1,1,0,0,0,0,0,0],targets=values.slice()
  function apply(){
   layout.fittings.wardrobe.apply(values[7])
+  layout.fittings.wardrobe.guest.apply(values[8])
   door.rotation.y=-Math.PI/2*values[0]
   bathDoor.apply(values[1])
   child.rotation.y=Math.PI/2*values[2]
@@ -82,13 +85,14 @@ export function review(active,motion,preview){
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
- const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider'&&id!=='wardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
+ const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider'&&id!=='wardrobe'&&id!=='guestWardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
  <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
  ${active?`<section class="doorCompare">
- <div class="grid"><strong>主卧床尾衣柜</strong><button data-door="wardrobe"></button></div>
- <div class="choice">${[18,23].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
- <p class="sub">宽 2200 × 深 600 mm · 挂衣双抽 500<br>房门全开后余 125 · 窗帘侧留 200 mm</p>
+ <strong>Poliform · Cover 风格衣柜</strong>
+ <div class="choice">${[18,23,26,27].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
+ <div class="choice"><button data-door="wardrobe"></button><button data-door="guestWardrobe"></button></div>
+ <p class="sub">奶咖荔枝皮纹 · 哑光香槟金 · 柜内留空<br>主卧西墙、次卧西北角，各 2200 × 600 × 2500 mm</p>
  </section>
  <section class="doorCompare">
  <div class="grid"><strong>主卫门对比</strong><button data-door="slider"></button></div>

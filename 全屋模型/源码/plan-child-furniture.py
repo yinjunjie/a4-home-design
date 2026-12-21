@@ -301,7 +301,7 @@ def write_existing_plans():
             full.find(svg+'title').text = label+' · 全屋平面图'
             for n in get(full,'sheet').iter(svg+'text'):
                 if n.text=='儿童房家具布置图':n.text='全屋平面图'
-                elif n.text.startswith('北侧合并'):n.text=label+'   /   主卧衣柜与客厅电视柜 · 儿童房与主卫局改'
+                elif n.text.startswith('北侧合并'):n.text=label+'   /   两卧衣柜与客厅电视柜 · 儿童房与主卫局改'
             text(get(full,'sheet'),9290,-1610,'洗烘净宽 650 · 柜底高 1705   /   左右各留 25，顶留 5 mm',157,green,500,'end')
             base['write'](full,v+'-主卫原外移门全屋平面',2480,base['root']/'双盆版')
 

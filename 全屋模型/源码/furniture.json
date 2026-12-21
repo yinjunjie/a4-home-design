@@ -7,6 +7,6 @@
   "shelfHeight": 144,
   "handleProjection": 17,
   "wardrobe": [4310, 7130, 600, 2200],
-  "entryBay": 500,
+  "guestWardrobe": [-3610, 6100, 2200, 600],
   "wardrobeHeight": 2500
 }

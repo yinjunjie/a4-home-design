@@ -89,7 +89,7 @@ try{
    await capture(dir+'关门',2,{closed:true})
    await capture(dir+'吊柜与洗衣机开门',5,{open:true})
    await capture(dir+'洗衣机开门俯视',3,{open:true})
-   for(const [name,n] of [['客厅看电视',15],['电视柜近景',16],['主卧看东墙',17],['主卧看西墙',18],['入门看衣柜',23]])await capture(common+name,n)
+   for(const [name,n] of [['客厅看电视',15],['电视柜近景',16],['主卧看东墙',17],['主卧看西墙',18],['入门看衣柜',23],['次卧衣柜',26],['衣柜皮纹与拉手',27]])await capture(common+name,n)
    await capture(common+'床尾衣柜展开',18,{wardrobe:true})
    await capture(common+'儿童房全景',8)
    await capture(common+'书桌与床',9)

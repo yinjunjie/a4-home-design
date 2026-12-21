@@ -38,7 +38,7 @@ def render(kind, full):
             t.text = '净宽约 690' if bus else '门净宽约 652'
         if t.text == '双盆 B   /   局改平面图':
             t.text = '双盆 B   /   ' + title
-        if t.text and '主卧衣柜与客厅电视柜 · 儿童房与主卫局改' in t.text:
+        if t.text and '两卧衣柜与客厅电视柜 · 儿童房与主卫局改' in t.text:
             t.text = '双盆 B   /   ' + title
     layer = ET.SubElement(doors,svg+'g',id='bath-entry')
     def line(d, dashed=False, color=teal):

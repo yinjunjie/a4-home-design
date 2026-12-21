@@ -25,7 +25,7 @@ try{
   const results=[]
   for(let i=0;i<2;i++){
    a4.choose(i)
-   if(!!a4.home.getObjectByName('主卧 · 床尾衣柜')!==!!i||a4.home.getObjectByName('客厅 · 三人沙发')||
+   if(!!a4.home.getObjectByName('主卧 · 床尾衣柜')!==!!i||!!a4.home.getObjectByName('次卧 · 西北角衣柜')!==!!i||a4.home.getObjectByName('客厅 · 三人沙发')||
       !!a4.home.getObjectByName('客厅 · 三联电视柜')!==!!i || !!a4.home.getObjectByName('客厅 · 75 英寸电视')!==!!i)
     throw Error('家具与方案不符')
    const trim=[]
@@ -160,21 +160,23 @@ try{
  }
  await click('[data-door=drum]');await settle()
  assert.deepEqual(await p.evaluate(()=>[...a4.fittings.panels,a4.fittings.drum].map(m=>Math.round(m.rotation.y*180/Math.PI))),[90,-90,-90])
- for(const view of [12,13,15,16,17,18,23]){
+ for(const view of [12,13,15,16,17,18,23,26,27]){
   await click('[data-focus="'+view+'"]')
   assert(await p.evaluate(()=>a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000)))
  }
- assert(await p.evaluate(()=>a4.allowed(5200,7632)))
+ assert(await p.evaluate(()=>a4.allowed(5200,8230)))
  await click('[data-door=wardrobe]');await settle()
  assert.deepEqual(await p.evaluate(()=>a4.fittings.wardrobe.pivots.map(q=>Math.round(q.rotation.y*180/Math.PI))),[85,-85,85,-85])
- assert.equal(await p.evaluate(()=>a4.allowed(5200,7632)),false)
+ assert.equal(await p.evaluate(()=>a4.allowed(5200,8230)),false)
  await click('[data-focus="18"]')
  assert.equal(await p.evaluate(()=>a4.doors.values[7]),1)
+ await click('[data-door=guestWardrobe]');await settle()
+ assert.deepEqual(await p.evaluate(()=>a4.doors.values.slice(7)),[1,1])
  await click('#shut');await settle()
  for(const id of ['hinge','slider','child']){
   await click('[data-door='+id+']');await settle()
  }
- assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0,0])
+ assert.deepEqual(await p.evaluate(()=>a4.doors.values),[1,1,1,0,0,0,0,0,0])
  await p.setViewportSize({width:390,height:844})
  await click('#doubleB')
  await click('[data-focus="8"]')
