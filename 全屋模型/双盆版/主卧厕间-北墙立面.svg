@@ -12,11 +12,12 @@
 <text x="360" y="365" fill="#11695f" font-size="55" font-weight="600" text-anchor="start">01    从主卧看向北墙</text>
 <text x="2370" y="365" fill="#11695f" font-size="55" font-weight="600" text-anchor="start">02    沿马桶中心剖切</text>
 <g transform="translate(360 545) scale(.8)">
-<rect x="0" y="0" width="1770" height="2540" rx="0" fill="#e3cdb7" stroke="#243d3a" stroke-width="4"/>
-<path d="M0 1940h1770" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M0 1340h1770" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M0 740h1770" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M0 140h1770" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1825" height="2540" rx="0" fill="#e3cdb7" stroke="#243d3a" stroke-width="4"/>
+<path d="M0 1940h1825" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M0 1340h1825" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M0 740h1825" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M0 140h1825" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
+<g transform="translate(55 0)">
 <path d="M1050 0V2540" fill="none" stroke="#cdb69c" stroke-width="2" stroke-dasharray="none"/>
 <rect x="70" y="466" width="510" height="994" rx="0" fill="#c3b19e" stroke="#ae885e" stroke-width="4"/>
 <rect x="68" y="448" width="514" height="18" rx="0" fill="#ffedc1" stroke="#546865" stroke-width="4"/>
@@ -24,27 +25,28 @@
 <path d="M107 1982h436" fill="none" stroke="#546865" stroke-width="6" stroke-dasharray="none"/>
 <rect x="100" y="1670" width="450" height="77" rx="16" fill="#fff" stroke="#546865" stroke-width="4"/>
 <path d="M325 1670v-160h-70v24" fill="none" stroke="#94775a" stroke-width="20" stroke-dasharray="none"/>
-<rect x="1060" y="80" width="680" height="1020" rx="0" fill="url(#grain)" stroke="#243d3a" stroke-width="4"/>
-<path d="M1400 80V1100" fill="none" stroke="#50392c" stroke-width="6" stroke-dasharray="none"/>
-<rect x="1060" y="0" width="680" height="80" rx="0" fill="url(#wash)" stroke="#243d3a" stroke-width="4"/>
-<rect x="1060" y="1100" width="680" height="240" rx="0" fill="url(#wash)" stroke="#243d3a" stroke-width="4"/>
-<rect x="1075" y="1107" width="650" height="9" rx="0" fill="#fff5c6" stroke="none" stroke-width="4"/>
-<rect x="1030" y="1340" width="740" height="20" rx="0" fill="#ecd9c3" stroke="#546865" stroke-width="4"/>
-<rect x="1270" y="1438" width="260" height="154" rx="7" fill="#b29678" stroke="#546865" stroke-width="4"/>
-<circle cx="1348" cy="1515" r="46" stroke="#546865" stroke-width="3" fill="#c4ab8c"/>
-<circle cx="1455" cy="1515" r="32" stroke="#546865" stroke-width="3" fill="#c4ab8c"/>
-<rect x="1221" y="2167" width="358" height="231" rx="72" fill="#fff" stroke="#546865" stroke-width="4"/>
-<rect x="1222" y="2129" width="356" height="37" rx="15" fill="#fff" stroke="#546865" stroke-width="4"/>
-<path d="M-40 2540h1850" fill="none" stroke="#243d3a" stroke-width="7" stroke-dasharray="none"/>
+</g>
+<rect x="1115" y="80" width="680" height="1020" rx="0" fill="url(#grain)" stroke="#243d3a" stroke-width="4"/>
+<path d="M1455 80V1100" fill="none" stroke="#50392c" stroke-width="6" stroke-dasharray="none"/>
+<rect x="1115" y="0" width="680" height="80" rx="0" fill="url(#wash)" stroke="#243d3a" stroke-width="4"/>
+<rect x="1115" y="1100" width="680" height="240" rx="0" fill="url(#wash)" stroke="#243d3a" stroke-width="4"/>
+<rect x="1130" y="1107" width="650" height="9" rx="0" fill="#fff5c6" stroke="none" stroke-width="4"/>
+<rect x="1085" y="1340" width="740" height="20" rx="0" fill="#ecd9c3" stroke="#546865" stroke-width="4"/>
+<rect x="1325" y="1438" width="260" height="154" rx="7" fill="#b29678" stroke="#546865" stroke-width="4"/>
+<circle cx="1403" cy="1515" r="46" stroke="#546865" stroke-width="3" fill="#c4ab8c"/>
+<circle cx="1510" cy="1515" r="32" stroke="#546865" stroke-width="3" fill="#c4ab8c"/>
+<rect x="1276" y="2167" width="358" height="231" rx="72" fill="#fff" stroke="#546865" stroke-width="4"/>
+<rect x="1277" y="2129" width="356" height="37" rx="15" fill="#fff" stroke="#546865" stroke-width="4"/>
+<path d="M-40 2540h1905" fill="none" stroke="#243d3a" stroke-width="7" stroke-dasharray="none"/>
 <g transform="translate(-85 2540) rotate(-90)">
 <path d="M0 0h2540M-14 16l28 -32M2526 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
 <text x="1270" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">吊顶 2540</text>
 </g>
 <g transform="translate(0 2645) rotate(0)">
-<path d="M0 0h1770M-14 16l28 -32M1756 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
-<text x="885" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">净宽 1770</text>
+<path d="M0 0h1825M-14 16l28 -32M1811 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
+<text x="912.5" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">净宽 1825</text>
 </g>
-<g transform="translate(1060 -72) rotate(0)">
+<g transform="translate(1115 -72) rotate(0)">
 <path d="M0 0h680M-14 16l28 -32M666 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
 <text x="340" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">浅柜 680</text>
 </g>

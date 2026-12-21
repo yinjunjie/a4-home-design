@@ -14,3 +14,10 @@ export const cabinetSize=width+' × '+depth+' × '+(ceiling-base)
 // 主卫入口
 export const opening=650, leaf=opening+50, travel=leaf-25
 export const bathEntry=2940
+
+// 主卫南墙与冰箱共用的平面定位。柜后净距从 600 深的柜体背面量起。
+export const fridgeFace=5365, fridgeDepth=600, fridgeGap=30
+export const partition=100, wallWest=fridgeFace+fridgeDepth+fridgeGap
+export const wcWest=wallWest+partition, wcWidth=7920-wcWest
+export const mainWC=5550+390, nicheWidth=360, nicheX=left-nicheWidth
+export const nicheFront=4390, nicheDepth=wallBack-nicheFront, pipeWidth=nicheX-wcWest

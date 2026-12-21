@@ -92,7 +92,7 @@
 <rect x="-3650" y="6075" width="3400" height="3050" fill="#f5ecdf" stroke="none" stroke-width="0" id="floor-7" inkscape:label="次卧"/>
 <rect x="0" y="9800" width="4050" height="1250" fill="#e6f1ee" stroke="none" stroke-width="0" id="floor-10" inkscape:label="南阳台"/>
 <rect x="4270" y="0" width="3650" height="2120" fill="#f8f4ec" id="child-room"/><rect x="4270" y="2370" width="1130" height="230" fill="#faf7f0"/><rect x="5550" y="2370" width="2370" height="2020" fill="#e8f3f1" stroke="none" stroke-width="0" rx="0"/>
-<rect x="6150" y="4790" width="1770" height="1190" fill="#e8f3f1" stroke="none" stroke-width="0" rx="0"/>
+<rect x="6095" y="4790" width="1825" height="1190" fill="#e8f3f1" stroke="none" stroke-width="0" rx="0"/>
 <rect x="5400" y="2940" width="150" height="650" fill="#faf6ef" stroke="none" stroke-width="0" rx="0"/>
 <rect x="6270" y="5980" width="780" height="200" fill="#f6ecdf" stroke="none" stroke-width="0" rx="0"/>
 </g>
@@ -166,7 +166,7 @@
 </g>
 <rect x="5400" y="2120" width="150" height="250" fill="#20353c" id="south-corner"/><rect x="5400" y="2370" width="150" height="570" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect x="5400" y="3590" width="150" height="940" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
-<rect x="5550" y="4390" width="690" height="140" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<rect x="5550" y="4390" width="620" height="140" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7180" y="4390" width="740" height="140" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 </g>
 <g id="shafts" inkscape:label="管井 · 按模型估位" inkscape:groupmode="layer"><title>管井 · 按模型估位</title>
@@ -323,9 +323,9 @@
 <text x="6380" y="3290" fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">保留双盆及淋浴</text>
 </g>
 <g id="bath-new-wall" inkscape:label="拟建隔墙及预留设备空间" inkscape:groupmode="layer"><title>拟建隔墙及预留设备空间</title>
-<rect x="6050" y="4530" width="100" height="1450" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
-<rect id="west-return" x="6150" y="4530" width="90" height="160" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
-<rect id="washer-wall" x="6150" y="4690" width="1030" height="100" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<rect x="5995" y="4530" width="100" height="1450" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
+<rect id="pipe-space" x="6095" y="4530" width="75" height="160" fill="url(#hatch)" stroke="#a34c1f" stroke-width="3" rx="0"/>
+<rect id="washer-wall" x="6095" y="4690" width="1085" height="100" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
 <rect id="tank-zone" x="7180" y="4530" width="740" height="260" fill="#d5e9e4" stroke="#0b7169" stroke-width="4" rx="0"/>
 <rect x="7180" y="4530" width="30" height="260" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7890" y="4530" width="30" height="260" fill="#0b7169" stroke="none" stroke-width="0" rx="0"/>
@@ -333,8 +333,9 @@
 <rect id="frame" x="7300" y="4600" width="500" height="158" fill="#fff" stroke="#0b7169" stroke-width="7" rx="10"/>
 <text x="7550" y="4696" fill="#0b7169" font-weight="600" font-size="68" text-anchor="middle">半墙 1200</text>
 <path d="M7210 4530V4760H7890V4530" fill="none" stroke="#a34c1f" stroke-width="8" stroke-dasharray="25 15"/>
-<rect id="niche" x="6240" y="4390" width="290" height="300" fill="#fae7cc" stroke="#a34c1f" stroke-width="6" rx="0"/>
-<text x="6385" y="4563" fill="#a34c1f" font-weight="600" font-size="68" text-anchor="middle">柜 ↑</text>
+<rect id="niche" x="6170" y="4390" width="360" height="300" fill="#fae7cc" stroke="#a34c1f" stroke-width="6" rx="0"/>
+<text x="6350" y="4515" fill="#a34c1f" font-weight="600" font-size="75" text-anchor="middle">水电柜</text>
+<text x="6350" y="4613" fill="#a34c1f" font-weight="600" font-size="68" text-anchor="middle">360 ↑</text>
 <path d="M6220 4778h510" fill="none" stroke="#e4b35a" stroke-width="12" stroke-dasharray="none"/>
 </g>
 <g id="bath-appliances" inkscape:label="双冰箱、洗烘与两个马桶" inkscape:groupmode="layer"><title>双冰箱、洗烘与两个马桶</title>
@@ -350,7 +351,7 @@
 <text x="5695" y="5535" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
 <rect id="side-module" x="5365" y="5730" width="600" height="250" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
 <text x="5665" y="5883" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 250</text>
-<rect x="5965" y="4530" width="85" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
+<rect x="5965" y="4530" width="30" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="3" rx="0"/>
 <rect id="laundry-service" x="6530" y="4640" width="650" height="50" fill="#e6f0ef" stroke="#526f76" stroke-width="3" rx="0"/>
 <rect id="laundry" x="6530" y="4040" width="650" height="600" fill="#fae6d6" stroke="#a34c1f" stroke-width="5" rx="0"/>
 <rect id="washer-body" x="6555" y="4040" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="3" rx="20"/>
@@ -359,13 +360,13 @@
 <text x="6855" y="4370" fill="#a34c1f" font-weight="700" font-size="95" text-anchor="middle">洗烘叠放</text>
 <text x="6855" y="4490" fill="#a34c1f" font-weight="400" font-size="71" text-anchor="middle">净 650 × 600</text>
 <text x="6855" y="4595" fill="#a34c1f" font-weight="600" font-size="70" text-anchor="middle">柜底 1705</text>
-<rect x="5800" y="4250" width="380" height="140" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
-<g id="existing-toilet" transform="translate(5990 4260) rotate(180)">
-<rect x="-190" y="0" width="380" height="140" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
+<g id="existing-toilet" transform="translate(5940 4260) rotate(180)">
 <path d="M-169 9H169L176 344A176 176 0 0 1 -176 344Z" fill="#fff" stroke="#526f76" stroke-width="8" stroke-dasharray="none"/>
 <ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>
 <path d="M-133 83H133" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="none"/>
 </g>
+<rect x="5750" y="4216" width="380" height="174" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
+<circle cx="5940" cy="4310" r="33" fill="#526f76"/>
 <g id="wall-hung" transform="translate(7550 4790) rotate(0)">
 <path d="M-169 9H169L176 344A176 176 0 0 1 -176 344Z" fill="#fff" stroke="#526f76" stroke-width="8" stroke-dasharray="none"/>
 <ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>

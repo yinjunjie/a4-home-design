@@ -1,8 +1,8 @@
 import {drawShower} from './plan-shower.mjs'
-import {opening,leaf,bathEntry as entry,depth,unitDepth,northFront as front,wallBack as back,wallFace as finish,unitWidth,width,left,right,serviceDepth,sideGap,clearance,openingSize,base} from './laundry.js'
+import {fridgeGap,wallWest,wcWest,wcWidth,mainWC as wcX,nicheX,nicheWidth,nicheFront,nicheDepth,pipeWidth,opening,leaf,bathEntry as entry,depth,unitDepth,northFront as front,wallBack as back,wallFace as finish,unitWidth,width,left,right,serviceDepth,sideGap,clearance,openingSize,base} from './laundry.js'
 import {writeFileSync} from 'node:fs'
 const dark='#20383f', gray='#526f76', pale='#e6f0ef', teal='#0b7169',rust='#a34c1f', blue='#305f9d', white='#fff'
-const title='双盆 B',wcX=5990,basinX=6475
+const title='双盆 B',basinX=6475
 let a=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="3770 1130 5700 6330" width="285mm" height="316.5mm" font-family="'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif" stroke-linejoin="round"><title>A4 局改平面图 · ${title}</title>
 <desc>每单位一毫米。上北下南，坐标沿用现状平面图。玻璃与竖管西侧齐平由业主确认，定位尺寸待复测。图中墙体仅作空间推演。</desc>
 <defs><pattern id="hatch" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#e1ebeb"/><path d="M0 0V40" stroke="#95abaf" stroke-width="9"/></pattern></defs>`]
@@ -28,7 +28,6 @@ function sink(x,y,w,h){
 }
 function toilet(x,y,north=false){
  a.push(`<g id="${north?'existing-toilet':'wall-hung'}" transform="translate(${x} ${y}) rotate(${north?180:0})">`)
- if(north)box(-190,0,380,140,white,gray,8,18)
  path('M-169 9H169L176 344A176 176 0 0 1 -176 344Z',gray,8,white)
  a.push('<ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>')
  path('M-133 83H133',gray,6)
@@ -51,12 +50,12 @@ group('floors','空间边界')
 box(3990,2450,1410,3500,'#faf6ef')
 box(4270,6180,3650,505,'#f6ecdf')
 box(5550,2370,2370,2020,'#e8f3f1')
-box(6150,finish,1770,clear,'#e8f3f1')
+box(wcWest,finish,wcWidth,clear,'#e8f3f1')
 box(5400,entry,150,opening,'#faf6ef')
 box(6270,5980,780,200,'#f6ecdf')
 end()
 group('existing','保留墙体、管井与窗')
-for(const q of [[5400,2190,2760,180],[5400,2370,150,entry-2370],[5400,entry+opening,150,4530-entry-opening],[5550,4390,690,140],[7180,4390,740,140],[7920,2370,240,660],[7920,4010,240,2675],[5400,5980,870,200],[7050,5980,870,200],[5260,5950,140,230],[4070,5950,280,230],[4070,6180,200,505]])box(...q,dark)
+for(const q of [[5400,2190,2760,180],[5400,2370,150,entry-2370],[5400,entry+opening,150,4530-entry-opening],[5550,4390,nicheX-5550,140],[7180,4390,740,140],[7920,2370,240,660],[7920,4010,240,2675],[5400,5980,870,200],[7050,5980,870,200],[5260,5950,140,230],[4070,5950,280,230],[4070,6180,200,505]])box(...q,dark)
 box(7920,3030,240,980,'#f4faff',gray,8)
 box(8005,3030,70,980,'#bfd9dd',dark,8)
 box(7180,4040,740,350,'url(#hatch)',dark,9,0,'shaft')
@@ -70,9 +69,9 @@ txt(6380,3130,'主卫',121,dark,700)
 txt(6380,3290,'保留双盆及淋浴',76,gray)
 end()
 group('new-wall','拟建隔墙及预留设备空间')
-box(6050,4530,100,1450,teal)
-const wallStart=6150
-box(wallStart,4530,90,back-4530,teal,'none',0,0,'west-return')
+box(wallWest,4530,wall,1450,teal)
+const wallStart=wcWest
+box(wallStart,4530,pipeWidth,back-4530,'url(#hatch)',rust,3,0,'pipe-space')
 box(wallStart,back,7180-wallStart,wall,teal,'none',0,0,'washer-wall')
 box(7180,4530,740,face-4530,'#d5e9e4',teal,4,0,'tank-zone')
 for(const edge of [7180,7890])box(edge,4530,30,face-4530,teal)
@@ -80,9 +79,10 @@ box(7180,face-30,740,30,teal)
 box(axis-250,4600,500,158,white,teal,7,10,'frame')
 txt(axis,face-94,'半墙 1200',68,teal,600)
 path('M7210 4530V4760H7890V4530',rust,8,'none','25 15')
-const [nx,nz,nw,nd]=[6240,4390,290,300]
+const [nx,nz,nw,nd]=[nicheX,nicheFront,nicheWidth,nicheDepth]
 box(nx,nz,nw,nd,'#fae7cc',rust,6,0,'niche')
-txt(nx+nw/2,nz+nd/2+23,'柜 ↑',68,rust,600)
+txt(nx+nw/2,nz+125,'水电柜',75,rust,600)
+txt(nx+nw/2,nz+223,'360 ↑',68,rust,600)
 path('M'+(basinX-255)+' '+(finish-12)+'h510','#e4b35a',12)
 end()
 group('appliances','双冰箱、洗烘与两个马桶')
@@ -97,7 +97,7 @@ for(let k=0;k<2;k++){
 }
 box(5365,5730,600,250,'#b7cce6',blue,6,0,'side-module')
 txt(5665,5883,'窄拉篮 250',80,dark,600)
-box(5965,4530,85,1450,'#e1e8ee',gray,4)
+box(5965,4530,fridgeGap,1450,'#e1e8ee',gray,3)
 box(left,front+depth,width,serviceDepth,pale,gray,3,0,'laundry-service')
 box(left,front,width,depth,'#fae6d6',rust,5,0,'laundry')
 box(left+sideGap,front,unitWidth,unitDepth,'none',rust,3,20,'washer-body')
@@ -106,9 +106,10 @@ txt(6855,front+194,'↑ 朝北',74,rust)
 txt(6855,front+330,'洗烘叠放',92,rust,700)
 txt(6855,front+450,'净 '+width+' × '+depth,71,rust)
 txt(6855,front+555,'柜底 '+base,70,rust,600)
-box(wcX-190,4250,380,140,white,gray,8,18)
 toilet(wcX,4260,true)
-txt(wcX,3670,'左移 50 ↑',74,teal,600)
+box(wcX-190,4216,380,174,white,gray,8,18)
+dot(wcX,4310,33,gray)
+
 toilet(axis,face)
 txt(axis,face+342,'↓',95,teal,700)
 sink(basinX-225,finish,450,280)
@@ -143,7 +144,7 @@ dim(7180,2050,7920,false,'竖管侧 740')
 dim(7820,face+520,5980,true,'约 '+(clear-520))
 dim(4870,4530,5980,true,'原进深 1450')
 path('M4830 4530H5370M4830 5980H5220',gray,4)
-txt(7430,5880,'净宽 1770',74,teal,600)
+txt(7430,5880,'净宽 '+wcWidth,74,teal,600)
 path('M8180 '+face+'H8520M8180 5980H8520',gray,6)
 dim(8450,face,5980,true,'厕间净深 '+clear)
 path('M6520 4040H8280L8510 3810H9200',rust,9,'none','34 15')
@@ -175,7 +176,7 @@ for(let [col,t] of [[dark,'保留墙体'],[teal,'拟建墙体'],[blue,'双冰箱
  box(x,6910,135,62,col);txt(x+185,6975,t,80,dark,500,'start');x+=1050
 }
 txt(9200,6975,'原大 1∶20',79,gray,500,'end')
-txt(4020,7175,'嵌入柜朝主卫，宽 290、深 300。主卫马桶向西移 50，中心距西墙 440。',78,gray,400,'start')
+txt(4020,7175,'冰箱柜后 30 · 单墙 100 · 管线位 75 · 水电柜 360 × 300 · 马桶中心距西墙 390',78,gray,400,'start')
 txt(4020,7320,'仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。',78,gray,400,'start')
 end()
 a.push('</svg>')

@@ -68,7 +68,8 @@
 <text x="1110" y="883" fill="#106d61" font-weight="700" font-size="27" text-anchor="start" transform="rotate(0 1110 883)">机位净宽 650，两侧不设侧板</text>
 <text x="1110" y="933" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 933)">机器居中，左右各留 25，吊柜与机位同宽。</text>
 <text x="1110" y="989" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 989)">机后另留 50 走管，正面与竖管北侧齐平。</text>
-<text x="1110" y="1045" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 1045)">柜底从完成地面起算，吊柜独立承重。</text>
+<text x="1110" y="1045" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 1045)">邻柜下部设两个电源位、进水阀和排水口。</text>
+<text x="1110" y="1100" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 1100)">水电检修柜宽 360、深 300，后侧管线位宽 75。</text>
 <path d="M68 1167H1732" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
 <text x="68" y="1221" fill="#506662" font-weight="400" font-size="23" text-anchor="start" transform="rotate(0 68 1221)">按业主提供的整组尺寸绘制。安装前请按机型复核振动、散热、接管、找平及检修要求。</text>
 <text x="1732" y="1221" fill="#106d61" font-weight="600" font-size="23" text-anchor="end" transform="rotate(0 1732 1221)">A4　/　尺寸示意</text>

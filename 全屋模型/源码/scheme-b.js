@@ -1,6 +1,6 @@
 import {buildBathEntry} from './bath-entry.js'
 import {buildStorage} from './wc-storage.js'
-import {base,ceiling,machineHeight,connector,depth,unitWidth,unitDepth,left,right,center,width,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
+import {fridgeFace,fridgeDepth,wallWest,wcWest,wcWidth,mainWC,nicheX,nicheWidth,nicheFront,nicheDepth,pipeWidth,base,ceiling,machineHeight,connector,depth,unitWidth,unitDepth,left,right,center,width,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {buildNiche} from './niche.js'
@@ -11,29 +11,30 @@ export const doubleB={
  name:'双盆 B',entry:bathEntry,face:wallFace,
  layout({walls,floors,spaces,measures}){
   walls[8]=['z',5400,5550,1200,4530,[...walls[8][5],[bathEntry,bathEntry+opening,0,2200,'门','主卫移门']]]
-  walls[11]=['x',4390,4530,5550,6240,[]]
-  walls[12]=['z',6050,6150,4530,5980,[]]
-  walls.push(['x',4390,4530,7180,7920,[]],['z',6150,6240,4530,wallBack,[]],
-    ['x',wallBack,wallFace,6150,7180,[]])
-  floors[5]=[6150,wallFace,7920,5980,5,'wcStone']
-  floors.push([5400,4530,6150,5980,1,'stone'],[6150,4530,6530,wallFace,5,'wcStone'],
-   [6530,4390,7180,wallBack,6,'bath'],[6530,wallBack,7180,wallFace,5,'wcStone'],[7180,4530,7920,wallFace,5,'wcStone'])
-  spaces[5]={...spaces[5],name:'主卧厕间',area:'约 2.11 ㎡',size:'1770 × 1190',note:'小盆保留原位，壁挂马桶后设半高水箱墙、带灯置物格及双门浅柜。'}
-  spaces[6]={...spaces[6],note:'马桶向西移 50 mm，中心距西墙 440 mm。嵌入柜宽 290、深 300 mm。'}
+  walls[11]=['x',4390,4530,5550,nicheX,[]]
+  walls[12]=['z',wallWest,wcWest,4530,5980,[]]
+  walls.push(['x',4390,4530,7180,7920,[]],
+    ['x',wallBack,wallFace,wcWest,7180,[]])
+  // 单墙相接，墙下楼板由公共墙体逻辑生成；余下 75 × 160 为管线位。
+  floors[5]=[wcWest,wallFace,7920,5980,5,'wcStone']
+  floors.push([5400,4530,wallWest,5980,1,'stone'],[wcWest,4530,nicheX,wallBack,6,'bath'],
+   [nicheX,nicheFront,7180,wallBack,6,'bath'],[7180,4530,7920,wallFace,5,'wcStone'])
+  spaces[5]={...spaces[5],name:'主卧厕间',area:'约 '+(wcWidth*(5980-wallFace)/1e6).toFixed(2)+' ㎡',size:wcWidth+' × '+(5980-wallFace),note:'小盆保留原位，壁挂马桶后设半高水箱墙、带灯置物格及双门浅柜。'}
+  spaces[6]={...spaces[6],note:'马桶中心距西墙 390 mm。嵌入柜宽 360、深 300 mm，下柜为洗烘水电检修区。'}
   spaces[1]={...spaces[1],note:'双冰箱移至餐厅东侧'}
-  measures[6]=[6150,5520,7920,5520]
+  measures[6]=[wcWest,5520,7920,5520]
   measures.push([7550,5310,7550,5980],[left,northFront,right,northFront])
  },
- fridges:{face:5365,start:4530,end:5980,build({bank,box,block}){
+ fridges:{face:fridgeFace,start:4530,end:5980,build({bank,box,block}){
   // 门板与护墙板共面，柜深 600，背后到新隔墙的空间留给风道。
-  const width=this.end-this.start,depth=6050-this.face
+  const width=this.end-this.start,depth=wallWest-this.face
   box(bank,'过门封板',0,2510,-depth,width,190,depth,'plaster')
-  for(const x of [0,width-10])box(bank,'风道侧板',x,0,-depth,10,2510,depth-600,'duct')
+  for(const x of [0,width-10])box(bank,'风道侧板',x,0,-depth,10,2510,depth-fridgeDepth,'duct')
   block(this.face,this.start,depth,width)
  }},
  build(api){
   const {home,group,box,round,block,add,tap,layers}=api
-  const {entry,face,mainWC=5990}=this
+  const {entry,face}=this
   const basinWall=face
   // 置于局部铰链下的门扇，旋转原点即门轴。开门状态与平面图一致。
   function node(name,x,z,y=0){
@@ -59,7 +60,7 @@ export const doubleB={
   box(6246,6179,828,34,2164,58,'wood','原衣帽间 · 上门套')
   for(const [x,w] of [[6270,35],[7015,35]])box(x,5980,w,200,0,2160,'door','原衣帽间 · 门框')
   group('顶面')
-  box(6150,basinWall,1770,5980-basinWall,2540,160,'wcCeiling','厕间吊顶')
+  box(wcWest,basinWall,wcWidth,5980-basinWall,2540,160,'wcCeiling','厕间吊顶')
   box(5550,2370,2370,2020,2540,160,'gypsum','主卫吊顶')
   box(6300,3240,500,220,2532,8,'light','主卫顶灯')
   box(6795,5200,480,200,2532,8,'light','厕间顶灯')
@@ -67,24 +68,25 @@ export const doubleB={
   group('墙体')
   // 洗烘背墙饰面止于水箱墙左侧，保留柜体和置物格的净深。
   for(const [x,z,w,d] of [[5540,2370,10,entry-2370-35],[5540,entry+opening+35,10,4390-entry-opening-35],[5550,2360,2370,10],
-   [5550,4380,690,10],[6150,basinWall-10,1030,10],[6140,basinWall,10,5980-basinWall],[7920,basinWall,10,5980-basinWall],
-   [6150,5980,120,9],[7050,5980,870,9],[6530,wallBack,650,10]]){
+   [5550,4380,nicheX-5550,10],[wcWest,basinWall-10,7180-wcWest,10],[wcWest-10,basinWall,10,5980-basinWall],[7920,basinWall,10,5980-basinWall],
+   [wcWest,5980,6270-wcWest,9],[7050,5980,870,9],[6530,wallBack,650,10]]){
    // 将墙砖面放在墙体内边界上，避免重复共面。
-   const dx=x===5540||x===6140?1:x===7920?-1:0
+   const dx=x===5540||x===wcWest-10?1:x===7920?-1:0
    const dz=z===2360||z===basinWall-10?1:z===5980||z===4380?-1:0
    const inWC=z>=basinWall-10
    box(x+dx,z+dz,w,d,0,2540,inWC?'wcStone':'bath',inWC?'主卧厕间 · 墙砖':this.name+' · 墙砖',true)
   }
-  box(6150,5979,1770,10,2200,340,'wcStone','厕间门楣')
+  box(wcWest,5979,wcWidth,10,2200,340,'wcStone','厕间门楣')
   box(5541,entry,10,opening,2200,340,'bath','主卫门楣')
   group('隐藏水箱及管线')
   for(const x of [7300,7760])box(x,4600,40,160,0,1150,'steel','水箱独立支架')
   box(7340,face-205,420,150,535,540,'white','暗装水箱')
   const storageDoors=buildStorage(api)
   group('顶面')
-  box(6240,4390,290,300,2540,160,'gypsum','嵌入柜顶封')
+  box(nicheX,nicheFront,nicheWidth,nicheDepth,2540,160,'gypsum','嵌入柜顶封')
+  box(wcWest,4530,pipeWidth,wallBack-4530,2540,160,'gypsum','管线位顶封')
   box(7180,4530,740,face-4530,2540,160,'wcCeiling','水箱墙顶封')
-  block(6150,4530,380,face-4530)
+  block(wcWest,4530,pipeWidth,wallBack-4530,false)
   // 洁具成品示意。带圆角的实体及陶瓷圈使俯视和近景可辨。
   function rounded(x,z,w,d,y,h,k,r,name){
    return add(new RoundedBoxGeometry(w/1000,h/1000,d/1000,3,r/1000),k,x,y+h/2,z,name)

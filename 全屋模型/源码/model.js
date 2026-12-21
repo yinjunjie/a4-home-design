@@ -1,3 +1,4 @@
+import {wallWest} from './laundry.js'
 import {buildWardrobe} from './wardrobe.js'
 import {furnish} from './furniture.js'
 import {showerOpen} from './shower.js'
@@ -120,8 +121,8 @@ function buildShell(){
    }
    if(y===0){
     block(...coords)
-    if(!(id&&a===6050))run(p,q,0,SKIRTING_HEIGHT,'trim',a-7,b+7,'踢脚线')
-    if(!(id&&a===6050)){group('地面');run(p,q,-160,160,'base')}
+    if(!(addition&&a===wallWest))run(p,q,0,SKIRTING_HEIGHT,'trim',a-7,b+7,'踢脚线')
+    group('地面');run(p,q,-160,160,'base')
    }
   }
   let cursor=start

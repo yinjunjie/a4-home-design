@@ -36,8 +36,6 @@ def render(kind, full):
     for t in root.iter(svg + 'text'):
         if t.text == '门净宽 650' and (swing or bus):
             t.text = '净宽约 690' if bus else '门净宽约 652'
-        if t.text == '左移 50 ↑':
-            t.getparent().remove(t)
         if t.text == '双盆 B   /   局改平面图':
             t.text = '双盆 B   /   ' + title
         if t.text and '主卧衣柜与客厅电视柜 · 儿童房与主卫局改' in t.text:
@@ -74,15 +72,15 @@ def render(kind, full):
             text(4660,2870,'先内退 216，再右滑 690',80,clay)
             text(4660,3050,'门扇 682 × 38')
             line('M4990 3265H5350')
-            text(4660,3660,'全开距水箱盖约 180',82)
+            text(4660,3660,'全开距水箱盖约 130',82)
             text(4660,3800,'距南墙饰面约 83',82)
-            line('M5619 4240H5799M5619 4210V4270M5799 4210V4270',False,clay)
+            line('M5619 4240H5749M5619 4210V4270M5749 4210V4270',False,clay)
             line('M5530 4296V4379M5510 4296H5550M5510 4379H5550',False,clay)
     elif swing:
         line('M5403 2924A686 686 0 0 1 6089 3610',True)
         rect(5407,3572,682,38)
         ET.SubElement(layer,svg+'circle',cx='5403',cy='3610',r='17',fill=teal)
-        line('M5990 3610V3739M5968 3610H6012M5968 3739H6012',False,clay)
+        line('M5940 3610V3739M5918 3610H5962M5918 3739H5962',False,clay)
         text(6190,3705,'约 129',75,clay)
     else:
         rect(5581,3590,38,700)

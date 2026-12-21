@@ -115,13 +115,13 @@ if(flush||inside){
   assert.deepEqual(panel,[5581,12,3614,5619,2180,4296])
   assert.equal(Math.min(panel[2],jambs[1][2])-jambs[0][5],690)
   assert.equal(4379-panel[5],83)
-  assert.equal(mm(world(node('水箱盖')))[0]-panel[3],180)
+  assert.equal(mm(world(node('水箱盖')))[0]-panel[3],130)
   assert.equal(panel[0]-5551,30)
  }else{
   assert.deepEqual(panel,[5581,8,3590,5619,2198,4290])
   assert.equal(panel[2]-jambs[0][5],650)
   assert.equal(4379-panel[5],89)
-  assert.equal(mm(world(node('水箱盖')))[0]-panel[3],180)
+  assert.equal(mm(world(node('水箱盖')))[0]-panel[3],130)
  }
  console.log(entryName,'开合、拉手、门框、台盆、马桶及通行净宽通过')
 }else{
@@ -129,12 +129,12 @@ if(flush||inside){
  assert.equal(4530-mm(world(entryNode))[5],240)
 }
 {
- const start=6150
+ const start=6095
  const walls=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(world)
  assert(walls.some(b=>mm(b).join()===start+',0,4690,7180,2700,4790'))
  assert.equal(parents.get(node('嵌入柜顶封')).name,'顶面')
  const cabinet=world(node('嵌入柜'))
- assert.deepEqual(mm(cabinet),[6240,0,4390,6530,2540,4690])
+ assert.deepEqual(mm(cabinet),[6170,0,4390,6530,2540,4690])
  assert.equal(nodes.filter(n=>n.name==='开放格灯带').length,3)
  const inside=cabinet.clone().expandByScalar(-.002)
  assert(!walls.some(b=>b.intersectsBox(inside)))
@@ -143,7 +143,7 @@ if(flush||inside){
  }
  {
   const tank=mm(world(node('原马桶 · 水箱')))
-  assert.deepEqual([tank[0]-5550,6240-tank[3]],[250,60])
+  assert.deepEqual([tank[0]-5550,6170-tank[3]],[200,40])
  }
  const obstacles=['主卫 · 朝北马桶','小盆 · 450 × 280','小盆镜','壁挂盆柜','洗烘上柜','下层 · 洗衣机','上层 · 干衣机'].map(name=>world(node(name)))
  for(const side of ['上','下']){
@@ -193,7 +193,7 @@ for(const appliance of ['上层 · 干衣机','下层 · 洗衣机']){
  const face=shape[front]
  for(const door of fronts)assert.equal(mm(world(door))[front],face)
 }
-assert.equal(Math.round(world(node('主卫马桶 · 朝北')).getCenter(new Vector3()).x*1000),5990)
+assert.equal(Math.round(world(node('主卫马桶 · 朝北')).getCenter(new Vector3()).x*1000),5940)
 const storage=world(node('主卧厕间 · 浅柜'))
 assert.deepEqual(mm(storage),[7210,1440,4530,7890,2460,4760])
 assert.deepEqual(mm(world(node('壁挂马桶 · 半高水箱墙'))),[7180,0,4530,7920,1200,4790])
@@ -269,7 +269,7 @@ assert.deepEqual(span(node('餐厅门口吊顶')),[4270,2512,2220,5400,2700,2600
 assert.deepEqual(span(node('餐厅北侧吊顶')),[2100,2512,2600,5400,2700,2880])
 assert.equal(material('餐厅门口吊顶'),material('餐厅北侧吊顶'))
 assert(!nodes.some(n=>n.name==='侧收口'))
-assert.deepEqual(span(node('过门封板')),[5365,2510,4530,6050,2700,5980])
+assert.deepEqual(span(node('过门封板')),[5365,2510,4530,5995,2700,5980])
 for(const [name,start,end] of [['独立柜 A',4530,5130],['独立柜 B',5130,5730],['双层窄拉篮',5730,5980]]){
  const box=span(node(name))
  assert.deepEqual([box[2],box[5]],[start,end])

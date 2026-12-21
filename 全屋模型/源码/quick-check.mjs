@@ -35,6 +35,8 @@ export async function quickCheck(page,scopes){
    const box=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)
    return [...box.min,...box.max].map(n=>Math.round(n*1000))
   }
+  const parts=name=>a4.home.getObjectsByProperty('name',name).filter(m=>m.isMesh).map(bounds)
+  const overlap=(a,b)=>[0,1,2].every(i=>a[i]<b[i+3]&&a[i+3]>b[i])
   const move=(i,value)=>{
    a4.doors.targets[i]=value
    a4.doors.advance(2)
@@ -79,6 +81,25 @@ export async function quickCheck(page,scopes){
     check(b[3]-b[0]===unitWidth&&b[5]-northFront===unitDepth&&b[0]-cab[0]===sideGap&&cab[3]-b[3]===sideGap,'洗烘尺寸或侧隙异常')
    }
    check(!a4.home.getObjectByName('洗烘侧封板')&&dryer[4]===top&&cab[1]-top===clearance,'洗烘侧板或顶留缝异常')
+   const sides=parts('嵌入柜侧板')
+   check(sides.length===2&&Math.min(...sides.map(b=>b[0]))===6170&&Math.max(...sides.map(b=>b[3]))===6530&&
+    bounds('嵌入柜下门')[2]===4390&&bounds('嵌入柜背板')[5]===4690,'嵌入柜尺寸错误')
+   check(parts('开放格灯带').length===3&&!parts('嵌入柜层板').some(b=>b[1]>0&&b[1]<852),'灯格或检修区异常')
+   const divider=bounds('水电分区挡板')
+   for(const key of ['洗衣机电源位','干衣机电源位'])check(bounds(key)[1]>divider[4],'电源位置异常')
+   for(const key of ['洗烘进水阀','洗烘排水口'])check(bounds(key)[4]<divider[1],'给排水位置异常')
+   for(const pipe of get('检修管线').children){
+    const b=bounds(pipe)
+    check(b[0]>=6095&&b[5]<=4690,'管线穿墙 '+pipe.name)
+   }
+   for(let deg=0;deg<=90;deg++){
+    move(5,deg/90)
+    for(const name of ['嵌入柜下门','嵌入柜上门']){
+     const door=bounds(name)
+     check(door[0]>6131&&door[3]<=6530,'柜门碰到马桶或洗烘机位 '+deg)
+    }
+   }
+   move(5,0)
    move(3,1);move(4,1)
    const {panels,drum}=a4.fittings
    check(panels.length===2&&[...panels,drum].every(m=>Math.abs(m.rotation.y)===Math.PI/2),'洗烘门轴异常')
@@ -89,6 +110,17 @@ export async function quickCheck(page,scopes){
    check(floor[4]===hall[4]&&floor[5]===hall[2]&&get(name).material===get('玄关 · 地面').material,'入户地面不连续')
   }
   if(scopes.includes('bath')){
+   const tank=bounds('原马桶 · 水箱'),lid=bounds('水箱盖'),bowl=bounds('主卫马桶 · 朝北')
+   check((tank[0]+tank[3])/2-5550===390&&tank[0]-5550===200&&6170-tank[3]===40,'马桶定位错误')
+   for(const [style,label] of [['original','移门'],['swing','隐形门'],['bus','巴士移门'],['inside','内移门']]){
+    a4.setBathStyle(style)
+    for(let i=0;i<=90;i++){
+     move(1,i/90)
+     const panel=bounds('主卫 · '+label)
+     check(![bowl,tank,lid].some(b=>overlap(b,panel)),'主卫门与马桶干涉 '+style)
+     if(i===90&&style!=='original')check(style==='swing'?bowl[2]-panel[5]===129:lid[0]-panel[3]===130,'主卫门净距异常 '+style)
+    }
+   }
    a4.setBathStyle('original')
    check(bounds('主卫 · 吊轨').join()==='5305,2200,2915,5363,2255,4315','外移门吊轨位置异常')
    for(const state of [0,.5,1]){
@@ -117,6 +149,12 @@ export async function quickCheck(page,scopes){
   if(scopes.includes('living')){get('客厅 · 三联电视柜');get('客厅 · 75 英寸电视')}
   if(scopes.includes('dining')){
    get('双层窄拉篮')
+   const walls=parts('墙体')
+   const partitions=[[5550,0,4390,6170,2700,4530],[5995,0,4530,6095,2700,5980],[6095,0,4690,7180,2700,4790]]
+   for(const w of partitions)check(walls.some(b=>b.join()===w.join())&&walls.filter(b=>overlap(b,w)).length===1,'墙体错位或重复 '+w)
+   check(!walls.some(b=>overlap(b,[6095,0,4530,6170,2700,4690])||overlap(b,[6170,0,4390,6530,2540,4690])),'管线位或柜体被墙占用')
+   check(parts('背板').some(b=>5995-b[3]===30)&&bounds('过门封板')[3]===5995,'冰箱柜背隙错误')
+   check(bounds('主卧厕间 · 地面')[3]-bounds('主卧厕间 · 地面')[0]===1825,'主卧厕间净宽错误')
    for(const tone of [1,0]){a4.setTone(tone);check(a4.tone===tone,'餐厅饰面切换失败')}
   }
   if(!scopes.length){
@@ -144,6 +182,8 @@ export async function quickCheck(page,scopes){
    check(a4.fittings.childDoor.style==='C','儿童房门款未切换')
    clickOption('[data-focus="3"]')
    check(a4.camera===a4.ortho,'局部俯视机位未切换')
+   clickOption('[data-focus="25"]')
+   check(a4.doors.targets[5]===1,'检修柜未自动打开')
    clickOption('[data-door=wardrobe]')
    check(a4.doors.targets[7]===1,'衣柜门未开启')
    clickOption('[data-move=B1]')

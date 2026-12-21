@@ -1,6 +1,6 @@
 import {writeFileSync} from 'node:fs'
 import {storage} from './wc-storage.js'
-import {ceiling,wallFace} from './laundry.js'
+import {ceiling,wallFace,wcWest,wcWidth} from './laundry.js'
 
 const {x,width,depth,back,sill,bottom,top}=storage
 const ink='#243d3a',muted='#546865',teal='#11695f',rust='#985835'
@@ -26,10 +26,11 @@ text(4040,155,'暖米色石纹  /  浅橡木  /  香槟色五金      ·      A3
 line('M150 235H4050',ink,5)
 text(360,365,'01    从主卧看向北墙',55,teal,600)
 text(2370,365,'02    沿马桶中心剖切',55,teal,600)
-const Y=h=>ceiling-h, left=x-6150,axis=1400
+const Y=h=>ceiling-h, left=x-wcWest,axis=7550-wcWest,offset=6150-wcWest
 svg.push('<g transform="translate(360 545) scale(.8)">')
-rect(0,0,1770,ceiling,'#e3cdb7',ink)
-for(let h=600;h<ceiling;h+=600)line('M0 '+Y(h)+'h1770','#cdb69c',2)
+rect(0,0,wcWidth,ceiling,'#e3cdb7',ink)
+for(let h=600;h<ceiling;h+=600)line('M0 '+Y(h)+'h'+wcWidth,'#cdb69c',2)
+svg.push(`<g transform="translate(${offset} 0)">`)
 line('M1050 0V2540','#cdb69c',2)
 rect(70,Y(2074),510,994,'#c3b19e','#ae885e')
 rect(68,Y(2092),514,18,'#ffedc1',muted)
@@ -37,19 +38,20 @@ rect(107,Y(797),436,477,'url(#horizontal)','#795736',6)
 line('M107 1982h436',muted,6)
 rect(100,Y(870),450,77,'#fff',muted,16)
 line('M325 1670v-160h-70v24','#94775a',20)
+svg.push('</g>')
 rect(left,Y(top),width,top-bottom,'url(#grain)',ink)
-line('M1400 '+Y(top)+'V'+Y(bottom),'#50392c',6)
+line('M'+axis+' '+Y(top)+'V'+Y(bottom),'#50392c',6)
 rect(left,0,width,Y(top),'url(#wash)',ink)
 rect(left,Y(bottom),width,bottom-sill,'url(#wash)',ink)
 rect(left+15,Y(bottom)+7,width-30,9,'#fff5c6')
-rect(1030,Y(sill),740,20,'#ecd9c3',muted)
+rect(7180-wcWest,Y(sill),740,20,'#ecd9c3',muted)
 rect(axis-130,Y(1102),260,154,'#b29678',muted,7)
-for(const [u,r] of [[1348,46],[1455,32]])svg.push(`<circle cx="${u}" cy="${Y(1025)}" r="${r}" stroke="${muted}" stroke-width="3" fill="#c4ab8c"/>`)
+for(const [u,r] of [[axis-52,46],[axis+55,32]])svg.push(`<circle cx="${u}" cy="${Y(1025)}" r="${r}" stroke="${muted}" stroke-width="3" fill="#c4ab8c"/>`)
 rect(axis-179,Y(373),358,231,'#fff',muted,72)
 rect(axis-178,Y(411),356,37,'#fff',muted,15)
-line('M-40 2540h1850',ink,7)
+line('M-40 2540h'+(wcWidth+80),ink,7)
 dimension(-85,2540,2540,'吊顶 2540',true)
-dimension(0,2645,1770,'净宽 1770')
+dimension(0,2645,wcWidth,'净宽 '+wcWidth)
 dimension(left,-72,width,'浅柜 '+width)
 for(const [a,b,v] of [[0,sill,'台面 '+sill],[sill,bottom,bottom-sill],[bottom,top,'柜高 '+(top-bottom)]])dimension(1925,Y(a),b-a,v,true)
 svg.push('</g><g transform="translate(2370 545) scale(.8)">')

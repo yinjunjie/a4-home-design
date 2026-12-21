@@ -10,8 +10,8 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
- async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
-  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,actions,doorStyle,bath,bathOpen})=>{
+ async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,service=false,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
+  const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,service,actions,doorStyle,bath,bathOpen})=>{
    if(bath)a4.setBathStyle(bath)
    if(doorStyle)a4.setChildStyle(doorStyle)
    a4.motion.reset()
@@ -30,10 +30,12 @@ try{
    const camera=a4.camera
    camera.clearViewOffset()
    if(camera.isOrthographicCamera){
-    const height=view===22?3.25:view===-1?15.3:view===3?5.35:6.5
+    if(service){camera.position.x=6.48;camera.position.z+=.68}
+    const height=service?3.1:view===22?3.25:view===-1?15.3:view===3?5.35:6.5
     camera.top=height/2;camera.bottom=-height/2
     camera.right=height/2*a4.eye.aspect;camera.left=-camera.right;camera.zoom=1
    }
+   if(view===25)camera.fov=62
    if(view===18)camera.fov=65
    if(view===23)camera.fov=74
    if(view===6)camera.fov=54
@@ -45,7 +47,7 @@ try{
    camera.updateProjectionMatrix()
    a4.paint()
    return document.querySelector('canvas').toDataURL().split(',')[1]
-  },{view,closed,open,niche,storage,wardrobe,actions,doorStyle,bath,bathOpen})
+  },{view,closed,open,niche,storage,wardrobe,service,actions,doorStyle,bath,bathOpen})
   fs.writeFileSync(file+'.png',Buffer.from(data,'base64'))
   console.log(file)
  }
@@ -80,6 +82,8 @@ try{
    await page.waitForFunction(()=>document.querySelector('#stage').width===1280)
    await capture(dir+'双盆B嵌入柜开门',5,{niche:true})
    await capture(dir+'双盆B主卫南墙',5)
+   await capture(dir+'洗烘水电检修柜',25,{niche:true})
+   await capture(dir+'洗烘水电柜局部俯视',3,{service:true})
    await capture(dir+'双盆B俯视',3)
    for(const [name,v] of [['主卫北墙',4],['主卧看门',2],['餐厅',6],['全屋',-1],['局部鸟瞰',10]])await capture(dir+name,v)
    await capture(dir+'关门',2,{closed:true})
