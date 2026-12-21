@@ -1,3 +1,4 @@
+import {machineSize,openingSize,cabinetSize,sideGap,clearance,serviceDepth} from './laundry.js'
 import {entries} from './bath-entry.js'
 import * as T from 'three'
 import {Reflector} from 'three/addons/objects/Reflector.js'
@@ -262,7 +263,7 @@ function content(){
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'局改详情'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜','150 窄拉篮'],['洗烘上方净距','20'],['洗烘吊柜','650 × 650 × 784'],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜','150 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active?'<h3>客厅与主卧</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['主卧床尾衣柜','总宽 2200 × 深 600 × 高 2500，拉手另凸 23'],['柜内分配','挂衣双抽 500，四扇平开门共 1700'],['两端预留','房门全开后 125，窗帘侧 200，均需复测']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高','1200 × 600 × 2510']])+
@@ -280,7 +281,7 @@ function content(){
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
   const suffix=bathStyle==='swing'?'隐形门':bathStyle==='inside'?'内移门':bathStyle==='bus'?'巴士移门':''
-  const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
+  const names=active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','主卧床尾衣柜测算','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 到顶书架','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
  else if(panel==='variants')out=review(active,motion,focus,preview,layouts[active].fittings?.childDoor.style,bathStyle)

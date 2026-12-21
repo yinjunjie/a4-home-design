@@ -1,3 +1,4 @@
+import {machineSize,openingSize,sideGap,clearance,serviceDepth,base,ceiling} from './laundry.js'
 import {schemes} from './fitout.js'
 import {entries} from './bath-entry.js'
 import * as T from 'three'
@@ -111,7 +112,7 @@ export function review(active,motion,focus,preview,childStyle,bathStyle){
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>
  <p class="sub" id="operation">点击试开，再次点击关闭。</p>
- ${active?'<section>洗烘 650 × 650 mm<br>机顶净距 <b>20</b> mm · 白色吊柜<br>柜底 1756 · 石膏板吊顶 2540</section><p class="sub">儿童房约 7.51 ㎡ · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>':''}
+ ${active?`<section>洗烘叠放 · 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房约 7.51 ㎡ · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
  <button class="outline minor" id="showPlan">查看全屋平面图</button>
  <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"></div><input id="file" type="file" accept=".glb"></details></div>`
 }

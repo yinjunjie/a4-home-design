@@ -1,3 +1,4 @@
+import {openingSize} from './laundry.js'
 import {readFileSync} from 'node:fs'
 import {launchBrowser} from './browser.mjs'
 const out='../双盆版/'
@@ -22,7 +23,7 @@ try{
  ${photo('双盆B浅柜开门','浅柜打开','宽 680，深 230，柜底高 1440 mm')}
  ${photo('双盆B主卫南墙','主卫向南','嵌入柜朝主卫，马桶向西移 50 mm')}
  ${photo('双盆B嵌入柜开门','主卫嵌入柜打开','上下柜门左铰，中间三层开放格')}
- </main><footer>图示为方案模型，尺寸待复测。<span>洗烘预留　650 × 650 × 1756 mm</span></footer>`)
+ </main><footer>图示为方案模型，尺寸待复测。<span>洗烘净空（宽 × 深 × 高）　${openingSize} mm</span></footer>`)
  await page.evaluate(()=>Promise.all(Array.from(document.images,i=>i.decode())))
  await page.screenshot({path:out+'双盆版预览.png',fullPage:true})
 }finally{await browser.close()}

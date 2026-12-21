@@ -13,7 +13,7 @@ try{
  assert.equal(await p.evaluate(()=>a4.active),1)
  assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B'])
  const reports=await p.evaluate(async()=>{
-  if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A|侧封板/.test(k))||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
+  if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A|侧封板/.test(k))||!sheets['洗烘机位尺寸.svg']||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
   for(const name of ['A4侯工户型图.jpg','A4开发商户型图.png']){
    if(!photos[name])throw Error('缺少图纸 '+name)
   }
@@ -136,6 +136,8 @@ try{
  console.log('主卫与儿童房门、窄拉篮、饰面 32 组搭配通过')
  await click('#doubleB');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),1)
+ const laundryInfo=await p.locator('#detail').innerText()
+ for(const value of ['600 × 600 × 1700','610 × 600 × 1705','左右各留 5，顶留 5，机后另留 50'])assert(laundryInfo.includes(value),value)
  const operate=async id=>{await click('[data-move='+id+']');await waitForMotion(p)}
  await operate('P0');await operate('P1')
  assert.equal(await p.evaluate(()=>a4.allowed(5130,5840)),false)

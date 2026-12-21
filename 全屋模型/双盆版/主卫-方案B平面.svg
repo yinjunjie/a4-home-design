@@ -63,13 +63,16 @@
 <rect  x="7180" y="4530" width="740" height="260" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
 <rect  x="7280" y="4530" width="640" height="230" rx="0" fill="#d9ece6" stroke="none" stroke-width="0"/>
 <text x="7600" y="4669" font-size="55" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 7600 4669)">厕间水箱</text>
-<rect id="laundry" x="6530" y="4040" width="650" height="650" rx="8" fill="#fbebde" stroke="#b87646" stroke-width="6"/>
+<rect x="6530" y="4640" width="650" height="50" fill="#e6f0ef"/>
+<rect x="6530" y="4040" width="20" height="600" fill="#526f76"/>
+<rect x="7160" y="4040" width="20" height="600" fill="#526f76"/>
+<rect id="laundry" x="6550" y="4040" width="610" height="600" rx="0" fill="#fbebde" stroke="#b87646" stroke-width="6"/>
 <rect  x="6555" y="4040" width="600" height="600" rx="15" fill="none" stroke="#955322" stroke-width="4"/>
 <path d="M6630 4074H7080" stroke="#955322" stroke-width="9" fill="none" stroke-dasharray="none"/>
 <text x="6855" y="4220" font-size="51" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 6855 4220)">↑ 朝北</text>
 <text x="6855" y="4375" font-size="74" font-weight="700" fill="#955322" text-anchor="middle" transform="rotate(0 6855 4375)">洗烘叠放</text>
-<text x="6855" y="4468" font-size="53" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 6855 4468)">650 × 650</text>
-<text x="6855" y="4568" font-size="50" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 6855 4568)">上设吊柜</text>
+<text x="6855" y="4468" font-size="53" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 6855 4468)">净 610 × 600</text>
+<text x="6855" y="4568" font-size="50" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(0 6855 4568)">柜底 1705</text>
 <rect  x="5550" y="4390" width="690" height="140" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
 <rect  x="6050" y="4530" width="100" height="160" rx="0" fill="#0b7169" stroke="none" stroke-width="0"/>
 <rect  x="6150" y="4530" width="90" height="160" rx="0" fill="#d4e5e1" stroke="#0b7169" stroke-width="3"/>
@@ -114,14 +117,16 @@
 <path d="M890 2690H1122M878 2705l24 -30M1110 2705l24 -30" stroke="#955322" stroke-width="4" fill="none" stroke-dasharray="none"/>
 <text x="1006" y="2670" font-size="44" font-weight="600" fill="#955322" text-anchor="middle" transform="rotate(0 1006 2670)">柜 290</text>
 <path d="M1122 2690H1642M1110 2705l24 -30M1630 2705l24 -30" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
-<text x="1382" y="2670" font-size="44" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1382 2670)">洗烘 650</text>
+<text x="1382" y="2670" font-size="44" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1382 2670)">含侧板 650</text>
 <path d="M1642 2690H2234M1630 2705l24 -30M2222 2705l24 -30" stroke="#0b7169" stroke-width="4" fill="none" stroke-dasharray="none"/>
 <text x="1938" y="2670" font-size="44" font-weight="600" fill="#0b7169" text-anchor="middle" transform="rotate(0 1938 2670)">竖管侧 740</text>
 <g id="enlargement">
 <g transform="translate(2730 646) scale(1.25) translate(-5550 -3740)">
 <rect  x="5550" y="3740" width="980" height="650" rx="0" fill="#edf6f4" stroke="none" stroke-width="0"/>
 <rect  x="5450" y="3740" width="100" height="790" rx="0" fill="#20383f" stroke="none" stroke-width="0"/>
-<rect  x="6530" y="4040" width="95" height="650" rx="0" fill="#fbebde" stroke="#955322" stroke-width="4"/>
+<rect x="6530" y="4040" width="20" height="600" fill="#526f76"/>
+<rect x="6530" y="4640" width="95" height="50" fill="#e6f0ef"/>
+<rect  x="6550" y="4040" width="75" height="600" rx="0" fill="#fbebde" stroke="#955322" stroke-width="4"/>
 <text x="6588" y="4365" font-size="34" font-weight="500" fill="#955322" text-anchor="middle" transform="rotate(-90 6588 4365)">洗烘侧</text>
 <rect  x="5450" y="4530" width="550" height="260" rx="0" fill="#e3edf9" stroke="#507395" stroke-width="3"/>
 <text x="5725" y="4676" font-size="40" font-weight="500" fill="#507395" text-anchor="middle" transform="rotate(0 5725 4676)">冰箱侧</text>
@@ -180,7 +185,7 @@
 <text x="2598" y="2435" font-size="44" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 2598 2435)">柜面与马桶背墙齐平，比洗烘机前沿退后 350。</text>
 <text x="2598" y="2507" font-size="44" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 2598 2507)">中间三格开放，上下设柜门，虚线为柜门试开范围。</text>
 <path d="M2598 2588H4070" stroke="#96adaa" stroke-width="3" fill="none" stroke-dasharray="none"/>
-<text x="2598" y="2680" font-size="41" font-weight="500" fill="#20383f" text-anchor="start" transform="rotate(0 2598 2680)">平视图从北向南看，画面从左至右为淋浴、洗烘、柜、马桶。</text>
+<text x="2598" y="2680" font-size="41" font-weight="500" fill="#20383f" text-anchor="start" transform="rotate(0 2598 2680)">洗烘整组 600 × 600 × 1700，左右和顶各留 5，机后另留 50。</text>
 <path d="M125 2790H4075" stroke="#20383f" stroke-width="5" fill="none" stroke-dasharray="none"/>
 <text x="125" y="2891" font-size="44" font-weight="400" fill="#526f76" text-anchor="start" transform="rotate(0 125 2891)">A3 原大打印   /   单位 mm   /   尺寸按原平面推算，需复核排污口移位、柜体板厚和洗烘侧隙。</text>
 <text x="4070" y="2891" font-size="45" font-weight="600" fill="#0b7169" text-anchor="end" transform="rotate(0 4070 2891)">主卫   ·   方案 B</text>

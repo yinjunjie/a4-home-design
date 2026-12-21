@@ -1,5 +1,5 @@
 import {drawShower} from './plan-shower.mjs'
-import {opening,leaf,bathEntry as entry,depth,unitDepth,northFront as front} from './laundry.js'
+import {opening,leaf,bathEntry as entry,depth,unitDepth,northFront as front,wallBack as back,wallFace as finish,unitWidth,width,left,right,sidePanel,bayStart,bayEnd,serviceDepth,sideGap,clearance,openingSize,base} from './laundry.js'
 import {writeFileSync} from 'node:fs'
 const dark='#20383f', gray='#526f76', pale='#e6f0ef', teal='#0b7169',rust='#a34c1f', blue='#305f9d', white='#fff'
 const title='双盆 B',wcX=5990,basinX=6475
@@ -43,9 +43,9 @@ path('M4010 1560H9220',dark,9)
 txt(4010,1745,'上北下南  ·  单位 mm  ·  尺寸待复测',80,gray,400,'start')
 txt(9190,1745,'北 ↑',87,teal,700,'end')
 end()
-// 洗烘关门后的最前沿与竖管北侧对齐，机器尺寸仅作预排。
+// 洗烘关门后的最前沿与竖管北侧对齐，机后单列管线空间。
 const wall=100
-const back=front+depth, finish=back+wall, clear=5980-finish
+const clear=5980-finish
 const face=finish, axis=7550
 group('floors','空间边界')
 box(3990,2450,1410,3500,'#faf6ef')
@@ -97,13 +97,15 @@ box(5400,4530,600,100,'#b7cce6',blue,6)
 box(5400,5830,600,150,'#b7cce6',blue,6,0,'side-module')
 txt(5700,5937,'窄拉篮 150',80,dark,600)
 box(6000,4530,50,1450,'#e1e8ee',gray,4)
-box(6530,front,650,depth,'#fae6d6',rust,10,10,'laundry')
-box(6555,front,600,unitDepth,'none',rust,5,20,'washer-body')
+box(bayStart,front+depth,bayEnd-bayStart,serviceDepth,pale,gray,3,0,'laundry-service')
+for(const edge of [bayStart,right])box(edge,front,sidePanel,depth,gray)
+box(left,front,width,depth,'#fae6d6',rust,5,0,'laundry')
+box(left+sideGap,front,unitWidth,unitDepth,'none',rust,3,20,'washer-body')
 path('M6610 4080H7100',rust,12)
 txt(6855,front+194,'↑ 朝北',74,rust)
 txt(6855,front+330,'洗烘叠放',92,rust,700)
-txt(6855,front+458,'650 × '+depth,76,rust)
-txt(6855,front+572,'上设齐平吊柜',70,rust,600)
+txt(6855,front+450,'净 '+width+' × '+depth,71,rust)
+txt(6855,front+555,'柜底 '+base,70,rust,600)
 box(wcX-190,4250,380,140,white,gray,8,18)
 toilet(wcX,4260,true)
 txt(wcX,3670,'左移 50 ↑',74,teal,600)
@@ -136,7 +138,7 @@ end()
 group('dims','推算尺寸与对齐关系')
 for(const x of [5550,6530,7180,7920])path(`M${x} 1980V2180`,gray,5)
 dim(5550,2050,6530,false,'马桶区 980')
-dim(6530,2050,7180,false,'洗烘 650')
+dim(bayStart,2050,bayEnd,false,'含侧板 '+(bayEnd-bayStart))
 dim(7180,2050,7920,false,'竖管侧 740')
 dim(7820,face+520,5980,true,'约 '+(clear-520))
 dim(4870,4530,5980,true,'原进深 1450')
@@ -162,8 +164,9 @@ txt(8890,5620,'壁挂马桶',76,gray)
 txt(8890,5760,'暂按深 520',75,dark)
 txt(8840,2290,'洗烘预留',92,rust,700)
 txt(8840,2460,'宽 × 深 × 高',75,gray)
-txt(8840,2630,'650 × '+depth+' × 1756',80,dark,600)
-txt(8840,2790,'白柜底 1756 · 缝 20',73,gray)
+txt(8840,2630,openingSize,80,dark,600)
+txt(8840,2790,'左右各 '+sideGap+' · 顶部 '+clearance,73,gray)
+txt(8840,2950,'机后另留 '+serviceDepth,73,gray)
 end()
 group('notes','图例与限制')
 path('M4000 6770H9220',dark,8)

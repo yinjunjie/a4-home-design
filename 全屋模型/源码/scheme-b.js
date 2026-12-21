@@ -1,6 +1,6 @@
 import {buildBathEntry} from './bath-entry.js'
 import {buildStorage} from './wc-storage.js'
-import {base,ceiling,machineHeight,connector,depth,unitDepth,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
+import {base,ceiling,machineHeight,connector,depth,unitWidth,unitDepth,left,right,center,width,sidePanel,bayStart,bayEnd,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {buildNiche} from './niche.js'
@@ -22,7 +22,7 @@ export const doubleB={
   spaces[6]={...spaces[6],note:'马桶向西移 50 mm，中心距西墙 440 mm。嵌入柜宽 290、深 300 mm。'}
   spaces[1]={...spaces[1],note:'双冰箱移至餐厅东侧'}
   measures[6]=[6150,5520,7920,5520]
-  measures.push([7550,5310,7550,5980],[6530,4040,7180,4040])
+  measures.push([7550,5310,7550,5980],[left,northFront,right,northFront])
  },
  fridges:{start:4630,build({bank,box,block}){
   for(const [x,w] of [[-100,100]])box(bank,'侧收口',x,0,-600,w,2510,598,'oat')
@@ -62,7 +62,7 @@ export const doubleB={
   box(5550,2370,2370,2020,2540,160,'gypsum','主卫吊顶')
   box(6300,3240,500,220,2532,8,'light','主卫顶灯')
   box(6795,5200,480,200,2532,8,'light','厕间顶灯')
-  box(6530,4390,650,wallBack-4390,2540,160,'gypsum','洗烘吊顶')
+  box(bayStart,4390,bayEnd-bayStart,wallBack-4390,2540,160,'gypsum','洗烘吊顶')
   group('墙体')
   // 洗烘背墙饰面止于水箱墙左侧，保留柜体和置物格的净深。
   for(const [x,z,w,d] of [[5540,2370,10,entry-2370-35],[5540,entry+opening+35,10,4390-entry-opening-35],[5550,2360,2370,10],
@@ -138,9 +138,9 @@ export const doubleB={
   }
   let drum
   function machine(y,dryer){
-   const x=6855
+   const x=center
    group(dryer?'上层 · 干衣机':'下层 · 洗衣机')
-   rounded(x,northFront+21+unitDepth/2,600,unitDepth-42,y,machineHeight,'white',17,dryer?'干衣机':'洗衣机')
+   rounded(x,northFront+21+unitDepth/2,unitWidth,unitDepth-42,y,machineHeight,'white',17,dryer?'干衣机':'洗衣机')
    rounded(x,4078,594,28,y+698,128,'ivory',10,'控制台')
    rounded(x+150,4062,223,9,y+722,80,'black',4,'控制屏')
    for(let i=0;i<4;i++)box(x+82+i*35,4056,17,4,y+758,5,'light','指示灯')
@@ -164,25 +164,29 @@ export const doubleB={
    else round(7060,4077,y+84,54,9,'sill','z')
   }
   machine(0,false)
-  box(6555,4070,600,unitDepth-30,machineHeight,connector,'gray','叠放连接架')
+  group('洗烘叠放架')
+  box(center-unitWidth/2,northFront+30,unitWidth,unitDepth-30,machineHeight,connector,'gray','叠放连接架')
   machine(machineHeight+connector,true)
-  // 柜底标高由两台机器和叠放架实际高度确定，顶封板接石膏板。
+  // 保持原墙和竖管位置，侧封板内面限定机位净宽；上柜独立承重。
+  group('饰面')
+  for(const x of [bayStart,right])box(x,northFront,sidePanel,depth,0,ceiling,'white','洗烘侧封板')
   group('洗烘上柜')
   const topPanel=ceiling-40-18, clearHeight=topPanel-base-18
-  box(6530,4062,650,depth-22,base,18,'white','吊柜底板')
-  box(6530,4062,650,depth-22,topPanel,18,'white','吊柜顶板')
-  for(const x of [6530,7162])box(x,4062,18,depth-22,base+18,clearHeight,'white','吊柜侧板')
-  box(6548,northFront+depth-16,614,16,base+18,clearHeight,'white','吊柜背板')
-  box(6548,4090,614,depth-66,base+18+(clearHeight-18)/2,18,'white','吊柜层板')
-  const panels=[], cabinet=layers['洗烘上柜']
-  for(const x of [6532,6857]){
+  const inner=width-36, cabinetFront=northFront+22
+  box(left,cabinetFront,width,depth-22,base,18,'white','吊柜底板')
+  box(left,cabinetFront,width,depth-22,topPanel,18,'white','吊柜顶板')
+  for(const x of [left,right-18])box(x,cabinetFront,18,depth-22,base+18,clearHeight,'white','吊柜侧板')
+  box(left+18,northFront+depth-16,inner,16,base+18,clearHeight,'white','吊柜背板')
+  box(left+18,northFront+50,inner,depth-66,base+18+(clearHeight-18)/2,18,'white','吊柜层板')
+  const panels=[], cabinet=layers['洗烘上柜'], doorWidth=width/2-4
+  for(const x of [left+2,center+2]){
    const first=cabinet.children.length
-   box(x,4040,321,20,base+31,ceiling-43-base-31,'white','洗烘吊柜门')
-   box(x,4040,321,20,base+3,20,'white','吊柜下沿')
-   panels.push(pivot(cabinet,'上柜门轴'+x,x===6532?x:x+321,4040,cabinet.children.slice(first)))
+   box(x,northFront,doorWidth,20,base+31,ceiling-43-base-31,'white','洗烘吊柜门')
+   box(x,northFront,doorWidth,20,base+3,20,'white','吊柜下沿')
+   panels.push(pivot(cabinet,'上柜门轴'+x,x<center?x:x+doorWidth,northFront,cabinet.children.slice(first)))
   }
-  box(6530,4040,650,depth,ceiling-40,40,'white','吊柜顶封板')
-  block(6530,northFront,650,depth)
+  box(left,northFront,width,depth,ceiling-40,40,'white','吊柜顶封板')
+  block(bayStart,northFront,bayEnd-bayStart,wallBack-northFront)
   return {door,bathDoor,get slide(){return bathDoor.pivot},panels,drum,nicheDoors,storageDoors}
  }
 }

@@ -298,13 +298,16 @@
 <rect id="side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
 <text x="5700" y="5937" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 150</text>
 <rect x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
-<rect id="laundry" x="6530" y="4040" width="650" height="650" fill="#fae6d6" stroke="#a34c1f" stroke-width="10" rx="10"/>
-<rect id="washer-body" x="6555" y="4040" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="5" rx="20"/>
+<rect id="laundry-service" x="6530" y="4640" width="650" height="50" fill="#e6f0ef" stroke="#526f76" stroke-width="3" rx="0"/>
+<rect x="6530" y="4040" width="20" height="600" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>
+<rect x="7160" y="4040" width="20" height="600" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>
+<rect id="laundry" x="6550" y="4040" width="610" height="600" fill="#fae6d6" stroke="#a34c1f" stroke-width="5" rx="0"/>
+<rect id="washer-body" x="6555" y="4040" width="600" height="600" fill="none" stroke="#a34c1f" stroke-width="3" rx="20"/>
 <path d="M6610 4080H7100" fill="none" stroke="#a34c1f" stroke-width="12" stroke-dasharray="none"/>
 <text x="6855" y="4234" fill="#a34c1f" font-weight="400" font-size="74" text-anchor="middle">↑ 朝北</text>
 <text x="6855" y="4370" fill="#a34c1f" font-weight="700" font-size="95" text-anchor="middle">洗烘叠放</text>
-<text x="6855" y="4498" fill="#a34c1f" font-weight="400" font-size="76" text-anchor="middle">650 × 650</text>
-<text x="6855" y="4612" fill="#a34c1f" font-weight="600" font-size="70" text-anchor="middle">上设齐平吊柜</text>
+<text x="6855" y="4490" fill="#a34c1f" font-weight="400" font-size="71" text-anchor="middle">净 610 × 600</text>
+<text x="6855" y="4595" fill="#a34c1f" font-weight="600" font-size="70" text-anchor="middle">柜底 1705</text>
 <rect x="5800" y="4250" width="380" height="140" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
 <g id="existing-toilet" transform="translate(5990 4260) rotate(180)">
 <rect x="-190" y="0" width="380" height="140" fill="#fff" stroke="#526f76" stroke-width="8" rx="18"/>
