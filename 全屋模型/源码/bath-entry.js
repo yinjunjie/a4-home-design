@@ -4,7 +4,7 @@ import {bathEntry,opening,leaf,travel} from './laundry.js'
 
 // 从餐厅向东看，右为南（+Z）。原墙体毛洞为 Z 2905–3625，不移动洁具。
 export const entries={
- original:{title:'原外移门',note:'餐厅侧向左滑 · 净宽 650 mm'},
+ original:{title:'外移门 · 向南',note:'沿餐厅侧向南滑 675 mm · 净宽 650 mm · 全开距冰箱柜约 240 mm'},
  swing:{title:'1 隐形门',note:'右铰内推 · 净宽约 652 mm · 开到位距马桶前沿约 129 mm'},
  inside:{title:'2 内移门',note:'从餐厅看向右滑 · 净宽 650 mm · 收在马桶旁'},
  bus:{title:'3 巴士移门',note:'关门与餐厅墙板齐平 · 先退入主卫 216 mm，再向右滑 690 mm · 净宽约 690 mm。内退行程待厂家复核。'}
@@ -30,25 +30,25 @@ export function buildBathEntry({group,layers,box},node,local){
  const parts={original:outer,swing:hidden,inside:inner,bus}
  const faces=[]
  const closed=bathEntry-(leaf-opening)/2
- function slider(container,name,label,x,direction){
+ function slider(container,name,label,x,inside){
   const pivot=node(name,x,closed)
   container.add(pivot)
   faces.push(local(pivot,label,0,1103,leaf/2,38,2190,leaf,'oat'))
-  const z=direction===1?88:leaf-88
+  const z=88
   for(const side of [-1,1]){
    local(pivot,'嵌入式拉手',side*20,1040,z,4,300,36,'coal')
    local(pivot,'拉手内框',side*23,1040,z,3,274,19,'brass')
   }
-  if(direction===1){
+  if(inside){
    // 门扇全开时餐厅一面被门垛挡住，门边留回拉扣。
    local(pivot,'内移门 · 端面拉扣',0,1040,1,20,95,2,'coal')
    container.add(box(5551,closed,20,leaf*2,2210,39,'steel','内移门 · 吊轨背座'))
    container.add(box(x-29,closed,58,leaf*2,2200,55,'steel','主卫 · 内侧吊轨'))
-  }else container.add(box(5305,closed-travel,58,leaf*2,2200,55,'wood','主卫 · 吊轨'))
-  return {pivot,from:closed,to:closed+direction*travel}
+  }else container.add(box(5305,closed,58,leaf*2,2200,55,'wood','主卫 · 吊轨'))
+  return {pivot,from:closed,to:closed+travel}
  }
- const original=slider(outer,'BathroomSlider_A','主卫 · 移门',5330,-1)
- const inside=slider(inner,'主卫内移门轴','主卫 · 内移门',5600,1)
+ const original=slider(outer,'BathroomSlider_A','主卫 · 移门',5330,false)
+ const inside=slider(inner,'主卫内移门轴','主卫 · 内移门',5600,true)
  // 暗框每边 15，框内 690，左右各留 4。转轴在主卫侧后缘，外表面与墙板 X=5365 齐平。
  const pivot=node('主卫隐形门轴',5403,3610)
  hidden.add(pivot)
@@ -86,11 +86,13 @@ export function buildBathEntry({group,layers,box},node,local){
   const panel=(z,d,y)=>{
    const m=box(5365,z,24,d,y,2700-y,'oat',name,g===standard&&y===12)
    g.add(m);faces.push(m)
+   return m
   }
-  for(const [a,b] of [[2240,lo],[hi,4530]]){
-   const span=(b-a)/2
-   for(let i=0;i<2;i++)panel(a+i*span,g===flush&&b===lo&&i===1?span:span-4,12)
-  }
+  // 齐平方案中，原凹口的东墙板随门位一起收起。
+  panel(2240,356,12).userData.childPosition='recessed'
+  panel(2600,lo-2600-(g===flush?0:4),12)
+  const span=(4530-hi)/2
+  for(let i=0;i<2;i++)panel(hi+i*span,span-4,12)
   panel(lo,hi-lo,top)
  }
  for(const z of [2905,3590])standard.add(box(5380,z,190,35,0,2200,'door','主卫移门 · 门套'))
@@ -119,7 +121,7 @@ export function buildBathEntry({group,layers,box},node,local){
   path.computeLineDistances()
   const end=points.at(-1),arrow=new T.Mesh(new T.ConeGeometry(.04,.086,3),fill)
   arrow.position.copy(end)
-  arrow.rotation.x=key==='original'?-Math.PI/2:Math.PI/2
+  arrow.rotation.x=Math.PI/2
   config.guide=new T.Group()
   config.guide.add(path,arrow)
   guides.add(config.guide)

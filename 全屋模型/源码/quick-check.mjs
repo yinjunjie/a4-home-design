@@ -41,20 +41,37 @@ export async function quickCheck(page,scopes){
    check(a4.doors.values[i]===value,'开合未完成 '+i)
   }
   if(scopes.includes('child')){
-   const door=bounds('儿童房 · 门洞通铺'),x=(door[0]+door[3])/2,z=(door[2]+door[5])/2
+   const entries=a4.home.getObjectsByProperty('name','儿童房 · 门洞通铺')
    const master=bounds('主卧 · 内开木门')
-   check(door[3]-door[0]===bedroomDoor.opening&&master[5]-master[2]===bedroomDoor.leaf,'卧室门宽异常')
-   for(const style of ['C','wood']){
-    a4.setChildStyle(style)
-    move(2,0)
-    const parts=style==='wood'?[bounds('儿童房 · 门扇')]:a4.home.getObjectsByProperty('name','儿童房 · C 木框').map(bounds)
-    const width=Math.max(...parts.map(b=>b[3]))-Math.min(...parts.map(b=>b[0]))
-    check(width===bedroomDoor.leaf&&width===a4.fittings.childDoor.width,'儿童房门宽异常 '+style)
-    for(const state of [0,1]){
-     move(2,state)
-     check(a4.allowed(x,z)===!!state,'儿童房通行异常 '+style)
+   check(master[5]-master[2]===bedroomDoor.leaf,'主卧门宽异常')
+   a4.setBathStyle('original')
+   move(1,0)
+   const northEdge=bounds('主卫 · 移门')[2]
+   for(const [key,wall,face] of [['aligned',2500,2600],['recessed',2120,2159]]){
+    a4.setChildPosition(key)
+    const visible=entries.filter(m=>m.visible)
+    check(visible.length===1,'儿童房门槛重复或缺失')
+    const door=bounds(visible[0]),x=(door[0]+door[3])/2
+    check(door[2]===wall&&door[5]===wall+100&&door[3]-door[0]===bedroomDoor.opening,'儿童房墙位或门洞错误')
+    for(const style of ['C','wood']){
+     a4.setChildStyle(style)
+     move(2,0)
+     const parts=style==='wood'?[bounds('儿童房 · 门扇')]:a4.home.getObjectsByProperty('name','儿童房 · C 木框').map(bounds)
+     const width=Math.max(...parts.map(b=>b[3]))-Math.min(...parts.map(b=>b[0]))
+     check(width===bedroomDoor.leaf&&width===a4.fittings.childDoor.width,'儿童房门宽异常 '+style)
+     check(parts.every(b=>b[5]===face)&&!a4.allowed(x,wall+50),'儿童房门关闭位置错误 '+key)
+     // 外移门向南滑，关门时的北边界即全程最靠近儿童房的位置。
+     for(let deg=0;deg<=90;deg++){
+      move(2,deg/90)
+      a4.fittings.child.traverseVisible(m=>{
+       if(m.isMesh)check(bounds(m)[5]<northEdge,'儿童房门干涉外移门 '+key+' '+style)
+      })
+     }
+     for(let z=1800;z<=2750;z+=25)check(a4.allowed(x,z),'儿童房开门通道被挡 '+key)
     }
    }
+   a4.setBathStyle('inside')
+   move(1,1)
   }
   if(scopes.includes('laundry')){
    const washer=bounds('洗衣机'),dryer=bounds('干衣机'),cab=bounds('吊柜底板')
@@ -72,6 +89,18 @@ export async function quickCheck(page,scopes){
    check(floor[4]===hall[4]&&floor[5]===hall[2]&&get(name).material===get('玄关 · 地面').material,'入户地面不连续')
   }
   if(scopes.includes('bath')){
+   a4.setBathStyle('original')
+   check(bounds('主卫 · 吊轨').join()==='5305,2200,2915,5363,2255,4315','外移门吊轨位置异常')
+   for(const state of [0,.5,1]){
+    move(1,state)
+    const panel=bounds('主卫 · 移门')
+    const start=2915+675*state
+    check(Math.abs(a4.fittings.bathDoor.pivot.position.z*1000-start)<.001&&
+     Math.abs(panel[2]-start)<=.5&&Math.abs(panel[5]-start-700)<=.5,'外移门向南行程异常 '+panel)
+    check(!a4.allowed(5330,panel[2]+350),'主卫外移门碰撞未跟随')
+    check(a4.allowed(5330,3265)===(state===1),'外移门通行异常')
+   }
+   a4.setBathStyle('inside')
    for(const state of [0,1]){
     move(1,state)
     check(a4.allowed(5460,3265)===!!state,'主卫门通行异常')
@@ -107,6 +136,10 @@ export async function quickCheck(page,scopes){
    clickOption('[data-bath-style=bus]')
    clickOption('[data-bath-style=inside]')
    check(a4.fittings.bathDoor.style==='inside','主卫门款未切换')
+   clickOption('[data-child-position=aligned]')
+   clickOption('[data-focus="24"]')
+   clickOption('[data-child-position=recessed]')
+   check(a4.camera===a4.ortho,'切换儿童房门位丢失俯视机位')
    clickOption('[data-child-style=C]')
    check(a4.fittings.childDoor.style==='C','儿童房门款未切换')
    clickOption('[data-focus="3"]')

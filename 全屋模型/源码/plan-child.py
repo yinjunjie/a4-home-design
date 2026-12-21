@@ -73,7 +73,7 @@ def combine(g,name):
         layer=deepcopy(get(s,i))
         layer.set('id','bath-'+i)
         if i=='doors':
-            remove_labels(layer,['原衣帽间门 · 右铰内开','餐厅','冰箱原位腾空','主卧','原洞 780','向北移'])
+            remove_labels(layer,['原衣帽间门 · 右铰内开','餐厅','冰箱原位腾空','主卧','原洞 780'])
         for n in layer.iter(svg+'text'):
             if n.text=='门净宽 650':
                 attr(n,x=4600,font_size=121)
@@ -85,6 +85,30 @@ def combine(g,name):
     text(get(g,'dimensions'),8730,5310,'厕间净深',125,green)
     text(get(g,'dimensions'),8730,5500,'约 1190',119,green)
     text(get(g,'dimensions'),6640,6135,'原门 780',112,green,600)
+def draw_child_door(door,aligned=False,detail=False):
+    wall=2500 if aligned else 2120
+    pivot=2561 if aligned else 2120
+    if aligned:
+        rect(door,4270,2120,1130,380,'#f8f4ec')
+        rect(door,4270,2500,1130,100,'#faf7f0')
+    else:
+        rect(door,4270,2120,1130,250,'#f7f4eb')
+    for x in [4270,5290]:rect(door,x,wall,110,100,green)
+    for x in [4380,5250]:rect(door,x,wall-10,40,120,navy)
+    leaf=827
+    hinge=(2*4835-leaf)//2
+    attr(door,data_opening_mm=910,data_leaf_mm=leaf)
+    line(door,f'M{hinge+leaf} {pivot} A{leaf} {leaf} 0 0 0 {hinge} {pivot-leaf}',green,12,stroke_dasharray='46 34')
+    rect(door,hinge,pivot-leaf,38,leaf,light,stroke=green,stroke_width=16)
+    line(door,f'M{hinge+38} {pivot-740}h48v87',navy,14)
+    add(door,'circle',cx=hinge,cy=pivot,r=23,fill=green)
+    if aligned:
+        line(door,'M4020 2600H5400','#a34c1f',10,stroke_dasharray='40 20')
+        text(door,4850,2415,'门洞 910',107 if detail else 125,green,700)
+        text(door,4850,2220,'齐厨房南墙',90 if detail else 111,'#a34c1f',600)
+    else:
+        text(door,4835,2296,'门洞 910',134,green,700)
+
 def remodel(name=None):
     g=deepcopy(orig)
     g.find(svg+'title').text='A4 儿童房局改平面图 · '+(name or '原图底版')
@@ -103,18 +127,7 @@ def remodel(name=None):
     rect(get(g,'floors'),4270,2370,1130,230,'#faf7f0')
     # 绿线中心位于主卫北墙厚度范围，门轴靠厨房，向室内开。
     door=group(g,'child-door','儿童房门 · 暂按洞宽 910 mm，门扇宽 827 mm，西铰内开')
-    rect(door,4270,2120,1130,250,'#f7f4eb')
-    # 100 厚门垛，双盆版 移门推至最北端 y=2240 时，尚余 20 mm，需复核五金。
-    for x in [4270,5290]:rect(door,x,2120,110,100,green)
-    for x in [4380,5250]:rect(door,x,2110,40,120,navy)
-    leaf=827
-    hinge=(2*4835-leaf)//2
-    attr(door,data_opening_mm=910,data_leaf_mm=leaf)
-    line(door,f'M{hinge+leaf} 2120 A{leaf} {leaf} 0 0 0 {hinge} {2120-leaf}',green,12,stroke_dasharray='46 34')
-    rect(door,hinge,2120-leaf,38,leaf,light,stroke=green,stroke_width=16)
-    line(door,f'M{hinge+38} 1380h48v87',navy,14)
-    add(door,'circle',cx=hinge,cy=2120,r=23,fill=green)
-    text(door,4835,2296,'门洞 910',134,green,700)
+    draw_child_door(door)
     shaft=get(g,'shaft-3')
     attr(shaft,stroke='#966219',stroke_width=20)
     text(get(g,'shafts'),6370,257,'保留竖井',136,'#714909',700)

@@ -120,10 +120,10 @@
 <text x="7430" y="5690"  fill="#526f76" font-weight="400" font-size="75" text-anchor="middle">仅从主卧进入</text>
 </g>
 <g id="doors" inkscape:label="餐厅移门与主卧内开门" inkscape:groupmode="layer"><title>餐厅移门与主卧内开门</title>
-<rect  x="5325" y="2240" width="44" height="700" fill="#cbe5df" stroke="#0b7169" stroke-width="9" rx="0"/>
-<path d="M5347 2940V3590" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="36 20"/>
-<path d="M5245 3195V2550l-42 70m42 -70l42 70" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
-<text x="5090" y="2820" transform="rotate(-90 5090 2820)" fill="#0b7169" font-weight="500" font-size="72" text-anchor="middle">向北移</text>
+<rect  x="5311" y="3590" width="38" height="700" fill="#cbe5df" stroke="#0b7169" stroke-width="9" rx="0"/>
+<path d="M5330 2915V3590" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="36 20"/>
+<path d="M5220 3450V4125l-42 -70m42 70l42 -70" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
+<text x="5090" y="3788" transform="rotate(-90 5090 3788)" fill="#0b7169" font-weight="500" font-size="72" text-anchor="middle">向南移</text>
 <rect  x="6270" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect  x="7015" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <path d="M6308 5980A704 704 0 0 1 7012 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>

@@ -26,7 +26,7 @@ export const views=[
  ['餐厅看房门',1,[3650,5490,4520,2210,1450,-.08,61]],
  ['餐厅正面',1,[3110,3370,5400,3370,1300,-.055,64]],
  ['主卫内看',6,[6960,3330,5550,3330,1280,-.115,85]],
- ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]]
+ ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]],['两门俯视']
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
@@ -101,17 +101,18 @@ export function review(active,motion,preview){
  <p class="sub alternatives">${Object.entries(entries).map(([id,{note}])=>`<span data-bath-note="${id}">${note}</span>`).join('')}</p>
  </section>
  <section class="doorCompare">
- <strong>儿童房门对比</strong>
+ <div class="grid"><strong>儿童房门对比</strong><button data-door="child"></button></div>
+ <div class="choice"><button data-child-position="recessed">原位 · 内退</button><button data-child-position="aligned">齐厨房南墙</button></div>
  <div class="choice">${[['wood','原木门 · '+bedroomDoor.leaf],['C','C 竖窗 · '+bedroomDoor.leaf]].map(([key,label])=>
   `<button data-child-style="${key}">${label}</button>`).join('')}
- <button data-focus="19">餐厅看房门</button><button data-door="child"></button></div>
- <p class="sub">与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">原木门保留横纹饰面</span></span></p>
+ <button data-focus="19">餐厅看房门</button><button data-focus="24">两门俯视</button></div>
+ <p class="sub"><span class="alternatives"><span data-position-note="recessed">门墙内退 380 mm · 约 7.51 ㎡</span><span data-position-note="aligned">门墙齐平 · 入口增加约 0.43 ㎡</span></span>与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">原木门保留横纹饰面</span></span></p>
  </section>`:''}
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>
  <p class="sub alternatives" id="operation"><span class="active">点击试开，再次点击关闭。</span><span>B 门拉手可能挡住拉篮，演示先收起相邻部件。</span></p>
- ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房约 7.51 ㎡ · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
+ ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房<span id="childArea"></span> · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
  <button class="outline minor" id="showPlan">查看全屋平面图</button>
  <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"><button id="other" hidden></button></div><input id="file" type="file" accept=".glb"></details></div>`
 }

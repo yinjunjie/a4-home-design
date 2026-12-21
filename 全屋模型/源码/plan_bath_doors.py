@@ -4,6 +4,7 @@ from copy import deepcopy
 from lxml import etree as ET
 import subprocess
 import os
+import runpy
 from shutil import copyfile
 
 web_only = os.getenv('A4_WEB_ONLY') == '1'
@@ -105,6 +106,28 @@ def render(kind, full):
 for kind in ('隐形门','内移门','巴士移门'):
     for full in (False,True):
         render(kind,full)
+
+# 复用各主卫门的图层，只替换儿童房入口和面积，供网页按当前组合选图。
+child_plan = runpy.run_path(str(base / 'plan-child.py'))
+for kind in ('原外移门','隐形门','内移门','巴士移门',None):
+    if kind:
+        name='双盆B-主卫'+kind+'全屋平面.svg'
+        source=(out if kind=='原外移门' else stage) / name
+    else:
+        name='儿童房家具平面-竖井720×310-到顶书架.svg'
+        source=base.parent / '儿童房平面' / '家具布置' / name
+    doc=ET.parse(source)
+    root=doc.getroot()
+    door=child_plan['get'](root,'child-door')
+    for item in list(door)[1:]:
+        door.remove(item)
+    child_plan['draw_child_door'](door,aligned=True,detail=not kind)
+    root.find(svg+'title').text+=' · 儿童房门齐厨房南墙'
+    for t in root.iter(svg+'text'):
+        if t.text=='约 7.51 m²':t.text='约 7.94 m²'
+    if not kind:
+        child_plan['get'](root,'room-cut').find(svg+'rect').set('height','2860')
+    doc.write(str(stage / ('齐厨房南墙-'+name)),encoding='UTF-8',xml_declaration=True)
 
 # 儿童房的两张双盆 B 合图也使用默认门款，保留原图底版。
 if not web_only:

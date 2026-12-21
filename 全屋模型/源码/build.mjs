@@ -47,6 +47,7 @@ async function bundle(){
   embed(path.split('/').pop(),read('../'+path+'.svg'))
  }
  embed('儿童房家具平面 · 到顶书架',read('../儿童房平面/家具布置/儿童房家具平面-竖井720×310-到顶书架.svg'))
+ embed('齐厨房南墙儿童房家具平面 · 到顶书架',read(stage+'齐厨房南墙-儿童房家具平面-竖井720×310-到顶书架.svg'))
  embed('洗烘机位尺寸',read('../双盆版/洗烘机位尺寸.svg'))
  embed('主卧厕间 · 北墙立面',read('../双盆版/主卧厕间-北墙立面.svg'))
  embed('主卧床尾衣柜测算',read('../双盆版/主卧床尾衣柜测算.svg'))
@@ -56,6 +57,7 @@ async function bundle(){
   const base='../'+path
   for(const kind of ['','隐形门','内移门','巴士移门']){
    const suffix='-主卫'+(kind||'原外移门')
+   embed(name+'齐厨房南墙'+kind+'全屋平面 · 窄拉篮',read(stage+'齐厨房南墙-双盆B'+suffix+'全屋平面.svg'))
    embed(name+kind+'平面',read(base+suffix+'局部平面.svg'))
    const src=read((kind?'output/build/双盆B':base)+suffix+'全屋平面.svg')
    if(!src.includes('窄拉篮 250'))throw Error('缺少窄拉篮标注')

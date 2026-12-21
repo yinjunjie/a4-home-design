@@ -11,6 +11,15 @@ const deskWidth=left-4270, bedX=6720, shelfWidth=bedX-left, shelfDepth=600-front
 const openingLeft=4835-bedroomDoor.opening/2, openingRight=openingLeft+bedroomDoor.opening
 const leafWidth=bedroomDoor.leaf, hingeX=Math.floor(4835-leafWidth/2)
 
+// 墙体南面与厨房南墙齐平。门扇厚 38，距转轴 1，关闭时外表面也落在 Z=2600。
+export const childEntries={
+ recessed:{wall:2120,hinge:2120,floor:[4270,2220,5400,2600,1,'stone'],area:'约 7.51 ㎡'},
+ aligned:{wall:2500,hinge:2561,floor:[4270,2120,5400,2500,8,'oak'],area:'约 7.94 ㎡'}
+}
+export function childWall({wall}){
+ return ['x',wall,wall+100,4270,5400,[[openingLeft,openingRight,0,2200,'门','儿童房']]]
+}
+
 // 与分层 SVG 共用原点，北窗内沿 Z=0。保留房间 0–9 的编号，合并原房间 8、10、11。
 export function childLayout({walls,floors,spaces,measures}){
  spaces[8]={name:'儿童房',area:'约 7.51 ㎡',size:'3650 × 2120',view:[4930,1950,6170,590,1340,-.13,82],
@@ -20,11 +29,11 @@ export function childLayout({walls,floors,spaces,measures}){
  spaces[5].view=[6700,5540,7100,4720,1320,-.24,90]
  spaces[6].view=[6370,3470,6760,2440,1430,-.25,94]
  walls[0]=[...walls[0].slice(0,5),walls[0][5].map((h,i)=>i?[...h.slice(0,5),i===1?'儿童房西窗':'儿童房东窗']:h)]
- walls[6]=['x',2120,2220,4270,5400,[[openingLeft,openingRight,0,2200,'门','儿童房']]]
+ walls[6]=childWall(childEntries.recessed)
  walls[7]=['z',5400,5550,2120,2370,[]]
  walls[8]=['z',5400,5550,2370,4530,[walls[8][5].at(-1)]]
  floors[8]=[4270,0,7920,2120,8,'oak']
- floors[9]=[4270,2220,5400,2600,1,'stone']
+ floors[9]=childEntries.recessed.floor
  floors.splice(11,2)
  measures[9]=[4270,1260,7920,1260]
  measures[11]=[6510,0,6510,2120]
@@ -184,6 +193,9 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  return {pivot,select,get style(){return style},width:leafWidth,
   // 导出器会恢复所有隐藏图层，先从副本中移除未选门款。
   prune(model){
+   const unused=[]
+   model.traverse(m=>{if(m.userData.childPosition&&!m.visible)unused.push(m)})
+   for(const m of unused)m.removeFromParent()
    const door=model.getObjectByName(pivot.name)
    for(const m of [...door.children])if(!m.visible)door.remove(m)
   }

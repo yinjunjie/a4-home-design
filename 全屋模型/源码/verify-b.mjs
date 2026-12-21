@@ -125,7 +125,8 @@ if(flush||inside){
  }
  console.log(entryName,'开合、拉手、门框、台盆、马桶及通行净宽通过')
 }else{
- assert.equal(mm(world(entryNode))[5],2940)
+ assert.deepEqual(mm(world(entryNode)),[5311,8,3590,5349,2198,4290])
+ assert.equal(4530-mm(world(entryNode))[5],240)
 }
 {
  const start=6150
@@ -331,7 +332,7 @@ assert(!nodes.some(n=>/客卫|家政台|固定侧封板/.test(n.name)))
 const wallEnds=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(span)
 assert(wallEnds.some(b=>b.join()==='4270,0,2120,4380,2700,2220'))
 assert(wallEnds.some(b=>b.join()==='5290,0,2120,5400,2700,2220'))
-if(!flush&&!inside)assert.equal(span(entryNode)[2]-2220,20)
+if(outer)assert.deepEqual(span(node('主卫 · 吊轨')),[5305,2200,2915,5363,2255,4315])
 const child=node('儿童房门轴'),pivot=transform(child)
 for(let deg=0;deg<=90;deg++){
  child.matrix=new Matrix4().copyPosition(pivot).multiply(new Matrix4().makeRotationY(deg*Math.PI/180)).toArray()
