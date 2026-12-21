@@ -12,32 +12,26 @@ const openingLeft=4835-bedroomDoor.opening/2, openingRight=openingLeft+bedroomDo
 const leafWidth=bedroomDoor.leaf, hingeX=Math.floor(4835-leafWidth/2)
 
 // 墙体南面与厨房南墙齐平。门扇厚 38，距转轴 1，关闭时外表面也落在 Z=2600。
-export const childEntries={
- recessed:{wall:2120,hinge:2120,floor:[4270,2220,5400,2600,1,'stone'],area:'约 7.51 ㎡'},
- aligned:{wall:2500,hinge:2561,floor:[4270,2120,5400,2500,8,'oak'],area:'约 7.94 ㎡'}
-}
-export function childWall({wall}){
- return ['x',wall,wall+100,4270,5400,[[openingLeft,openingRight,0,2200,'门','儿童房']]]
-}
+const wallZ=2500, hingeZ=2561
 
 // 与分层 SVG 共用原点，北窗内沿 Z=0。保留房间 0–9 的编号，合并原房间 8、10、11。
 export function childLayout({walls,floors,spaces,measures}){
- spaces[8]={name:'儿童房',area:'约 7.51 ㎡',size:'3650 × 2120',view:[4930,1950,6170,590,1340,-.13,82],
+ spaces[8]={name:'儿童房',area:'约 7.94 ㎡',size:'3650 × 2120 + 入口 1130 × 380',view:[4930,1950,6170,590,1340,-.13,82],
   photos:[],note:'两段浅橡木护墙板接至窗台，南墙床头配浅绿软靠。床尾与竖井饰面重叠 28 × 208 mm。'}
  spaces.length=10
  spaces[1].photos=[...spaces[1].photos,'餐厅向北阳台视角']
  spaces[5].view=[6700,5540,7100,4720,1320,-.24,90]
  spaces[6].view=[6370,3470,6760,2440,1430,-.25,94]
  walls[0]=[...walls[0].slice(0,5),walls[0][5].map((h,i)=>i?[...h.slice(0,5),i===1?'儿童房西窗':'儿童房东窗']:h)]
- walls[6]=childWall(childEntries.recessed)
+ walls[6]=['x',wallZ,wallZ+100,4270,5400,[[openingLeft,openingRight,0,2200,'门','儿童房']]]
  walls[7]=['z',5400,5550,2120,2370,[]]
  walls[8]=['z',5400,5550,2370,4530,[walls[8][5].at(-1)]]
  floors[8]=[4270,0,7920,2120,8,'oak']
- floors[9]=childEntries.recessed.floor
+ floors[9]=[4270,2120,5400,wallZ,8,'oak']
  floors.splice(11,2)
  measures[9]=[4270,1260,7920,1260]
  measures[11]=[6510,0,6510,2120]
- measures[12]=[openingLeft,2180,openingRight,2180]
+ measures[12]=[openingLeft,wallZ+60,openingRight,wallZ+60]
 }
 
 export function buildChild({home,group,box,block,round,add,layers},northWindows,skirtingHeight){
@@ -153,12 +147,12 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  soft('床头软靠',bedX+36,2040,1128,56,478,436,'sage',28)
  group('门窗')
  const pivot=new T.Group()
- pivot.name='儿童房门轴';pivot.position.set(hingeX/1000,0,2.12)
+ pivot.name='儿童房门轴';pivot.position.set(hingeX/1000,0,hingeZ/1000)
  home.add(pivot)
  const original=[
-  box(hingeX,2121,leafWidth,38,10,2136,wood,'儿童房 · 门扇'),
-  box(hingeX+leafWidth-160,2100,108,21,998,18,'coal','儿童房内把手'),
-  box(hingeX+leafWidth-160,2159,108,21,998,18,'coal','儿童房外把手')
+  box(hingeX,hingeZ+1,leafWidth,38,10,2136,wood,'儿童房 · 门扇'),
+  box(hingeX+leafWidth-160,hingeZ-20,108,21,998,18,'coal','儿童房内把手'),
+  box(hingeX+leafWidth-160,hingeZ+39,108,21,998,18,'coal','儿童房外把手')
  ]
  for(const m of original)pivot.attach(m)
 
@@ -168,18 +162,18 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  home.add(glazed)
  // 从门扇中实际留出玻璃和压条的位置。按整扇门对齐浅橡木竖纹。
  for(const [x,y,w,h] of [[0,10,120,2136],[340,10,leafWidth-340,2136],[120,10,220,250],[120,2040,220,106]]){
-  const m=box(hingeX+x,2121,w,38,y,h,wood,'儿童房 · C 木框')
+  const m=box(hingeX+x,hingeZ+1,w,38,y,h,wood,'儿童房 · C 木框')
   const {uv}=m.geometry.attributes
   for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),uv.getX(i))
   glazed.attach(m)
  }
- for(const x of [hingeX+120,hingeX+330])glazed.attach(box(x,2119,10,42,260,1780,'door','竖窗压条'))
- for(const y of [260,2030])glazed.attach(box(hingeX+130,2119,200,42,y,10,'door','竖窗压条'))
- const pane=box(hingeX+130,2135,200,10,270,1760,'glass','儿童房 · 雾面长虹夹层玻璃')
+ for(const x of [hingeX+120,hingeX+330])glazed.attach(box(x,hingeZ-1,10,42,260,1780,'door','竖窗压条'))
+ for(const y of [260,2030])glazed.attach(box(hingeX+130,hingeZ-1,200,42,y,10,'door','竖窗压条'))
+ const pane=box(hingeX+130,hingeZ+15,200,10,270,1760,'glass','儿童房 · 雾面长虹夹层玻璃')
  pane.material=reededGlass()
  pane.castShadow=pane.receiveShadow=false
  glazed.attach(pane)
- for(const z of [2100,2159])glazed.attach(box(hingeX+leafWidth-184,z,118,21,998,18,'coal',z===2100?'C 门内把手':'C 门外把手'))
+ for(const z of [hingeZ-20,hingeZ+39])glazed.attach(box(hingeX+leafWidth-184,z,118,21,998,18,'coal',z<hingeZ?'C 门内把手':'C 门外把手'))
  pivot.attach(glazed)
  let style
  function select(key){
@@ -193,9 +187,6 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  return {pivot,select,get style(){return style},width:leafWidth,
   // 导出器会恢复所有隐藏图层，先从副本中移除未选门款。
   prune(model){
-   const unused=[]
-   model.traverse(m=>{if(m.userData.childPosition&&!m.visible)unused.push(m)})
-   for(const m of unused)m.removeFromParent()
    const door=model.getObjectByName(pivot.name)
    for(const m of [...door.children])if(!m.visible)door.remove(m)
   }

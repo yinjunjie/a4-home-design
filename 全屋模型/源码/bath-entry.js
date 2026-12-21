@@ -88,8 +88,6 @@ export function buildBathEntry({group,layers,box},node,local){
    g.add(m);faces.push(m)
    return m
   }
-  // 齐平方案中，原凹口的东墙板随门位一起收起。
-  panel(2240,356,12).userData.childPosition='recessed'
   panel(2600,lo-2600-(g===flush?0:4),12)
   const span=(4530-hi)/2
   for(let i=0;i<2;i++)panel(hi+i*span,span-4,12)

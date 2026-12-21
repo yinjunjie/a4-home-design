@@ -257,7 +257,7 @@ for(const [key,parts] of Object.entries({
 for(const n of ['吊柜底板','吊柜顶板','吊柜侧板','吊柜下沿','洗烘吊柜门','吊柜顶封板','吊柜层板'])assert.equal(matNames[material(n)].name,'white')
 // 六处毛洞从客餐厅和玄关铺至室内边缘，材质、标高与公共区一致。
 for(const [name,x,z,r,b] of [
- ['入户',135,4860,1365,5100],['厨房',2160,2320,3050,2600],['儿童房',4380,2120,5290,2220],
+ ['入户',135,4860,1365,5100],['厨房',2160,2320,3050,2600],['儿童房',4380,2500,5290,2600],
  ['主卫移门',5400,2905,5550,3625],['主卧',4350,5950,5260,6180],['次卧',-250,6300,0,7200]
 ]){
  const key=name+' · 门洞通铺'
@@ -265,9 +265,8 @@ for(const [name,x,z,r,b] of [
  assert.equal(material(key),material('餐厅 · 地面'))
  assert(!nodes.some(n=>n.name===name+' · 门槛'||n.name==='暗框门槛收口'))
 }
-assert.deepEqual(span(node('餐厅门口吊顶')),[4270,2512,2220,5400,2700,2600])
+assert(!nodes.some(n=>n.name==='餐厅门口吊顶'))
 assert.deepEqual(span(node('餐厅北侧吊顶')),[2100,2512,2600,5400,2700,2880])
-assert.equal(material('餐厅门口吊顶'),material('餐厅北侧吊顶'))
 assert(!nodes.some(n=>n.name==='侧收口'))
 assert.deepEqual(span(node('过门封板')),[5365,2510,4530,5995,2700,5980])
 for(const [name,start,end] of [['独立柜 A',4530,5130],['独立柜 B',5130,5730],['双层窄拉篮',5730,5980]]){
@@ -330,8 +329,8 @@ assert.deepEqual(span(node('矩形床垫')),[6720,350,120,7920,450,2120])
 assert.deepEqual(mm(world(node('矩形床垫')).intersect(world(node('竖井东饰面')))),[6730,350,120,6748,450,310])
 assert(!nodes.some(n=>/客卫|家政台|固定侧封板/.test(n.name)))
 const wallEnds=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(span)
-assert(wallEnds.some(b=>b.join()==='4270,0,2120,4380,2700,2220'))
-assert(wallEnds.some(b=>b.join()==='5290,0,2120,5400,2700,2220'))
+assert(wallEnds.some(b=>b.join()==='4270,0,2500,4380,2700,2600'))
+assert(wallEnds.some(b=>b.join()==='5290,0,2500,5400,2700,2600'))
 if(outer)assert.deepEqual(span(node('主卫 · 吊轨')),[5305,2200,2915,5363,2255,4315])
 const child=node('儿童房门轴'),pivot=transform(child)
 for(let deg=0;deg<=90;deg++){
@@ -344,12 +343,12 @@ for(let deg=0;deg<=90;deg++){
   const primary=span(node('主卧 · 内开木门')),leaf=span(child)
   assert.equal(leaf[3]-leaf[0],primary[5]-primary[2])
   if(glazed){
-   assert.deepEqual(span(node(glass)),[4551,270,2135,4751,2030,2145])
-   assert.deepEqual(span(child),[4421,10,2100,5248,2146,2180])
+   assert.deepEqual(span(node(glass)),[4551,270,2576,4751,2030,2586])
+   assert.deepEqual(span(child),[4421,10,2541,5248,2146,2621])
    assert.equal(nodes.filter(n=>n.name==='儿童房 · C 木框').length,4)
    for(const m of nodes.filter(n=>n.name==='儿童房 · C 木框'))
     assert(!world(m).intersectsBox(world(node(glass))))
-  }else assert.deepEqual(span(node('儿童房 · 门扇')),[4421,10,2121,5248,2146,2159])
+  }else assert.deepEqual(span(node('儿童房 · 门扇')),[4421,10,2562,5248,2146,2600])
  }
  const swept=world(child)
  for(const k of ['书桌台面','学习椅坐垫','学习椅靠背',entryName,...(swing?[]:[bus?'巴士移门 · 内侧吊轨':inside?'主卫 · 内侧吊轨':'主卫 · 吊轨'])])assert(!swept.intersectsBox(world(node(k))),k+' 干涉儿童房门 '+deg)

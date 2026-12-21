@@ -144,7 +144,7 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
         rect(headboard,bed+36,south-80,bed_width-72,56,'#a8bfb2',rx=24,stroke=teal,stroke_width=3)
     text(t,7320,1110,'矩形床' if rectangular_bed else '榻榻米',133 if detail else 161,navy,700)
     text(t,7320,1270,'1200 × 2000' if rectangular_bed else '床宽 1200',91 if detail else 114,green,600)
-    area = ((east-west)*south-(shaft_right-shaft_left)*shaft_depth)/1_000_000
+    area = ((east-west)*south+1130*380-(shaft_right-shaft_left)*shaft_depth)/1_000_000
     if detail:
         text(t,7320,1847,'床头朝南',71,grey,500)
         text(f,5960,1425,'儿童房',160,navy,700)
@@ -174,7 +174,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
         title='儿童房家具平面图 · 矩形床试摆' if rectangular_bed else '儿童房家具平面图'
         if full_height_bookcase:
             title='儿童房家具平面图 · 到顶书架'
-        clip=(4020,-240,4140,2610)
+        clip=(4020,-240,4140,2860)
     attr(g,width=f'{w/(6 if zoom else 15):.4f}mm',height=f'{h/(6 if zoom else 15):.4f}mm',
          viewBox=f'{x} {y} {w} {h}',font_family=src.get('font-family'),stroke_linejoin='round')
     add(g,'title').text='A4 · '+title
@@ -187,7 +187,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
     for i in ('floors','walls','shafts','openings','child-door','child-furniture'):
         n=deepcopy(get(src,i))
         if i=='child-door':
-            for e in n.iter(svg+'text'):attr(e,font_size=107,y=2286)
+            for e in n.iter(svg+'text'):attr(e,font_size=90 if e.text=='齐厨房南墙' else 107)
         plan.append(n)
     note=group(g,'notes','尺寸与说明 · 单位 mm')
     if zoom:

@@ -55,7 +55,7 @@ def combine(g,name):
     stone=get(g,'floor-2').get('fill')
     for i in (3,4,10,13):
         get(g,f'opening-{i}').find(svg+'rect').set('fill',stone)
-    get(g,'child-door').find(svg+'rect').set('fill',stone)
+    get(g,'child-threshold').set('fill',stone)
     folder='双盆版'
     s=ET.parse(str(root/folder/(name+'-主卫原外移门局部平面.svg'))).getroot()
     drop(g,'floor-5','floor-6','wall-11','wall-12','fridges','master-vanity','master-wc','master-shower','label-5','label-6','dim-衣帽间进深')
@@ -85,14 +85,10 @@ def combine(g,name):
     text(get(g,'dimensions'),8730,5310,'厕间净深',125,green)
     text(get(g,'dimensions'),8730,5500,'约 1190',119,green)
     text(get(g,'dimensions'),6640,6135,'原门 780',112,green,600)
-def draw_child_door(door,aligned=False,detail=False):
-    wall=2500 if aligned else 2120
-    pivot=2561 if aligned else 2120
-    if aligned:
-        rect(door,4270,2120,1130,380,'#f8f4ec')
-        rect(door,4270,2500,1130,100,'#faf7f0')
-    else:
-        rect(door,4270,2120,1130,250,'#f7f4eb')
+def draw_child_door(door):
+    wall,pivot=2500,2561
+    rect(door,4270,2120,1130,380,'#f8f4ec')
+    rect(door,4270,2500,1130,100,'#faf7f0',id='child-threshold')
     for x in [4270,5290]:rect(door,x,wall,110,100,green)
     for x in [4380,5250]:rect(door,x,wall-10,40,120,navy)
     leaf=827
@@ -102,12 +98,9 @@ def draw_child_door(door,aligned=False,detail=False):
     rect(door,hinge,pivot-leaf,38,leaf,light,stroke=green,stroke_width=16)
     line(door,f'M{hinge+38} {pivot-740}h48v87',navy,14)
     add(door,'circle',cx=hinge,cy=pivot,r=23,fill=green)
-    if aligned:
-        line(door,'M4020 2600H5400','#a34c1f',10,stroke_dasharray='40 20')
-        text(door,4850,2415,'门洞 910',107 if detail else 125,green,700)
-        text(door,4850,2220,'齐厨房南墙',90 if detail else 111,'#a34c1f',600)
-    else:
-        text(door,4835,2296,'门洞 910',134,green,700)
+    line(door,'M4020 2600H5400','#a34c1f',10,stroke_dasharray='40 20')
+    text(door,4850,2415,'门洞 910',125,green,700)
+    text(door,4850,2220,'齐厨房南墙',111,'#a34c1f',600)
 
 def remodel(name=None):
     g=deepcopy(orig)
@@ -124,16 +117,15 @@ def remodel(name=None):
     attr(get(g,'wall-8-from-2050'),id='main-west',y=2370,height=2160)
     rect(get(g,'walls'),5400,2120,150,250,navy,id='south-corner')
     rect(get(g,'floors'),4270,0,3650,2120,floor,id='child-room')
-    rect(get(g,'floors'),4270,2370,1130,230,'#faf7f0')
-    # 绿线中心位于主卫北墙厚度范围，门轴靠厨房，向室内开。
+    # 门墙外沿与厨房南墙齐平，门轴靠厨房，向室内开。
     door=group(g,'child-door','儿童房门 · 暂按洞宽 910 mm，门扇宽 827 mm，西铰内开')
     draw_child_door(door)
     shaft=get(g,'shaft-3')
     attr(shaft,stroke='#966219',stroke_width=20)
     text(get(g,'shafts'),6370,257,'保留竖井',136,'#714909',700)
-    label=group(get(g,'rooms'),'child-label','儿童房 · 图示面积约 7.40 平方米')
+    label=group(get(g,'rooms'),'child-label','儿童房 · 图示面积约 7.83 平方米')
     text(label,6170,1050,'儿童房',275,navy,700)
-    text(label,6170,1342,'约 7.40 m²',196,grey)
+    text(label,6170,1342,'约 7.83 m²',196,grey)
     text(label,6170,1630,'3650 × 2120',166,green,600)
     dims=get(g,'dimensions')
     remove_labels(dims,['进深 950'])
@@ -167,7 +159,7 @@ def comparison():
     add(page,'title').text='A4 · 北侧儿童房改造前后对照'
     defs=deepcopy(orig.find(svg+'defs'))
     page.append(defs)
-    rect(add(defs,'clipPath',id='detail'),4020,-300,4140,2670,'white')
+    rect(add(defs,'clipPath',id='detail'),4020,-300,4140,2930,'white')
     rect(page,0,0,9620,5080,'#fff')
     text(page,290,390,'A4',280,green,700,'start')
     text(page,870,385,'北侧儿童房改造',238,navy,700,'start')
@@ -187,16 +179,16 @@ def comparison():
         rect(page,x+3120,800,220,105,c)
         text(page,x+3430,920,legend,153,c,600,'start')
         panel=group(page,'view-'+str(x),t)
-        attr(panel,transform=f'translate({x-3980} 1420)',clip_path='url(#detail)')
+        attr(panel,transform=f'translate({x-3980} 1330)',clip_path='url(#detail)')
         for k in ('floors','walls','shafts','openings','fixed','swings','rooms','child-door'):
             if k=='child-door' and source is before:continue
             layer=deepcopy(get(source,k))
             for n in layer.iter():
                 if 'id' in n.attrib:n.set('id',str(x)+'-'+n.get('id'))
             panel.append(layer)
-        text(page,x+40,4170,caption,157,navy,500,'start')
+        text(page,x+40,4210,caption,157,navy,500,'start')
     line(page,'M290 4430H9330','#acbfbe',9)
-    text(page,305,4700,'保留北侧两扇窗和原竖井。按原图估算，扣除竖井（820 × 410）后，儿童房净面积约 7.40 m²。',151,green,600,'start')
+    text(page,305,4700,'保留北侧两扇窗和原竖井。按原图估算，扣除竖井（820 × 410）后，儿童房净面积约 7.83 m²。',151,green,600,'start')
     text(page,305,4940,'改作卧室前，请核实楼上卫生间位置、阳台并入条件和墙体结构。图示尺寸待现场复测。',144,grey,500,'start')
     return page
 

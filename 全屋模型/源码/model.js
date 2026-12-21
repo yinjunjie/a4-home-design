@@ -2,7 +2,7 @@ import {wallWest} from './laundry.js'
 import {buildWardrobe} from './wardrobe.js'
 import {furnish} from './furniture.js'
 import {showerOpen} from './shower.js'
-import {childLayout,buildChild,childShaft,childEntries,childWall} from './child.js'
+import {childLayout,buildChild,childShaft} from './child.js'
 import * as T from 'three'
 import {H,CUT,bedroomDoor,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
 import {createFitout,schemes} from './fitout.js'
@@ -22,8 +22,7 @@ if(addition){
 }
 measures.push(id?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
-let section,buildingEntry
-const entrances={}
+let section
 function group(key){
  section=layers[key]??=new T.Group()
  section.name=key
@@ -53,7 +52,6 @@ function box(x,z,w,d,y,h,key,name,shade=false){
   }
  }
  let m=add(geo,key,x+w/2,y+h/2,z+d/2,name)
- if(buildingEntry)m.userData.childPosition=buildingEntry
  if(geo===unit)m.scale.set(w/1000,h/1000,d/1000)
  if(shade)surfaces.push({m,x,z,w,d,y,h})
  return m
@@ -65,10 +63,6 @@ function round(x,z,y,r,h,key,axis='y',rB=r){
  return m
 }
 function block(x,z,w,d,ao=true){
- if(buildingEntry){
-  entrances[buildingEntry].blocks.push([x,z,x+w,z+d])
-  return
- }
  blocks.push([x,z,x+w,z+d])
  if(ao)occluders.push([x,z,x+w,z+d])
 }
@@ -98,7 +92,7 @@ function ambient(){
 const stoneAreas=[]
 function floorFinish(x,z,w,d,key,name){
  box(x,z,w,d,-18,18,key,name,true)
- if(key==='stone')(buildingEntry?entrances[buildingEntry].stone:stoneAreas).push([x,z,w,d])
+ if(key==='stone')stoneAreas.push([x,z,w,d])
 }
 function buildShell(){
  function buildFloor([x,z,r,b,id,key]){
@@ -186,16 +180,8 @@ function buildShell(){
   }
   wall(cursor,end,0,H)
  }
- floors.forEach((floor,i)=>{if(!addition||i!==9)buildFloor(floor)})
- walls.forEach((wall,i)=>{if(!addition||i!==6)buildWall(wall)})
- // 两个门位只各建一小段入口，复用全屋其余部分和门扇动画。
- if(addition)for(const [key,entry] of Object.entries(childEntries)){
-  buildingEntry=key
-  entrances[key]={blocks:[],stone:[]}
-  buildFloor(entry.floor)
-  buildWall(childWall(entry))
-  buildingEntry=null
- }
+ floors.forEach(buildFloor)
+ walls.forEach(buildWall)
  group('南阳台 · 护栏')
  function rail(x,z,w,d){
   box(x,z,w,d,0,90,'trim');box(x,z,w,d,90,1050,'glass');box(x-8,z-8,w+16,d+16,1140,45,'coal')
@@ -262,7 +248,6 @@ function trim(){
    if(addition&&x===2100&&t===z){
     // 北边吊顶延伸至儿童房门墙，底面连到东侧墙板，保留灯槽内缘。
     box(l,t,a,b,H-188,188,'ivory','餐厅北侧吊顶')
-    box(4270,2220,5400-4270,z-2220,H-188,188,'ivory','餐厅门口吊顶').userData.childPosition='recessed'
     continue
    }
    box(l,t,a,b,H-185,185,'ivory')
@@ -431,23 +416,6 @@ if(fittings){
  fittings.child=fittings.childDoor.pivot
  furnish(api,spaces)
  fittings.wardrobe=buildWardrobe(api)
- const parts=[]
- for(const root of [home,caps])root.traverse(m=>{if(m.userData.childPosition)parts.push(m)})
- const fixedBlocks=blocks.length,fixedStone=stoneAreas.length
- fittings.childDoor.setPosition=key=>{
-  const entry=childEntries[key]
-  if(!Object.hasOwn(childEntries,key))throw Error('未知儿童房门位')
-  for(const m of parts)m.visible=m.userData.childPosition===key
-  walls[6]=childWall(entry)
-  floors[9]=entry.floor
-  spaces[8].area=entry.area
-  measures[12][1]=measures[12][3]=entry.wall+60
-  blocks.splice(fixedBlocks,Infinity,...entrances[key].blocks)
-  stoneAreas.splice(fixedStone,Infinity,...entrances[key].stone)
-  fittings.child.position.z=entry.hinge/1000
-  fittings.childDoor.position=key
- }
- fittings.childDoor.setPosition('recessed')
 }
 ambient()
 

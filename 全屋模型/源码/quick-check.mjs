@@ -49,28 +49,31 @@ export async function quickCheck(page,scopes){
    a4.setBathStyle('original')
    move(1,0)
    const northEdge=bounds('主卫 · 移门')[2]
-   for(const [key,wall,face] of [['aligned',2500,2600],['recessed',2120,2159]]){
-    a4.setChildPosition(key)
-    const visible=entries.filter(m=>m.visible)
-    check(visible.length===1,'儿童房门槛重复或缺失')
-    const door=bounds(visible[0]),x=(door[0]+door[3])/2
-    check(door[2]===wall&&door[5]===wall+100&&door[3]-door[0]===bedroomDoor.opening,'儿童房墙位或门洞错误')
-    for(const style of ['C','wood']){
-     a4.setChildStyle(style)
-     move(2,0)
-     const parts=style==='wood'?[bounds('儿童房 · 门扇')]:a4.home.getObjectsByProperty('name','儿童房 · C 木框').map(bounds)
-     const width=Math.max(...parts.map(b=>b[3]))-Math.min(...parts.map(b=>b[0]))
-     check(width===bedroomDoor.leaf&&width===a4.fittings.childDoor.width,'儿童房门宽异常 '+style)
-     check(parts.every(b=>b[5]===face)&&!a4.allowed(x,wall+50),'儿童房门关闭位置错误 '+key)
-     // 外移门向南滑，关门时的北边界即全程最靠近儿童房的位置。
-     for(let deg=0;deg<=90;deg++){
-      move(2,deg/90)
-      a4.fittings.child.traverseVisible(m=>{
-       if(m.isMesh)check(bounds(m)[5]<northEdge,'儿童房门干涉外移门 '+key+' '+style)
-      })
-     }
-     for(let z=1800;z<=2750;z+=25)check(a4.allowed(x,z),'儿童房开门通道被挡 '+key)
+   check(entries.length===1&&entries[0].visible,'儿童房门槛重复或缺失')
+   check(a4.spaces[8].area==='约 7.94 ㎡','儿童房面积异常')
+   const door=bounds(entries[0]),x=(door[0]+door[3])/2
+   check(door[2]===2500&&door[5]===2600&&door[3]-door[0]===bedroomDoor.opening,'儿童房墙位或门洞错误')
+   const drawings=Object.entries(sheets).filter(([name])=>/全屋平面|儿童房家具平面/.test(name))
+   check(drawings.length===5,'儿童房图纸数量异常')
+   for(const [name,src] of drawings){
+    const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
+    check(svg.includes('齐厨房南墙')&&svg.includes('约 7.94 m²'),'儿童房门位或面积错误 '+name)
+   }
+   for(const style of ['C','wood']){
+    a4.setChildStyle(style)
+    move(2,0)
+    const parts=style==='wood'?[bounds('儿童房 · 门扇')]:a4.home.getObjectsByProperty('name','儿童房 · C 木框').map(bounds)
+    const width=Math.max(...parts.map(b=>b[3]))-Math.min(...parts.map(b=>b[0]))
+    check(width===bedroomDoor.leaf&&width===a4.fittings.childDoor.width,'儿童房门宽异常 '+style)
+    check(parts.every(b=>b[5]===2600)&&!a4.allowed(x,2550),'儿童房门关闭位置错误 '+style)
+    // 外移门向南滑，关门时的北边界即全程最靠近儿童房的位置。
+    for(let deg=0;deg<=90;deg++){
+     move(2,deg/90)
+     a4.fittings.child.traverseVisible(m=>{
+      if(m.isMesh)check(bounds(m)[5]<northEdge,'儿童房门干涉外移门 '+style)
+     })
     }
+    for(let z=1800;z<=2750;z+=25)check(a4.allowed(x,z),'儿童房开门通道被挡 '+style)
    }
    a4.setBathStyle('inside')
    move(1,1)
@@ -174,10 +177,9 @@ export async function quickCheck(page,scopes){
    clickOption('[data-bath-style=bus]')
    clickOption('[data-bath-style=inside]')
    check(a4.fittings.bathDoor.style==='inside','主卫门款未切换')
-   clickOption('[data-child-position=aligned]')
+   check(!document.querySelector('[data-child-position]'),'仍有儿童房门位选项')
    clickOption('[data-focus="24"]')
-   clickOption('[data-child-position=recessed]')
-   check(a4.camera===a4.ortho,'切换儿童房门位丢失俯视机位')
+   check(a4.camera===a4.ortho,'两门俯视机位未切换')
    clickOption('[data-child-style=C]')
    check(a4.fittings.childDoor.style==='C','儿童房门款未切换')
    clickOption('[data-focus="3"]')

@@ -102,11 +102,10 @@ export function review(active,motion,preview){
  </section>
  <section class="doorCompare">
  <div class="grid"><strong>儿童房门对比</strong><button data-door="child"></button></div>
- <div class="choice"><button data-child-position="recessed">原位 · 内退</button><button data-child-position="aligned">齐厨房南墙</button></div>
  <div class="choice">${[['wood','原木门 · '+bedroomDoor.leaf],['C','C 竖窗 · '+bedroomDoor.leaf]].map(([key,label])=>
   `<button data-child-style="${key}">${label}</button>`).join('')}
  <button data-focus="19">餐厅看房门</button><button data-focus="24">两门俯视</button></div>
- <p class="sub"><span class="alternatives"><span data-position-note="recessed">门墙内退 380 mm · 约 7.51 ㎡</span><span data-position-note="aligned">门墙齐平 · 入口增加约 0.43 ㎡</span></span>与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">原木门保留横纹饰面</span></span></p>
+ <p class="sub">门墙齐厨房南墙 · 与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">原木门保留横纹饰面</span></span></p>
  </section>`:''}
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
