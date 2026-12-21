@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="310mm" height="326mm" viewBox="-5600 -2650 15500 16300" xml:lang="zh-CN" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif" stroke-linejoin="round">
-<title>双盆 B · 全屋平面图</title>
+<title>双盆 B · 全屋平面图 · 主卫内移门</title>
 <desc>儿童房到顶书架方案。矩形床与竖井含饰面重叠 28 × 208 mm，详见儿童房家具平面。 客厅保留 75 英寸电视，配三联落地电视柜。主卧床尾衣柜含挂衣双抽与两组对开门。</desc>
 <defs>
   <pattern id="shaft-lines" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -338,18 +338,19 @@
 <path d="M6220 4778h510" fill="none" stroke="#e4b35a" stroke-width="12" stroke-dasharray="none"/>
 </g>
 <g id="bath-appliances" inkscape:label="双冰箱、洗烘与两个马桶" inkscape:groupmode="layer"><title>双冰箱、洗烘与两个马桶</title>
-<rect id="fridge-0" x="5400" y="4630" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
-<path d="M5450 4630v600M5425 4730v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
-<text x="5730" y="4917" fill="#305f9d" font-weight="700" font-size="95" text-anchor="middle">冰箱 A</text>
-<text x="5730" y="5035" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
-<rect id="fridge-1" x="5400" y="5230" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
-<path d="M5450 5230v600M5425 5330v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
-<text x="5730" y="5517" fill="#305f9d" font-weight="700" font-size="95" text-anchor="middle">冰箱 B</text>
-<text x="5730" y="5635" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
-<rect x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<rect id="side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<text x="5700" y="5937" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 150</text>
-<rect x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
+<rect x="5365" y="2370" width="35" height="570" fill="#bdb6ab" stroke="none" stroke-width="0" rx="0"/>
+<rect x="5365" y="3590" width="35" height="940" fill="#bdb6ab" stroke="none" stroke-width="0" rx="0"/>
+<rect id="fridge-0" x="5365" y="4530" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
+<path d="M5415 4530v600M5390 4630v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
+<text x="5695" y="4817" fill="#305f9d" font-weight="700" font-size="95" text-anchor="middle">冰箱 A</text>
+<text x="5695" y="4935" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
+<rect id="fridge-1" x="5365" y="5130" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
+<path d="M5415 5130v600M5390 5230v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
+<text x="5695" y="5417" fill="#305f9d" font-weight="700" font-size="95" text-anchor="middle">冰箱 B</text>
+<text x="5695" y="5535" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
+<rect id="side-module" x="5365" y="5730" width="600" height="250" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<text x="5665" y="5883" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 250</text>
+<rect x="5965" y="4530" width="85" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="laundry-service" x="6530" y="4640" width="650" height="50" fill="#e6f0ef" stroke="#526f76" stroke-width="3" rx="0"/>
 <rect x="6530" y="4040" width="20" height="600" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7160" y="4040" width="20" height="600" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>
@@ -367,7 +368,6 @@
 <ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>
 <path d="M-133 83H133" fill="none" stroke="#526f76" stroke-width="6" stroke-dasharray="none"/>
 </g>
-<text x="5990" y="3670" fill="#0b7169" font-weight="600" font-size="74" text-anchor="middle">左移 50 ↑</text>
 <g id="wall-hung" transform="translate(7550 4790) rotate(0)">
 <path d="M-169 9H169L176 344A176 176 0 0 1 -176 344Z" fill="#fff" stroke="#526f76" stroke-width="8" stroke-dasharray="none"/>
 <ellipse cx="0" cy="301" rx="120" ry="157" fill="#eef4f4" stroke="#617d81" stroke-width="6"/>
@@ -382,10 +382,7 @@
 <text x="7430" y="5560" fill="#20383f" font-weight="700" font-size="145" text-anchor="middle">主卧厕间</text>
 <text x="7430" y="5690" fill="#526f76" font-weight="400" font-size="75" text-anchor="middle">仅从主卧进入</text>
 </g>
-<g id="bath-doors" inkscape:label="餐厅移门与主卧内开门" inkscape:groupmode="layer"><title>餐厅移门与主卧内开门</title>
-<rect x="5325" y="2240" width="44" height="700" fill="#cbe5df" stroke="#0b7169" stroke-width="9" rx="0"/>
-<path d="M5347 2940V3590" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="36 20"/>
-<path d="M5245 3195V2550l-42 70m42 -70l42 70" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
+<g id="bath-doors" inkscape:label="主卫内移门与主卧内开门" inkscape:groupmode="layer"><title>主卫内移门与主卧内开门</title>
 <rect x="6270" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7015" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <path d="M6308 5980A704 704 0 0 1 7012 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
@@ -394,7 +391,7 @@
 <circle cx="7012" cy="5980" r="16" fill="#0b7169"/>
 <text x="4600" y="3295" fill="#0b7169" font-weight="600" font-size="121" text-anchor="middle">门净宽 650</text>
 <path d="M4990 3265H5620l-90 -48m90 48l-90 48" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
-</g>
+<g id="bath-entry"><rect x="5581" y="3590" width="38" height="700" fill="#cbe5df" stroke="#0b7169" stroke-width="7"/><path d="M5600 2915V3590" stroke="#0b7169" fill="none" stroke-width="10" stroke-dasharray="30 18"/><path d="M5705 3300V3975l-39 -68m39 68l39 -68" stroke="#0b7169" fill="none" stroke-width="10"/></g></g>
 <g id="rooms" inkscape:label="房间名称及图示面积" inkscape:groupmode="layer"><title>房间名称及图示面积</title>
 <g id="label-0" inkscape:label="客厅 · 客餐厅共 27.42 ㎡"><title>客厅 · 客餐厅共 27.42 ㎡</title>
 <text x="1850" y="7670" font-size="260" fill="#20353c" text-anchor="middle" font-weight="700">客厅</text>
@@ -601,7 +598,7 @@
 <g id="sheet" inkscape:label="图名、图例与比例尺" inkscape:groupmode="layer"><title>图名、图例与比例尺</title>
 <text x="-4940" y="-1880" font-size="530" fill="#126962" text-anchor="start" font-weight="700">A4</text>
 <text x="-3900" y="-1880" font-size="424" fill="#20353c" text-anchor="start" font-weight="700">全屋平面图</text>
-<text x="9240" y="-1910" font-size="222" fill="#20353c" text-anchor="end" font-weight="500">双盆 B   /   主卧衣柜与客厅电视柜 · 儿童房与主卫局改</text>
+<text x="9240" y="-1910" font-size="222" fill="#20353c" text-anchor="end" font-weight="500">双盆 B   /   主卫内移门</text>
 <path d="M-4940 -1540H9240" stroke="#20353c" stroke-width="22" fill="none"/>
 <text x="-4940" y="-805" font-size="211" fill="#556c73" text-anchor="start" font-weight="400">建筑面积约 120 m²</text>
 <g id="north" inkscape:label="指北针" transform="translate(8840 -815) rotate(0)"><title>指北针</title>

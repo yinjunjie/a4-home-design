@@ -6,7 +6,7 @@ const errors=[],out='../局改预览/'
 fs.mkdirSync(out,{recursive:true})
 fs.mkdirSync('output/playwright',{recursive:true})
 try{
- const p=await browser.newPage({viewport:{width:1480,height:940},offline:true})
+ const p=await browser.newPage({viewport:{width:1480,height:940},offline:true,deviceScaleFactor:Number(process.env.A4_TEST_DPR||1)})
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  p.setDefaultTimeout(renderTimeout(10000))
  await openModel(p)
@@ -45,16 +45,17 @@ try{
     a4.home.traverse(m=>{
      if(m.name.startsWith('顶部排风'))tops++
      if(m.name.startsWith('底部进风'))bottom++
-     if(m.name==='主卫 · 移门')mats.add(m.material.name)
+     if(m.name==='主卫 · 内移门')mats.add(m.material.name)
      if(m.name==='餐厅东墙护墙板'){panels++;mats.add(m.material.name)}
      if(m.name==='冰箱门板')doors++
     })
     const bank=a4.home.getObjectByName('帝泽 · 双冰箱')
     const wall=a4.home.getObjectByName('餐厅东墙护墙板').material
     const basket=bank.getObjectByName('双层窄拉篮')
-    const matching=['侧收口','过门封板'].map(n=>bank.getObjectByName(n))
+    if(bank.getObjectByName('侧收口'))throw Error('北端仍有收口板')
+    const matching=[bank.getObjectByName('过门封板')]
     matching.push(basket.getObjectByName('顶柜'),...basket.getObjectsByProperty('name','门板'))
-    if(matching.length!==5||matching.some(({material:m})=>m.map!==wall.map||!m.color.equals(wall.color)||m.roughness!==wall.roughness))throw Error('拉篮或收口与墙面材质不一致')
+    if(matching.length!==4||matching.some(({material:m})=>m.map!==wall.map||!m.color.equals(wall.color)||m.roughness!==wall.roughness))throw Error('拉篮或收口与墙面材质不一致')
     return [a4.tone,tops,bottom,doors,panels,...mats]
    })
    console.log(id,info)
@@ -91,7 +92,7 @@ try{
    images.push(data.toString('base64'))
   }
   await p.setViewportSize({width:1660,height:660})
-  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>双冰箱柜沿用精装灰　 /　 150 mm 窄拉篮随墙面换色</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i?'浅橡木竖纹':'暖灰米色')+'</figcaption></figure>').join('')+'</main>')
+  await p.setContent('<!doctype html><style>body{margin:0;padding:30px 40px;background:#f7f5ef;color:#264739;font:18px Microsoft YaHei}header,article{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:16px}b{font-weight:600;font-size:25px}img{width:100%;border-radius:8px;display:block}main{display:grid;grid-template-columns:1fr 1fr;gap:19px 20px}span{font-size:18px;color:#63716a}figure{margin:0}figcaption{padding:8px 0 0;font-size:17px}</style><header><b>餐厅东墙　/　饰面对比</b><span>双冰箱柜沿用精装灰　 /　 250 mm 窄拉篮随墙面换色</span></header><main>'+images.map((v,i)=>'<figure><img src="data:image/png;base64,'+v+'"><figcaption>'+(i?'浅橡木竖纹':'暖灰米色')+'</figcaption></figure>').join('')+'</main>')
   await p.screenshot({path:out+'餐厅饰面对比.png',fullPage:true})
  }
  console.log('Errors',errors);assert.deepEqual(errors,[])

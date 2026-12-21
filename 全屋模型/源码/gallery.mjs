@@ -1,6 +1,7 @@
 // 直接从离线入口捕获场景，统一主卫、儿童房与餐厅的机位。
 import {launchBrowser,openModel,renderTimeout} from './browser.mjs'
 import fs from 'node:fs'
+import {diningViews,diningSheet} from './dining-review.mjs'
 import {busTurn} from './bath-entry.js'
 const browser=await launchBrowser()
 try{
@@ -63,7 +64,7 @@ try{
   await capture(bathDir+'巴士移门-浅橡木关门',20,{bath:'bus'})
   await page.evaluate(()=>a4.setTone(0))
   await import('./bath-comparison.mjs')
-  await page.evaluate(()=>a4.setBathStyle('original'))
+  await page.evaluate(()=>a4.setBathStyle('inside'))
   const dest=common+'儿童房门/'
   fs.mkdirSync(dest,{recursive:true})
   for(const [doorStyle,label] of [['wood','原木门'],['C','方案C']]){
@@ -97,5 +98,22 @@ try{
  if(!process.argv.includes('--wc')){
   await capture(dir+'淋浴间',12)
   await capture(dir+'北墙花洒',13)
+ }
+ if(!process.argv.includes('--wc')&&!process.argv.includes('--shower')){
+  await page.setViewportSize({width:960,height:680})
+  const images=[]
+  for(const [,from,to,fov] of diningViews){
+   images.push(await page.evaluate(({from,to,fov})=>{
+    a4.motion.reset()
+    a4.viewDetail(6)
+    a4.doors.targets[1]=a4.doors.targets[2]=1
+    a4.doors.advance(1)
+    const cam=a4.eye
+    cam.clearViewOffset();cam.fov=fov
+    cam.position.set(...from);cam.lookAt(...to);cam.updateProjectionMatrix();a4.paint()
+    return document.querySelector('canvas').toDataURL().split(',')[1]
+   },{from,to,fov}))
+  }
+  await diningSheet(page,images)
  }
 }finally{await browser.close()}

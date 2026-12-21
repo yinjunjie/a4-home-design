@@ -32,7 +32,18 @@ for(let v of layouts){scene.add(v.home,v.caps);v.home.visible=v.id===active;v.ca
 const outline=new T.Shape()
 ;[[0,5.10],[2.10,5.10],[2.10,2.60],[5.40,2.60],[5.40,5.95],[4.05,5.95],[4.05,9.55],[0,9.55]].forEach(([x,z],i)=>i?outline.lineTo(x,-z):outline.moveTo(x,-z))
 outline.closePath()
-const glossy=new Reflector(new T.ShapeGeometry(outline),{color:0x808080,textureWidth:680,textureHeight:420,multisample:0,clipBias:.002})
+const reflectiveFloors=[new T.ShapeGeometry(outline),new T.ShapeGeometry(
+ layouts[1].stoneAreas.map(([x,z,w,d])=>{
+  const area=new T.Shape()
+  area.moveTo(x/1000,-z/1000)
+  area.lineTo((x+w)/1000,-z/1000)
+  area.lineTo((x+w)/1000,-(z+d)/1000)
+  area.lineTo(x/1000,-(z+d)/1000)
+  area.closePath()
+  return area
+ })
+)]
+const glossy=new Reflector(reflectiveFloors[active],{color:0x808080,textureWidth:680,textureHeight:420,multisample:0,clipBias:.002})
 glossy.rotation.x=-Math.PI/2;glossy.position.y=.001
 glossy.material.fragmentShader=glossy.material.fragmentShader.replace('color ), 1.0','color ), 0.205')
 glossy.material.transparent=true;glossy.material.depthWrite=false
@@ -212,16 +223,16 @@ function annotations(){
  if(measuring){
   let pts=[]
   const local=focus===3&&active
-  const lengths=local?[[5400,4530,5400,5980],[5400,4960,6000,4960],[6150,5420,7920,5420],measures[13],measures[14]]:measures
+  const lengths=local?[[5365,4530,5365,5980],[5365,4960,5965,4960],[6150,5420,7920,5420],measures[13],measures[14]]:measures
   for(let [x,z,r,b] of lengths){
    let u=x===r?75:0,v=x===r?0:75
    for(let [l,t] of [[x,z],[r,b],[x-u,z-v],[x+u,z+v],[r-u,b-v],[r+u,b+v]])pts.push(l/1000,1.16,t/1000)
    pin(Math.abs(x-r+z-b),(x+r)/2,1160,(z+b)/2)
   }
   if(local){
-   pin('背部 50',6025,1200,4680)
+   pin('背部 85',6007.5,1200,4680)
    pin('新墙 100',6100,1200,5810)
-   pin('窄拉篮',5720,1200,5900)
+   pin('拉篮 250',5665,1200,5855)
   }
   let geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pts,3))
   let line=new T.LineSegments(geom,new T.LineBasicMaterial({color:0x1a654c,depthTest:false}));line.renderOrder=101;dimensionLines.add(line)
@@ -263,10 +274,10 @@ function content(){
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'局改详情'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','100 + 600 + 600 + 150'],['背部预留 / 隔墙','50 / 100'],['侧柜','150 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','600 + 600 + 250 = 1450'],['背部预留 / 隔墙','85 / 100'],['侧柜','250 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','290 × 300，马桶中心距西墙 440'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门扇',layouts[active].fittings.childDoor.style==='C'?'C · 宽 800，竖窗 200 × 1760，离地 270':'原木门 · 宽 830'],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active?'<h3>客厅与主卧</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['主卧床尾衣柜','总宽 2200 × 深 600 × 高 2500，拉手另凸 23'],['柜内分配','挂衣双抽 500，四扇平开门共 1700'],['两端预留','房门全开后 125，窗帘侧 200，均需复测']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
-  '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高','1200 × 600 × 2510']])+
+  '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高',(active?'1450':'1200')+' × 600 × 2510']])+
   '<h3>门窗洞口估算 · 宽 × 高</h3>'+table(walls.flatMap(w=>w[5].map(([a,b,c,d,,name])=>name==='主卫移门'&&['swing','bus'].includes(bathStyle)?[bathStyle==='bus'?'主卫巴士移门 · 框内':'主卫隐形门 · 框内','690 × 2185']:[name,(b-a)+' × '+(d-c)])))+
   '<h3>墙段长度 · 模型估算</h3><small>从图纸西侧或北侧起算，扣除门窗洞口。可与原图对照。</small>'+
   table(walls.map(([axis,a,b,l,r,holes],i)=>{
@@ -350,6 +361,7 @@ function choose(id){
  const old=active
  home.visible=false;caps.visible=false
  active=id
+ glossy.geometry=reflectiveFloors[id]
  ;({home,layers,blocks,caps,walls,floors,spaces,measures,motion,doors:doorState}=layouts[id])
  if(!spaces[current])current=8
  if(!active&&focus>3&&focus!==6)focus=-1

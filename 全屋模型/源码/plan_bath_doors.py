@@ -1,7 +1,9 @@
 """原双盆 B 图纸保留，替换主卫入口图层供离线网页与局部平面对照。"""
 from pathlib import Path
+from copy import deepcopy
 from lxml import etree as ET
 import subprocess
+from shutil import copyfile
 
 base = Path(__file__).resolve().parent
 out = base.parent / '双盆版'
@@ -16,7 +18,7 @@ def render(kind, full):
     bus = kind == '巴士移门'
     size = '全屋' if full else '局部'
     title = '主卫' + kind
-    doc = ET.parse(out / ('双盆B' + size + '平面.svg'))
+    doc = ET.parse(out / ('双盆B-主卫原外移门' + size + '平面.svg'))
     root = doc.getroot()
     root.find(svg + 'title').text += ' · ' + title
     doors = root.find(".//*[@id='%s']" % ('bath-doors' if full else 'doors'))
@@ -88,6 +90,10 @@ def render(kind, full):
         text(4660,3650,'门板距马桶前沿约 129' if swing else '全开距南墙饰面约 89',82,clay)
     path = (stage if full else out) / ('双盆B-' + title + size + '平面.svg')
     doc.write(str(path),encoding='UTF-8',xml_declaration=True)
+    if kind == '内移门':
+        default = out / ('双盆B' + size + '平面.svg')
+        copyfile(path, default)
+        subprocess.run(['inkscape',str(default),'-w','2480' if full else '1580','-o',str(default.with_suffix('.png'))],check=True)
     if not full:
         subprocess.run(['inkscape',str(path),'-w','1580','-o',str(path.with_suffix('.png'))],check=True)
 
@@ -95,3 +101,13 @@ def render(kind, full):
 for kind in ('隐形门','内移门','巴士移门'):
     for full in (False,True):
         render(kind,full)
+
+# 儿童房的两张双盆 B 合图也使用默认门款，保留原图底版。
+child = base.parent / '儿童房平面'
+default_doors = ET.parse(out / '双盆B全屋平面.svg').find(".//*[@id='bath-doors']")
+for path, width in [(child/'儿童房-双盆B.svg',1860), (child/'家具布置/儿童房家具布置-双盆B.svg',2325)]:
+    doc = ET.parse(path)
+    old = doc.find(".//*[@id='bath-doors']")
+    old.getparent().replace(old, deepcopy(default_doors))
+    doc.write(str(path), encoding='UTF-8', xml_declaration=True)
+    subprocess.run(['inkscape',str(path),'-w',str(width),'-o',str(path.with_suffix('.png'))],check=True)

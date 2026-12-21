@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs'
 import {Matrix4,Vector3,Quaternion,Box3} from 'three'
 import validator from 'gltf-validator'
 const glazed=process.argv.includes('--door-c')
-const swing=process.argv.includes('--swing'),inside=process.argv.includes('--inside')
+const swing=process.argv.includes('--swing'),outer=process.argv.includes('--original')
 const bus=process.argv.includes('--bus'),flush=swing||bus
-const suffix=bus?'-主卫巴士移门':swing?'-主卫隐形门':inside?'-主卫内移门':glazed?'-儿童房门C':''
+const inside=!flush&&!outer
+const suffix=outer?'-主卫原外移门':bus?'-主卫巴士移门':swing?'-主卫隐形门':process.argv.includes('--inside')?'-主卫内移门':glazed?'-儿童房门C':''
 const bytes=readFileSync(new URL('../A4双盆B'+suffix+'.glb',import.meta.url))
 const {issues}=await validator.validateBytes(bytes,{maxIssues:8,ignoredIssues:['UNUSED_OBJECT']})
 assert.equal(issues.numErrors,0,JSON.stringify(issues.messages))
@@ -125,7 +126,6 @@ if(flush||inside){
  console.log(entryName,'开合、拉手、门框、台盆、马桶及通行净宽通过')
 }else{
  assert.equal(mm(world(entryNode))[5],2940)
- assert.equal(mm(world(node('主卫移门 · 门槛')))[5],3590)
 }
 {
  const start=6150
@@ -253,6 +253,42 @@ for(const [key,parts] of Object.entries({
  bath:['双盆 B · 墙砖','主卫 · 地面']
 }))for(const part of parts)assert.equal(matNames[material(part)].name,key,part)
 for(const n of ['洗烘侧封板','吊柜底板','吊柜顶板','吊柜侧板','吊柜下沿','洗烘吊柜门','吊柜顶封板','吊柜层板'])assert.equal(matNames[material(n)].name,'white')
+// 五处毛洞从餐厅铺至室内边缘，材质、标高与公共区一致。
+for(const [name,x,z,r,b] of [
+ ['厨房',2160,2320,3050,2600],['儿童房',4385,2120,5285,2220],
+ ['主卫移门',5400,2905,5550,3625],['主卧',4350,5950,5260,6180],['次卧',-250,6300,0,7200]
+]){
+ const key=name+' · 门洞通铺'
+ assert.deepEqual(span(node(key)),[x,-18,z,r,0,b])
+ assert.equal(material(key),material('餐厅 · 地面'))
+ assert(!nodes.some(n=>n.name===name+' · 门槛'||n.name==='暗框门槛收口'))
+}
+assert.deepEqual(span(node('餐厅门口吊顶')),[4270,2512,2220,5400,2700,2600])
+assert.deepEqual(span(node('餐厅北侧吊顶')),[2100,2512,2600,5400,2700,2880])
+assert.equal(material('餐厅门口吊顶'),material('餐厅北侧吊顶'))
+assert(!nodes.some(n=>n.name==='侧收口'))
+assert.deepEqual(span(node('过门封板')),[5365,2510,4530,6050,2700,5980])
+for(const [name,start,end] of [['独立柜 A',4530,5130],['独立柜 B',5130,5730],['双层窄拉篮',5730,5980]]){
+ const box=span(node(name))
+ assert.deepEqual([box[2],box[5]],[start,end])
+}
+for(const n of nodes.filter(n=>['冰箱门板','柜顶通长封板','顶柜','餐厅东墙护墙板','主卫 · 隐形门墙板'].includes(n.name))){
+ assert.equal(span(n)[0],5365,n.name)
+}
+// 北侧冰箱上、下门连同拉手全行程检查。墙板位于 X ≥ 5365、Z ≤ 4530。
+for(const zone of ['冷藏','冷冻']){
+ const pivot=node('A · '+zone+'门'),rest=transform(pivot),saved=pivot.matrix
+ for(let deg=0;deg<=90;deg++){
+  pivot.matrix=rest.clone().multiply(new Matrix4().makeRotationY(-deg*Math.PI/180)).toArray()
+  for(const i of pivot.children){
+   const part=world(nodes[i])
+   assert(part.max.x<=5.365001||part.min.z>=4.529999,zone+nodes[i].name+' 触墙 '+deg)
+  }
+ }
+ if(saved)pivot.matrix=saved
+ else delete pivot.matrix
+}
+console.log('五处门洞、餐厅吊顶、东墙齐平、双冰箱北靠及开门避让通过')
 // 核对导出的实际材质，两侧同名顶柜按所属模块区分。
 const original=readFileSync(new URL('../A4精装现状.glb',import.meta.url))
 const base=JSON.parse(original.subarray(20,20+original.readUInt32LE(12)))
@@ -260,14 +296,15 @@ const gray=base.materials[base.meshes[base.nodes.find(n=>n.name==='冰箱门板'
 const wall=matNames[material(flush?'主卫 · 隐形门墙板':'餐厅东墙护墙板')]
 if(bus)assert.deepEqual(matNames[material(entryName)],wall)
 const finish=n=>matNames[meshes[n.mesh].primitives[0].material]
-for(const n of nodes.filter(n=>['冰箱门板','柜顶通长封板','顶柜','踢脚上沿','踢脚下沿','进风收口','侧收口','过门封板'].includes(n.name))){
- const followsWall=parents.get(n)===node('双层窄拉篮')||['侧收口','过门封板'].includes(n.name)
+for(const n of nodes.filter(n=>['冰箱门板','柜顶通长封板','顶柜','踢脚上沿','踢脚下沿','进风收口','过门封板'].includes(n.name))){
+ const followsWall=parents.get(n)===node('双层窄拉篮')||n.name==='过门封板'
  assert.deepEqual(finish(n),followsWall?wall:gray,n.name)
 }
 for(const [name,range] of [['上拉篮',[824,1905]],['下拉篮',[130,818]]]){
  const moving=node(name).children.map(i=>nodes[i])
  assert.deepEqual(finish(moving.find(n=>n.name==='门板')),wall,name)
- assert.deepEqual(height(moving.find(n=>n.name==='门板')),range)
+ assert.deepEqual(span(moving.find(n=>n.name==='门板')),[5365,range[0],5732,5385,range[1],5978])
+ assert.equal(span(moving.find(n=>n.name==='篮底'))[5]-span(moving.find(n=>n.name==='篮底'))[2],208)
  assert.equal(nodes.filter(n=>n.name==='冰箱门板'&&height(n).join()===range.join()).length,2)
  for(const n of moving){
   const [l,h]=height(n);assert(l>=range[0]&&h<=range[1],name+n.name+' 超出门板范围')

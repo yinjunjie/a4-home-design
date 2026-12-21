@@ -77,18 +77,19 @@
 <path d="M6220 4778h510" fill="none" stroke="#e4b35a" stroke-width="12" stroke-dasharray="none"/>
 </g>
 <g id="appliances" inkscape:label="双冰箱、洗烘与两个马桶" inkscape:groupmode="layer"><title>双冰箱、洗烘与两个马桶</title>
-<rect id="fridge-0" x="5400" y="4630" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
-<path d="M5450 4630v600M5425 4730v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
-<text x="5730" y="4917" fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 A</text>
-<text x="5730" y="5035" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
-<rect id="fridge-1" x="5400" y="5230" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
-<path d="M5450 5230v600M5425 5330v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
-<text x="5730" y="5517" fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 B</text>
-<text x="5730" y="5635" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
-<rect x="5400" y="4530" width="600" height="100" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<rect id="side-module" x="5400" y="5830" width="600" height="150" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
-<text x="5700" y="5937" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 150</text>
-<rect x="6000" y="4530" width="50" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
+<rect x="5365" y="2370" width="35" height="570" fill="#bdb6ab" stroke="none" stroke-width="0" rx="0"/>
+<rect x="5365" y="3590" width="35" height="940" fill="#bdb6ab" stroke="none" stroke-width="0" rx="0"/>
+<rect id="fridge-0" x="5365" y="4530" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
+<path d="M5415 4530v600M5390 4630v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
+<text x="5695" y="4817" fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 A</text>
+<text x="5695" y="4935" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
+<rect id="fridge-1" x="5365" y="5130" width="600" height="600" fill="#ddeafb" stroke="#305f9d" stroke-width="10" rx="10"/>
+<path d="M5415 5130v600M5390 5230v155" fill="none" stroke="#305f9d" stroke-width="9" stroke-dasharray="none"/>
+<text x="5695" y="5417" fill="#305f9d" font-weight="700" font-size="85" text-anchor="middle">冰箱 B</text>
+<text x="5695" y="5535" fill="#305f9d" font-weight="400" font-size="66" text-anchor="middle">← 朝餐厅</text>
+<rect id="side-module" x="5365" y="5730" width="600" height="250" fill="#b7cce6" stroke="#305f9d" stroke-width="6" rx="0"/>
+<text x="5665" y="5883" fill="#20383f" font-weight="600" font-size="80" text-anchor="middle">窄拉篮 250</text>
+<rect x="5965" y="4530" width="85" height="1450" fill="#e1e8ee" stroke="#526f76" stroke-width="4" rx="0"/>
 <rect id="laundry-service" x="6530" y="4640" width="650" height="50" fill="#e6f0ef" stroke="#526f76" stroke-width="3" rx="0"/>
 <rect x="6530" y="4040" width="20" height="600" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7160" y="4040" width="20" height="600" fill="#526f76" stroke="none" stroke-width="0" rx="0"/>

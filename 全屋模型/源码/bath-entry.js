@@ -80,7 +80,6 @@ export function buildBathEntry({group,layers,box},node,local){
   flush.add(box(5389,z,162,15,0,2185,'trim','主卫 · 隐藏门框'))
  }
  flush.add(box(5389,2920,162,690,2185,15,'trim','主卫 · 暗框门楣'))
- for(const z of [2920,3590])flush.add(box(5400,z,150,20,-160,160,'sill','暗框门槛收口'))
  // 两套门框共用毛洞。门头、两侧板按各自的门缝收口，关闭后木纹连续。
  for(const [g,lo,hi,top] of [[standard,2940,3590,2200],[flush,2920,3610,2184]]){
   const name=g===standard?'餐厅东墙护墙板':'主卫 · 隐形门墙板'
@@ -125,7 +124,7 @@ export function buildBathEntry({group,layers,box},node,local){
   config.guide.add(path,arrow)
   guides.add(config.guide)
  }
- let style='original'
+ let style='inside'
  function select(key){
   if(!Object.hasOwn(entries,key))throw Error('未知主卫门款式')
   style=key

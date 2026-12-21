@@ -29,7 +29,7 @@ export async function openModel(page,file='../打开全屋模型.html'){
 
 // On Linux, software WebGL may block actionability checks between frames.
 // Use a shared limit for Playwright actions and for animation completion.
-export const renderTimeout=ms=>process.platform==='linux'||process.env.A4_HTTP==='1'?Math.max(60000,ms):ms
+export const renderTimeout=ms=>process.platform==='linux'||process.env.A4_HTTP==='1'?Math.max(120000,ms):ms
 export async function waitForMotion(page){
  await page.waitForFunction(()=>a4.motion.actions.every(a=>a.progress===a.target))
 }

@@ -8,7 +8,8 @@ console.log('GLB',result.issues);assert.equal(result.issues.numErrors,0)
 fs.mkdirSync('output/playwright',{recursive:true})
 let browser=await launchBrowser(process.argv[2])
 try{
- const page=await browser.newPage({viewport:{width:1320,height:840},offline:true})
+ const page=await browser.newPage({viewport:{width:1320,height:840},offline:true,deviceScaleFactor:Number(process.env.A4_TEST_DPR||1)})
+ page.setDefaultTimeout(renderTimeout(30000))
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})

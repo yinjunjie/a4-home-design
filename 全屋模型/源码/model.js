@@ -19,7 +19,7 @@ if(addition){
  addition.layout(plan)
  childLayout(plan)
 }
-measures.push(id?[5400,5660,6000,5660]:[3080,3000,4280,3000])
+measures.push(id?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
 let section
 function group(key){
@@ -87,12 +87,18 @@ function ambient(){
   m.material=cache.get(m.material)
  }
 }
+// 与客餐厅共用世界坐标纹理和地面反射，门套下也铺满毛洞。
+const stoneAreas=[]
+function floorFinish(x,z,w,d,key,name){
+ box(x,z,w,d,-18,18,key,name,true)
+ if(key==='stone')stoneAreas.push([x,z,w,d])
+}
 function buildShell(){
  for(let [x,z,r,b,id,key] of floors){
   let w=r-x,d=b-z,name=spaces[id].name
   group('地面')
   box(x,z,w,d,-160,142,'base',name+' · 楼板')
-  box(x,z,w,d,-18,18,key,name+' · 地面',true)
+  floorFinish(x,z,w,d,key,name+' · 地面')
   group('顶面');box(x,z,w,d,H,100,'ivory',name+' · 顶面')
  }
  for(let [axis,a,b,start,end,holes] of walls){
@@ -121,7 +127,11 @@ function buildShell(){
    let mid=(a+b)/2,wide=q-p
    group('门窗')
    if(y===0){
-    group('地面');run(p,q,-160,160,'sill',a,b,name+' · 门槛')
+    group('地面')
+    if(addition&&['儿童房','主卫移门','主卧','次卧','厨房'].includes(name)){
+     run(p-inset,q+inset,-160,142,'base',a,b,name+' · 门洞楼板')
+     floorFinish(...rect(p-inset,q+inset,a,b),'stone',name+' · 门洞通铺')
+    }else run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
     if(name==='主卫移门')continue // 由各门款的门框单独收口
@@ -231,6 +241,12 @@ function trim(){
  for(let j of [600,3400])round(j,10410,H-119,47,10,'black')
  function soffit(x,z,w,d,depth=280){
   for(let [l,t,a,b] of [[x,z,w,depth],[x,z+d-depth,w,depth],[x,z+depth,depth,d-2*depth],[x+w-depth,z+depth,depth,d-2*depth]]){
+   if(addition&&x===2100&&t===z){
+    // 北边吊顶延伸至儿童房门墙，底面连到东侧墙板，保留灯槽内缘。
+    box(l,t,a,b,H-188,188,'ivory','餐厅北侧吊顶')
+    box(4270,2220,5400-4270,z-2220,H-188,188,'ivory','餐厅门口吊顶')
+    continue
+   }
    box(l,t,a,b,H-185,185,'ivory')
    box(l+9,t+9,a-18,b-18,H-188,3,'ivory')
   }
@@ -473,5 +489,5 @@ function detail2026(){
  grille(4560,6460,1080,true)
 }
 
-return {id,home,layers,blocks,caps,motion,fittings,floors,walls,spaces,measures}
+return {id,home,layers,blocks,caps,motion,fittings,floors,walls,spaces,measures,stoneAreas}
 }

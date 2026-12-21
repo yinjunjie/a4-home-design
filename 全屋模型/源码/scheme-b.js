@@ -24,11 +24,12 @@ export const doubleB={
   measures[6]=[6150,5520,7920,5520]
   measures.push([7550,5310,7550,5980],[left,northFront,right,northFront])
  },
- fridges:{start:4630,build({bank,box,block}){
-  for(const [x,w] of [[-100,100]])box(bank,'侧收口',x,0,-600,w,2510,598,'oat')
-  box(bank,'过门封板',-100,2510,-650,1450,190,645,'plaster')
-  for(const x of [-100,1340])box(bank,'风道侧板',x,0,-650,10,2510,50,'duct')
-  block(5400,4530,650,1450)
+ fridges:{face:5365,start:4530,end:5980,build({bank,box,block}){
+  // 门板与护墙板共面，柜深 600，背后到新隔墙的空间留给风道。
+  const width=this.end-this.start,depth=6050-this.face
+  box(bank,'过门封板',0,2510,-depth,width,190,depth,'plaster')
+  for(const x of [0,width-10])box(bank,'风道侧板',x,0,-depth,10,2510,depth-600,'duct')
+  block(this.face,this.start,depth,width)
  }},
  build(api){
   const {home,group,box,round,block,add,tap,layers}=api

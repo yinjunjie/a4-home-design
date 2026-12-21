@@ -77,23 +77,23 @@ function appliance(bank,i,actions){
   actions.push({id:letter+(zone==='冷藏'?'1':'2'),label:letter+' '+zone,node:pivot,side,hinge:i?1198:2})
  }
 }
-function storage(bank,actions){
+function storage(bank,actions,width){
  const g=part(bank,'双层窄拉篮',1200)
- for(let x of [0,135])box(g,'侧板',x,0,-600,15,2510,580,'edge')
- box(g,'背板',15,0,-600,120,2510,16,'edge')
- box(g,'顶柜',2,1911,-560,146,595,560,'face')
- box(g,'底座',1,0,-579,148,123,550,'edge')
+ for(let x of [0,width-15])box(g,'侧板',x,0,-600,15,2510,580,'edge')
+ box(g,'背板',15,0,-600,width-30,2510,16,'edge')
+ box(g,'顶柜',2,1911,-560,width-4,595,560,'face')
+ box(g,'底座',1,0,-579,width-2,123,550,'edge')
  for(const [j,[,y,height]] of doors.entries()){
   const bin=part(g,j?'上拉篮':'下拉篮',0,y)
-  box(bin,'门板',2,0,-20,146,height,20,'face')
-  box(bin,'拉手',49,j?52:height-55,0,52,12,19,'brass')
-  for(let x of [26,111])box(bin,'导轨',x,14,-545,13,22,524,'steel')
+  box(bin,'门板',2,0,-20,width-4,height,20,'face')
+  box(bin,'拉手',width/2-26,j?52:height-55,0,52,12,19,'brass')
+  for(let x of [26,width-39])box(bin,'导轨',x,14,-545,13,22,524,'steel')
   for(let h of j?[47,327,607,850]:[47,367]){
-   box(bin,'篮底',21,h,-533,108,10,510,'steel')
-   for(let x of [22,124])for(let y of [44,87])rod(bin,'拉篮护栏',x,h+y,-278,3,510,'chrome','z')
-   for(let k=0;k<4;k++)jar(bin,75,h+10,-94-k*113,k)
+   box(bin,'篮底',21,h,-533,width-42,10,510,'steel')
+   for(let x of [22,width-26])for(let y of [44,87])rod(bin,'拉篮护栏',x,h+y,-278,3,510,'chrome','z')
+   for(let k=0;k<4;k++)jar(bin,width/2,h+10,-94-k*113,k)
   }
-  for(let x of [23,126])box(bin,'支架',x,32,-531,4,height-106,6,'steel')
+  for(let x of [23,width-24])box(bin,'支架',x,32,-531,4,height-106,6,'steel')
   actions.push({id:'P'+j,label:j?'上拉篮':'下拉篮',node:bin,slide:true})
  }
 }
@@ -104,14 +104,16 @@ function jar(g,x,y,z,i){
  rod(g,'标签',x,y+h*.55,z,39.6,42,'linen')
 }
 export function createFitout(id,home,block,custom=null){
- const bank=part(home,'帝泽 · 双冰箱',id?5400:3080,0,custom?.start??(id?4565:3200))
+ const face=custom?.face??3080,start=custom?.start??3200
+ const width=custom?custom.end-start:1200
+ const bank=part(home,'帝泽 · 双冰箱',face,0,start)
  bank.rotation.y=id?-Math.PI/2:0
  const actions=[]
  appliance(bank,0,actions);appliance(bank,1,actions)
  box(bank,'柜顶通长封板',0,2463,-20,1200,47,20,'face')
  if(custom){
   custom.build({bank,box,block})
-  storage(bank,actions)
+  storage(bank,actions,width-1200)
  }else block(3080,2600,1200,600)
  function update(a){
   if(a.slide)a.node.position.z=.465*a.progress
@@ -131,10 +133,10 @@ export function createFitout(id,home,block,custom=null){
  }
  // 从房屋坐标转到柜面坐标，然后计算门扇与人体的最近距离。
  function obstructs(x,z,r=145){
-  const u=id?z-(custom?.start??4565):x-3080,v=id?5400-x:z-3200
+  const u=id?z-start:x-face,v=id?face-x:z-start
   return actions.some(a=>{
    if(!a.progress)return false
-   if(a.slide)return u>1200-r&&u<1350+r&&v>-r&&v<465*a.progress+r+20
+   if(a.slide)return u>1200-r&&u<width+r&&v>-r&&v<465*a.progress+r+20
    let angle=a.progress*Math.PI/2,dx=(u-a.hinge)*a.side
    let along=dx*Math.cos(angle)+v*Math.sin(angle),across=v*Math.cos(angle)-dx*Math.sin(angle)
    return along>-r&&along<596+r&&across>-119-r&&across<r+26

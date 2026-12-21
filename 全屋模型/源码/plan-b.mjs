@@ -86,17 +86,18 @@ txt(nx+nw/2,nz+nd/2+23,'柜 ↑',68,rust,600)
 path('M'+(basinX-255)+' '+(finish-12)+'h510','#e4b35a',12)
 end()
 group('appliances','双冰箱、洗烘与两个马桶')
+// 餐厅东侧完成面与柜门在同一条线上。
+for(const [z,end] of [[2370,entry],[entry+opening,4530]])box(5365,z,35,end-z,'#bdb6ab')
 for(let k=0;k<2;k++){
- let y=4630+k*600
- box(5400,y,600,600,'#ddeafb',blue,10,10,'fridge-'+k)
- path(`M5450 ${y}v600M5425 ${y+100}v155`,blue,9)
- txt(5730,y+287,'冰箱 '+(k?'B':'A'),85,blue,700)
- txt(5730,y+405,'← 朝餐厅',66,blue)
+ let y=4530+k*600
+ box(5365,y,600,600,'#ddeafb',blue,10,10,'fridge-'+k)
+ path(`M5415 ${y}v600M5390 ${y+100}v155`,blue,9)
+ txt(5695,y+287,'冰箱 '+(k?'B':'A'),85,blue,700)
+ txt(5695,y+405,'← 朝餐厅',66,blue)
 }
-box(5400,4530,600,100,'#b7cce6',blue,6)
-box(5400,5830,600,150,'#b7cce6',blue,6,0,'side-module')
-txt(5700,5937,'窄拉篮 150',80,dark,600)
-box(6000,4530,50,1450,'#e1e8ee',gray,4)
+box(5365,5730,600,250,'#b7cce6',blue,6,0,'side-module')
+txt(5665,5883,'窄拉篮 250',80,dark,600)
+box(5965,4530,85,1450,'#e1e8ee',gray,4)
 box(bayStart,front+depth,bayEnd-bayStart,serviceDepth,pale,gray,3,0,'laundry-service')
 for(const edge of [bayStart,right])box(edge,front,sidePanel,depth,gray)
 box(left,front,width,depth,'#fae6d6',rust,5,0,'laundry')
@@ -179,4 +180,4 @@ txt(4020,7175,'嵌入柜朝主卫，宽 290、深 300。主卫马桶向西移 50
 txt(4020,7320,'仅作布局讨论。须先核实衣帽间改厕的合规性、墙体结构、排污接管、防水、通风及用电条件。',78,gray,400,'start')
 end()
 a.push('</svg>')
-writeFileSync(new URL('../双盆版/双盆B局部平面.svg',import.meta.url),a.join('\n'))
+writeFileSync(new URL('../双盆版/双盆B-主卫原外移门局部平面.svg',import.meta.url),a.join('\n'))

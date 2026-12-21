@@ -4,13 +4,14 @@ import fs from 'node:fs'
 const browser=await launchBrowser(process.argv[2]),errors=[]
 fs.mkdirSync('output/playwright',{recursive:true})
 try{
- const p=await browser.newPage({viewport:{width:1140,height:800},offline:true})
+ const p=await browser.newPage({viewport:{width:1140,height:800},offline:true,deviceScaleFactor:Number(process.env.A4_TEST_DPR||1)})
  p.setDefaultTimeout(renderTimeout(10000))
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  const click=s=>p.locator(s).click(),settle=()=>p.waitForFunction(()=>a4.doors.values.every((v,i)=>v===a4.doors.targets[i]))
  assert.equal(await p.evaluate(()=>a4.active),1)
+ assert.equal(await p.evaluate(()=>a4.fittings.bathDoor.style),'inside')
  assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B'])
  const reports=await p.evaluate(async()=>{
   if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A|侧封板/.test(k))||!sheets['洗烘机位尺寸.svg']||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
@@ -84,7 +85,7 @@ try{
   }
   return report
  })
- for(const v of states)assert.deepEqual(v,[true,false,true,'双盆 B全屋平面 · 窄拉篮.svg'])
+ for(const v of states)assert.deepEqual(v,[true,false,true,'双盆 B内移门全屋平面 · 窄拉篮.svg'])
  // 在离线网页中交叉验证 4 个主卫门 × 2 个儿童房门 × 2 种饰面 × 拉篮开合。
  const combinations=await p.evaluate(()=>{
   let count=0

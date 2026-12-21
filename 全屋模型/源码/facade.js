@@ -40,7 +40,7 @@ export function prepareFacade(layout){
  for(const face of bathDoor.faces)register(face,true)
  bathDoor.apply(layout.doors.values[1])
  // 独立柜和拉篮都有顶柜。只给拉篮与墙边收口换饰面，双冰箱保留精装灰。
- for(const name of ['侧收口','过门封板'])register(bank.getObjectByName(name),false)
+ register(bank.getObjectByName('过门封板'),false)
  const basket=bank.getObjectByName('双层窄拉篮')
  basket.traverse(m=>{
   if(m.isMesh&&['门板','顶柜','底座','侧板'].includes(m.name))register(m,false)
