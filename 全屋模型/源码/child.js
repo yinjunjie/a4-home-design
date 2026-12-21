@@ -1,4 +1,4 @@
-import {H} from './data.js'
+import {H,bedroomDoor} from './data.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -7,6 +7,9 @@ export const childShaft=[6010,0,720,310]
 const [shaftX,,shaftWidth,shaftDepth]=childShaft
 const finish=18, left=shaftX-finish, right=shaftX+shaftWidth+finish, front=shaftDepth+finish
 const deskWidth=left-4270, bedX=6720, shelfWidth=bedX-left, shelfDepth=600-front
+
+const openingLeft=4835-bedroomDoor.opening/2, openingRight=openingLeft+bedroomDoor.opening
+const leafWidth=bedroomDoor.leaf, hingeX=Math.floor(4835-leafWidth/2)
 
 // 与分层 SVG 共用原点，北窗内沿 Z=0。保留房间 0–9 的编号，合并原房间 8、10、11。
 export function childLayout({walls,floors,spaces,measures}){
@@ -17,7 +20,7 @@ export function childLayout({walls,floors,spaces,measures}){
  spaces[5].view=[6700,5540,7100,4720,1320,-.24,90]
  spaces[6].view=[6370,3470,6760,2440,1430,-.25,94]
  walls[0]=[...walls[0].slice(0,5),walls[0][5].map((h,i)=>i?[...h.slice(0,5),i===1?'儿童房西窗':'儿童房东窗']:h)]
- walls[6]=['x',2120,2220,4270,5400,[[4385,5285,0,2200,'门','儿童房']]]
+ walls[6]=['x',2120,2220,4270,5400,[[openingLeft,openingRight,0,2200,'门','儿童房']]]
  walls[7]=['z',5400,5550,2120,2370,[]]
  walls[8]=['z',5400,5550,2370,4530,[walls[8][5].at(-1)]]
  floors[8]=[4270,0,7920,2120,8,'oak']
@@ -25,7 +28,7 @@ export function childLayout({walls,floors,spaces,measures}){
  floors.splice(11,2)
  measures[9]=[4270,1260,7920,1260]
  measures[11]=[6510,0,6510,2120]
- measures[12]=[4385,2180,5285,2180]
+ measures[12]=[openingLeft,2180,openingRight,2180]
 }
 
 export function buildChild({home,group,box,block,round,add,layers},northWindows,skirtingHeight){
@@ -141,54 +144,48 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  soft('床头软靠',bedX+36,2040,1128,56,478,436,'sage',28)
  group('门窗')
  const pivot=new T.Group()
- pivot.name='儿童房门轴';pivot.position.set(4.42,0,2.12)
+ pivot.name='儿童房门轴';pivot.position.set(hingeX/1000,0,2.12)
  home.add(pivot)
  const original=[
-  box(4420,2121,830,38,10,2136,wood,'儿童房 · 门扇'),
-  box(5090,2100,108,21,998,18,'coal','儿童房内把手'),
-  box(5090,2159,108,21,998,18,'coal','儿童房外把手')
+  box(hingeX,2121,leafWidth,38,10,2136,wood,'儿童房 · 门扇'),
+  box(hingeX+leafWidth-160,2100,108,21,998,18,'coal','儿童房内把手'),
+  box(hingeX+leafWidth-160,2159,108,21,998,18,'coal','儿童房外把手')
  ]
  for(const m of original)pivot.attach(m)
 
- // 方案 C 沿用 900 门洞，两侧各加 15 收口。固定收口不随门扇转动。
- const casing=new T.Group()
- casing.name='儿童房 · C 门框收口';layers['门窗'].add(casing)
- for(const x of [4420,5235])casing.add(box(x,2100,15,140,0,2155,'door','门框加宽条'))
+ // 两款共用门框、门轴和门扇外轮廓，竖窗位于合页侧。
  const glazed=new T.Group()
- glazed.name='儿童房 · C 窄竖窗';glazed.position.set(4.435,0,2.12)
+ glazed.name='儿童房 · C 窄竖窗';glazed.position.copy(pivot.position)
  home.add(glazed)
  // 从门扇中实际留出玻璃和压条的位置。按整扇门对齐浅橡木竖纹。
- for(const [x,y,w,h] of [[4435,10,120,2136],[4775,10,460,2136],[4555,10,220,250],[4555,2040,220,106]]){
-  const m=box(x,2121,w,38,y,h,wood,'儿童房 · C 木框')
+ for(const [x,y,w,h] of [[0,10,120,2136],[340,10,leafWidth-340,2136],[120,10,220,250],[120,2040,220,106]]){
+  const m=box(hingeX+x,2121,w,38,y,h,wood,'儿童房 · C 木框')
   const {uv}=m.geometry.attributes
   for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),uv.getX(i))
   glazed.attach(m)
  }
- for(const x of [4555,4765])glazed.attach(box(x,2119,10,42,260,1780,'door','竖窗压条'))
- for(const y of [260,2030])glazed.attach(box(4565,2119,200,42,y,10,'door','竖窗压条'))
- const pane=box(4565,2135,200,10,270,1760,'glass','儿童房 · 雾面长虹夹层玻璃')
+ for(const x of [hingeX+120,hingeX+330])glazed.attach(box(x,2119,10,42,260,1780,'door','竖窗压条'))
+ for(const y of [260,2030])glazed.attach(box(hingeX+130,2119,200,42,y,10,'door','竖窗压条'))
+ const pane=box(hingeX+130,2135,200,10,270,1760,'glass','儿童房 · 雾面长虹夹层玻璃')
  pane.material=reededGlass()
  pane.castShadow=pane.receiveShadow=false
  glazed.attach(pane)
- for(const z of [2100,2159])glazed.attach(box(5051,z,118,21,998,18,'coal',z===2100?'C 门内把手':'C 门外把手'))
- pivot.position.x=4.435
+ for(const z of [2100,2159])glazed.attach(box(hingeX+leafWidth-184,z,118,21,998,18,'coal',z===2100?'C 门内把手':'C 门外把手'))
  pivot.attach(glazed)
  let style
  function select(key){
   if(!['wood','C'].includes(key))throw Error('未知儿童房门款式')
   style=key
   const useC=key==='C'
-  pivot.position.x=useC?4.435:4.42
   for(const m of original)m.visible=!useC
-  glazed.visible=casing.visible=useC
+  glazed.visible=useC
  }
  select('wood')
- return {pivot,select,get style(){return style},get width(){return style==='C'?800:830},
+ return {pivot,select,get style(){return style},width:leafWidth,
   // 导出器会恢复所有隐藏图层，先从副本中移除未选门款。
   prune(model){
    const door=model.getObjectByName(pivot.name)
    for(const m of [...door.children])if(!m.visible)door.remove(m)
-   if(style==='wood')model.getObjectByName(casing.name).removeFromParent()
   }
  }
 }

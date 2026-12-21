@@ -1,7 +1,7 @@
 // 直接从离线入口捕获场景，统一主卫、儿童房与餐厅的机位。
 import {launchBrowser,openModel,renderTimeout} from './browser.mjs'
 import fs from 'node:fs'
-import {diningViews,diningSheet} from './dining-review.mjs'
+import {diningViews,diningSheet,childDoorSheet} from './dining-review.mjs'
 import {busTurn} from './bath-entry.js'
 const browser=await launchBrowser()
 try{
@@ -100,6 +100,18 @@ try{
   await capture(dir+'北墙花洒',13)
  }
  if(!process.argv.includes('--wc')&&!process.argv.includes('--shower')){
+  // 对照侧板标注的方向，展示机器外壳、连接架和邻近的开放格。
+  await page.setViewportSize({width:984,height:1250})
+  const sideView=await page.evaluate(()=>{
+   a4.motion.reset()
+   a4.viewDetail(5)
+   a4.doors.targets.fill(0);a4.doors.advance(2)
+   const cam=a4.eye
+   cam.clearViewOffset();cam.fov=83
+   cam.position.set(6.01,1.37,3.2);cam.lookAt(6.7,.94,4.18);cam.updateProjectionMatrix();a4.paint()
+   return document.querySelector('canvas').toDataURL().split(',')[1]
+  })
+  fs.writeFileSync(dir+'洗烘叠放侧视.png',Buffer.from(sideView,'base64'))
   await page.setViewportSize({width:960,height:680})
   const images=[]
   for(const [,from,to,fov] of diningViews){
@@ -115,5 +127,6 @@ try{
    },{from,to,fov}))
   }
   await diningSheet(page,images)
+  await childDoorSheet(page,['原木门','方案C'].map(label=>fs.readFileSync(common+'儿童房门/3D-'+label+'-餐厅.png','base64')))
  }
 }finally{await browser.close()}

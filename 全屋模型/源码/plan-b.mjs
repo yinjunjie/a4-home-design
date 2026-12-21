@@ -1,5 +1,5 @@
 import {drawShower} from './plan-shower.mjs'
-import {opening,leaf,bathEntry as entry,depth,unitDepth,northFront as front,wallBack as back,wallFace as finish,unitWidth,width,left,right,sidePanel,bayStart,bayEnd,serviceDepth,sideGap,clearance,openingSize,base} from './laundry.js'
+import {opening,leaf,bathEntry as entry,depth,unitDepth,northFront as front,wallBack as back,wallFace as finish,unitWidth,width,left,right,serviceDepth,sideGap,clearance,openingSize,base} from './laundry.js'
 import {writeFileSync} from 'node:fs'
 const dark='#20383f', gray='#526f76', pale='#e6f0ef', teal='#0b7169',rust='#a34c1f', blue='#305f9d', white='#fff'
 const title='双盆 B',wcX=5990,basinX=6475
@@ -98,8 +98,7 @@ for(let k=0;k<2;k++){
 box(5365,5730,600,250,'#b7cce6',blue,6,0,'side-module')
 txt(5665,5883,'窄拉篮 250',80,dark,600)
 box(5965,4530,85,1450,'#e1e8ee',gray,4)
-box(bayStart,front+depth,bayEnd-bayStart,serviceDepth,pale,gray,3,0,'laundry-service')
-for(const edge of [bayStart,right])box(edge,front,sidePanel,depth,gray)
+box(left,front+depth,width,serviceDepth,pale,gray,3,0,'laundry-service')
 box(left,front,width,depth,'#fae6d6',rust,5,0,'laundry')
 box(left+sideGap,front,unitWidth,unitDepth,'none',rust,3,20,'washer-body')
 path('M6610 4080H7100',rust,12)
@@ -139,7 +138,7 @@ end()
 group('dims','推算尺寸与对齐关系')
 for(const x of [5550,6530,7180,7920])path(`M${x} 1980V2180`,gray,5)
 dim(5550,2050,6530,false,'马桶区 980')
-dim(bayStart,2050,bayEnd,false,'含侧板 '+(bayEnd-bayStart))
+dim(left,2050,right,false,'机位净宽 '+width)
 dim(7180,2050,7920,false,'竖管侧 740')
 dim(7820,face+520,5980,true,'约 '+(clear-520))
 dim(4870,4530,5980,true,'原进深 1450')

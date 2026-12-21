@@ -138,7 +138,7 @@ try{
  await click('#doubleB');await click('#trial')
  assert.equal(await p.locator('[data-move=P0]').count(),1)
  const laundryInfo=await p.locator('#detail').innerText()
- for(const value of ['600 × 600 × 1700','610 × 600 × 1705','左右各留 5，顶留 5，机后另留 50'])assert(laundryInfo.includes(value),value)
+ for(const value of ['600 × 600 × 1700','650 × 600 × 1705','左右各留 25，顶留 5，机后另留 50'])assert(laundryInfo.includes(value),value)
  const operate=async id=>{await click('[data-move='+id+']');await waitForMotion(p)}
  await operate('P0');await operate('P1')
  assert.equal(await p.evaluate(()=>a4.allowed(5130,5840)),false)
@@ -190,7 +190,7 @@ try{
   assert.deepEqual(await p.evaluate(()=>{
    const c=a4.fittings.childDoor
    return [c.width,Math.round(c.pivot.position.x*1000),a4.allowed(4835,2170),a4.doors.values[1]]
-  }),[key==='C'?800:830,key==='C'?4435:4420,false,0])
+  }),[827,4421,false,0])
  }
  await compare('C')
  await p.screenshot({path:'output/playwright/mobile-door.jpg'})

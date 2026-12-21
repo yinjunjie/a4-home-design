@@ -1,4 +1,5 @@
 import {machineSize,openingSize,sideGap,clearance,serviceDepth,base,ceiling} from './laundry.js'
+import {bedroomDoor} from './data.js'
 import {schemes} from './fitout.js'
 import {entries} from './bath-entry.js'
 import * as T from 'three'
@@ -58,8 +59,6 @@ export function doors(layout){
  }
  function blocks(x,z,r){
   if(bathDoor.blocks(x,z,r)||layout.fittings.wardrobe.blocks(x,z,r))return true
-  if(childDoor.style==='C'&&z>2100-r&&z<2240+r&&
-     ((x>4420-r&&x<4435+r)||(x>5235-r&&x<5250+r)))return true
   for(const [pivot,dx,dz,len] of [[child,1,0,childDoor.width],[door,-1,0,704]]){
    const p=pivot.position,t=pivot.rotation.y
    const u=dx*Math.cos(t)+dz*Math.sin(t),v=dz*Math.cos(t)-dx*Math.sin(t)
@@ -103,16 +102,16 @@ export function review(active,motion,focus,preview,childStyle,bathStyle){
  </section>
  <section class="doorCompare">
  <strong>儿童房门对比</strong>
- <div class="choice">${[['wood','原木门 · 830'],['C','C 竖窗 · 800']].map(([key,label])=>
+ <div class="choice">${[['wood','原木门 · '+bedroomDoor.leaf],['C','C 竖窗 · '+bedroomDoor.leaf]].map(([key,label])=>
   `<button data-child-style="${key}" aria-pressed="${childStyle===key}" class="${childStyle===key?'active':''}">${label}</button>`).join('')}
  <button data-focus="19" class="${focus===19?'active':''}">餐厅看房门</button><button data-door="child"></button></div>
- <p class="sub">选门款后关门对比 · 门洞宽 900 mm<br>${childStyle==='C'?'雾面长虹 200 × 1760 mm，离地 270 mm':'原木门保持原尺寸与横纹饰面'}</p>
+ <p class="sub">与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br>${childStyle==='C'?'雾面长虹 200 × 1760 mm，离地 270 mm':'原木门保留横纹饰面'}</p>
  </section>`:''}
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>
  <p class="sub" id="operation">点击试开，再次点击关闭。</p>
- ${active?`<section>洗烘叠放 · 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房约 7.51 ㎡ · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
+ ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房约 7.51 ㎡ · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
  <button class="outline minor" id="showPlan">查看全屋平面图</button>
  <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"></div><input id="file" type="file" accept=".glb"></details></div>`
 }

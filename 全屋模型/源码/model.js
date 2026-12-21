@@ -3,7 +3,7 @@ import {furnish} from './furniture.js'
 import {showerOpen} from './shower.js'
 import {childLayout,buildChild,childShaft} from './child.js'
 import * as T from 'three'
-import {H,CUT,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
+import {H,CUT,bedroomDoor,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
 import {createFitout,schemes} from './fitout.js'
 import {maps,mats} from './finish.js'
 
@@ -128,16 +128,17 @@ function buildShell(){
    group('门窗')
    if(y===0){
     group('地面')
-    if(addition&&['儿童房','主卫移门','主卧','次卧','厨房'].includes(name)){
+    if(addition&&['入户','儿童房','主卫移门','主卧','次卧','厨房'].includes(name)){
      run(p-inset,q+inset,-160,142,'base',a,b,name+' · 门洞楼板')
      floorFinish(...rect(p-inset,q+inset,a,b),'stone',name+' · 门洞通铺')
     }else run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
     if(name==='主卫移门')continue // 由各门款的门框单独收口
-    for(let u of [p-inset,q-35+inset]){
-     run(u,u+35,0,top,'door',a-20,b+20,name+' · 门套')
-     if(name==='衣帽间'||name==='儿童房')block(...rect(u,u+35,a-20,b+20),false)
+    const jamb=name==='儿童房'?40:35
+    for(let u of [p-inset,q-jamb+inset]){
+     run(u,u+jamb,0,top,'door',a-20,b+20,name+' · 门套')
+     if(name==='衣帽间'||name==='儿童房')block(...rect(u,u+jamb,a-20,b+20),false)
     }
     run(p,q,top-45,45,'door',a-20,b+20)
     if(kind==='门'&&name!=='入户')continue
@@ -449,8 +450,8 @@ function detail2026(){
  box(4350,5913,910,25,2215,45,'wood')
  // 主卧门扇贴西墙开启，门把手朝室内
  group('门窗')
- box(4335,6178,42,827,12,2198,'veneer','主卧 · 内开木门',true)
- block(4335,6178,42,827,false)
+ box(4335,6178,42,bedroomDoor.leaf,12,2198,'veneer','主卧 · 内开木门',true)
+ block(4335,6178,42,bedroomDoor.leaf,false)
  for(let y of [900,1000])round(4389,6920,y,27,32,'black','x')
  box(4400,6780,25,149,988,19,'black','卧室门把手')
  for(let y of [210,1840])round(4348,6182,y,12,120,'brass')

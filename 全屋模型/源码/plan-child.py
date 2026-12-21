@@ -48,6 +48,11 @@ def remove_labels(g,names):
         if n.text in names:g.remove(n)
 def combine(g,name):
     # 原主卫区用已确认的分层局部图替换。保留主卧门、东侧外墙及原窗。
+    # 双盆 B 门洞延续客餐厅铺地，原始户型的门槛保留。
+    stone=get(g,'floor-2').get('fill')
+    for i in (3,4,10,13):
+        get(g,f'opening-{i}').find(svg+'rect').set('fill',stone)
+    get(g,'child-door').find(svg+'rect').set('fill',stone)
     folder='双盆版'
     s=ET.parse(str(root/folder/(name+'-主卫原外移门局部平面.svg'))).getroot()
     drop(g,'floor-5','floor-6','wall-11','wall-12','fridges','master-vanity','master-wc','master-shower','label-5','label-6','dim-衣帽间进深')
@@ -94,17 +99,19 @@ def remodel(name=None):
     rect(get(g,'floors'),4270,0,3650,2120,floor,id='child-room')
     rect(get(g,'floors'),4270,2370,1130,230,'#faf7f0')
     # 绿线中心位于主卫北墙厚度范围，门轴靠厨房，向室内开。
-    door=group(g,'child-door','儿童房门 · 暂按洞宽 900 mm，西铰内开')
+    door=group(g,'child-door','儿童房门 · 暂按洞宽 910 mm，门扇宽 827 mm，西铰内开')
     rect(door,4270,2120,1130,250,'#f7f4eb')
     # 100 厚门垛，双盆版 移门推至最北端 y=2240 时，尚余 20 mm，需复核五金。
-    for x in [4270,5285]:rect(door,x,2120,115,100,green)
-    for x in [4385,5250]:rect(door,x,2110,35,120,navy)
-    attr(door,data_opening_mm=900)
-    line(door,'M5250 2120 A830 830 0 0 0 4420 1290',green,12,stroke_dasharray='46 34')
-    rect(door,4400,1290,40,830,light,stroke=green,stroke_width=16)
-    line(door,'M4440 1380h48v87',navy,14)
-    add(door,'circle',cx=4420,cy=2120,r=23,fill=green)
-    text(door,4835,2296,'门洞 900',134,green,700)
+    for x in [4270,5290]:rect(door,x,2120,110,100,green)
+    for x in [4380,5250]:rect(door,x,2110,40,120,navy)
+    leaf=827
+    hinge=(2*4835-leaf)//2
+    attr(door,data_opening_mm=910,data_leaf_mm=leaf)
+    line(door,f'M{hinge+leaf} 2120 A{leaf} {leaf} 0 0 0 {hinge} {2120-leaf}',green,12,stroke_dasharray='46 34')
+    rect(door,hinge,2120-leaf,38,leaf,light,stroke=green,stroke_width=16)
+    line(door,f'M{hinge+38} 1380h48v87',navy,14)
+    add(door,'circle',cx=hinge,cy=2120,r=23,fill=green)
+    text(door,4835,2296,'门洞 910',134,green,700)
     shaft=get(g,'shaft-3')
     attr(shaft,stroke='#966219',stroke_width=20)
     text(get(g,'shafts'),6370,257,'保留竖井',136,'#714909',700)
@@ -159,7 +166,7 @@ def comparison():
     rect(get(before,'walls'),5400,2050,150,70,coral)
     for source,x,t,legend,c,caption in [
         (before,310,'改造前','拟拆隔墙',coral,'拆除内部隔墙、两樘旧门及原有卫浴设施。'),
-        (remodel(),5070,'改造后','新增房门',green,'门洞暂按 900 居中布置，向内开，开启后靠厨房侧。')]:
+        (remodel(),5070,'改造后','新增房门',green,'门洞暂按 910 居中布置，向内开，开启后靠厨房侧。')]:
         text(page,x+40,935,t,202,navy,700,'start')
         rect(page,x+3120,800,220,105,c)
         text(page,x+3430,920,legend,153,c,600,'start')

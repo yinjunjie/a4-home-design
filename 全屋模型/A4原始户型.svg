@@ -401,10 +401,10 @@
 <rect x="-15" y="0" width="38" height="710" fill="#f6eee3" stroke="#20353c" stroke-width="14" />
 <path d="M22 598h41v-88" stroke="#556c73" stroke-width="16" fill="none" />
 </g>
-<g id="swing-10" inkscape:label="主卧 · 开门示意" transform="translate(4385 6180) rotate(0)" data-leaf-mm="840"><title>主卧 · 开门示意</title>
-<path d="M840 0A840 840 0 0 1 0 840" stroke="#739094" stroke-width="13" fill="none" stroke-dasharray="58 36"/>
-<rect x="-15" y="0" width="38" height="840" fill="#f6eee3" stroke="#20353c" stroke-width="14" />
-<path d="M22 728h41v-88" stroke="#556c73" stroke-width="16" fill="none" />
+<g id="swing-10" inkscape:label="主卧 · 开门示意" transform="translate(4385 6180) rotate(0)" data-leaf-mm="827"><title>主卧 · 开门示意</title>
+<path d="M827 0A827 827 0 0 1 0 827" stroke="#739094" stroke-width="13" fill="none" stroke-dasharray="58 36"/>
+<rect x="-15" y="0" width="38" height="827" fill="#f6eee3" stroke="#20353c" stroke-width="14" />
+<path d="M22 715h41v-88" stroke="#556c73" stroke-width="16" fill="none" />
 </g>
 <g id="swing-13" inkscape:label="次卧 · 开门示意" transform="translate(-250 6335) rotate(90)" data-leaf-mm="830"><title>次卧 · 开门示意</title>
 <path d="M830 0A830 830 0 0 1 0 830" stroke="#739094" stroke-width="13" fill="none" stroke-dasharray="58 36"/>

@@ -1,6 +1,6 @@
 import {buildBathEntry} from './bath-entry.js'
 import {buildStorage} from './wc-storage.js'
-import {base,ceiling,machineHeight,connector,depth,unitWidth,unitDepth,left,right,center,width,sidePanel,bayStart,bayEnd,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
+import {base,ceiling,machineHeight,connector,depth,unitWidth,unitDepth,left,right,center,width,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {buildNiche} from './niche.js'
@@ -63,7 +63,7 @@ export const doubleB={
   box(5550,2370,2370,2020,2540,160,'gypsum','主卫吊顶')
   box(6300,3240,500,220,2532,8,'light','主卫顶灯')
   box(6795,5200,480,200,2532,8,'light','厕间顶灯')
-  box(bayStart,4390,bayEnd-bayStart,wallBack-4390,2540,160,'gypsum','洗烘吊顶')
+  box(left,4390,width,wallBack-4390,2540,160,'gypsum','洗烘吊顶')
   group('墙体')
   // 洗烘背墙饰面止于水箱墙左侧，保留柜体和置物格的净深。
   for(const [x,z,w,d] of [[5540,2370,10,entry-2370-35],[5540,entry+opening+35,10,4390-entry-opening-35],[5550,2360,2370,10],
@@ -168,9 +168,7 @@ export const doubleB={
   group('洗烘叠放架')
   box(center-unitWidth/2,northFront+30,unitWidth,unitDepth-30,machineHeight,connector,'gray','叠放连接架')
   machine(machineHeight+connector,true)
-  // 保持原墙和竖管位置，侧封板内面限定机位净宽；上柜独立承重。
-  group('饰面')
-  for(const x of [bayStart,right])box(x,northFront,sidePanel,depth,0,ceiling,'white','洗烘侧封板')
+  // 洗烘两侧敞开，白色吊柜独立承重。
   group('洗烘上柜')
   const topPanel=ceiling-40-18, clearHeight=topPanel-base-18
   const inner=width-36, cabinetFront=northFront+22
@@ -187,7 +185,7 @@ export const doubleB={
    panels.push(pivot(cabinet,'上柜门轴'+x,x<center?x:x+doorWidth,northFront,cabinet.children.slice(first)))
   }
   box(left,northFront,width,depth,ceiling-40,40,'white','吊柜顶封板')
-  block(bayStart,northFront,bayEnd-bayStart,wallBack-northFront)
+  block(left,northFront,width,wallBack-northFront)
   return {door,bathDoor,get slide(){return bathDoor.pivot},panels,drum,nicheDoors,storageDoors}
  }
 }

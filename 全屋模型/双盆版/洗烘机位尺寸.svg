@@ -7,11 +7,9 @@
 <text x="68" y="180" fill="#106d61" font-weight="700" font-size="31" text-anchor="start" transform="rotate(0 68 180)">01　正立面</text>
 <text x="625" y="180" fill="#106d61" font-weight="700" font-size="31" text-anchor="start" transform="rotate(0 625 180)">02　侧剖面</text>
 <text x="1110" y="180" fill="#106d61" font-weight="700" font-size="31" text-anchor="start" transform="rotate(0 1110 180)">03　尺寸核对</text>
-<rect x="240" y="267.19999999999993" width="97.60000000000001" height="267.2" rx="0" fill="#fff" stroke="#506662" stroke-width="1.5"/>
-<rect x="337.6" y="267.19999999999993" width="97.60000000000001" height="267.2" rx="0" fill="#fff" stroke="#506662" stroke-width="1.5"/>
-<path d="M240 280h195.20000000000002" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
-<rect x="233.6" y="267.19999999999993" width="6.4" height="812.8000000000001" rx="0" fill="#d6dfdc" stroke="#506662" stroke-width="1.5"/>
-<rect x="435.20000000000005" y="267.19999999999993" width="6.4" height="812.8000000000001" rx="0" fill="#d6dfdc" stroke="#506662" stroke-width="1.5"/>
+<rect x="240" y="267.19999999999993" width="104" height="267.2" rx="0" fill="#fff" stroke="#506662" stroke-width="1.5"/>
+<rect x="344" y="267.19999999999993" width="104" height="267.2" rx="0" fill="#fff" stroke="#506662" stroke-width="1.5"/>
+<path d="M240 280h208" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
 <rect x="942" y="267.19999999999993" width="16" height="812.8000000000001" rx="0" fill="#d8eae5" stroke="none" stroke-width="1.5"/>
 <rect x="958" y="267.19999999999993" width="28" height="812.8000000000001" rx="0" fill="#c1ceca" stroke="#506662" stroke-width="1.5"/>
 <rect x="750" y="267.19999999999993" width="192" height="267.2" rx="0" fill="#fff" stroke="#506662" stroke-width="1.5"/>
@@ -19,29 +17,29 @@
 <rect x="757" y="400.79999999999995" width="179" height="6" rx="0" fill="#eef2ef" stroke="#506662" stroke-width="1.5"/>
 <rect x="757" y="285.76" width="179" height="6" rx="0" fill="#eef2ef" stroke="#506662" stroke-width="1.5"/>
 <text x="846" y="476.79999999999995" fill="#506662" font-weight="500" font-size="22" text-anchor="middle" transform="rotate(0 846 476.79999999999995)">白色吊柜</text>
-<rect x="241.6" y="813.76" width="192" height="266.24" rx="6" fill="#f6f7f5" stroke="#506662" stroke-width="1.5"/>
+<rect x="248" y="813.76" width="192" height="266.24" rx="6" fill="#f6f7f5" stroke="#506662" stroke-width="1.5"/>
 <rect x="750" y="813.76" width="192" height="266.24" rx="6" fill="#f0f3f2" stroke="#506662" stroke-width="1.5"/>
-<circle cx="337.6" cy="948.16" r="74" fill="#c1cccb"/>
-<circle cx="337.6" cy="948.16" r="66" fill="#394b50"/>
-<circle cx="337.6" cy="948.16" r="54" fill="#52666a"/>
-<rect x="258.6" y="826.76" width="43" height="18" rx="2" fill="#e6eae8" stroke="#a8bcb6" stroke-width="1.5"/>
-<rect x="350.6" y="826.76" width="65" height="18" rx="2" fill="#203938" stroke="#203938" stroke-width="1.5"/>
+<circle cx="344" cy="948.16" r="74" fill="#c1cccb"/>
+<circle cx="344" cy="948.16" r="66" fill="#394b50"/>
+<circle cx="344" cy="948.16" r="54" fill="#52666a"/>
+<rect x="265" y="826.76" width="43" height="18" rx="2" fill="#e6eae8" stroke="#a8bcb6" stroke-width="1.5"/>
+<rect x="357" y="826.76" width="65" height="18" rx="2" fill="#203938" stroke="#203938" stroke-width="1.5"/>
 <text x="846" y="954.16" fill="#506662" font-weight="500" font-size="24" text-anchor="middle" transform="rotate(0 846 954.16)">洗衣机</text>
-<rect x="241.6" y="536" width="192" height="266.24" rx="6" fill="#f6f7f5" stroke="#506662" stroke-width="1.5"/>
+<rect x="248" y="536" width="192" height="266.24" rx="6" fill="#f6f7f5" stroke="#506662" stroke-width="1.5"/>
 <rect x="750" y="536" width="192" height="266.24" rx="6" fill="#f0f3f2" stroke="#506662" stroke-width="1.5"/>
-<circle cx="337.6" cy="670.4" r="74" fill="#c1cccb"/>
-<circle cx="337.6" cy="670.4" r="66" fill="#394b50"/>
-<circle cx="337.6" cy="670.4" r="54" fill="#52666a"/>
-<rect x="258.6" y="549" width="43" height="18" rx="2" fill="#e6eae8" stroke="#a8bcb6" stroke-width="1.5"/>
-<rect x="350.6" y="549" width="65" height="18" rx="2" fill="#203938" stroke="#203938" stroke-width="1.5"/>
+<circle cx="344" cy="670.4" r="74" fill="#c1cccb"/>
+<circle cx="344" cy="670.4" r="66" fill="#394b50"/>
+<circle cx="344" cy="670.4" r="54" fill="#52666a"/>
+<rect x="265" y="549" width="43" height="18" rx="2" fill="#e6eae8" stroke="#a8bcb6" stroke-width="1.5"/>
+<rect x="357" y="549" width="65" height="18" rx="2" fill="#203938" stroke="#203938" stroke-width="1.5"/>
 <text x="846" y="676.4" fill="#506662" font-weight="500" font-size="24" text-anchor="middle" transform="rotate(0 846 676.4)">干衣机</text>
-<rect x="241.6" y="802.24" width="192" height="11.52" rx="0" fill="#c2ceca" stroke="#506662" stroke-width="1.5"/>
+<rect x="248" y="802.24" width="192" height="11.52" rx="0" fill="#c2ceca" stroke="#506662" stroke-width="1.5"/>
 <rect x="750" y="802.24" width="192" height="11.52" rx="0" fill="#c2ceca" stroke="#506662" stroke-width="1.5"/>
 <path d="M82 1080H565 M618 1080H1050" fill="none" stroke="#203938" stroke-width="3"/>
-<path d="M240 241h195.20000000000002m-6 7l12 -14M234 248l12 -14" fill="none" stroke="#106d61" stroke-width="1.5"/>
-<text x="337.6" y="228" fill="#106d61" font-weight="600" font-size="23" text-anchor="middle" transform="rotate(0 337.6 228)">净宽 610</text>
-<path d="M241.6 1126h192m-6 7l12 -14M235.6 1133l12 -14" fill="none" stroke="#106d61" stroke-width="1.5"/>
-<text x="337.6" y="1113" fill="#106d61" font-weight="600" font-size="23" text-anchor="middle" transform="rotate(0 337.6 1113)">机宽 600</text>
+<path d="M240 241h208m-6 7l12 -14M234 248l12 -14" fill="none" stroke="#106d61" stroke-width="1.5"/>
+<text x="344" y="228" fill="#106d61" font-weight="600" font-size="23" text-anchor="middle" transform="rotate(0 344 228)">净宽 650</text>
+<path d="M248 1126h192m-6 7l12 -14M242 1133l12 -14" fill="none" stroke="#106d61" stroke-width="1.5"/>
+<text x="344" y="1113" fill="#106d61" font-weight="600" font-size="23" text-anchor="middle" transform="rotate(0 344 1113)">机宽 600</text>
 <path d="M750 1126h192m-6 7l12 -14M744 1133l12 -14" fill="none" stroke="#106d61" stroke-width="1.5"/>
 <text x="846" y="1113" fill="#106d61" font-weight="600" font-size="23" text-anchor="middle" transform="rotate(0 846 1113)">机深 600</text>
 <path d="M150 1080V534.4m-6 7l12 -14M144 1087l12 -14" fill="none" stroke="#106d61" stroke-width="1.5"/>
@@ -54,24 +52,24 @@
 <text x="667" y="673.5999999999999" fill="#106d61" font-weight="600" font-size="23" text-anchor="middle" transform="rotate(-90 667 673.5999999999999)">吊顶标高 2540</text>
 <path d="M950 267.19999999999993v-31h59" fill="none" stroke="#a04922" stroke-width="2"/>
 <text x="1050" y="222" fill="#a04922" font-weight="600" font-size="21" text-anchor="end" transform="rotate(0 1050 222)">机后 50</text>
-<path d="M226 534.4H449.20000000000005M750 534.4h192" fill="none" stroke="#a04922" stroke-width="2"/>
+<path d="M226 534.4H462M750 534.4h192" fill="none" stroke="#a04922" stroke-width="2"/>
 <text x="1110" y="274" fill="#506662" font-weight="500" font-size="24" text-anchor="start" transform="rotate(0 1110 274)">整组机器（含叠放连接件）</text>
 <text x="1110" y="333" fill="#203938" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 333)">600 × 600 × 1700</text>
 <path d="M1110 369H1730" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
 <text x="1110" y="424" fill="#506662" font-weight="500" font-size="24" text-anchor="start" transform="rotate(0 1110 424)">机位净空</text>
-<text x="1110" y="483" fill="#a04922" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 483)">610 × 600 × 1705</text>
+<text x="1110" y="483" fill="#a04922" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 483)">650 × 600 × 1705</text>
 <path d="M1110 519H1730" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
 <text x="1110" y="574" fill="#506662" font-weight="500" font-size="24" text-anchor="start" transform="rotate(0 1110 574)">净缝</text>
-<text x="1110" y="633" fill="#a04922" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 633)">左 5　右 5　上 5</text>
+<text x="1110" y="633" fill="#a04922" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 633)">左 25　右 25　上 5</text>
 <path d="M1110 669H1730" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
 <text x="1110" y="724" fill="#506662" font-weight="500" font-size="24" text-anchor="start" transform="rotate(0 1110 724)">白色吊柜（含顶封板）</text>
-<text x="1110" y="783" fill="#203938" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 783)">610 × 600 × 835</text>
+<text x="1110" y="783" fill="#203938" font-weight="700" font-size="38" text-anchor="start" transform="rotate(0 1110 783)">650 × 600 × 835</text>
 <path d="M1110 819H1730" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
-<text x="1110" y="883" fill="#106d61" font-weight="700" font-size="27" text-anchor="start" transform="rotate(0 1110 883)">墙间宽度保持 650</text>
-<text x="1110" y="933" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 933)">两侧各设 20 厚收口板，净宽按板内侧计算。</text>
+<text x="1110" y="883" fill="#106d61" font-weight="700" font-size="27" text-anchor="start" transform="rotate(0 1110 883)">机位净宽 650，两侧不设侧板</text>
+<text x="1110" y="933" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 933)">机器居中，左右各留 25，吊柜与机位同宽。</text>
 <text x="1110" y="989" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 989)">机后另留 50 走管，正面与竖管北侧齐平。</text>
 <text x="1110" y="1045" fill="#203938" font-weight="400" font-size="24" text-anchor="start" transform="rotate(0 1110 1045)">柜底从完成地面起算，吊柜独立承重。</text>
 <path d="M68 1167H1732" fill="none" stroke="#a8bcb6" stroke-width="1.5"/>
-<text x="68" y="1221" fill="#506662" font-weight="400" font-size="23" text-anchor="start" transform="rotate(0 68 1221)">按业主提供的整组尺寸及净缝绘制。安装前请按机型复核振动、散热、接管、找平及检修要求。</text>
+<text x="68" y="1221" fill="#506662" font-weight="400" font-size="23" text-anchor="start" transform="rotate(0 68 1221)">按业主提供的整组尺寸绘制。安装前请按机型复核振动、散热、接管、找平及检修要求。</text>
 <text x="1732" y="1221" fill="#106d61" font-weight="600" font-size="23" text-anchor="end" transform="rotate(0 1732 1221)">A4　/　尺寸示意</text>
 </svg>

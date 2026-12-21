@@ -1,6 +1,6 @@
 // 由原始模型数据生成 01 精装现状。二维 x,y 对应三维 x,z，单位 mm。
 import { writeFileSync } from 'node:fs'
-import { walls, floors, spaces } from './data.js'
+import { walls, floors, spaces, bedroomDoor } from './data.js'
 
 const out = []
 const emit = s => out.push(s)
@@ -270,7 +270,7 @@ for(const [i,{horizontal,a,b,p,q,name}] of openings.entries()){
   if(!swing[name]) continue
   const [reverse,far,side]=swing[name]
   const along=reverse?q-35:p+35, across=far?b:a
-  const w=q-p-70
+  const w=name==='主卧'?bedroomDoor.leaf:q-p-70
   const [x,y]=horizontal?[along,across]:[across,along]
   group('swing-'+i,name+' · 开门示意',at(x,y,(horizontal?0:90)+(reverse?180:0))+` data-leaf-mm="${w}"`)
   line(`M${w} 0A${w} ${w} 0 0 ${side>0?1:0} 0 ${w*side}`,fine,13,'stroke-dasharray="58 36"')

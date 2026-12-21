@@ -1,6 +1,6 @@
 import {writeFileSync} from 'node:fs'
 import {unitWidth,unitDepth,top,connector,machineHeight,sideGap,clearance,base,ceiling,
- width,depth,serviceDepth,sidePanel,machineSize,openingSize,cabinetSize} from './laundry.js'
+ width,depth,serviceDepth,machineSize,openingSize,cabinetSize} from './laundry.js'
 
 const ink='#203938',muted='#506662',green='#106d61',rust='#a04922',rule='#a8bcb6'
 const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1260" width="1800" height="1260" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
@@ -27,7 +27,6 @@ text(1110,180,'03　尺寸核对',31,green,700)
 const cw=width*k,cd=depth*k
 for(const x of [L,L+cw/2])rect(x,Y(ceiling),cw/2,(ceiling-base)*k,'#fff')
 path(`M${L} ${Y(ceiling-40)}h${cw}`)
-for(const x of [L-sidePanel*k,L+cw])rect(x,Y(ceiling),sidePanel*k,ceiling*k,'#d6dfdc')
 rect(S+cd,Y(ceiling),serviceDepth*k,ceiling*k,'#d8eae5','none')
 rect(S+cd+serviceDepth*k,Y(ceiling),28,ceiling*k,'#c1ceca')
 rect(S,Y(ceiling),cd,(ceiling-base)*k)
@@ -67,12 +66,12 @@ for(const [i,[name,value]] of [
  text(1110,y+59,value,38,i===1||i===2?rust:ink,700)
  path('M1110 '+(y+95)+'H1730')
 }
-text(1110,883,'墙间宽度保持 '+(width+2*sidePanel),27,green,700)
-text(1110,933,'两侧各设 '+sidePanel+' 厚收口板，净宽按板内侧计算。')
+text(1110,883,'机位净宽 '+width+'，两侧不设侧板',27,green,700)
+text(1110,933,'机器居中，左右各留 '+sideGap+'，吊柜与机位同宽。')
 text(1110,989,'机后另留 '+serviceDepth+' 走管，正面与竖管北侧齐平。')
 text(1110,1045,'柜底从完成地面起算，吊柜独立承重。')
 path('M68 1167H1732')
-text(68,1221,'按业主提供的整组尺寸及净缝绘制。安装前请按机型复核振动、散热、接管、找平及检修要求。',23,muted)
+text(68,1221,'按业主提供的整组尺寸绘制。安装前请按机型复核振动、散热、接管、找平及检修要求。',23,muted)
 text(1732,1221,'A4　/　尺寸示意',23,green,600,'end')
 svg.push('</svg>')
 writeFileSync('../双盆版/洗烘机位尺寸.svg',svg.join('\n'))
