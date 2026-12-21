@@ -1,6 +1,5 @@
 // 按家具定位和主卧内墙绘制宽度测算。虚线床架仅作通道校核。
 import {writeFileSync} from 'node:fs'
-import {execFileSync} from 'node:child_process'
 import plan from './furniture.json' with {type:'json'}
 const [x,z,d,w]=plan.wardrobe,bay=plan.entryBay,h=plan.wardrobeHeight
 const pitch=(w-bay)/4,gap=5740-x-d,door=z-7005,curtain=9530-z-w
@@ -94,4 +93,3 @@ text(818,1052,'复尺时核对窗帘、墙插、筒灯与吊顶，尺寸不作�
 s+='</svg>'
 const file='../双盆版/主卧床尾衣柜测算'
 writeFileSync(file+'.svg',s)
-execFileSync('inkscape',[file+'.svg','-w','2132','-o',file+'.png'])

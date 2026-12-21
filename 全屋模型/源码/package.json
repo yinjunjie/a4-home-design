@@ -10,9 +10,17 @@
   "name": "a4-home",
   "scripts": {
     "browser:install": "playwright-core install chromium --no-shell",
-    "build": "node build-plans.mjs && node build.mjs && node verify-skirting.mjs",
+    "build": "node build.mjs",
+    "quick": "node build.mjs",
+    "local": "node build.mjs --preview",
+    "verify:quick": "node build.mjs --check",
+    "plans": "node build-plans.mjs",
+    "export:glb": "node build.mjs --export",
+    "build:full": "node build.mjs --full",
     "test": "node check.mjs auto ../打开全屋模型.html",
-    "verify": "node verify-skirting.mjs && node verify-b.mjs && node verify-b.mjs --door-c && node verify-b.mjs --swing && node verify-b.mjs --inside && node verify-b.mjs --bus && node verify-b.mjs --original && npm test && node verify-variants.mjs && node check-finishes.mjs auto",
-    "gallery": "node gallery.mjs && node overview-b.mjs && node check-finishes.mjs"
+    "verify:core": "node verify-skirting.mjs && node verify-b.mjs && node verify-b.mjs --door-c && node verify-b.mjs --swing && node verify-b.mjs --inside && node verify-b.mjs --bus && node verify-b.mjs --original && npm test && node verify-variants.mjs",
+    "verify": "npm run verify:core && node check-finishes.mjs auto",
+    "gallery": "node gallery.mjs && node overview-b.mjs && node check-finishes.mjs",
+    "deliver": "npm run build:full && npm run verify:core && npm run gallery"
   }
 }

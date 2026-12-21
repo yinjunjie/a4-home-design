@@ -57,16 +57,22 @@
 
 ## 重新生成
 
-使用 Node.js 22 或 24、Chromium、Python 3、lxml、Inkscape 和中文字体。项目根目录运行 `bash cloud-setup.sh` 准备 Node 依赖与浏览器。可以通过 CHROMIUM_PATH 指定浏览器，通过 PYTHON 指定 Python 解释器。
+日常以[最新网页](全屋模型/打开全屋模型.html)为准。独立 GLB、PNG 图纸和整套预览随定稿刷新，可能与最新网页有差异。
 
-```sh
-cd 全屋模型/源码
-npm run build
-npm run verify
-npm run gallery
-```
+使用 Node.js 22 或 24、Chromium、Python 3 和 lxml。项目根目录运行一次 `bash cloud-setup.sh` 准备 Node 依赖与浏览器。可通过 CHROMIUM_PATH、PYTHON 指定程序。生成 PNG 图纸还需要 Inkscape 和中文字体。以下命令在 `全屋模型/源码` 执行，每次按需选一条。
 
-构建生成双盆 B 图纸、离线入口及七份 GLB。网页可切换门款和餐厅墙面饰面，GLB 分别保存精装现状、双盆 B 默认组合、儿童房门 C（均配主卫内移门），以及主卫隐形门、内移门、巴士移门和原外移门。校验覆盖离线加载、踢脚线高度与墙板下沿、模型尺寸、门扇避让、漫游通行、拉篮与冰箱门联动和手机布局。每次推送到 `main`，GitHub Actions 都会检查并同步[公开查看站](https://yinjunjie.github.io/a4-home-model-viewer/)。仅发布全屋模型网页，包含内嵌图纸和室内实拍。网页内容相同则跳过重复提交。
+| 命令 | 用途 |
+| --- | --- |
+| `npm run build` 或 `npm run quick` | 默认快速更新，单文件打包并离线检查，成功后替换网页 |
+| `npm run build -- child laundry entry` | 快速更新，同时检查指定区域，参数可多选 |
+| `npm run local -- laundry` | 快速更新并在 `output/preview/laundry.png` 生成局部效果图，可指定多个区域 |
+| `npm run deliver` | 定稿时依次运行 `build:full`、`verify:core`、`gallery`，包含七份 GLB、全套图纸与预览、完整验证，饰面检查仅执行一次 |
+
+区域参数包括儿童房 `child`、洗烘 `laundry`、入户 `entry`、主卫门 `bath`、淋浴 `shower`、主卧厕间 `wc`、衣柜 `wardrobe`、客厅 `living`、餐厅 `dining`。局部检查直接读取新网页中的场景。快速模式不导出 GLB，不调用 Inkscape，不批量截图。初次生成或输入与输出变动时更新相关 SVG 图组，压缩素材按内容复用。`output/` 可重新生成，无需提交。
+
+按需独立运行 `npm run verify:quick -- child` 检查现有网页、`npm run plans` 刷新图纸、`npm run export:glb` 从现有网页导出七份 GLB 及全屋预览、`npm run verify` 验证现有完整交付物，或 `npm run gallery` 刷新全套效果图。独立导出前确认网页已更新。
+
+每次推送到 `main`，GitHub Actions 都会检查并同步[公开查看站](https://yinjunjie.github.io/a4-home-model-viewer/)。仅发布全屋模型网页，包含内嵌图纸和室内实拍。网页内容相同则跳过重复提交。
 
 ## 历史与原始资料
 

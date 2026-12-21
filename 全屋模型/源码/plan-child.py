@@ -3,6 +3,8 @@ from copy import deepcopy
 from pathlib import Path
 from lxml import etree as ET
 import subprocess
+import os
+web_only=os.getenv("A4_WEB_ONLY")=="1"
 root=Path(__file__).resolve().parents[1]
 out=root/'儿童房平面'
 out.mkdir(exist_ok=True)
@@ -42,6 +44,7 @@ def write(g,name,w,dest=out):
     ids=g.xpath('//@id')
     assert len(ids)==len(set(ids))
     ET.ElementTree(g).write(str(f),encoding='utf-8',xml_declaration=True,pretty_print=True)
+    if web_only:return
     subprocess.run(['inkscape',str(f),'-w',str(w),'-o',str(f.with_suffix('.png'))],check=True,stderr=subprocess.PIPE)
 def remove_labels(g,names):
     for n in g.findall(svg+'text'):

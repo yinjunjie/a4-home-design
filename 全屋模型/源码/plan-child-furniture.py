@@ -280,10 +280,12 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
     return g
 
 def write_existing_plans():
-    src=fit(base['remodel'](),True)
-    write(sheet(src),'01-儿童房家具平面',2096)
-    write(sheet(src,True),'02-竖井转角与床尾',1872)
-    for v in (None,'双盆B'):
+    if not base['web_only']:
+        src=fit(base['remodel'](),True)
+        write(sheet(src),'01-儿童房家具平面',2096)
+        write(sheet(src,True),'02-竖井转角与床尾',1872)
+    variants = ['双盆B'] if base['web_only'] else [None,'双盆B']
+    for v in variants:
         full=fit(base['remodel'](v),rectangular_bed=True,full_height_bookcase=True)
         full.find(svg+'desc').text='儿童房到顶书架方案。矩形床与竖井含饰面重叠 28 × 208 mm，详见儿童房家具平面。'
         rect(get(full,'child-furniture'),bed,bed_top,reduced_ex+finish-bed,reduced_depth+finish-bed_top,'#a62e37')
@@ -291,7 +293,8 @@ def write_existing_plans():
         full.find(svg+'title').text=name
         for n in get(full,'sheet').iter(svg+'text'):
             if n.text=='儿童房局改平面图':n.text='儿童房家具布置图'
-        write(full,name,2325)
+        if not base['web_only']:
+            write(full,name,2325)
         if v:
             label = '双盆 B'
             furnish(full,base)
@@ -310,7 +313,7 @@ if __name__=='__main__':
     args = parser.parse_args()
     if not args.rectangular_bed_only and not args.bookcase_only:
         write_existing_plans()
-    if not args.bookcase_only:
+    if not args.bookcase_only and not base['web_only']:
         src = fit(base['remodel'](),True,rectangular_bed=True)
         write(sheet(src,rectangular_bed=True),'儿童房家具平面-竖井720×310-矩形床试摆',2096)
     if not args.rectangular_bed_only:

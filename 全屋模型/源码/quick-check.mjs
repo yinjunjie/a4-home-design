@@ -1,0 +1,119 @@
+import {bedroomDoor} from './data.js'
+import {unitWidth,unitDepth,northFront,top,sideGap,clearance} from './laundry.js'
+import {diningViews} from './dining-review.mjs'
+import {mkdirSync,writeFileSync} from 'node:fs'
+
+const views={child:11,laundry:5,entry:6,bath:20,shower:12,wc:7,wardrobe:18,living:15,dining:6}
+
+export function checkScopes(scopes,preview){
+ if((preview&&!scopes.length)||scopes.some(s=>!Object.hasOwn(views,s))){
+  throw Error('请指定要检查的区域，可多选 '+Object.keys(views).join(' '))
+ }
+}
+
+// 在刚打包的离线网页内检查，不读取上次定稿的 GLB。同步操作合并到一次渲染。
+export async function quickCheck(page,scopes){
+ const report=await page.evaluate(({scopes,bedroomDoor,unitWidth,unitDepth,northFront,top,sideGap,clearance})=>{
+  function check(ok,msg){if(!ok)throw Error(msg)}
+  const canvas=document.querySelector('#stage')
+  check(canvas?.width&&canvas.height&&a4.active===1&&a4.home.children.length,'默认场景未加载')
+  const gl=canvas.getContext('webgl2')
+  check(gl&&!gl.isContextLost(),'WebGL 上下文丢失')
+  const plans=Object.values(sheets)
+  check(plans.length>=15&&plans.every(s=>s.startsWith('data:image/svg+xml;base64,')),'内嵌图纸缺失')
+  const required=['浅木横纹.png','A4侯工户型图.jpg','A4开发商户型图.png',...a4.spaces.flatMap(room=>room.photos.map(name=>name+'.JPG'))]
+  check(required.every(key=>photos[key]?.startsWith('data:image/')),'内嵌素材缺失')
+  const get=name=>{
+   const obj=a4.home.getObjectByName(name)
+   check(obj,'缺少 '+name)
+   return obj
+  }
+  const bounds=name=>{
+   const m=typeof name==='string'?get(name):name
+   m.updateWorldMatrix(true,false)
+   m.geometry.computeBoundingBox()
+   const box=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)
+   return [...box.min,...box.max].map(n=>Math.round(n*1000))
+  }
+  const move=(i,value)=>{
+   a4.doors.targets[i]=value
+   a4.doors.advance(2)
+   check(a4.doors.values[i]===value,'开合未完成 '+i)
+  }
+  if(scopes.includes('child')){
+   const door=bounds('儿童房 · 门洞通铺'),x=(door[0]+door[3])/2,z=(door[2]+door[5])/2
+   const master=bounds('主卧 · 内开木门')
+   check(door[3]-door[0]===bedroomDoor.opening&&master[5]-master[2]===bedroomDoor.leaf,'卧室门宽异常')
+   for(const style of ['C','wood']){
+    a4.setChildStyle(style)
+    move(2,0)
+    const parts=style==='wood'?[bounds('儿童房 · 门扇')]:a4.home.getObjectsByProperty('name','儿童房 · C 木框').map(bounds)
+    const width=Math.max(...parts.map(b=>b[3]))-Math.min(...parts.map(b=>b[0]))
+    check(width===bedroomDoor.leaf&&width===a4.fittings.childDoor.width,'儿童房门宽异常 '+style)
+    for(const state of [0,1]){
+     move(2,state)
+     check(a4.allowed(x,z)===!!state,'儿童房通行异常 '+style)
+    }
+   }
+  }
+  if(scopes.includes('laundry')){
+   const washer=bounds('洗衣机'),dryer=bounds('干衣机'),cab=bounds('吊柜底板')
+   for(const b of [washer,dryer]){
+    check(b[3]-b[0]===unitWidth&&b[5]-northFront===unitDepth&&b[0]-cab[0]===sideGap&&cab[3]-b[3]===sideGap,'洗烘尺寸或侧隙异常')
+   }
+   check(!a4.home.getObjectByName('洗烘侧封板')&&dryer[4]===top&&cab[1]-top===clearance,'洗烘侧板或顶留缝异常')
+   move(3,1);move(4,1)
+   const {panels,drum}=a4.fittings
+   check(panels.length===2&&[...panels,drum].every(m=>Math.abs(m.rotation.y)===Math.PI/2),'洗烘门轴异常')
+   move(3,0);move(4,0)
+  }
+  if(scopes.includes('entry')){
+   const name='入户 · 门洞通铺',floor=bounds(name),hall=bounds('玄关 · 地面')
+   check(floor[4]===hall[4]&&floor[5]===hall[2]&&get(name).material===get('玄关 · 地面').material,'入户地面不连续')
+  }
+  if(scopes.includes('bath')){
+   for(const state of [0,1]){
+    move(1,state)
+    check(a4.allowed(5460,3265)===!!state,'主卫门通行异常')
+   }
+  }
+  if(scopes.includes('shower'))check(a4.allowed(7180,3650)&&!a4.allowed(7180,3120),'淋浴移门通行异常')
+  if(scopes.includes('wc'))for(const i of [0,6]){move(i,1);move(i,0)}
+  if(scopes.includes('wardrobe')){
+   for(const state of [1,0]){
+    move(7,state)
+    check(a4.allowed(5200,7632)===!state,'衣柜开门碰撞异常')
+   }
+  }
+  if(scopes.includes('living')){get('客厅 · 三联电视柜');get('客厅 · 75 英寸电视')}
+  if(scopes.includes('dining')){
+   get('双层窄拉篮')
+   for(const tone of [1,0]){a4.setTone(tone);check(a4.tone===tone,'餐厅饰面切换失败')}
+  }
+  return [plans.length,Object.keys(photos).length]
+ },{scopes,bedroomDoor,unitWidth,unitDepth,northFront,top,sideGap,clearance})
+ console.log('离线检查通过，图纸 %d，素材 %d，局部检查 %s',...report,scopes.join(' ')||'未指定')
+}
+
+export async function previewAreas(page,scopes){
+ mkdirSync('output/preview',{recursive:true})
+ for(const scope of scopes){
+  const data=await page.evaluate(({view,scope,entry})=>{
+   a4.viewDetail(view)
+   a4.doors.targets.splice(0,8,0,1,0,0,0,0,0,0)
+   a4.doors.advance(2)
+   const cam=a4.eye
+   cam.clearViewOffset()
+   if(scope==='entry'){
+    const [,from,to,fov]=entry
+    cam.position.set(...from);cam.lookAt(...to);cam.fov=fov
+   }
+   cam.updateProjectionMatrix()
+   a4.paint()
+   return document.querySelector('#stage').toDataURL().split(',')[1]
+  },{view:views[scope],scope,entry:diningViews.find(([name])=>name==='入户')})
+  const file='output/preview/'+scope+'.png'
+  writeFileSync(file,Buffer.from(data,'base64'))
+  console.log(file)
+ }
+}

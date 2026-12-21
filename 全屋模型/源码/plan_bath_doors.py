@@ -3,7 +3,10 @@ from pathlib import Path
 from copy import deepcopy
 from lxml import etree as ET
 import subprocess
+import os
 from shutil import copyfile
+
+web_only = os.getenv('A4_WEB_ONLY') == '1'
 
 base = Path(__file__).resolve().parent
 out = base.parent / '双盆版'
@@ -93,8 +96,9 @@ def render(kind, full):
     if kind == '内移门':
         default = out / ('双盆B' + size + '平面.svg')
         copyfile(path, default)
-        subprocess.run(['inkscape',str(default),'-w','2480' if full else '1580','-o',str(default.with_suffix('.png'))],check=True)
-    if not full:
+        if not web_only:
+            subprocess.run(['inkscape',str(default),'-w','2480' if full else '1580','-o',str(default.with_suffix('.png'))],check=True)
+    if not full and not web_only:
         subprocess.run(['inkscape',str(path),'-w','1580','-o',str(path.with_suffix('.png'))],check=True)
 
 
@@ -103,11 +107,12 @@ for kind in ('隐形门','内移门','巴士移门'):
         render(kind,full)
 
 # 儿童房的两张双盆 B 合图也使用默认门款，保留原图底版。
-child = base.parent / '儿童房平面'
-default_doors = ET.parse(out / '双盆B全屋平面.svg').find(".//*[@id='bath-doors']")
-for path, width in [(child/'儿童房-双盆B.svg',1860), (child/'家具布置/儿童房家具布置-双盆B.svg',2325)]:
-    doc = ET.parse(path)
-    old = doc.find(".//*[@id='bath-doors']")
-    old.getparent().replace(old, deepcopy(default_doors))
-    doc.write(str(path), encoding='UTF-8', xml_declaration=True)
-    subprocess.run(['inkscape',str(path),'-w',str(width),'-o',str(path.with_suffix('.png'))],check=True)
+if not web_only:
+    child = base.parent / '儿童房平面'
+    default_doors = ET.parse(out / '双盆B全屋平面.svg').find(".//*[@id='bath-doors']")
+    for path, width in [(child/'儿童房-双盆B.svg',1860), (child/'家具布置/儿童房家具布置-双盆B.svg',2325)]:
+        doc = ET.parse(path)
+        old = doc.find(".//*[@id='bath-doors']")
+        old.getparent().replace(old, deepcopy(default_doors))
+        doc.write(str(path), encoding='UTF-8', xml_declaration=True)
+        subprocess.run(['inkscape',str(path),'-w',str(width),'-o',str(path.with_suffix('.png'))],check=True)
