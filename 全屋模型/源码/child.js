@@ -34,6 +34,36 @@ export function childLayout({walls,floors,spaces,measures}){
  measures[12]=[openingLeft,wallZ+60,openingRight,wallZ+60]
 }
 
+function verticalGrain(m){
+ const {uv}=m.geometry.attributes
+ for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),uv.getX(i))
+}
+
+// 一张重复的小贴图表现孔壁阴影及下沿亮边，避免为每个孔单独增加网格。
+function pegHoles(panel,width,height){
+ const pitch=32,diameter=8,cols=Math.floor(width/pitch),rows=Math.floor(height/pitch)
+ const c=document.createElement('canvas')
+ c.width=c.height=128
+ const ctx=c.getContext('2d'),r=diameter/2*c.width/pitch
+ const shade=ctx.createLinearGradient(0,64-r,0,64+r)
+ shade.addColorStop(0,'#291910')
+ shade.addColorStop(.65,'#513322')
+ shade.addColorStop(1,'#94623a')
+ ctx.beginPath();ctx.arc(64,64,r,0,Math.PI*2)
+ ctx.shadowColor='#ffe4bd';ctx.shadowOffsetY=3;ctx.shadowBlur=1
+ ctx.fillStyle=shade;ctx.fill()
+ const map=new T.CanvasTexture(c)
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+ map.wrapS=map.wrapT=T.RepeatWrapping
+ map.repeat.set(cols,rows)
+ const holes=new T.Mesh(new T.PlaneGeometry(cols*pitch/1000,rows*pitch/1000),
+  new T.MeshStandardMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}))
+ holes.name='洞洞板 · 圆孔'
+ holes.rotation.y=-Math.PI/2
+ holes.position.x=-finish/2000
+ panel.add(holes)
+}
+
 export function buildChild({home,group,box,block,round,add,layers},northWindows,skirtingHeight){
  const wood='maple'
  function soft(name,x,z,w,d,y,h,key,r=14){
@@ -42,9 +72,12 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  group('顶面')
  round(5990,1290,2660,202,39,'light').name='儿童房吸顶灯'
  group('饰面')
- box(left,0,finish,shaftDepth,0,H,wood,'竖井西饰面')
+ box(left,0,finish,front,0,750,wood,'竖井西饰面')
  box(right-finish,0,finish,shaftDepth,0,H,wood,'竖井东饰面')
- box(left,shaftDepth,right-left,finish,0,H,wood,'竖井可拆饰面')
+ box(shaftX,shaftDepth,right-shaftX,finish,0,H,wood,'竖井可拆饰面')
+ // 竖井侧面和书架西侧共用一块板，北墙至桌沿连续 600 mm。
+ const board=box(left,0,finish,front+shelfDepth,750,H-750,wood,'书桌侧洞洞板')
+ pegHoles(board,front+shelfDepth,H-750)
  block(left,0,right-left,front)
  // 两侧分别收至窗台板下沿，书桌背后已有背板。每块木饰面间留 3 mm 暗缝。
  function wainscot(name,x,width,bottom,sillHeight,count){
@@ -100,7 +133,7 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  block(left,front,shelfWidth,shelfDepth)
 
  group('儿童房 · 开放书架')
- for(const x of [left,bedX-finish])box(x,front,finish,shelfDepth,750,H-750,wood,'书架侧板')
+ box(bedX-finish,front,finish,shelfDepth,750,H-750,wood,'书架侧板')
  const inner=left+finish,clearWidth=shelfWidth-2*finish
  box(inner,front,clearWidth,9,750,H-750,wood,'书架背板')
  // 六格层架，上下错落放置书本，前沿内退。
@@ -154,6 +187,7 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
   box(hingeX+leafWidth-160,hingeZ-20,108,21,998,18,'coal','儿童房内把手'),
   box(hingeX+leafWidth-160,hingeZ+39,108,21,998,18,'coal','儿童房外把手')
  ]
+ verticalGrain(original[0])
  for(const m of original)pivot.attach(m)
 
  // 两款共用门框、门轴和门扇外轮廓，竖窗位于合页侧。
@@ -163,8 +197,7 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  // 从门扇中实际留出玻璃和压条的位置。按整扇门对齐浅橡木竖纹。
  for(const [x,y,w,h] of [[0,10,120,2136],[340,10,leafWidth-340,2136],[120,10,220,250],[120,2040,220,106]]){
   const m=box(hingeX+x,hingeZ+1,w,38,y,h,wood,'儿童房 · C 木框')
-  const {uv}=m.geometry.attributes
-  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),uv.getX(i))
+  verticalGrain(m)
   glazed.attach(m)
  }
  for(const x of [hingeX+120,hingeX+330])glazed.attach(box(x,hingeZ-1,10,42,260,1780,'door','竖窗压条'))

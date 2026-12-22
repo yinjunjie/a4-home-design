@@ -7,14 +7,14 @@ export const entries={
  original:{title:'外移门 · 向南',note:'沿餐厅侧向南滑 675 mm · 净宽 650 mm · 全开距冰箱柜约 240 mm'},
  swing:{title:'1 隐形门',note:'右铰内推 · 净宽约 652 mm · 开到位距马桶前沿约 129 mm'},
  inside:{title:'2 内移门',note:'从餐厅看向右滑 · 净宽 650 mm · 收在马桶旁'},
- bus:{title:'3 巴士移门',note:'关门与餐厅墙板齐平 · 先退入主卫 216 mm，再向右滑 690 mm · 净宽约 690 mm。内退行程待厂家复核。'},
+ bus:{title:'3 巴士移门',note:'关门与餐厅墙板齐平 · 向餐厅外移 54 mm，再向南滑 690 mm · 净宽约 690 mm，全开距冰箱柜约 234 mm。五金待复核。'},
  ghost:{title:'4 幽灵门',note:'轨道藏在门背 · 沿餐厅墙面向右滑 690 mm · 净宽 650 mm · 全开距冰箱柜约 90 mm。五金待复核。'}
 }
-// 门心坐标以毫米计。先穿过暗框，门背越过墙砖后才允许侧移。
+// 门心坐标以毫米计。先向餐厅移出，门背离墙 16 mm 后向南滑。
 export const busTurn=1/3
 function busPosition(t){
- const inward=Math.min(t/busTurn,1),right=Math.max(0,(t-busTurn)/(1-busTurn))
- return [(5384+216*inward)/1000,0,(3265+690*right)/1000]
+ const outward=Math.min(t/busTurn,1),right=Math.max(0,(t-busTurn)/(1-busTurn))
+ return [(5384-54*outward)/1000,0,(3265+690*right)/1000]
 }
 
 export function buildBathEntry({group,layers,box},node,local){
@@ -116,9 +116,9 @@ export function buildBathEntry({group,layers,box},node,local){
  local(carriage,'巴士移门 · 暗拉手',0,1040,-267,8,180,24,'coal')
  for(const z of [-278,-256])local(carriage,'巴士移门 · 指槽收边',0,1040,z,38,180,2,'trim')
  local(carriage,'巴士移门 · 端面回拉扣',0,1040,-340.5,20,95,1.2,'coal')
- // 主卫侧吊轨只示意安装空间，横向伸缩机构需按实际五金深化。
- bus.add(box(5551,2920,20,1380,2205,40,'steel','巴士移门 · 吊轨背座'))
- bus.add(box(5571,2920,58,1380,2190,60,'steel','巴士移门 · 内侧吊轨'))
+ // 餐厅侧吊轨只示意安装空间，横向伸缩机构需按实际五金深化。
+ bus.add(box(5359,2920,6,1380,2205,40,'steel','巴士移门 · 吊轨背座'))
+ bus.add(box(5301,2920,58,1380,2190,60,'steel','巴士移门 · 餐厅侧吊轨'))
  for(const z of [2905,3610]){
   flush.add(box(5389,z,162,15,0,2185,'trim','主卫 · 隐藏门框'))
  }

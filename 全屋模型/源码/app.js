@@ -277,7 +277,7 @@ function content(){
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'局改详情'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','600 + 600 + 250 = 1450'],['背部预留 / 隔墙',fridgeGap+' / '+partition],['侧柜','250 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','360 × 300，下柜为洗烘检修区'],['洗烘水电','2 个电源、进水阀、排水口'],['柜侧管线位','75 × 160'],['主卫马桶','中心距西墙 390'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门位','齐厨房南墙，入口 1130 × 380'],['儿童房门扇','宽 '+layouts[active].fittings.childDoor.width+(layouts[active].fittings.childDoor.style==='C'?'，竖窗 200 × 1760，离地 270':'，原木门')],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','600 + 600 + 250 = 1450'],['背部预留 / 隔墙',fridgeGap+' / '+partition],['侧柜','250 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','360 × 300，下柜为洗烘检修区'],['洗烘水电','2 个电源、进水阀、排水口'],['柜侧管线位','75 × 160'],['主卫马桶','中心距西墙 390'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门位','齐厨房南墙，入口 1130 × 380'],['儿童房门扇','宽 '+layouts[active].fittings.childDoor.width+(layouts[active].fittings.childDoor.style==='C'?'，竖窗 200 × 1760，离地 270':'，浅橡木竖纹')],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['书桌侧洞洞板','宽 600 × 高 1950，北墙至桌沿'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active?'<h3>客厅与卧室</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['两卧衣柜','各宽 2200 × 深 600 × 高 2500，拉手另凸 28'],['柜门','Poliform Cover 风格 · 奶咖荔枝皮纹，四扇各占 550，内部待定'],['主卧西墙','房门全开后余 125，窗帘侧留 200'],['次卧西北角','沿北墙，门朝南，距全开的房门约 330']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高',(active?'1450':'1200')+' × 600 × 2510']])+
@@ -420,6 +420,7 @@ function viewDetail(n){
  }else{
   const [,i,v]=views[n]
   if(n===7&&doorState)doorState.targets[0]=0
+  if(n===28&&doorState)doorState.targets[2]=0
   if(n===27&&doorState){doorState.targets[7]=doorState.values[7]=0;doorState.apply()}
   if(n===25&&doorState)doorState.targets[5]=1
   switchMode('walk',i,n)
@@ -438,6 +439,9 @@ function viewDetail(n){
   }else if(n===20||n===21){
    if(W<=860)pos[6]=2*Math.atan(Math.tan(pos[6]*Math.PI/360)*2.08)*180/Math.PI
    else pos[6]=Math.max(pos[6],2*Math.atan(1.12/((n===20?2.25:1.36)*eye.aspect*(1-425/W)))*180/Math.PI)
+  }else if(n===28&&W<=860){
+   // 在顶部选项和下方详情面板之间保留整樘门。
+   pos[5]=-.05;pos[6]=114
   }else if(n===6)pos[6]=Math.max(64,Math.min(125,2*Math.atan(2.13/(3.05*eye.aspect*(W<=860?1:1-415/W)))*180/Math.PI+3))
   else if(W<=860)pos[6]=Math.min(119,pos[6]+32)
   setView(i,pos)
@@ -462,7 +466,7 @@ function setChildStyle(key,compare=false){
  if(compare){
   // 仅关闭影响对比的两扇门，保留其他柜体和饰面状态。
   doorState.targets[1]=doorState.targets[2]=0
-  if(preview||![11,19,24].includes(focus))return viewDetail(11)
+  if(preview||![11,19,24,28].includes(focus))return viewDetail(11)
  }
  if(panel==='variants')syncReview()
  else if(panel)content()
@@ -475,7 +479,7 @@ function options(){
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
   const i=fixtures.findIndex(([k])=>k===b.dataset.door)
   const n=fixtures[i][2]
-  if(![3,10,n].includes(focus)&&!(b.dataset.door==='niche'&&focus===25)&&!(n===18&&focus===23)&&!(n===11&&[19,24].includes(focus))&&!(n===20&&[6,21,22,24].includes(focus)))viewDetail(n)
+  if(![3,10,n].includes(focus)&&!(b.dataset.door==='niche'&&focus===25)&&!(n===18&&focus===23)&&!(n===11&&[19,24,28].includes(focus))&&!(n===20&&[6,21,22,24].includes(focus)))viewDetail(n)
   doorState.targets[i]=1-doorState.targets[i];syncActions()
  }
  for(const b of document.querySelectorAll('[data-focus]'))b.onclick=()=>viewDetail(+b.dataset.focus)

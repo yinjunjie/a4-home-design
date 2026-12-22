@@ -67,7 +67,7 @@ assert.deepEqual(nodes.filter(n=>['主卫 · 幽灵门','主卫 · 巴士移门'
 assert.equal(nodes.some(n=>n.name==='主卫 · 吊轨'),outer)
 assert.equal(nodes.some(n=>n.name==='主卫 · 内侧吊轨'),inside)
 assert(animations[0].channels.some(c=>nodes[c.target.node]===axis&&c.target.path===(swing?'rotation':'translation')))
-assert.equal(nodes.some(n=>n.name==='巴士移门 · 内侧吊轨'),bus)
+assert.equal(nodes.some(n=>n.name==='巴士移门 · 餐厅侧吊轨'),bus)
 if(bus){
  // 读取实际 GLB 动画数据，核实往返两次拐点，无斜向穿墙插值。
  const clip=animations[0],channel=clip.channels.find(c=>nodes[c.target.node]===axis)
@@ -80,18 +80,18 @@ if(bus){
  }
  assert.equal(sampler.interpolation??'LINEAR','LINEAR')
  assert.deepEqual(floats(sampler.input,1),[0,800,1200,2200,2600,3400])
- const shut=[5384,0,3265],turn=[5600,0,3265],opened=[5600,0,3955]
+ const shut=[5384,0,3265],turn=[5330,0,3265],opened=[5330,0,3955]
  assert.deepEqual(floats(sampler.output,3),[opened,turn,shut,shut,turn,opened].flat())
 }
 if(flush||inside){
  const open=transform(axis)
- const obstacles=nodes.filter(n=>['巴士移门 · 内侧吊轨','巴士移门 · 吊轨背座','双盆 B · 墙砖','主卫 · 朝北马桶','主卫 · 洁具','洗烘上柜','嵌入柜','主卫 · 内侧吊轨','主卫移门 · 门套','主卫 · 隐藏门框','主卫 · 暗框门楣','主卫移门 · 上门套','主卫门楣','内移门 · 吊轨背座','主卫 · 隐形门墙板','餐厅东墙护墙板','墙体'].includes(n.name)&&
+ const obstacles=nodes.filter(n=>['巴士移门 · 餐厅侧吊轨','巴士移门 · 吊轨背座','双盆 B · 墙砖','主卫 · 朝北马桶','主卫 · 洁具','洗烘上柜','嵌入柜','主卫 · 内侧吊轨','主卫移门 · 门套','主卫 · 隐藏门框','主卫 · 暗框门楣','主卫移门 · 上门套','主卫门楣','内移门 · 吊轨背座','主卫 · 隐形门墙板','餐厅东墙护墙板','墙体'].includes(n.name)&&
    (n.name!=='墙体'||n.mesh!==undefined)).map(n=>[n.name,world(n)])
  const parts=axis.children.map(i=>nodes[i])
  for(let i=0;i<=180;i++){
   const t=i/180
   axis.matrix=(swing?new Matrix4().copyPosition(open).multiply(new Matrix4().makeRotationY(-Math.PI/2*t)):
-   bus?new Matrix4().makeTranslation(5.384+.216*Math.min(i/60,1),0,3.265+.69*Math.max(0,(i-60)/120)):
+   bus?new Matrix4().makeTranslation(5.384-.054*Math.min(i/60,1),0,3.265+.69*Math.max(0,(i-60)/120)):
    new Matrix4().makeTranslation(5.6,0,2.915+.675*t)).toArray()
   if(!i)assert.deepEqual(mm(world(entryNode)),flush?[5365,12,2924,5403,2180,3606]:[5581,8,2915,5619,2198,3615])
   if(bus&&!i){
@@ -113,11 +113,10 @@ if(flush||inside){
   assert.equal(mm(world(node('主卫马桶 · 朝北')))[2]-panel[5],129)
   assert.equal(panel[2]-jambs[0][5],652)
  }else if(bus){
-  assert.deepEqual(panel,[5581,12,3614,5619,2180,4296])
+  assert.deepEqual(panel,[5311,12,3614,5349,2180,4296])
   assert.equal(Math.min(panel[2],jambs[1][2])-jambs[0][5],690)
-  assert.equal(4379-panel[5],83)
-  assert.equal(mm(world(node('水箱盖')))[0]-panel[3],130)
-  assert.equal(panel[0]-5551,30)
+  assert.equal(mm(world(node('过门封板')))[2]-panel[5],234)
+  assert.equal(5365-panel[3],16)
  }else{
   assert.deepEqual(panel,[5581,8,3590,5619,2198,4290])
   assert.equal(panel[2]-jambs[0][5],650)
@@ -323,13 +322,14 @@ assert.deepEqual(span(node('儿童房床头板')),[6720,450,2096,7920,950,2120])
 assert.deepEqual(span(node('床头软靠')),[6756,478,2040,7884,914,2096])
 assert(!world(node('床头软靠')).intersectsBox(world(node('枕头朝南'))))
 assert.deepEqual(span(node('书架台面')),[5992,718,328,6720,750,600])
-assert.deepEqual(span(node('儿童房 · 开放书架')),[5992,750,328,6720,2700,600])
+assert.deepEqual(span(node('儿童房 · 开放书架')),[6010,750,328,6720,2700,600])
+assert.deepEqual(span(node('书桌侧洞洞板')),[5992,750,0,6010,2700,600])
 assert.equal(nodes.filter(n=>n.name==='开放书架层板').length,6)
 assert.deepEqual(nodes.filter(n=>n.name==='书架下柜门').map(span),[
  [5994,42,582,6354,715,600],[6358,42,582,6718,715,600]
 ])
 assert(nodes.some(n=>n.name==='管井'&&span(n).join()==='6010,0,0,6730,2700,310'))
-assert.deepEqual(span(node('竖井可拆饰面')),[5992,0,310,6748,2700,328])
+assert.deepEqual(span(node('竖井可拆饰面')),[6010,0,310,6748,2700,328])
 assert.deepEqual(span(node('矩形床垫')),[6720,350,120,7920,450,2120])
 assert.deepEqual(mm(world(node('矩形床垫')).intersect(world(node('竖井东饰面')))),[6730,350,120,6748,450,310])
 assert(!nodes.some(n=>/客卫|家政台|固定侧封板/.test(n.name)))
@@ -356,7 +356,7 @@ for(let deg=0;deg<=90;deg++){
   }else assert.deepEqual(span(node('儿童房 · 门扇')),[4421,10,2562,5248,2146,2600])
  }
  const swept=world(child)
- for(const k of ['书桌台面','学习椅坐垫','学习椅靠背',entryName,...(swing?[]:[ghost?'幽灵门 · 背轨':bus?'巴士移门 · 内侧吊轨':inside?'主卫 · 内侧吊轨':'主卫 · 吊轨'])])assert(!swept.intersectsBox(world(node(k))),k+' 干涉儿童房门 '+deg)
+ for(const k of ['书桌台面','学习椅坐垫','学习椅靠背',entryName,...(swing?[]:[ghost?'幽灵门 · 背轨':bus?'巴士移门 · 餐厅侧吊轨':inside?'主卫 · 内侧吊轨':'主卫 · 吊轨'])])assert(!swept.intersectsBox(world(node(k))),k+' 干涉儿童房门 '+deg)
 }
 console.log('Cabinet clearance, aligned faces, child furniture and swing OK')
 

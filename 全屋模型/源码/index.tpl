@@ -110,8 +110,8 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 #drawer.review [data-bath-style="ghost"]{grid-column:1/-1}
 #detail .doorCompare strong{font-size:13px}
 #detail .doorCompare .sub{margin-bottom:0}
-#drawer.review .doorCompare .bathOptions{grid-template-columns:repeat(3,1fr)}
-#drawer.review .bathOptions button{padding:7px 1px}
+#drawer.review .doorCompare .doorViews{grid-template-columns:repeat(3,1fr)}
+#drawer.review .doorViews button{padding:7px 1px}
 #detail .doorCompare .grid button{border:1px solid #b3c3bd;background:#fff;padding:5px 9px}
 #detail .doorCompare .grid button.active{background:#205442;color:white}
 </style></head><body>

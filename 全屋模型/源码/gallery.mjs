@@ -61,7 +61,7 @@ try{
     await capture(bathDir+name+'-'+tag,view,{bath,bathOpen})
    }
   }
-  await capture(bathDir+'巴士移门-向内退出',20,{bath:'bus',bathOpen:busTurn})
+  await capture(bathDir+'巴士移门-向餐厅移出',20,{bath:'bus',bathOpen:busTurn})
   await page.evaluate(()=>a4.setTone(1))
   await capture(bathDir+'巴士移门-浅橡木关门',20,{bath:'bus'})
   await page.evaluate(()=>a4.setTone(0))
@@ -70,7 +70,7 @@ try{
   const dest=common+'儿童房门/'
   fs.mkdirSync(dest,{recursive:true})
   for(const [doorStyle,label] of [['wood','原木门'],['C','方案C']]){
-   for(const [name,view] of [['入口',11],['餐厅',19]])await capture(dest+'3D-'+label+'-'+name,view,{doorStyle})
+   for(const [name,view] of [['入口',11],['餐厅',19],['房内',28]])await capture(dest+'3D-'+label+'-'+name,view,{doorStyle})
   }
   await page.evaluate(()=>a4.setChildStyle('wood'))
  }

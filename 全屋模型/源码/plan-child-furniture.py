@@ -105,6 +105,7 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
                              (492,24,120,'#365e60'),(524,35,150,'#879b83')]:
             rect(shelf,desk_right+offset,shelf_back+35,w,h,c,rx=2)
         line(shelf,f'M{desk_right} 579H{bed}',trim,3)
+        rect(shelf,desk_right,0,finish,depth,green,id='desk-pegboard')
     else:
         # 浅台沿用原位置和尺寸，桌前缘同一直线。图中位置为台面俯视。
         shelf=group(f,'book-ledge','可拆浅台 · 左 620 绘本槽，右 158 小夜灯')
@@ -272,7 +273,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
             text(note,3680,2804,f'竖井北边及中心线不动，左右各收 {shrink}，饰面按 {finish}。红区为含饰面重叠范围 {overlap} × {cover_bottom-bed_top}。',82,navy,500,'start')
             arrangement = '床右侧贴东墙，床头贴南墙。床尺寸为外尺寸，图示尺寸待现场复测。'
             if full_height_bookcase:
-                arrangement = '书架前沿与书桌齐平。窗下护墙板顶齐窗台板下沿（暂按 1000），南墙软包床头顶高暂按 950。尺寸待复测。'
+                arrangement = '桌面至顶设整块洞洞板，北墙至桌沿宽 600。窗下护墙板齐窗台下沿约 1000，床头顶高约 950。待复测。'
             text(note,3680,2942,arrangement,74,grey,500,'start')
         else:
             text(note,3680,2804,'书桌、浅台、竖井饰面和床台统一用浅橡木。床尾按竖井轮廓定制，转角见图 02。',82,navy,500,'start')

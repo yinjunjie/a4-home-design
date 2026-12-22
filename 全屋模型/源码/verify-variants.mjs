@@ -121,9 +121,9 @@ try{
       throw Error('主卫门木纹未按关门位置对齐')
     }
     a4.doors.targets[1]=1;a4.doors.advance(.4)
-    if(position()!=='5600,0,3265'||a4.allowed(5600,3265))throw Error('内退阶段异常')
+    if(position()!=='5330,0,3265'||a4.allowed(5330,3265))throw Error('餐厅外移阶段异常')
     a4.doors.advance(.4)
-    if(position()!=='5600,0,3610'||a4.allowed(5600,3610))throw Error('右滑阶段异常')
+    if(position()!=='5330,0,3610'||a4.allowed(5330,3610))throw Error('右滑阶段异常')
    }
    a4.doors.targets[1]=1;a4.doors.advance(2)
    for(let x=5150;x<=6200;x+=25)if(!a4.allowed(x,3265))throw Error('开门通行受阻 '+bath+' '+x)
@@ -221,7 +221,7 @@ try{
  assert.deepEqual(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.toArray()),[5.384,0,3.265])
  await p.screenshot({path:'output/playwright/bus-mobile.jpg'})
  await click('[data-focus="22"]');await settle()
- assert.deepEqual(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.toArray()),[5.6,0,3.955])
+ assert.deepEqual(await p.evaluate(()=>a4.fittings.bathDoor.pivot.position.toArray()),[5.33,0,3.955])
  await p.screenshot({path:'output/playwright/bath-top.jpg'})
  assert(await p.evaluate(()=>a4.camera.isOrthographicCamera&&a4.fittings.bathDoor.guides.visible))
  await click('#showPlan')

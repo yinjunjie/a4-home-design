@@ -28,7 +28,8 @@ export const views=[
  ['主卫内看',6,[6960,3330,5550,3330,1280,-.115,85]],
  ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]],['两门俯视'],['水电检修柜',6,[6350,3610,6350,4480,640,-.21,72]],
  ['次卧衣柜',7,[-2290,8870,-2490,6700,1260,-.005,74]],
- ['皮纹与拉手',4,[5310,7870,4910,7680,917,-.05,47]]
+ ['皮纹与拉手',4,[5310,7870,4910,7680,917,-.05,47]],
+ ['房内看门',8,[4700,830,4835,2562,1310,-.10,79]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
@@ -99,7 +100,7 @@ export function review(active,motion,preview){
  <div class="choice">
  ${Object.entries(entries).map(([id,{title}])=>`<button data-bath-style="${id}">${title}</button>`).join('')}
  </div>
- <div class="choice bathOptions">
+ <div class="choice doorViews">
  ${[20,21,22].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}
  </div>
  <p class="sub alternatives">${Object.entries(entries).map(([id,{note}])=>`<span data-bath-note="${id}">${note}</span>`).join('')}</p>
@@ -108,8 +109,11 @@ export function review(active,motion,preview){
  <div class="grid"><strong>儿童房门对比</strong><button data-door="child"></button></div>
  <div class="choice">${[['wood','原木门 · '+bedroomDoor.leaf],['C','C 竖窗 · '+bedroomDoor.leaf]].map(([key,label])=>
   `<button data-child-style="${key}">${label}</button>`).join('')}
- <button data-focus="19">餐厅看房门</button><button data-focus="24">两门俯视</button></div>
- <p class="sub">门墙齐厨房南墙 · 与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">原木门保留横纹饰面</span></span></p>
+ </div>
+ <div class="choice doorViews">
+ ${[19,28,24].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}
+ </div>
+ <p class="sub">门墙齐厨房南墙 · 与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">浅橡木门 · 双面竖纹</span></span></p>
  </section>`:''}
  <div class="choice">${buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>

@@ -59,8 +59,20 @@ export async function quickCheck(page,scopes){
     const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
     check(svg.includes('齐厨房南墙')&&svg.includes('约 7.94 m²'),'儿童房门位或面积错误 '+name)
    }
+   check(bounds('书桌侧洞洞板').join()==='5992,750,0,6010,2700,600','洞洞板应从北墙延伸至桌沿')
+   check(get('洞洞板 · 圆孔').material.map.repeat.toArray().join()==='18,60','孔阵列错误')
+   const {position,uv,normal}=get('儿童房 · 门扇').geometry.attributes
+   for(let i=0;i<position.count;i++)if(normal.getZ(i)){
+    check(Math.abs(uv.getX(i)*1.25-position.getY(i)-1.078)<1e-5,'房门木纹未竖排')
+   }
+   a4.viewDetail(28)
+   check(a4.doors.targets[2]===0,'房内看门应先展示关门效果')
+   const eye=a4.eye.position.clone()
+   check(eye.z<2.12&&a4.allowed(eye.x*1000,eye.z*1000),'房内机位被挡')
    for(const style of ['C','wood']){
-    a4.setChildStyle(style)
+    document.querySelector('[data-child-style="'+style+'"]').click()
+    document.querySelector('[data-door="child"]').click()
+    check(a4.fittings.childDoor.style===style&&a4.eye.position.equals(eye)&&a4.doors.targets[2]===1,'房内切换或开门跳转')
     move(2,0)
     const parts=style==='wood'?[bounds('儿童房 · 门扇')]:a4.home.getObjectsByProperty('name','儿童房 · C 木框').map(bounds)
     const width=Math.max(...parts.map(b=>b[3]))-Math.min(...parts.map(b=>b[0]))
@@ -121,7 +133,23 @@ export async function quickCheck(page,scopes){
      move(1,i/90)
      const panel=bounds('主卫 · '+label)
      check(![bowl,tank,lid].some(b=>overlap(b,panel)),'主卫门与马桶干涉 '+style)
-     if(i===90&&style!=='original'&&style!=='ghost')check(style==='swing'?bowl[2]-panel[5]===129:lid[0]-panel[3]===130,'主卫门净距异常 '+style)
+     if(style==='bus'){
+      const x=5384-54*Math.min(1,i/30),z=3265+690*Math.max(0,(i-30)/60)
+      check(Math.abs(panel[0]+19-x)<=.5&&Math.abs(panel[2]+341-z)<=.5&&!a4.allowed(x,z),'巴士移门轨迹错误')
+      for(const name of ['主卫 · 隐形门墙板','主卫 · 隐藏门框','巴士移门 · 餐厅侧吊轨','儿童房 · 门扇'])
+       check(!parts(name).some(b=>overlap(b,panel)),'巴士移门干涉 '+name)
+      if(i===90){
+       check(5365-panel[3]===16&&bounds('过门封板')[2]-panel[5]===234,'巴士移门净距错误')
+       for(let x=5150;x<=6200;x+=25)check(a4.allowed(x,3265),'巴士移门通行受阻')
+       const fridge=a4.motion.actions.find(a=>a.id==='A1')
+       for(let j=0;j<=90;j++){
+        fridge.progress=j/90;a4.motion.update(fridge)
+        fridge.node.traverse(m=>{if(m.isMesh)check(!overlap(bounds(m),panel),'冰箱门与巴士移门干涉')})
+       }
+       a4.motion.reset()
+      }
+     }
+     if(i===90&&(style==='swing'||style==='inside'))check(style==='swing'?bowl[2]-panel[5]===129:lid[0]-panel[3]===130,'主卫门净距异常 '+style)
     }
    }
    a4.setBathStyle('ghost')
