@@ -54,7 +54,7 @@ async function bundle(){
  {
   const name='双盆 B',path='双盆版/双盆B'
   const base='../'+path
-  for(const kind of ['','隐形门','内移门','巴士移门','幽灵门']){
+  for(const kind of ['','隐形门','内移门','巴士移门','幽灵门','谷仓门']){
    const suffix='-主卫'+(kind||'原外移门')
    embed(name+kind+'平面',read(base+suffix+'局部平面.svg'))
    const src=read((kind?'output/build/双盆B':base)+suffix+'全屋平面.svg')
@@ -68,13 +68,13 @@ async function bundle(){
 
 async function exportGLB(page){
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb','A4双盆B-主卫隐形门.glb','A4双盆B-主卫内移门.glb','A4双盆B-主卫巴士移门.glb','A4双盆B-主卫原外移门.glb','A4双盆B-主卫幽灵门.glb']
+ const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb','A4双盆B-主卫隐形门.glb','A4双盆B-主卫内移门.glb','A4双盆B-主卫巴士移门.glb','A4双盆B-主卫原外移门.glb','A4双盆B-主卫幽灵门.glb','A4双盆B-主卫谷仓门.glb']
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>{
    a4.choose(i===0?0:1)
    if(i>=2){
     a4.setChildStyle(i===2?'C':'wood')
-    a4.setBathStyle(['inside','swing','inside','bus','original','ghost'][i-2])
+    a4.setBathStyle(['inside','swing','inside','bus','original','ghost','barn'][i-2])
     a4.doors.targets[2]=i===2?0:1
     a4.doors.advance(2)
    }

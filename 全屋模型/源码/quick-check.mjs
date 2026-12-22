@@ -54,7 +54,7 @@ export async function quickCheck(page,scopes){
    const door=bounds(entries[0]),x=(door[0]+door[3])/2
    check(door[2]===2500&&door[5]===2600&&door[3]-door[0]===bedroomDoor.opening,'儿童房墙位或门洞错误')
    const drawings=Object.entries(sheets).filter(([name])=>/全屋平面|儿童房家具平面/.test(name))
-   check(drawings.length===6,'儿童房图纸数量异常')
+   check(drawings.length===7,'儿童房图纸数量异常')
    for(const [name,src] of drawings){
     const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
     check(svg.includes('齐厨房南墙')&&svg.includes('约 7.94 m²'),'儿童房门位或面积错误 '+name)
@@ -195,7 +195,7 @@ export async function quickCheck(page,scopes){
   if(scopes.includes('bath')){
    const tank=bounds('原马桶 · 水箱'),lid=bounds('水箱盖'),bowl=bounds('主卫马桶 · 朝北')
    check((tank[0]+tank[3])/2-5550===390&&tank[0]-5550===200&&6170-tank[3]===40,'马桶定位错误')
-   for(const [style,label] of [['original','移门'],['swing','隐形门'],['bus','巴士移门'],['ghost','幽灵门'],['inside','内移门']]){
+   for(const [style,label] of [['original','移门'],['swing','隐形门'],['bus','巴士移门'],['ghost','幽灵门'],['barn','谷仓门'],['inside','内移门']]){
     a4.setBathStyle(style)
     for(let i=0;i<=90;i++){
      move(1,i/90)
@@ -243,7 +243,58 @@ export async function quickCheck(page,scopes){
    move(1,0)
    for(let z=2940;z<=3590;z+=25)check(!a4.allowed(5330,z),'幽灵门关闭后可穿越 '+z)
    for(const key of ['双盆 B幽灵门全屋平面 · 窄拉篮.svg','双盆 B幽灵门平面.svg'])check(sheets[key],'缺少图纸 '+key)
+   a4.viewDetail(20)
+   document.querySelector('[data-bath-style=barn]').click()
+   check(a4.fittings.bathDoor.style==='barn'&&get('主卫 · 谷仓门组件').visible&&!get('主卫 · 幽灵门组件').visible,'谷仓门未单独显示')
+   a4.viewDetail(34)
+   check(a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000),'吊轨近景机位被挡')
+   check(bounds('谷仓门 · 不锈钢圆轨').join()==='5311,2296,2775,5339,2324,4485','谷仓门吊轨尺寸错误')
+   const wheels=a4.home.getObjectsByProperty('name','谷仓门 · 滚轮轴')
+   const rail=bounds('谷仓门 · 不锈钢圆轨')
+   check(wheels.length===2&&parts('谷仓门 · 墙座').length===4,'谷仓门挂件数量异常')
+   for(let i=0;i<=90;i++){
+    move(1,i/90)
+    const panel=bounds('主卫 · 谷仓门'),handle=bounds('谷仓门 · 圆管拉手'),start=2865+725*i/90
+    check(Math.abs(panel[2]-start)<=.501&&Math.abs(panel[5]-start-800)<=.501&&panel[0]===5310&&panel[3]===5350&&panel[4]===2230,'谷仓门行程或宽厚异常 '+[i,start,...panel])
+    check(!obstacles.some(b=>overlap(b,panel)||overlap(b,handle))&&!a4.allowed(5330,start+400),'谷仓门或拉手干涉')
+    // 直接测转动后的轮面顶点，避免局部包围盒随轮转动后放大。
+    for(const [k,wheel] of wheels.entries()){
+     const tread=wheel.getObjectByName('谷仓门 · 滚轮踏面')
+     tread.updateWorldMatrix(true,false)
+     const p=tread.geometry.attributes.position,v=a4.eye.position.clone()
+     let bottom=Infinity
+     for(let j=0;j<p.count;j++)bottom=Math.min(bottom,v.fromBufferAttribute(p,j).applyMatrix4(tread.matrixWorld).y*1000)
+     const z=wheel.getWorldPosition(v).z*1000
+     check(z-46>rail[2]&&z+46<rail[5]&&Math.abs(bottom-rail[4])<.1&&
+      Math.abs(z-start-[128,672][k])<.01,'滚轮位置错误 '+[i,k,bottom,z])
+    }
+    check(wheels.every(w=>Math.abs(w.rotation.x+725*i/90/40)<.001),'滚轮未随门运动')
+   }
+   check(bounds('过门封板')[2]-bounds('主卫 · 谷仓门')[5]===140,'谷仓门与冰箱柜净距异常')
+   for(let x=5150;x<=6200;x+=25)check(a4.allowed(x,3265),'谷仓门全开通行受阻')
+   const openBarn=['主卫 · 谷仓门','谷仓门 · 圆管拉手','谷仓门 · 不锈钢圆轨'].map(bounds)
+   for(let i=0;i<=90;i++){
+    fridge.progress=i/90;a4.motion.update(fridge)
+    fridge.node.traverse(m=>{if(m.isMesh)check(!openBarn.some(b=>overlap(b,bounds(m))),'冰箱门干涉谷仓门')})
+   }
+   a4.motion.reset()
+   move(1,0)
+   for(let z=2940;z<=3590;z+=25)check(!a4.allowed(5330,z),'谷仓门关闭后可穿越')
+   for(const child of ['C','wood']){
+    a4.setChildStyle(child)
+    for(let i=0;i<=90;i++){
+     move(2,i/90)
+     a4.fittings.child.traverseVisible(m=>{
+      if(m.isMesh)check(bounds(m)[5]<rail[2],'儿童房门干涉谷仓门')
+     })
+    }
+   }
+   document.querySelector('#drawing').click()
+   const barnPlans=Array.from(document.querySelectorAll('figure img')).slice(0,2)
+   check(barnPlans.length===2&&barnPlans.every(el=>el.alt.includes('谷仓门')&&el.src===sheets[el.alt+'.svg']),'谷仓门图纸未切换')
+   document.querySelector('#close').click()
    a4.setBathStyle('original')
+   check(!get('主卫 · 谷仓门组件').visible,'谷仓门五金未隐藏')
    check(bounds('主卫 · 吊轨').join()==='5305,2200,2915,5363,2255,4315','外移门吊轨位置异常')
    for(const state of [0,.5,1]){
     move(1,state)
@@ -316,6 +367,7 @@ export async function quickCheck(page,scopes){
     check(drawer.scrollTop===top&&drawer.scrollHeight===height,'局改面板滚动位置或高度改变 '+selector)
     check(button.getAttribute('aria-pressed')==='true','局改选项未同步 '+selector)
    }
+   clickOption('[data-bath-style=barn]')
    clickOption('[data-bath-style=ghost]')
    clickOption('[data-bath-style=bus]')
    clickOption('[data-bath-style=inside]')
@@ -362,6 +414,24 @@ export async function previewAreas(page,scopes){
   const file='output/preview/'+scope+'.png'
   writeFileSync(file,Buffer.from(data,'base64'))
   console.log(file)
+  if(scope==='bath'){
+   for(const [name,view,open,tone] of [['closed',20,0,0],['track',34,0,0],['open',20,1,0],['oak',20,0,1]]){
+    const png=await page.evaluate(({view,open,tone})=>{
+     a4.setBathStyle('barn');a4.setTone(tone);a4.viewDetail(view)
+     a4.doors.targets[1]=open;a4.doors.advance(2)
+     a4.eye.clearViewOffset()
+     // 导出的近景没有右侧面板，用整个画幅展示圆轨。
+     if(view===34){
+      a4.eye.fov=2*Math.atan(.67/a4.eye.aspect)*180/Math.PI
+      a4.eye.updateProjectionMatrix()
+     }
+     a4.paint()
+     return document.querySelector('#stage').toDataURL().split(',')[1]
+    },{view,open,tone})
+    writeFileSync('output/preview/barn-'+name+'.png',Buffer.from(png,'base64'))
+   }
+   await page.evaluate(()=>{a4.setTone(0);a4.setBathStyle('inside')})
+  }
   if(scope==='child'){
    for(const [style,view] of [['base',29],['A',29],['B',29],['B',30],['D',29],['D',31],['E',32],['F',33]]){
     const png=await page.evaluate(({style,view})=>{

@@ -35,7 +35,8 @@ export const views=[
  ['侧板近景',8,[4770,1320,6130,434,1280,-.035,48]],
  ['看桌左端',8,[6490,1830,4950,330,1350,-.05,75]],
  ['看西墙',8,[6480,840,4300,1280,1390,-.045,66]],
- ['看南墙',8,[5660,770,5810,2110,1190,-.27,85]]
+ ['看南墙',8,[5660,770,5810,2110,1190,-.27,85]],
+ ['吊轨近景',1,[3990,3200,5325,3540,2090,.108,38]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
@@ -114,8 +115,8 @@ export function review(active,motion,preview){
  <div class="choice">
  ${Object.entries(entries).map(([id,{title}])=>`<button data-bath-style="${id}">${title}</button>`).join('')}
  </div>
- <div class="choice doorViews">
- ${[20,21,22].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}
+ <div class="choice railViews">
+ ${[20,21,22,34].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}
  </div>
  <p class="sub alternatives">${Object.entries(entries).map(([id,{note}])=>`<span data-bath-note="${id}">${note}</span>`).join('')}</p>
  </section>

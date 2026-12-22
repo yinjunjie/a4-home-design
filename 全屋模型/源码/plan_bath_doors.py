@@ -20,6 +20,7 @@ def render(kind, full):
     swing = kind == '隐形门'
     bus = kind == '巴士移门'
     ghost = kind == '幽灵门'
+    barn = kind == '谷仓门'
     size = '全屋' if full else '局部'
     title = '主卫' + kind
     doc = ET.parse(out / ('双盆B-主卫原外移门' + size + '平面.svg'))
@@ -75,6 +76,21 @@ def render(kind, full):
             text(4660,3660,'全开距冰箱柜约 234',82)
             text(4660,3800,'门背离墙约 16',82)
             line('M5260 4296V4530M5230 4296H5310M5230 4530H5310',False,clay)
+    elif barn:
+        # 餐厅侧外露圆轨。虚线为关闭位置，实线为打开位置。
+        rect(5310,2865,40,800,'none')
+        layer[-1].set('stroke-dasharray','26 18')
+        rect(5310,3590,40,800)
+        rect(5243,3677,67,22,'#75858a',teal)
+        line('M5210 3265V3990l-39 -68m39 68l39 -68',False,clay)
+        if not full:
+            text(4660,2710,'餐厅侧 · 不锈钢圆轨',85)
+            text(4660,2860,'向南滑 725',84,clay)
+            text(4660,3010,'门扇 800 × 40',80)
+            text(4660,3660,'全开距冰箱柜约 140',81,clay)
+            text(4660,3810,'吊轨 Ø28，长 1710',80)
+            text(4660,3950,'轨心离地 2310',77)
+            line('M5260 4390V4530M5230 4390H5310M5230 4530H5310',False,clay)
     elif ghost:
         # 餐厅侧，虚线关门，实线全开。墙座与背轨的搭接位置不变。
         rect(5308,2900,44,850,'none')
@@ -98,7 +114,7 @@ def render(kind, full):
         rect(5581,3590,38,700)
         line('M5600 2915V3590',True)
         line('M5705 3300V3975l-39 -68m39 68l39 -68')
-    if not full and not (bus or ghost):
+    if not full and not (bus or ghost or barn):
         text(4660,2775,'右铰内推，靠马桶' if swing else '主卫内侧，向右滑',94)
         text(4660,2970,'门扇 682 × 38' if swing else '门宽 700，行程 675')
         text(4660,3650,'门板距马桶前沿约 129' if swing else '全开距南墙饰面约 89',82,clay)
@@ -113,7 +129,7 @@ def render(kind, full):
         subprocess.run(['inkscape',str(path),'-w','1580','-o',str(path.with_suffix('.png'))],check=True)
 
 
-for kind in ('隐形门','内移门','巴士移门','幽灵门'):
+for kind in ('隐形门','内移门','巴士移门','幽灵门','谷仓门'):
     for full in (False,True):
         render(kind,full)
 
