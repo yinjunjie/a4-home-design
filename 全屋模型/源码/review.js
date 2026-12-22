@@ -15,7 +15,7 @@ export const views=[
  ['餐厅整墙',1,[2290,4000,5390,4010,1280,-.015,66]],
  ['主卧厕间',5,[6980,5963,7020,4650,1165,-.125,94]],
  ['儿童房全景',8,[4830,1900,6080,600,1340,-.13,82]],
- ['书桌与床',8,[6330,1950,6100,370,1350,-.01,98]],
+ ['书桌与床',8,[6420,1950,6100,370,1350,-.01,98]],
  ['局部鸟瞰'],['儿童房入口',1,[4860,4270,4850,1480,1420,-.095,64]],
  ['淋浴移门',6,[5750,3570,7180,3250,1140,-.035,84]],
  ['北墙花洒',6,[7420,3860,7330,2370,1190,-.035,94]],
@@ -33,7 +33,9 @@ export const views=[
  ['房内看门',8,[4700,830,4835,2562,1310,-.10,79]],
  ['书架全景',8,[4980,2170,5780,330,1350,-.025,84]],
  ['侧板近景',8,[4770,1320,6130,434,1280,-.035,48]],
- ['看左墙',8,[6490,1830,4950,330,1350,-.05,75]]
+ ['看桌左端',8,[6490,1830,4950,330,1350,-.05,75]],
+ ['看西墙',8,[6480,840,4300,1280,1390,-.045,66]],
+ ['看南墙',8,[5660,770,5810,2110,1190,-.27,85]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
@@ -66,7 +68,7 @@ export function doors(layout){
   return changed
  }
  function blocks(x,z,r){
-  if(bathDoor.blocks(x,z,r)||layout.fittings.wardrobe.blocks(x,z,r))return true
+  if(layout.fittings.shelves.blocks(x,z,r)||bathDoor.blocks(x,z,r)||layout.fittings.wardrobe.blocks(x,z,r))return true
   for(const [pivot,dx,dz,len] of [[child,1,0,childDoor.width],[door,-1,0,704]]){
    const p=pivot.position,t=pivot.rotation.y
    const u=dx*Math.cos(t)+dz*Math.sin(t),v=dz*Math.cos(t)-dx*Math.sin(t)
@@ -86,7 +88,7 @@ export function doors(layout){
  return {values,targets,apply,advance,blocks,animation}
 }
 export function review(active,motion,preview){
- const order=[15,16,17,0,1,2,3,4,5,25,12,13,6,7,8,9,14,10,11]
+ const order=[15,16,17,0,1,2,3,4,5,25,12,13,6,7,8,9,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
@@ -97,7 +99,7 @@ export function review(active,motion,preview){
  <strong>儿童房书架对比</strong>
  <div class="choice">${Object.entries(shelfStyles).map(([key,[label]])=>
   `<button data-shelf-style="${key}">${label}</button>`).join('')}</div>
- <div class="choice doorViews">${[29,30,31].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
+ <div class="choice doorViews">${[29,30,31,32,33,14].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
  <p class="sub alternatives">${Object.entries(shelfStyles).map(([key,[,note]])=>
   `<span data-shelf-note="${key}">${note}</span>`).join('')}</p>
  </section>

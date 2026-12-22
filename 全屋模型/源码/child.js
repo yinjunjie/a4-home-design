@@ -68,12 +68,14 @@ function pegHoles(panel,width,height,thickness=finish){
 const whitePegBottom=770
 export const whitePegHeight=H-whitePegBottom
 
-// 只切换桌面以上的构件，四版共用下柜、通行边界和床。子组随所属图层剖切。
+// 六版共用窗间下柜和床。子组随所属图层剖切。
 export const shelfStyles={
  base:['原版 · 通宽洞洞板','浅橡木洞洞板宽 600 mm，从桌面连续到顶。'],
  A:['A · 暖白竖井','暖白竖井配到顶白色洞洞板，保留 272 mm 深的整块书架侧板。'],
  B:['B · 局部侧板','后侧保留 100 mm，前侧敞开 172 mm。圆角层板配金属书挡，承重待核。'],
- D:['D · 左墙书架','书架移到左端，朝书桌开口。占桌面 260 mm，余宽约 1462 mm。']
+ D:['D · 左墙书架','书架移到左端，朝书桌开口。占桌面 260 mm，余宽约 1462 mm。'],
+ E:['E · 西墙悬空书架','四层双列，底高 800 mm。距打开的门扇约 154 mm，须核实墙体承重与锚固。'],
+ F:['F · 南墙矮书柜','三层，高 1050 mm。床侧留 520 mm，须复核床下抽屉行程，柜体固定防倾倒。']
 }
 
 function buildShelves({box,round,add,group,layers}){
@@ -89,7 +91,7 @@ function buildShelves({box,round,add,group,layers}){
   root.add(g)
   sets.push(g)
  }
- const variants=['A','B','D'],center=['base','A','B']
+ const variants=['A','B','D','E','F'],center=['base','A','B']
  parts('饰面',['base'],'原版 · 竖井包板',()=>{
   box(right-finish,0,finish,shaftDepth,0,H,wood,'竖井东饰面')
   box(shaftX,shaftDepth,right-shaftX,finish,0,H,wood,'竖井可拆饰面')
@@ -115,7 +117,7 @@ function buildShelves({box,round,add,group,layers}){
   round(x+200,230,1025,46,103,'sage','y',95)
   round(x+200,230,1023,90,5,'light')
  }
- parts('儿童房 · 书桌',center,'窗边台灯',()=>lamp(4430))
+ parts('儿童房 · 书桌',[...center,'E','F'],'窗边台灯',()=>lamp(4430))
  parts('儿童房 · 书桌',['D'],'左墙书架旁台灯',()=>lamp(4710))
 
  const layer='儿童房 · 开放书架',inner=left+finish,clearWidth=shelfWidth-2*finish
@@ -125,24 +127,27 @@ function buildShelves({box,round,add,group,layers}){
  }
  // D 版书脊朝东，沿 Z 排列。保留原方案书本的位置和配色。
  function books(y,row,west=false){
-  const colors=['indigo','paper','clay','sage','oat','wood']
   function piece(x,z,w,d,h,t,key,name){
    if(west)box(4530+z-600,582-x-w,d,w,h,t,key,name)
    else box(inner+x,z,w,d,h,t,key,name)
   }
-  let x=west?[24,228,46,186,26,260][row]:[18,332,54,280,32,362][row]
-  for(let i=0;i<[10,7,8,10,9,6][row];i++){
+  const x=west?[24,228,46,186,26,260][row]:[18,332,54,280,32,362][row]
+  upright(piece,y,row,x,[10,7,8,10,9,6][row],558)
+  if(!west&&(row===0||row===3)){
+   const stackX=row===0?450:24
+   for(let i=0;i<3;i++)piece(stackX+i*6,365,196,208,y+i*28,28,colors[i+1],'平放书本')
+  }
+ }
+ const colors=['indigo','paper','clay','sage','oat','wood']
+ function upright(piece,y,row,x,count,edge){
+  for(let i=0;i<count;i++){
    const w=20+(i*11+row*5)%19,h=175+(i*31+row*17)%104
-   const z=558+(i*13+row*7)%27
+   const z=edge+(i*13+row*7)%27
    const color=colors[(row*3+i)%colors.length]
    piece(x,z-184,w,184,y,h,color,'书脊')
    piece(x+2,z-181,w-4,173,y+h,1,'paper','书页')
    piece(x+3,z,w-6,1,y+h-44,7,color==='paper'?'trim':'paper','书脊标记')
    x+=w+2
-  }
-  if(!west&&(row===0||row===3)){
-   const stackX=row===0?450:24
-   for(let i=0;i<3;i++)piece(stackX+i*6,365,196,208,y+i*28,28,colors[i+1],'平放书本')
   }
  }
  parts(layer,center,'窗间书架 · 共用',()=>{
@@ -183,6 +188,59 @@ function buildShelves({box,round,add,group,layers}){
    books(y,i,true)
   })
  })
+ // E、F 以柜背为起点，u 沿墙，v 朝开口。碰撞范围随方案一起切换。
+ const cabinets={
+  E:{x:4270,z:680,width:900,bottom:800,top:2100,levels:4,west:true},
+  F:{x:5440,z:1880,width:760,bottom:42,top:1050,levels:3,west:false}
+ }
+ const depth=240
+ for(const [key,{x,z,width,bottom,top,levels,west}] of Object.entries(cabinets)){
+  parts(layer,[key],shelfStyles[key][0],()=>{
+   const prefix=west?'西墙悬架':'南墙矮柜'
+   function piece(u,v,w,d,y,h,material,name){
+    if(west)return box(x+v,z+u,d,w,y,h,material,name)
+    return box(x+u,z+depth-v-d,w,d,y,h,material,name)
+   }
+   if(!west)piece(15,15,width-30,depth-40,0,bottom,wood,prefix+'底座')
+   piece(0,0,width,back,bottom,top-bottom,'white',prefix+'背板')
+   for(const u of [0,width-finish])piece(u,back,finish,depth-back,bottom,top-bottom,wood,prefix+'侧板')
+   const step=(top-bottom-finish)/levels
+   for(let i=0;i<=levels;i++){
+    const y=bottom+step*i
+    piece(finish,back,width-2*finish,depth-back,y,finish,wood,prefix+(i===levels?'顶板':'层板'))
+    if(i===levels)break
+    if(west)piece((width-finish)/2,back,finish,depth-back,y+finish,step-finish,wood,prefix+'中隔板')
+    const base=y+finish
+    upright(piece,base,i,32+i%2*64,8+i%3,210)
+    const start=width/2+38
+    if(i%2)upright(piece,base,i+2,start,8,210)
+    else{
+     for(let j=0;j<4;j++)piece(start+5*j,34,216,182,base+28*j,28,colors[(i+j+2)%colors.length],'平放书本')
+     if(west)upright(piece,base,i+1,width-147,3,210)
+    }
+   }
+   if(!west){
+    for(let i=0;i<3;i++)piece(108+i*7,32,225,170,top+i*28,28,colors[3-i],'柜顶绘本')
+    round(x+600,2000,top,58,88,'sage','y',48)
+    for(const [dx,h] of [[-29,106],[2,142],[30,84]]){
+     const leaf=add(new T.SphereGeometry(1,12,8),'sage',x+600+dx,top+80+h/2,2000,'矮柜绿植')
+     leaf.scale.set(.019,h/1800,.023)
+     leaf.rotation.z=-dx*.012
+    }
+    box(5630,2098,370,22,1340,428,wood,'矮柜上方画框')
+    box(5642,2094,346,4,1352,404,'paper','画芯')
+    for(const [cx,cy,r,color] of [[5815,1610,73,'oat'],[5765,1485,56,'sage'],[5870,1460,42,'indigo']]){
+     round(cx,2092,cy,r,4,color,'z').name='装饰画色块'
+    }
+   }
+  })
+ }
+ function blocks(px,pz,r){
+  const cabinet=cabinets[style]
+  if(!cabinet)return false
+  const {x,z,west,width}=cabinet
+  return px>x-r&&px<x+(west?depth:width)+r&&pz>z-r&&pz<z+(west?width:depth)+r
+ }
  let style
  function select(key){
   if(!Object.hasOwn(shelfStyles,key))throw Error('未知儿童房书架方案')
@@ -190,7 +248,7 @@ function buildShelves({box,round,add,group,layers}){
   for(const g of sets)g.visible=g.userData.shelfStyles.includes(key)
  }
  select('base')
- return {select,get style(){return style},prune(model){
+ return {select,blocks,get style(){return style},prune(model){
   for(const g of sets)if(!g.visible)model.getObjectByName(g.name).removeFromParent()
  }}
 }

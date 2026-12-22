@@ -72,15 +72,24 @@ export async function quickCheck(page,scopes){
     for(let p=m;p;p=p.parent)if(!p.visible)return false
     return true
    })
-   const styles=['base','A','B','D']
-   const levelNames=['开放书架层板','圆角书架层板','左墙书架层板']
+   const styles=['base','A','B','D','E','F']
+   const levelNames=['开放书架层板','圆角书架层板','左墙书架层板','西墙悬架层板','南墙矮柜层板']
+   const envelope=prefix=>{
+    const meshes=get(prefix).children.filter(m=>m.name.startsWith(prefix.startsWith('E')?'西墙悬架':'南墙矮柜')).map(bounds)
+    return Array.from({length:6},(_,i)=>(i<3?Math.min:Math.max)(...meshes.map(b=>b[i])))
+   }
+   const e=envelope('E · 西墙悬空书架'),f=envelope('F · 南墙矮书柜')
+   check(e.join()==='4270,800,680,4510,2100,1580'&&parts('西墙悬架中隔板').length===4,'E 西墙四层双列尺寸错误')
+   check(f.join()==='5440,0,1880,6200,1050,2120','F 南墙矮柜尺寸错误')
+   check(e[2]-bounds('书桌台面')[5]===80&&parts('抽屉拉槽').every(b=>b[4]<e[1]),'E 阻挡桌下抽屉')
+   check(f[2]-bounds('书桌台面')[5]===1280&&bounds('床下储物抽面')[0]-f[3]===520,'F 桌前或床侧净距异常')
    for(const [i,key] of styles.entries()){
     const button=document.querySelector('[data-shelf-style="'+key+'"]')
     button.click()
     check(button.getAttribute('aria-pressed')==='true'&&shelves.style===key,'书架切换失败 '+key)
     check(visible('书桌侧洞洞板').length===Number(i===0)&&visible('局部洞洞板').length===Number(i>0),'洞洞板重复或缺失 '+key)
     check(visible('台灯底座').length===1&&visible('书架下柜门').length===2,'台灯或下柜异常 '+key)
-    check(levelNames.map(n=>visible(n).length).join()===['6,0,0','6,0,0','0,6,0','0,0,6'][i],'层板叠加或缺失 '+key)
+    check(levelNames.map(n=>visible(n).length).join()===['6,0,0,0,0','6,0,0,0,0','0,6,0,0,0','0,0,6,0,0','0,0,0,4,0','0,0,0,0,3'][i],'层板叠加或缺失 '+key)
     if(i>0){
      const peg=visible('局部洞洞板')[0],holes=peg.getObjectByName('洞洞板 · 圆孔')
      check(bounds(peg).join()==='5981,770,9,5992,2700,313','白色洞洞板尺寸或到顶位置错误 '+key)
@@ -96,21 +105,30 @@ export async function quickCheck(page,scopes){
      const lamp=bounds(visible('台灯底座')[0])
      check(lamp[0]>4530&&visible('练习册').every(m=>!overlap(bounds(m),lamp)),'D 版台灯干涉')
     }
+    check(a4.allowed(4500,1300)===(key!=='E')&&a4.allowed(6010,1910)===(key!=='F'),'书架漫游碰撞切换异常 '+key)
+    if(key==='E'||key==='F'){
+     const view=key==='E'?32:33
+     check(document.querySelector('[data-focus="'+view+'"]').getAttribute('aria-pressed')==='true','书架机位未切换 '+key)
+     for(const n of [8,9,14,28,29,30,31,32,33]){
+      a4.viewDetail(n)
+      check(a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000),'书架机位被挡 '+key+n)
+     }
+    }
     const before=a4.eye.position.clone()
     document.querySelector('[data-shelf-style=base]').click()
     check(a4.eye.position.equals(before),'切换书架改变机位')
    }
-   for(const n of [29,30,31]){
-    a4.viewDetail(n)
-    check(a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000),'书架机位被挡 '+n)
-   }
-   a4.setShelfStyle('D')
    document.querySelector('#drawing').click()
-   const plans=[...document.querySelectorAll('figure img')].filter(el=>/儿童房家具平面|全屋平面/.test(el.alt))
-   check(plans.length===2&&plans.every(el=>{
-    const doc=new DOMParser().parseFromString(decodeURIComponent(el.src.split(',').slice(1).join(',')),'image/svg+xml')
-    return doc.getElementById('west-shelf')&&!doc.getElementById('bookcase-footprint')&&!doc.getElementById('desk-pegboard')
-   }),'D 图纸未切换')
+   const footprints={D:'west-shelf',E:'west-floating',F:'south-low'}
+   for(const [key,id] of Object.entries(footprints)){
+    a4.setShelfStyle(key)
+    const plans=[...document.querySelectorAll('figure img')].filter(el=>/儿童房家具平面|全屋平面/.test(el.alt))
+    check(plans.length===2&&plans.every(el=>{
+     const doc=new DOMParser().parseFromString(decodeURIComponent(el.src.split(',').slice(1).join(',')),'image/svg+xml')
+     return Object.values(footprints).filter(n=>doc.getElementById(n)).join()===id&&doc.getElementById('window-low-top')&&
+      doc.getElementById('short-pegboard')&&!doc.getElementById('bookcase-footprint')&&!doc.getElementById('desk-pegboard')
+    }),key+' 图纸未切换')
+   }
    a4.setShelfStyle('base')
    a4.viewDetail(28)
    check(a4.doors.targets[2]===0,'房内看门应先展示关门效果')
@@ -129,7 +147,10 @@ export async function quickCheck(page,scopes){
     for(let deg=0;deg<=90;deg++){
      move(2,deg/90)
      a4.fittings.child.traverseVisible(m=>{
-      if(m.isMesh)check(bounds(m)[5]<northEdge,'儿童房门干涉外移门 '+style)
+      if(!m.isMesh)return
+      const b=bounds(m)
+      check(b[5]<northEdge,'儿童房门干涉外移门 '+style)
+      check(!overlap(b,e)&&!overlap(b,f),'儿童房门干涉 E 或 F 书架 '+style)
      })
     }
     for(let z=1800;z<=2750;z+=25)check(a4.allowed(x,z),'儿童房开门通道被挡 '+style)
@@ -342,7 +363,7 @@ export async function previewAreas(page,scopes){
   writeFileSync(file,Buffer.from(data,'base64'))
   console.log(file)
   if(scope==='child'){
-   for(const [style,view] of [['base',29],['A',29],['B',29],['B',30],['D',29],['D',31]]){
+   for(const [style,view] of [['base',29],['A',29],['B',29],['B',30],['D',29],['D',31],['E',32],['F',33]]){
     const png=await page.evaluate(({style,view})=>{
      a4.viewDetail(view)
      a4.setShelfStyle(style)

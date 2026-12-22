@@ -73,7 +73,7 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     rect(d,west,0,desk_width,depth,wood,stroke=trim,stroke_width=5,id='worktop')
     line(d,f'M{west} 580H{desk_right}',trim,3)
     if detail:
-        drawer=shelf_layer(d,'base A B') if full_height_bookcase else d
+        drawer=shelf_layer(d,'base A B E F') if full_height_bookcase else d
         rect(drawer,4300,23,390,550,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
         text(drawer,4495,330,'桌下抽屉',61,trim,600)
         # 摊开的书
@@ -103,7 +103,7 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
             rect(panels,start,0,end-start,finish,oak,stroke=trim,stroke_width=3)
         # 背面贴竖井完成面，前沿与书桌齐平，右端沿用原浅台边界。
         shelf_back = shaft_depth+finish
-        shelf = group(f,'bookcase','到顶书架 · 桌面以下设柜门，桌面以上为开放式层架')
+        shelf = group(f,'bookcase','儿童房书架布局 · 窗间共用下柜')
         center=shelf_layer(shelf,'base A B')
         rect(center,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,
              stroke=trim,stroke_width=4,id='bookcase-footprint')
@@ -115,20 +115,32 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
             rect(center,desk_right+offset,shelf_back+35,w,h,c,rx=2)
         line(center,f'M{desk_right} 579H{bed}',trim,3)
         rect(shelf_layer(shelf,'base'),desk_right,0,finish,depth,green,id='desk-pegboard')
-        rect(shelf_layer(shelf,'A B D'),desk_right-11,9,11,304,green,id='short-pegboard')
+        rect(shelf_layer(shelf,'A B D E F'),desk_right-11,9,11,304,green,id='short-pegboard')
         rect(shelf_layer(shelf,'A'),desk_right,shelf_back,finish,depth-shelf_back,trim)
         b=shelf_layer(shelf,'B')
         rect(b,desk_right,shelf_back,finish,100,trim,id='partial-side')
         line(b,f'M{desk_right+27} 394V518','#b17a29',9)
         line(b,f'M{desk_right} 550q0 50 50 50',trim,5)
+        low=shelf_layer(shelf,'D E F')
+        rect(low,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,stroke=trim,stroke_width=4,id='window-low-top')
+        e=shelf_layer(shelf,'E')
+        rect(e,west,680,240,900,wood,stroke=teal,stroke_width=7,id='west-floating')
+        rect(e,west+18,1121,204,18,trim)
+        for i,color in enumerate(['#395563','#92aa96','#bc7d52','#b5a676','#537479','#b38b63']):
+            rect(e,west+22,711+i*43,175,34,color,rx=3)
+        text(e,west+120,1345,'悬空书架',76,teal,700).set('transform',f'rotate(-90 {west+120} 1345)')
+        south_case=shelf_layer(shelf,'F')
+        rect(south_case,5440,1880,760,240,wood,stroke=teal,stroke_width=7,id='south-low')
+        text(south_case,5820,2029,'南墙矮柜',88,teal,700)
+        if detail:
+            dim(south_case,6200,bed,1978,1880,'520',68)
         d=shelf_layer(shelf,'D')
-        rect(d,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,stroke=trim,stroke_width=4)
         rect(d,west,finish,260,depth-finish,wood,stroke=trim,stroke_width=5,id='west-shelf')
         for i,c in enumerate(['#305e61','#6e8878','#b16a47','#b18d53','#6b8394','#996348']):
             rect(d,west+30,60+i*39,173,31,c,rx=2)
         if detail:
             text(d,west+130,493,'书架',62,navy,700)
-            text(d,6356,490,'下柜台面',65,navy,600)
+            text(low,6356,490,'下柜台面',65,navy,600)
     else:
         # 浅台沿用原位置和尺寸，桌前缘同一直线。图中位置为台面俯视。
         shelf=group(f,'book-ledge','可拆浅台 · 左 620 绘本槽，右 158 小夜灯')
@@ -197,7 +209,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
         x,y,w,h=3470,-1250,5240,4290
         title='儿童房家具平面图 · 矩形床试摆' if rectangular_bed else '儿童房家具平面图'
         if full_height_bookcase:
-            title='儿童房家具平面图 · 到顶书架'
+            title='儿童房家具平面图 · 书架布局'
         clip=(4020,-240,4140,2860)
     attr(g,width=f'{w/(6 if zoom else 15):.4f}mm',height=f'{h/(6 if zoom else 15):.4f}mm',
          viewBox=f'{x} {y} {w} {h}',font_family=src.get('font-family'),stroke_linejoin='round')
@@ -284,9 +296,15 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
             text(center,6075,982,f'{bw} × {bd}',76,grey,600)
             text(center,6075,1090,'桌面以下设柜门',70,navy,500)
             text(center,6075,1186,'桌面以上开放至天花板',70,navy,500)
+            low=shelf_layer(note,'D E F')
+            text(low,6075,880,'窗间下柜',96,green,700)
+            text(low,6075,982,f'{bw} × {bd}',76,grey,600)
+            for key,caption,extra in [('E','西墙悬架 900 × 240','底高 800，顶高 2100'),
+                                      ('F','南墙矮柜 760 × 240','高 1050，距床侧 520')]:
+                layer=shelf_layer(note,key)
+                text(layer,6075,1090,caption,70,navy,500)
+                text(layer,6075,1186,extra,70,navy,500)
             d=shelf_layer(note,'D')
-            text(d,6075,880,'窗间下柜',96,green,700)
-            text(d,6075,982,f'{bw} × {bd}',76,grey,600)
             text(d,6075,1090,'左墙书架 582 × 260',70,navy,500)
             text(d,6075,1186,'桌面余宽 1462',70,navy,500)
         else:
@@ -307,7 +325,9 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
                     ('base',arrangement),
                     ('A','A · 暖白竖井，侧面白色洞洞板到顶 304 × 1930。书架保留 272 深的整侧板。'),
                     ('B','B · 暖白竖井，白色洞洞板到顶 304 × 1930。局部侧板留 100，前侧敞开 172。圆角层板承重待核。'),
-                    ('D','D · 到顶书架移至左墙，开口朝东，竖井侧白色洞洞板到顶 304 × 1930。核对开窗及窗帘空间。')]:
+                    ('D','D · 到顶书架移至左墙，开口朝东，竖井侧白色洞洞板到顶 304 × 1930。核对开窗及窗帘空间。'),
+                    ('E','E · 西墙四层悬架，距桌沿 80，距全开门扇约 154。白色洞洞板到顶。复核墙体承重和锚固。'),
+                    ('F','F · 南墙三层矮柜，柜前距桌沿 1280，距床侧 520。白色洞洞板到顶。核对抽屉行程与防倾倒固定。')]:
                     text(shelf_layer(note,style),3680,2942,label,74,grey,500,'start')
             else:
                 text(note,3680,2942,arrangement,74,grey,500,'start')
@@ -324,7 +344,7 @@ def write_existing_plans():
     variants = ['双盆B'] if base['web_only'] else [None,'双盆B']
     for v in variants:
         full=fit(base['remodel'](v),rectangular_bed=True,full_height_bookcase=True)
-        full.find(svg+'desc').text='儿童房到顶书架方案。矩形床与竖井含饰面重叠 28 × 208 mm，详见儿童房家具平面。'
+        full.find(svg+'desc').text='儿童房书架布局。矩形床与竖井含饰面重叠 28 × 208 mm，详见儿童房家具平面。'
         rect(get(full,'child-furniture'),bed,bed_top,reduced_ex+finish-bed,reduced_depth+finish-bed_top,'#a62e37')
         name='儿童房家具布置-'+(v or '原图底版')
         full.find(svg+'title').text=name
