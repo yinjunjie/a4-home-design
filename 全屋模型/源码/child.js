@@ -1,3 +1,4 @@
+import {maps} from './finish.js'
 import {H,bedroomDoor} from './data.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -40,7 +41,7 @@ function verticalGrain(m){
 }
 
 // 一张重复的小贴图表现孔壁阴影及下沿亮边，避免为每个孔单独增加网格。
-function pegHoles(panel,width,height){
+function pegHoles(panel,width,height,thickness=finish){
  const pitch=32,diameter=8,cols=Math.floor(width/pitch),rows=Math.floor(height/pitch)
  const c=document.createElement('canvas')
  c.width=c.height=128
@@ -60,8 +61,135 @@ function pegHoles(panel,width,height){
   new T.MeshStandardMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}))
  holes.name='洞洞板 · 圆孔'
  holes.rotation.y=-Math.PI/2
- holes.position.x=-finish/2000
+ holes.position.x=-thickness/2000
  panel.add(holes)
+}
+
+// 只切换桌面以上的构件，四版共用下柜、通行边界和床。子组随所属图层剖切。
+export const shelfStyles={
+ base:['原版 · 通宽洞洞板','浅橡木洞洞板宽 600 mm，从桌面连续到顶。'],
+ A:['A · 暖白竖井','暖白竖井配局部洞洞板，保留 272 mm 深的整块书架侧板。'],
+ B:['B · 局部侧板','后侧保留 100 mm，前侧敞开 172 mm。圆角层板配金属书挡，承重待核。'],
+ D:['D · 左墙书架','书架移到左端，朝书桌开口。占桌面 260 mm，余宽约 1462 mm。']
+}
+
+function buildShelves({box,round,add,group,layers}){
+ const wood='maple',sets=[]
+ function parts(layer,keys,name,make){
+  group(layer)
+  const root=layers[layer],first=root.children.length
+  make()
+  const g=new T.Group()
+  g.name=name
+  g.userData.shelfStyles=keys
+  g.add(...root.children.slice(first))
+  root.add(g)
+  sets.push(g)
+ }
+ const variants=['A','B','D'],center=['base','A','B']
+ parts('饰面',['base'],'原版 · 竖井包板',()=>{
+  box(right-finish,0,finish,shaftDepth,0,H,wood,'竖井东饰面')
+  box(shaftX,shaftDepth,right-shaftX,finish,0,H,wood,'竖井可拆饰面')
+  const board=box(left,0,finish,front+shelfDepth,750,H-750,wood,'书桌侧洞洞板')
+  pegHoles(board,front+shelfDepth,H-750)
+ })
+ parts('饰面',variants,'暖白竖井与局部洞洞板',()=>{
+  box(right-finish,0,finish,shaftDepth,0,H,'plaster','竖井东侧暖白饰面')
+  box(shaftX,shaftDepth,right-shaftX,finish,0,H,'plaster','竖井暖白可拆饰面')
+  box(left,0,finish,front,750,H-750,'plaster','竖井西侧暖白饰面')
+  // 孔阵列按米绘制，使用实际几何尺寸，避免继承单位方盒的缩放。
+  const peg=add(new T.BoxGeometry(.011,.96,.304),'white',left-5.5,1250,161,'局部洞洞板')
+  pegHoles(peg,304,960,11)
+  for(const y of [930,1314])for(const z of [65,257])round(left-30,z,y,7,40,wood,'x')
+  box(left-97,46,86,226,1321,13,wood,'洞洞板小托架')
+  box(left-60,83,12,141,1334,164,'sage','洞洞板画卡')
+  box(left-70,113,10,112,1334,144,'paper','洞洞板画卡')
+ })
+ function lamp(x){
+  round(x,230,750,85,16,'sage').name='台灯底座'
+  round(x,230,766,9,357,'brass')
+  round(x+100,230,1122,9,210,'brass','x')
+  round(x+200,230,1025,46,103,'sage','y',95)
+  round(x+200,230,1023,90,5,'light')
+ }
+ parts('儿童房 · 书桌',center,'窗边台灯',()=>lamp(4430))
+ parts('儿童房 · 书桌',['D'],'左墙书架旁台灯',()=>lamp(4710))
+
+ const layer='儿童房 · 开放书架',inner=left+finish,clearWidth=shelfWidth-2*finish
+ const pitch=(H-750)/6,back=9
+ function rows(make){
+  for(let i=0;i<6;i++)make(750+i*pitch,i)
+ }
+ // D 版书脊朝东，沿 Z 排列。保留原方案书本的位置和配色。
+ function books(y,row,west=false){
+  const colors=['indigo','paper','clay','sage','oat','wood']
+  function piece(x,z,w,d,h,t,key,name){
+   if(west)box(4530+z-600,582-x-w,d,w,h,t,key,name)
+   else box(inner+x,z,w,d,h,t,key,name)
+  }
+  let x=west?[24,228,46,186,26,260][row]:[18,332,54,280,32,362][row]
+  for(let i=0;i<[10,7,8,10,9,6][row];i++){
+   const w=20+(i*11+row*5)%19,h=175+(i*31+row*17)%104
+   const z=558+(i*13+row*7)%27
+   const color=colors[(row*3+i)%colors.length]
+   piece(x,z-184,w,184,y,h,color,'书脊')
+   piece(x+2,z-181,w-4,173,y+h,1,'paper','书页')
+   piece(x+3,z,w-6,1,y+h-44,7,color==='paper'?'trim':'paper','书脊标记')
+   x+=w+2
+  }
+  if(!west&&(row===0||row===3)){
+   const stackX=row===0?450:24
+   for(let i=0;i<3;i++)piece(stackX+i*6,365,196,208,y+i*28,28,colors[i+1],'平放书本')
+  }
+ }
+ parts(layer,center,'窗间书架 · 共用',()=>{
+  box(bedX-finish,front,finish,shelfDepth,750,H-750,wood,'书架侧板')
+  box(inner,front,clearWidth,back,750,H-750,wood,'书架背板')
+  rows((y,i)=>books(y,i))
+ })
+ parts(layer,['base','A'],'窗间书架 · 直角层板',()=>{
+  rows(y=>box(inner,front+back,clearWidth,shelfDepth-back,y+pitch-finish,finish,wood,'开放书架层板'))
+ })
+ parts(layer,['A'],'A · 整侧板',()=>box(left,front,finish,shelfDepth,750,H-750,wood,'书架西侧板'))
+ parts(layer,['B'],'B · 局部侧板',()=>{
+  const retained=100
+  box(left,front,finish,retained,750,H-750,wood,'书架局部侧板')
+  // 水平轮廓沿书桌侧绕开短板，外角 R50。用米制 UV 接续原浅橡木纹理。
+  const shape=new T.Shape(),w=(shelfWidth-finish)/1000,d=shelfDepth/1000,r=.05
+  shape.moveTo(finish/1000,-back/1000)
+  shape.lineTo(w,-back/1000);shape.lineTo(w,-d);shape.lineTo(r,-d)
+  shape.absarc(r,r-d,r,-Math.PI/2,-Math.PI,true)
+  shape.lineTo(0,-retained/1000);shape.lineTo(finish/1000,-retained/1000)
+  shape.closePath()
+  const geo=new T.ExtrudeGeometry(shape,{depth:finish/1000,bevelEnabled:false,curveSegments:12})
+  geo.rotateX(-Math.PI/2)
+  const {uv,position:p,normal:n}=geo.attributes
+  for(let i=0;i<p.count;i++)uv.setXY(i,(Math.abs(n.getX(i))>.7?p.getZ(i):p.getX(i))*1000/maps[wood],(n.getY(i)?p.getZ(i):p.getY(i))*1000/maps[wood])
+  rows(y=>{
+   add(geo,wood,left,y+pitch-finish,front,'圆角书架层板')
+   for(const z of [394,518])round(left+27,z,y,4,108,'brass').name='书挡立杆'
+   round(left+27,456,y+108,4,124,'brass','z').name='书挡横杆'
+  })
+ })
+ parts(layer,['D'],'D · 左墙书架',()=>{
+  // 北侧从护墙板外表面起，避开窗洞和左端台灯。
+  box(4270,finish,back,600-finish,750,H-750,wood,'左墙书架背板')
+  for(const z of [finish,600-finish])box(4270+back,z,260-back,finish,750,H-750,wood,'左墙书架侧板')
+  rows((y,i)=>{
+   box(4270+back,2*finish,260-back,600-3*finish,y+pitch-finish,finish,wood,'左墙书架层板')
+   books(y,i,true)
+  })
+ })
+ let style
+ function select(key){
+  if(!Object.hasOwn(shelfStyles,key))throw Error('未知儿童房书架方案')
+  style=key
+  for(const g of sets)g.visible=g.userData.shelfStyles.includes(key)
+ }
+ select('base')
+ return {select,get style(){return style},prune(model){
+  for(const g of sets)if(!g.visible)model.getObjectByName(g.name).removeFromParent()
+ }}
 }
 
 export function buildChild({home,group,box,block,round,add,layers},northWindows,skirtingHeight){
@@ -73,11 +201,6 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  round(5990,1290,2660,202,39,'light').name='儿童房吸顶灯'
  group('饰面')
  box(left,0,finish,front,0,750,wood,'竖井西饰面')
- box(right-finish,0,finish,shaftDepth,0,H,wood,'竖井东饰面')
- box(shaftX,shaftDepth,right-shaftX,finish,0,H,wood,'竖井可拆饰面')
- // 竖井侧面和书架西侧共用一块板，北墙至桌沿连续 600 mm。
- const board=box(left,0,finish,front+shelfDepth,750,H-750,wood,'书桌侧洞洞板')
- pegHoles(board,front+shelfDepth,H-750)
  block(left,0,right-left,front)
  // 两侧分别收至窗台板下沿，书桌背后已有背板。每块木饰面间留 3 mm 暗缝。
  function wainscot(name,x,width,bottom,sillHeight,count){
@@ -110,11 +233,6 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
   book.rotation.y=.08-i*.15
  }
  for(const x of [5200,5216])round(x,311,756,5,160,'clay','z')
- round(4430,230,750,85,16,'sage')
- round(4430,230,766,9,357,'brass')
- round(4530,230,1122,9,210,'brass','x')
- round(4630,230,1025,46,103,'sage','y',95)
- round(4630,230,1023,90,5,'light')
  for(const x of [4940,5300])for(const z of [690,1000])round(x,z,0,17,413,wood)
  soft('学习椅坐垫',4900,625,450,440,413,60,'sage',30)
  for(const x of [4940,5300])round(x,1020,460,14,300,wood)
@@ -132,31 +250,7 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
  box(left,front,shelfWidth,shelfDepth,718,32,wood,'书架台面')
  block(left,front,shelfWidth,shelfDepth)
 
- group('儿童房 · 开放书架')
- box(bedX-finish,front,finish,shelfDepth,750,H-750,wood,'书架侧板')
- const inner=left+finish,clearWidth=shelfWidth-2*finish
- box(inner,front,clearWidth,9,750,H-750,wood,'书架背板')
- // 六格层架，上下错落放置书本，前沿内退。
- const colors=['indigo','paper','clay','sage','oat','wood']
- const pitch=(H-750)/6
- for(let row=0;row<6;row++){
-  const y=750+row*pitch
-  box(inner,front+9,clearWidth,shelfDepth-9,y+pitch-finish,finish,wood,'开放书架层板')
-  let x=inner+[18,332,54,280,32,362][row]
-  for(let i=0;i<[10,7,8,10,9,6][row];i++){
-   const w=20+(i*11+row*5)%19,h=175+(i*31+row*17)%104
-   const z=558+(i*13+row*7)%27
-   const color=colors[(row*3+i)%colors.length]
-   box(x,z-184,w,184,y,h,color,'书脊')
-   box(x+2,z-181,w-4,173,y+h,1,'paper','书页')
-   box(x+3,z,w-6,1,y+h-44,7,color==='paper'?'trim':'paper','书脊标记')
-   x+=w+2
-  }
-  if(row===0||row===3){
-   const stackX=inner+(row===0?450:24)
-   for(let i=0;i<3;i++)box(stackX+i*6,365,196,208,y+i*28,28,colors[i+1],'平放书本')
-  }
- }
+ const shelves=buildShelves({group,box,round,add,layers})
 
  group('儿童房 · 矩形床')
  // 西北角与竖井含饰面重叠 28 × 208，保留完整外尺寸以供复核。
@@ -217,13 +311,14 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
   glazed.visible=useC
  }
  select('wood')
- return {pivot,select,get style(){return style},width:leafWidth,
+ const childDoor={pivot,select,get style(){return style},width:leafWidth,
   // 导出器会恢复所有隐藏图层，先从副本中移除未选门款。
   prune(model){
    const door=model.getObjectByName(pivot.name)
    for(const m of [...door.children])if(!m.visible)door.remove(m)
   }
  }
+ return {childDoor,shelves}
 }
 
 // 用低透明度和明暗渐变近似雾面散射。内嵌纹理也可在普通 GLB 查看器中显示。

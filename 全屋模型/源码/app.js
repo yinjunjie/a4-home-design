@@ -8,6 +8,7 @@ import {createVariant} from './model.js'
 import {schemes} from './fitout.js'
 import {prepareFacade,wallFinishes} from './facade.js'
 import {review,views,doors,fixtures} from './review.js'
+import {shelfStyles} from './child.js'
 import {doubleB} from './scheme-b.js'
 const layouts=[null,doubleB].map((plan,i)=>{
  const layout=createVariant(i,plan)
@@ -270,14 +271,27 @@ function paint(){
 }
 
 function fold(state){$('rooms').hidden=state;$('reopen').hidden=!state;if(W)fit()}
+// 图纸默认显示原版。只在打开含书架的图纸时解析并选择对应的平面图层。
+function drawingSource(name){
+ const src=sheets[name+'.svg'],style=layouts[active].fittings?.shelves.style
+ if(!style||style==='base'||!(/全屋平面|儿童房家具平面/.test(name)))return src
+ const xml=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
+ const drawing=new DOMParser().parseFromString(xml,'image/svg+xml')
+ for(const part of drawing.querySelectorAll('[data-shelf]')){
+  if(part.dataset.shelf.split(' ').includes(style))part.removeAttribute('display')
+  else part.remove()
+ }
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(drawing))
+}
 function content(){
  const bathStyle=layouts[active].fittings?.bathDoor.style
+ const shelf=layouts[active].fittings?.shelves.style
  let s=spaces[current],out='',table=rows=>'<table>'+rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table>'
- let figure=(name,ext='.JPG')=>'<figure><img loading="lazy" src="'+(photos[name+ext]||sheets[name+ext])+'" alt="'+name+'"><figcaption>'+name+' · 点击放大</figcaption>'+(ext==='.JPG'?'<button class="soft match" data-name="'+name+'">切换至相近视角</button>':'')+'</figure>'
+ let figure=(name,ext='.JPG')=>'<figure><img loading="lazy" src="'+(ext==='.svg'?drawingSource(name):photos[name+ext])+'" alt="'+name+'"><figcaption>'+name+' · 点击放大</figcaption>'+(ext==='.JPG'?'<button class="soft match" data-name="'+name+'">切换至相近视角</button>':'')+'</figure>'
  const names={size:'尺寸核对 · mm',photo:'实景对照',drawing:'图纸 · '+schemes[active],help:'查看与操作',variants:'局改详情'}
  $('heading').textContent=names[panel]
  if(panel==='size'){
-  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','600 + 600 + 250 = 1450'],['背部预留 / 隔墙',fridgeGap+' / '+partition],['侧柜','250 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','360 × 300，下柜为洗烘检修区'],['洗烘水电','2 个电源、进水阀、排水口'],['柜侧管线位','75 × 160'],['主卫马桶','中心距西墙 390'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门位','齐厨房南墙，入口 1130 × 380'],['儿童房门扇','宽 '+layouts[active].fittings.childDoor.width+(layouts[active].fittings.childDoor.style==='C'?'，竖窗 200 × 1760，离地 270':'，浅橡木竖纹')],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架','728 × 272，下柜有门，上部开放'],['书桌侧洞洞板','宽 600 × 高 1950，北墙至桌沿'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active?[['柜面合计','600 + 600 + 250 = 1450'],['背部预留 / 隔墙',fridgeGap+' / '+partition],['侧柜','250 窄拉篮'],['洗烘整组 · 宽 × 深 × 高',machineSize],['洗烘净空 · 宽 × 深 × 高',openingSize],['左右各留 / 顶留',sideGap+' / '+clearance],['机后管线空间另留',serviceDepth],['洗烘吊柜',cabinetSize],['主卫入口',entries[bathStyle].note],['主卫石膏板平顶','2540'],['主卫嵌入柜','360 × 300，下柜为洗烘检修区'],['洗烘水电','2 个电源、进水阀、排水口'],['柜侧管线位','75 × 160'],['主卫马桶','中心距西墙 390'],['厕间半高墙','高 1200，深 260'],['置物格','高 240，柜下灯带'],['厕间浅柜','宽 680，深 230，柜底 1440'], ['儿童房门位','齐厨房南墙，入口 1130 × 380'],['儿童房门扇','宽 '+layouts[active].fittings.childDoor.width+(layouts[active].fittings.childDoor.style==='C'?'，竖窗 200 × 1760，离地 270':'，浅橡木竖纹')],['儿童房竖井','720 × 310，饰面厚 18'],['书桌','1722 × 600，高 750'],['到顶书架',shelfStyles[shelf][0]],['书架尺寸',shelf==='D'?'左墙 582 × 260，桌面余宽 1462':'728 × 272'+(shelf==='B'?'，侧板深 100，前侧敞开 172':'')],['书桌侧洞洞板',shelf==='base'?'宽 600 × 高 1950，北墙至桌沿':'宽 304 × 高 960，竖井西侧'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active?'<h3>客厅与卧室</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['两卧衣柜','各宽 2200 × 深 600 × 高 2500，拉手另凸 28'],['柜门','Poliform Cover 风格 · 奶咖荔枝皮纹，四扇各占 550，内部待定'],['主卧西墙','房门全开后余 125，窗帘侧留 200'],['次卧西北角','沿北墙，门朝南，距全开的房门约 330']]):'')+
   '<h3>图纸及方案 · 净尺寸</h3>'+table(spaces.map(o=>[o.name,o.size]))+
   '<h3>模型估算 · 待复测</h3>'+table([['室内净高',H],['局部吊顶下沉',185],['餐厅高柜 宽 × 深 × 高',(active?'1450':'1200')+' × 600 × 2510']])+
@@ -332,7 +346,9 @@ function syncButton(b,on,label){
 function syncReview(){
  for(const b of document.querySelectorAll('[data-focus]'))syncButton(b,+b.dataset.focus===focus)
  if(active){
-  const {bathDoor,childDoor}=layouts[active].fittings
+  const {bathDoor,childDoor,shelves}=layouts[active].fittings
+  for(const b of document.querySelectorAll('[data-shelf-style]'))syncButton(b,b.dataset.shelfStyle===shelves.style)
+  for(const el of document.querySelectorAll('[data-shelf-note]'))el.classList.toggle('active',el.dataset.shelfNote===shelves.style)
   if($('childArea').textContent!==spaces[8].area)$('childArea').textContent=spaces[8].area
   for(const b of document.querySelectorAll('[data-bath-style]'))syncButton(b,b.dataset.bathStyle===bathDoor.style)
   for(const b of document.querySelectorAll('[data-child-style]'))syncButton(b,b.dataset.childStyle===childDoor.style)
@@ -472,7 +488,16 @@ function setChildStyle(key,compare=false){
  else if(panel)content()
  invalidate()
 }
+function setShelfStyle(key,compare=false){
+ if(!active)return
+ layouts[active].fittings.shelves.select(key)
+ if(compare&&(preview||![8,9,29,30,31].includes(focus)))return viewDetail(29)
+ if(panel==='variants')syncReview()
+ else if(panel)content()
+ invalidate()
+}
 function options(){
+ for(const b of document.querySelectorAll('[data-shelf-style]'))b.onclick=()=>setShelfStyle(b.dataset.shelfStyle,true)
  for(const b of document.querySelectorAll('[data-bath-style]'))b.onclick=()=>setBathStyle(b.dataset.bathStyle,true)
  for(const b of document.querySelectorAll('[data-child-style]'))b.onclick=()=>setChildStyle(b.dataset.childStyle,true)
  $('showPlan').onclick=()=>drawer('drawing')
@@ -605,11 +630,12 @@ $('trial').onclick=()=>viewDetail(0)
 selectOther(false)
 if(innerWidth<720)fold(true)
 resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)
-window.a4={allowed,setBathStyle,setChildStyle,setTone,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
+window.a4={allowed,setShelfStyle,setBathStyle,setChildStyle,setTone,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
  async glb(){
   motion.reset();syncActions()
   let model=home.clone(true)
   if(active){
+   layouts[active].fittings.shelves.prune(model)
    layouts[active].fittings.childDoor.prune(model)
    layouts[active].fittings.bathDoor.prune(model)
   }

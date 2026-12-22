@@ -40,6 +40,13 @@ def paint(defs):
         gd=add(defs,'linearGradient',id=i,x1='0%',x2='14%',y1='0%',y2='100%')
         add(gd,'stop',offset='0%',stop_color=a)
         add(gd,'stop',offset='100%',stop_color=b)
+def shelf_layer(parent,styles):
+    # 独立 SVG 默认呈现原版，网页按当前书架方案显示对应图层。
+    layer=add(parent,'g',data_shelf=styles)
+    if 'base' not in styles.split():
+        attr(layer,display='none')
+    return layer
+
 def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     paint(g.find(svg+'defs'))
     attr(get(g,'child-room'),fill='#f8f4ec')
@@ -66,8 +73,9 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     rect(d,west,0,desk_width,depth,wood,stroke=trim,stroke_width=5,id='worktop')
     line(d,f'M{west} 580H{desk_right}',trim,3)
     if detail:
-        rect(d,4300,23,390,550,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
-        text(d,4495,330,'桌下抽屉',61,trim,600)
+        drawer=shelf_layer(d,'base A B') if full_height_bookcase else d
+        rect(drawer,4300,23,390,550,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
+        text(drawer,4495,330,'桌下抽屉',61,trim,600)
         # 摊开的书
         book=add(d,'g',transform='translate(5610 315) rotate(-10)')
         rect(book,-191,-126,382,260,'#b06947',rx=13)
@@ -96,16 +104,31 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
         # 背面贴竖井完成面，前沿与书桌齐平，右端沿用原浅台边界。
         shelf_back = shaft_depth+finish
         shelf = group(f,'bookcase','到顶书架 · 桌面以下设柜门，桌面以上为开放式层架')
-        rect(shelf,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,
+        center=shelf_layer(shelf,'base A B')
+        rect(center,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,
              stroke=trim,stroke_width=4,id='bookcase-footprint')
-        rect(shelf,desk_right+24,shelf_back+20,bed-desk_right-48,depth-shelf_back-41,
+        rect(center,desk_right+24,shelf_back+20,bed-desk_right-48,depth-shelf_back-41,
              '#efcfaa',stroke=trim,stroke_width=3)
         for offset,w,h,c in [(63,34,147,'#305e61'),(105,27,125,'#6e8878'),(140,41,154,'#b16a47'),
                              (189,26,114,'#b18d53'),(405,30,138,'#6b8394'),(444,40,158,'#996348'),
                              (492,24,120,'#365e60'),(524,35,150,'#879b83')]:
-            rect(shelf,desk_right+offset,shelf_back+35,w,h,c,rx=2)
-        line(shelf,f'M{desk_right} 579H{bed}',trim,3)
-        rect(shelf,desk_right,0,finish,depth,green,id='desk-pegboard')
+            rect(center,desk_right+offset,shelf_back+35,w,h,c,rx=2)
+        line(center,f'M{desk_right} 579H{bed}',trim,3)
+        rect(shelf_layer(shelf,'base'),desk_right,0,finish,depth,green,id='desk-pegboard')
+        rect(shelf_layer(shelf,'A B D'),desk_right-11,9,11,304,green,id='short-pegboard')
+        rect(shelf_layer(shelf,'A'),desk_right,shelf_back,finish,depth-shelf_back,trim)
+        b=shelf_layer(shelf,'B')
+        rect(b,desk_right,shelf_back,finish,100,trim,id='partial-side')
+        line(b,f'M{desk_right+27} 394V518','#b17a29',9)
+        line(b,f'M{desk_right} 550q0 50 50 50',trim,5)
+        d=shelf_layer(shelf,'D')
+        rect(d,desk_right,shelf_back,bed-desk_right,depth-shelf_back,wood,stroke=trim,stroke_width=4)
+        rect(d,west,finish,260,depth-finish,wood,stroke=trim,stroke_width=5,id='west-shelf')
+        for i,c in enumerate(['#305e61','#6e8878','#b16a47','#b18d53','#6b8394','#996348']):
+            rect(d,west+30,60+i*39,173,31,c,rx=2)
+        if detail:
+            text(d,west+130,493,'书架',62,navy,700)
+            text(d,6356,490,'下柜台面',65,navy,600)
     else:
         # 浅台沿用原位置和尺寸，桌前缘同一直线。图中位置为台面俯视。
         shelf=group(f,'book-ledge','可拆浅台 · 左 620 绘本槽，右 158 小夜灯')
@@ -256,10 +279,16 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
             rect(note,bx,by,bw,bd,'none',stroke=green,stroke_width=9)
             line(note,f'M{anchor} {depth}V723H6075V773',green,5)
             circle(note,anchor,depth,13,green)
-            text(note,6075,880,'到顶书架',96,green,700)
-            text(note,6075,982,f'{bw} × {bd}',76,grey,600)
-            text(note,6075,1090,'桌面以下设柜门',70,navy,500)
-            text(note,6075,1186,'桌面以上开放至天花板',70,navy,500)
+            center=shelf_layer(note,'base A B')
+            text(center,6075,880,'到顶书架',96,green,700)
+            text(center,6075,982,f'{bw} × {bd}',76,grey,600)
+            text(center,6075,1090,'桌面以下设柜门',70,navy,500)
+            text(center,6075,1186,'桌面以上开放至天花板',70,navy,500)
+            d=shelf_layer(note,'D')
+            text(d,6075,880,'窗间下柜',96,green,700)
+            text(d,6075,982,f'{bw} × {bd}',76,grey,600)
+            text(d,6075,1090,'左墙书架 582 × 260',70,navy,500)
+            text(d,6075,1186,'桌面余宽 1462',70,navy,500)
         else:
             rect(note,5942,428,778,172,'none',stroke=green,stroke_width=9)
             line(note,'M6300 600V729H6075V792',green,5)
@@ -274,7 +303,14 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
             arrangement = '床右侧贴东墙，床头贴南墙。床尺寸为外尺寸，图示尺寸待现场复测。'
             if full_height_bookcase:
                 arrangement = '桌面至顶设整块洞洞板，北墙至桌沿宽 600。窗下护墙板齐窗台下沿约 1000，床头顶高约 950。待复测。'
-            text(note,3680,2942,arrangement,74,grey,500,'start')
+                for style,label in [
+                    ('base',arrangement),
+                    ('A','A · 暖白竖井，侧面洞洞板 304 × 960。书架保留 272 深的整侧板。'),
+                    ('B','B · 暖白竖井，洞洞板 304 × 960。局部侧板留 100，前侧敞开 172。圆角层板承重待核。'),
+                    ('D','D · 到顶书架移至左墙，开口朝东，竖井侧洞洞板 304 × 960。核对开窗及窗帘空间。')]:
+                    text(shelf_layer(note,style),3680,2942,label,74,grey,500,'start')
+            else:
+                text(note,3680,2942,arrangement,74,grey,500,'start')
         else:
             text(note,3680,2804,'书桌、浅台、竖井饰面和床台统一用浅橡木。床尾按竖井轮廓定制，转角见图 02。',82,navy,500,'start')
             text(note,3680,2942,'方案尺寸待复测。两处窗下均可攀爬，须复核防坠、限位及无拉绳窗帘。',74,grey,500,'start')

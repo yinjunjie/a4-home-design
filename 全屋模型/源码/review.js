@@ -1,6 +1,7 @@
 import {machineSize,openingSize,sideGap,clearance,serviceDepth,base,ceiling} from './laundry.js'
 import {bedroomDoor} from './data.js'
 import {schemes} from './fitout.js'
+import {shelfStyles} from './child.js'
 import {entries} from './bath-entry.js'
 import * as T from 'three'
 
@@ -29,7 +30,10 @@ export const views=[
  ['门口俯视'],['入门看衣柜',4,[6830,6460,4810,7930,1280,-.014,74]],['两门俯视'],['水电检修柜',6,[6350,3610,6350,4480,640,-.21,72]],
  ['次卧衣柜',7,[-2290,8870,-2490,6700,1260,-.005,74]],
  ['皮纹与拉手',4,[5310,7870,4910,7680,917,-.05,47]],
- ['房内看门',8,[4700,830,4835,2562,1310,-.10,79]]
+ ['房内看门',8,[4700,830,4835,2562,1310,-.10,79]],
+ ['书架全景',8,[4980,2170,5780,330,1350,-.025,84]],
+ ['侧板近景',8,[4770,1320,6130,434,1280,-.035,48]],
+ ['看左墙',8,[6490,1830,4950,330,1350,-.05,75]]
 ]
 export const fixtures=[
  ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
@@ -90,6 +94,14 @@ export function review(active,motion,preview){
  return `<div id="detail"><strong>${schemes[active]}</strong>
  <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
  ${active?`<section class="doorCompare">
+ <strong>儿童房书架对比</strong>
+ <div class="choice">${Object.entries(shelfStyles).map(([key,[label]])=>
+  `<button data-shelf-style="${key}">${label}</button>`).join('')}</div>
+ <div class="choice doorViews">${[29,30,31].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
+ <p class="sub alternatives">${Object.entries(shelfStyles).map(([key,[,note]])=>
+  `<span data-shelf-note="${key}">${note}</span>`).join('')}</p>
+ </section>
+ <section class="doorCompare">
  <strong>Poliform · Cover 风格衣柜</strong>
  <div class="choice">${[18,23,26,27].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
  <div class="choice"><button data-door="wardrobe"></button><button data-door="guestWardrobe"></button></div>

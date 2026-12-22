@@ -412,7 +412,7 @@ const motion=createFitout(id,home,block,addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
 const fittings=addition?.build(api)
 if(fittings){
- fittings.childDoor=buildChild(api,walls[0][5],SKIRTING_HEIGHT)
+ Object.assign(fittings,buildChild(api,walls[0][5],SKIRTING_HEIGHT))
  fittings.child=fittings.childDoor.pivot
  furnish(api,spaces)
  fittings.wardrobe=buildWardrobe(api)

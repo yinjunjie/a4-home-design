@@ -65,6 +65,49 @@ export async function quickCheck(page,scopes){
    for(let i=0;i<position.count;i++)if(normal.getZ(i)){
     check(Math.abs(uv.getX(i)*1.25-position.getY(i)-1.078)<1e-5,'房门木纹未竖排')
    }
+   const {shelves}=a4.fittings
+   a4.viewDetail(29)
+   check(shelves.style==='base','默认书架应为通宽洞洞板')
+   const visible=name=>a4.home.getObjectsByProperty('name',name).filter(m=>{
+    for(let p=m;p;p=p.parent)if(!p.visible)return false
+    return true
+   })
+   const styles=['base','A','B','D']
+   const levelNames=['开放书架层板','圆角书架层板','左墙书架层板']
+   for(const [i,key] of styles.entries()){
+    const button=document.querySelector('[data-shelf-style="'+key+'"]')
+    button.click()
+    check(button.getAttribute('aria-pressed')==='true'&&shelves.style===key,'书架切换失败 '+key)
+    check(visible('书桌侧洞洞板').length===Number(i===0)&&visible('局部洞洞板').length===Number(i>0),'洞洞板重复或缺失 '+key)
+    check(visible('台灯底座').length===1&&visible('书架下柜门').length===2,'台灯或下柜异常 '+key)
+    check(levelNames.map(n=>visible(n).length).join()===['6,0,0','6,0,0','0,6,0','0,0,6'][i],'层板叠加或缺失 '+key)
+    if(i>0)check(bounds(visible('洞洞板 · 圆孔')[0]).join()==='5981,770,17,5981,1730,305','局部洞洞板孔阵列位置错误')
+    if(key==='A')check(bounds('书架西侧板').join()==='5992,750,328,6010,2700,600','A 侧板深度错误')
+    if(key==='B'){
+     check(bounds('书架局部侧板').join()==='5992,750,328,6010,2700,428','B 局部侧板应为 100 mm')
+     check(visible('书挡横杆').length===6&&bounds('圆角书架层板')[5]===600,'B 金属书挡或圆角层板错误')
+    }
+    if(key==='D'){
+     check(bounds('左墙书架层板').join()==='4279,1057,36,4530,1075,582','D 书架未移至左墙')
+     const lamp=bounds(visible('台灯底座')[0])
+     check(lamp[0]>4530&&visible('练习册').every(m=>!overlap(bounds(m),lamp)),'D 版台灯干涉')
+    }
+    const before=a4.eye.position.clone()
+    document.querySelector('[data-shelf-style=base]').click()
+    check(a4.eye.position.equals(before),'切换书架改变机位')
+   }
+   for(const n of [29,30,31]){
+    a4.viewDetail(n)
+    check(a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000),'书架机位被挡 '+n)
+   }
+   a4.setShelfStyle('D')
+   document.querySelector('#drawing').click()
+   const plans=[...document.querySelectorAll('figure img')].filter(el=>/儿童房家具平面|全屋平面/.test(el.alt))
+   check(plans.length===2&&plans.every(el=>{
+    const doc=new DOMParser().parseFromString(decodeURIComponent(el.src.split(',').slice(1).join(',')),'image/svg+xml')
+    return doc.getElementById('west-shelf')&&!doc.getElementById('bookcase-footprint')&&!doc.getElementById('desk-pegboard')
+   }),'D 图纸未切换')
+   a4.setShelfStyle('base')
    a4.viewDetail(28)
    check(a4.doors.targets[2]===0,'房内看门应先展示关门效果')
    const eye=a4.eye.position.clone()
@@ -294,5 +337,18 @@ export async function previewAreas(page,scopes){
   const file='output/preview/'+scope+'.png'
   writeFileSync(file,Buffer.from(data,'base64'))
   console.log(file)
+  if(scope==='child'){
+   for(const [style,view] of [['base',29],['A',29],['B',29],['B',30],['D',29],['D',31]]){
+    const png=await page.evaluate(({style,view})=>{
+     a4.viewDetail(view)
+     a4.setShelfStyle(style)
+     a4.eye.clearViewOffset()
+     a4.paint()
+     return document.querySelector('#stage').toDataURL().split(',')[1]
+    },{style,view})
+    writeFileSync('output/preview/child-'+style+'-'+view+'.png',Buffer.from(png,'base64'))
+   }
+   await page.evaluate(()=>a4.setShelfStyle('base'))
+  }
  }
 }
