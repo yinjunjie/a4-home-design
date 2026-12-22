@@ -81,7 +81,11 @@ export async function quickCheck(page,scopes){
     check(visible('书桌侧洞洞板').length===Number(i===0)&&visible('局部洞洞板').length===Number(i>0),'洞洞板重复或缺失 '+key)
     check(visible('台灯底座').length===1&&visible('书架下柜门').length===2,'台灯或下柜异常 '+key)
     check(levelNames.map(n=>visible(n).length).join()===['6,0,0','6,0,0','0,6,0','0,0,6'][i],'层板叠加或缺失 '+key)
-    if(i>0)check(bounds(visible('洞洞板 · 圆孔')[0]).join()==='5981,770,17,5981,1730,305','局部洞洞板孔阵列位置错误')
+    if(i>0){
+     const peg=visible('局部洞洞板')[0],holes=peg.getObjectByName('洞洞板 · 圆孔')
+     check(bounds(peg).join()==='5981,770,9,5992,2700,313','白色洞洞板尺寸或到顶位置错误 '+key)
+     check(bounds(holes).join()==='5981,775,17,5981,2695,305'&&holes.material.map.repeat.toArray().join()==='9,60','白色洞洞板孔阵列错误 '+key)
+    }
     if(key==='A')check(bounds('书架西侧板').join()==='5992,750,328,6010,2700,600','A 侧板深度错误')
     if(key==='B'){
      check(bounds('书架局部侧板').join()==='5992,750,328,6010,2700,428','B 局部侧板应为 100 mm')

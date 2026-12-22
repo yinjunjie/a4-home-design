@@ -65,10 +65,13 @@ function pegHoles(panel,width,height,thickness=finish){
  panel.add(holes)
 }
 
+const whitePegBottom=770
+export const whitePegHeight=H-whitePegBottom
+
 // 只切换桌面以上的构件，四版共用下柜、通行边界和床。子组随所属图层剖切。
 export const shelfStyles={
  base:['原版 · 通宽洞洞板','浅橡木洞洞板宽 600 mm，从桌面连续到顶。'],
- A:['A · 暖白竖井','暖白竖井配局部洞洞板，保留 272 mm 深的整块书架侧板。'],
+ A:['A · 暖白竖井','暖白竖井配到顶白色洞洞板，保留 272 mm 深的整块书架侧板。'],
  B:['B · 局部侧板','后侧保留 100 mm，前侧敞开 172 mm。圆角层板配金属书挡，承重待核。'],
  D:['D · 左墙书架','书架移到左端，朝书桌开口。占桌面 260 mm，余宽约 1462 mm。']
 }
@@ -98,8 +101,8 @@ function buildShelves({box,round,add,group,layers}){
   box(shaftX,shaftDepth,right-shaftX,finish,0,H,'plaster','竖井暖白可拆饰面')
   box(left,0,finish,front,750,H-750,'plaster','竖井西侧暖白饰面')
   // 孔阵列按米绘制，使用实际几何尺寸，避免继承单位方盒的缩放。
-  const peg=add(new T.BoxGeometry(.011,.96,.304),'white',left-5.5,1250,161,'局部洞洞板')
-  pegHoles(peg,304,960,11)
+  const peg=add(new T.BoxGeometry(.011,whitePegHeight/1000,.304),'white',left-5.5,whitePegBottom+whitePegHeight/2,161,'局部洞洞板')
+  pegHoles(peg,304,whitePegHeight,11)
   for(const y of [930,1314])for(const z of [65,257])round(left-30,z,y,7,40,wood,'x')
   box(left-97,46,86,226,1321,13,wood,'洞洞板小托架')
   box(left-60,83,12,141,1334,164,'sage','洞洞板画卡')
