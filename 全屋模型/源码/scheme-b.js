@@ -19,7 +19,7 @@ export const doubleB={
   floors[5]=[wcWest,wallFace,7920,5980,5,'wcStone']
   floors.push([5400,4530,wallWest,5980,1,'stone'],[wcWest,4530,nicheX,wallBack,6,'bath'],
    [nicheX,nicheFront,7180,wallBack,6,'bath'],[7180,4530,7920,wallFace,5,'wcStone'])
-  spaces[5]={...spaces[5],name:'主卧厕间',area:'约 '+(wcWidth*(5980-wallFace)/1e6).toFixed(2)+' ㎡',size:wcWidth+' × '+(5980-wallFace),note:'小盆保留原位，壁挂马桶后设半高水箱墙、带灯置物格及双门浅柜。'}
+  spaces[5]={...spaces[5],name:'主卧厕间',area:'约 '+(wcWidth*(5980-wallFace)/1e6).toFixed(2)+' ㎡',size:wcWidth+' × '+(5980-wallFace),note:'小盆保留原位，壁挂马桶后设半高水箱墙、带灯置物格及到顶双门浅柜。'}
   spaces[6]={...spaces[6],note:'马桶中心距西墙 390 mm。嵌入柜宽 360、深 300 mm，下柜为洗烘水电检修区。'}
   spaces[1]={...spaces[1],note:'双冰箱移至餐厅东侧'}
   measures[6]=[wcWest,5520,7920,5520]
@@ -44,8 +44,7 @@ export const doubleB={
    const m=new T.Mesh(new T.BoxGeometry(w/1000,h/1000,d/1000),mats[k])
    m.position.set(x/1000,y/1000,z/1000);m.name=name;m.castShadow=m.receiveShadow=true;g.add(m);return m
   }
-  const door=node('ClosetDoor_A',7012,5980)
-  door.userData={label:'主卧至原衣帽间 · 右铰内开',opening:780,leaf:704}
+  const door=node('ClosetDoor_A',6308,5980)
   local(door,'门芯',-352,1082,20,704,2140,36,'wood')
   for(const side of [-1,1]){
    local(door,'木饰面',-352,1082,20+side*19,698,2136,2,'veneer')
@@ -55,12 +54,30 @@ export const doubleB={
    local(door,'门把手',-572,1010,20+side*64,126,20,18,'coal')
   }
   const bathDoor=buildBathEntry(api,node,local)
-  for(const y of [210,1110,1920])round(7012,5979,y,8,79,'brass')
+  // 从主卧面向北。切换铰链时将锁座和把手一起换边，关门位置和门洞不动。
+  const pins=[210,1110,1920].map(y=>{
+   const pin=round(6308,5979,y,8,79,'brass')
+   pin.name='厕间门合页'
+   return pin
+  })
+  const wcDoor={
+   get side(){return door.userData.side},
+   get sign(){return this.side==='left'?1:-1},
+   select(side){
+    if(!['left','right'].includes(side))throw Error('未知厕间门铰链方向')
+    door.userData={side,label:'主卧厕间 · '+(side==='left'?'左':'右')+'铰内开',opening:780,leaf:704}
+    door.position.x=side==='left'?6.308:7.012
+    for(const m of door.children)m.position.x=this.sign*Math.abs(m.position.x)
+    for(const pin of pins)pin.position.x=door.position.x
+   }
+  }
+  wcDoor.select('left')
   for(const x of [6246,7015])box(x,6179,59,34,0,2220,'wood','原衣帽间 · 门套')
   box(6246,6179,828,34,2164,58,'wood','原衣帽间 · 上门套')
   for(const [x,w] of [[6270,35],[7015,35]])box(x,5980,w,200,0,2160,'door','原衣帽间 · 门框')
   group('顶面')
   box(wcWest,basinWall,wcWidth,5980-basinWall,2540,160,'wcCeiling','厕间吊顶')
+  box(7180,4530,740,basinWall-4530,ceiling,2700-ceiling,'wcCeiling','厕间柜上吊顶')
   box(5550,2370,2370,2020,2540,160,'gypsum','主卫吊顶')
   box(6300,3240,500,220,2532,8,'light','主卫顶灯')
   box(6795,5200,480,200,2532,8,'light','厕间顶灯')
@@ -188,6 +205,6 @@ export const doubleB={
   }
   box(left,northFront,width,depth,ceiling-40,40,'white','吊柜顶封板')
   block(left,northFront,width,wallBack-northFront)
-  return {door,bathDoor,get slide(){return bathDoor.pivot},panels,drum,nicheDoors,storageDoors}
+  return {door,wcDoor,bathDoor,get slide(){return bathDoor.pivot},panels,drum,nicheDoors,storageDoors}
  }
 }

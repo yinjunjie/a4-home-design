@@ -73,7 +73,9 @@ def combine(g,name):
         layer=deepcopy(get(s,i))
         layer.set('id','bath-'+i)
         if i=='doors':
-            remove_labels(layer,['原衣帽间门 · 右铰内开','餐厅','冰箱原位腾空','主卧','原洞 780'])
+            remove_labels(layer,['餐厅','冰箱原位腾空','主卧','原洞 780'])
+            for side in layer.findall(svg+'g[@data-wc-side]'):
+                remove_labels(side,['主卧厕间 · 左铰内开','主卧厕间 · 原右铰内开'])
         for n in layer.iter(svg+'text'):
             if n.text=='门净宽 650':
                 attr(n,x=4600,font_size=121)

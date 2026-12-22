@@ -312,7 +312,62 @@ export async function quickCheck(page,scopes){
    }
   }
   if(scopes.includes('shower'))check(a4.allowed(7180,3650)&&!a4.allowed(7180,3120),'淋浴移门通行异常')
-  if(scopes.includes('wc'))for(const i of [0,6]){move(i,1);move(i,0)}
+  if(scopes.includes('wc')){
+   const {door,wcDoor}=a4.fittings
+   const ceiling=bounds('厕间吊顶')[1],basin=bounds('小盆 · 450 × 280')
+   check(ceiling===2540&&bounds('厕间柜上吊顶')[1]===ceiling,'吊顶未覆盖柜顶')
+   check(parts('浅柜侧板').length===2&&parts('浅柜侧板').every(b=>b[1]===1440&&b[4]===ceiling)&&
+    parts('浅柜层板').some(b=>b[4]===ceiling),'厕间吊柜未到顶')
+   check(!a4.home.getObjectByName('柜顶灯槽背板')&&!a4.home.getObjectByName('浅柜顶灯带')&&
+    bounds('置物格石材背板').join()==='7210,1200,4530,7890,1440,4546'&&bounds('置物格灯带')[4]===1440,'厕间灯槽或置物格异常')
+   const obstacles=['小盆 · 450 × 280','小盆镜','镜灯','壁挂盆柜','盆柜抽面','壁挂马桶 · 520','水箱墙正面','浅柜侧板'].flatMap(parts)
+   check(wcDoor.side==='left','默认应为左铰内开')
+   a4.viewDetail(35)
+   for(const side of ['right','left']){
+    const click=()=>document.querySelector('[data-wc-side="'+side+'"]').click()
+    click()
+    const sign=side==='left'?1:-1,axis=sign===1?6308:7012
+    check(wcDoor.side===side&&door.position.x*1000===axis&&a4.camera===a4.ortho,'厕间门铰链或俯视机位错误')
+    check(parts('厕间门合页').every(b=>(b[0]+b[3])/2===axis),'合页没有换侧')
+    for(let i=0;i<=90;i++){
+     move(0,i/90);move(6,i/90)
+     const panels=parts('浅柜门')
+     check(panels.length===2&&panels.every(b=>b[4]===ceiling-2&&b[1]===1442&&b[5]<5276&&
+      !parts('浅柜侧收口').some(c=>overlap(b,c))),'柜门开合干涉 '+i)
+     check(Math.abs(door.rotation.y-sign*i*Math.PI/180)<1e-6,'门扇未向内开 '+side)
+     for(const child of door.children){
+      const leaf=bounds(child)
+      check(![...obstacles,...panels].some(b=>overlap(b,leaf)),'厕间门干涉 '+[side,i,child.name])
+     }
+     if(i===0){
+      const slab=bounds(door.getObjectByName('门芯'))
+      check(slab[0]===6308&&slab[3]===7012&&!a4.allowed(6660,6000),'关门没有覆盖原门洞')
+      check((bounds(door.getObjectByName('锁座'))[0]>6660)===(side==='left'),'锁座未换边')
+     }
+    }
+    const opened=bounds(door.getObjectByName('门芯'))
+    check(opened[2]===5276&&opened[2]-basin[5]===206&&opened[2]-bounds('盆柜抽面')[5]===207&&a4.allowed(6660,5980)&&!a4.allowed(axis,5550),'全开位置或通行异常')
+    a4.viewDetail(36)
+    const eye=a4.eye.position.clone()
+    move(0,.5);click()
+    check(a4.eye.position.equals(eye)&&a4.doors.values[0]===.5,'切换方向改变卧室机位或开度')
+    a4.viewDetail(35)
+   }
+   a4.setShelfStyle('E')
+   document.querySelector('#drawing').click()
+   for(const side of ['right','left']){
+    a4.setWcSide(side)
+    const plans=Array.from(document.querySelectorAll('figure img')).slice(0,2)
+    for(const [i,el] of plans.entries()){
+     const src=el.src.split(',').slice(1).join(',')
+     const xml=el.src.includes(';base64,')?new TextDecoder().decode(Uint8Array.from(atob(src),c=>c.charCodeAt(0))):decodeURIComponent(src)
+     const doc=new DOMParser().parseFromString(xml,'image/svg+xml')
+     check(doc.querySelector('[data-wc-side]:not([display])')?.getAttribute('data-wc-side')===side&&(i||doc.getElementById('west-floating')),'厕间门图纸切换异常 '+side+i)
+    }
+   }
+   document.querySelector('#close').click()
+   a4.setShelfStyle('base');move(0,0);move(6,0)
+  }
   if(scopes.includes('wardrobe')){
    const {wardrobe}=a4.fittings
    check(parts('衣柜 · 荔枝纹门面').length===24&&parts('衣柜 · 皮纹拉手').length===8,'衣柜立面异常')
@@ -414,6 +469,20 @@ export async function previewAreas(page,scopes){
   const file='output/preview/'+scope+'.png'
   writeFileSync(file,Buffer.from(data,'base64'))
   console.log(file)
+  if(scope==='wc'){
+   for(const [name,view,side,open] of [['left',35,'left',0],['right',35,'right',0],['cabinet',37,'left',0],['shelves',37,'left',1],['entrance',36,'left',0]]){
+    const png=await page.evaluate(({view,side,open})=>{
+     a4.setWcSide(side);a4.viewDetail(view)
+     a4.doors.targets[0]=+(view!==37);a4.doors.targets[6]=open;a4.doors.advance(2)
+     const cam=a4.camera
+     cam.clearViewOffset()
+     if(view===35)cam.zoom=Math.min((cam.top-cam.bottom)/1.8,(cam.right-cam.left)/2.31)
+     cam.updateProjectionMatrix();a4.paint()
+     return document.querySelector('#stage').toDataURL().split(',')[1]
+    },{view,side,open})
+    writeFileSync('output/preview/wc-'+name+'.png',Buffer.from(png,'base64'))
+   }
+  }
   if(scope==='bath'){
    for(const [name,view,open,tone] of [['closed',20,0,0],['track',34,0,0],['open',20,1,0],['oak',20,0,1]]){
     const png=await page.evaluate(({view,open,tone})=>{

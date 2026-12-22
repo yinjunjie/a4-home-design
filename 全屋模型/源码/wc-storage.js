@@ -2,7 +2,7 @@ import * as T from 'three'
 import {wallFace,ceiling} from './laundry.js'
 
 // 北墙完成面 Z=4530，柜门比水箱墙面退 30 mm。尺寸为模型暂定值。
-export const storage={x:7210,width:680,back:4530,depth:230,sill:1200,bottom:1440,top:2460}
+export const storage={x:7210,width:680,back:4530,depth:230,sill:1200,bottom:1440,top:ceiling}
 export function buildStorage({group,box,layers,block}){
  const {x,width:w,back:z,depth:d,sill,bottom,top}=storage
  const front=z+d,face=wallFace
@@ -17,19 +17,19 @@ export function buildStorage({group,box,layers,block}){
   box(edge,z,30,face-z,sill,ceiling-sill,'wcStone','浅柜侧收口')
  }
  // 灯带与石材上的暖光渐变一起导出，外部查看器无需实时灯光。
- function wash(y,h,z0,key,label,topLight=false){
+ function wash(y,h,z0,key,label){
   const panel=box(x,z0,w,16,y,h,key,label)
   const canvas=document.createElement('canvas')
   canvas.width=32;canvas.height=128
   const ctx=canvas.getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,128)
   gradient.addColorStop(0,'#ffdf9e')
-  gradient.addColorStop(.16,topLight?'#ffcc80':'#be8c54')
-  gradient.addColorStop(1,topLight?'#a87037':'#100800')
+  gradient.addColorStop(.16,'#be8c54')
+  gradient.addColorStop(1,'#100800')
   ctx.fillStyle=gradient;ctx.fillRect(0,0,32,128)
   const glow=new T.CanvasTexture(canvas)
   glow.colorSpace=T.SRGBColorSpace
   panel.material=panel.material.clone()
-  panel.material.color.setHex(topLight?0x956637:0xb29777)
+  panel.material.color.setHex(0xb29777)
   panel.material.emissive.setHex(0xffffff)
   panel.material.emissiveMap=glow
   // 石材纹理和灯光渐变分别使用世界坐标和面板局部坐标。
@@ -39,8 +39,6 @@ export function buildStorage({group,box,layers,block}){
  }
  wash(sill,bottom-sill,z,'wcTop','置物格石材背板')
  box(x+12,z+24,w-24,15,bottom-6,6,'light','置物格灯带')
- wash(top,ceiling-top,front-48,'ivory','柜顶灯槽背板',true)
- box(x+12,front-30,w-24,14,top,6,'cove','浅柜顶灯带')
  group('主卧厕间 · 浅柜')
  const cabinet=layers['主卧厕间 · 浅柜']
  const rear=z
@@ -56,8 +54,8 @@ export function buildStorage({group,box,layers,block}){
   cabinet.add(hinge)
   const start=sign<0?x+4:x+w/2+2
   const door=box(start,front-18,w/2-6,18,bottom+2,top-bottom-4,'wcOak','浅柜门')
-  const uv=door.geometry.attributes.uv
-  for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)-bottom/1060+.02)
+  const {uv,position}=door.geometry.attributes
+  for(let i=0;i<uv.count;i++)uv.setY(i,.5+.96*position.getY(i)*1000/(top-bottom-4))
   door.position.sub(hinge.position)
   hinge.add(door)
   // 门板内侧做深色封边，让对开缝在关门时可辨。

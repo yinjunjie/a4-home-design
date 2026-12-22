@@ -384,10 +384,18 @@
 <g id="bath-doors" inkscape:label="主卫内移门与主卧内开门" inkscape:groupmode="layer"><title>主卫内移门与主卧内开门</title>
 <rect x="6270" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7015" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<g data-wc-side="left">
+<path d="M7012 5980A704 704 0 0 0 6308 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
+<rect id="wc-leaf-left" x="6308" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<path d="M6350 5380h49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="6308" cy="5980" r="16" fill="#0b7169"/>
+</g>
+<g data-wc-side="right" display="none">
 <path d="M6308 5980A704 704 0 0 1 7012 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
-<rect id="closet-leaf" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<rect id="wc-leaf-right" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
 <path d="M6970 5380h-49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
 <circle cx="7012" cy="5980" r="16" fill="#0b7169"/>
+</g>
 <text x="4600" y="3295" fill="#0b7169" font-weight="600" font-size="121" text-anchor="middle">门净宽 650</text>
 <path d="M4990 3265H5620l-90 -48m90 48l-90 48" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
 <g id="bath-entry"><rect x="5581" y="3590" width="38" height="700" fill="#cbe5df" stroke="#0b7169" stroke-width="7"/><path d="M5600 2915V3590" stroke="#0b7169" fill="none" stroke-width="10" stroke-dasharray="30 18"/><path d="M5705 3300V3975l-39 -68m39 68l39 -68" stroke="#0b7169" fill="none" stroke-width="10"/></g></g>

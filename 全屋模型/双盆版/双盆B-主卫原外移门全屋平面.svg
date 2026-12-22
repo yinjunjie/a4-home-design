@@ -388,10 +388,18 @@
 <text x="5090" y="3788" transform="rotate(-90 5090 3788)" fill="#0b7169" font-weight="500" font-size="72" text-anchor="middle">向南移</text>
 <rect x="6270" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7015" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<g data-wc-side="left">
+<path d="M7012 5980A704 704 0 0 0 6308 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
+<rect id="wc-leaf-left" x="6308" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<path d="M6350 5380h49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="6308" cy="5980" r="16" fill="#0b7169"/>
+</g>
+<g data-wc-side="right" display="none">
 <path d="M6308 5980A704 704 0 0 1 7012 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
-<rect id="closet-leaf" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<rect id="wc-leaf-right" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
 <path d="M6970 5380h-49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
 <circle cx="7012" cy="5980" r="16" fill="#0b7169"/>
+</g>
 <text x="4600" y="3295" fill="#0b7169" font-weight="600" font-size="121" text-anchor="middle">门净宽 650</text>
 <path d="M4990 3265H5620l-90 -48m90 48l-90 48" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
 </g>

@@ -26,9 +26,8 @@
 <rect x="100" y="1670" width="450" height="77" rx="16" fill="#fff" stroke="#546865" stroke-width="4"/>
 <path d="M325 1670v-160h-70v24" fill="none" stroke="#94775a" stroke-width="20" stroke-dasharray="none"/>
 </g>
-<rect x="1115" y="80" width="680" height="1020" rx="0" fill="url(#grain)" stroke="#243d3a" stroke-width="4"/>
-<path d="M1455 80V1100" fill="none" stroke="#50392c" stroke-width="6" stroke-dasharray="none"/>
-<rect x="1115" y="0" width="680" height="80" rx="0" fill="url(#wash)" stroke="#243d3a" stroke-width="4"/>
+<rect x="1115" y="0" width="680" height="1100" rx="0" fill="url(#grain)" stroke="#243d3a" stroke-width="4"/>
+<path d="M1455 0V1100" fill="none" stroke="#50392c" stroke-width="6" stroke-dasharray="none"/>
 <rect x="1115" y="1100" width="680" height="240" rx="0" fill="url(#wash)" stroke="#243d3a" stroke-width="4"/>
 <rect x="1130" y="1107" width="650" height="9" rx="0" fill="#fff5c6" stroke="none" stroke-width="4"/>
 <rect x="1085" y="1340" width="740" height="20" rx="0" fill="#ecd9c3" stroke="#546865" stroke-width="4"/>
@@ -48,7 +47,7 @@
 </g>
 <g transform="translate(1115 -72) rotate(0)">
 <path d="M0 0h680M-14 16l28 -32M666 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
-<text x="340" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">浅柜 680</text>
+<text x="340" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">吊柜 680</text>
 </g>
 <g transform="translate(1925 2540) rotate(-90)">
 <path d="M0 0h1200M-14 16l28 -32M1186 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
@@ -59,8 +58,8 @@
 <text x="120" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">240</text>
 </g>
 <g transform="translate(1925 1100) rotate(-90)">
-<path d="M0 0h1020M-14 16l28 -32M1006 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
-<text x="510" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">柜高 1020</text>
+<path d="M0 0h1100M-14 16l28 -32M1086 16l28 -32" fill="none" stroke="#11695f" stroke-width="3" stroke-dasharray="none"/>
+<text x="550" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">柜高 1100</text>
 </g>
 </g><g transform="translate(2370 545) scale(.8)">
 <rect x="0" y="0" width="95" height="2540" rx="0" fill="#85928e" stroke="#243d3a" stroke-width="4"/>
@@ -73,12 +72,12 @@
 <rect x="260" y="1438" width="12" height="154" rx="0" fill="#ae9479" stroke="#243d3a" stroke-width="4"/>
 <rect x="260" y="2165" width="520" height="229" rx="90" fill="#fff" stroke="#546865" stroke-width="4"/>
 <rect x="260" y="2129" width="520" height="37" rx="16" fill="#fff" stroke="#546865" stroke-width="4"/>
-<rect x="0" y="80" width="230" height="1020" rx="0" fill="#f4dfc8" stroke="#985835" stroke-width="4"/>
+<rect x="0" y="0" width="230" height="1100" rx="0" fill="#f4dfc8" stroke="#985835" stroke-width="4"/>
 <rect x="15" y="1082" width="195" height="18" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
 <rect x="15" y="742" width="195" height="18" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
 <rect x="15" y="402" width="195" height="18" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
-<rect x="15" y="80" width="195" height="18" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
-<rect x="212" y="80" width="18" height="1020" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
+<rect x="15" y="0" width="195" height="18" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
+<rect x="212" y="0" width="18" height="1100" rx="0" fill="#b7895c" stroke="none" stroke-width="4"/>
 <rect x="0" y="1100" width="16" height="240" rx="0" fill="url(#wash)" stroke="none" stroke-width="4"/>
 <rect x="22" y="1100" width="130" height="10" rx="0" fill="#ffd27f" stroke="#985835" stroke-width="4"/>
 <g transform="translate(0 -70) rotate(0)">
@@ -94,9 +93,9 @@
 <text x="260" y="-23" fill="#11695f" font-size="45" font-weight="500" text-anchor="middle">外伸 520</text>
 </g>
 <path d="M230 45H945M230 560H945M130 1105H945M272 1500H945M125 1810H945" fill="none" stroke="#985835" stroke-width="3" stroke-dasharray="none"/>
-<text x="985" y="59" fill="#243d3a" font-size="55" font-weight="600" text-anchor="start">柜顶灯槽</text>
-<text x="985" y="137" fill="#546865" font-size="45" font-weight="400" text-anchor="start">距吊顶 80，暖光向上洗墙</text>
-<text x="985" y="574" fill="#243d3a" font-size="55" font-weight="600" text-anchor="start">浅橡木对开浅柜</text>
+<text x="985" y="59" fill="#243d3a" font-size="55" font-weight="600" text-anchor="start">柜体到顶</text>
+<text x="985" y="137" fill="#546865" font-size="45" font-weight="400" text-anchor="start">顶高 2540，柜高 1100，复核开门顶缝</text>
+<text x="985" y="574" fill="#243d3a" font-size="55" font-weight="600" text-anchor="start">浅橡木对开吊柜</text>
 <text x="985" y="652" fill="#546865" font-size="45" font-weight="400" text-anchor="start">深 230，门面退进 30，柜底高 1440</text>
 <text x="985" y="1119" fill="#243d3a" font-size="55" font-weight="600" text-anchor="start">开放置物格</text>
 <text x="985" y="1197" fill="#546865" font-size="45" font-weight="400" text-anchor="start">净高 240，石材背板，柜底嵌灯</text>

@@ -34,7 +34,7 @@ function bounds(n,parent=new Matrix4(),angle){
  const matrix=parent.clone()
  if(n===door){
   const base=new Matrix4().fromArray(n.matrix??new Matrix4().makeTranslation(...n.translation).elements)
-  matrix.multiply(new Matrix4().copyPosition(base).multiply(new Matrix4().makeRotationY(-angle)))
+  matrix.multiply(new Matrix4().copyPosition(base).multiply(new Matrix4().makeRotationY(angle)))
  }else matrix.multiply(transform(n))
  const b=new Box3()
  if(n.mesh!==undefined)for(const p of meshes[n.mesh].primitives){
@@ -199,12 +199,13 @@ for(const appliance of ['上层 · 干衣机','下层 · 洗衣机']){
 }
 assert.equal(Math.round(world(node('主卫马桶 · 朝北')).getCenter(new Vector3()).x*1000),5940)
 const storage=world(node('主卧厕间 · 浅柜'))
-assert.deepEqual(mm(storage),[7210,1440,4530,7890,2460,4760])
+assert.deepEqual(mm(storage),[7210,1440,4530,7890,2540,4760])
 assert.deepEqual(mm(world(node('壁挂马桶 · 半高水箱墙'))),[7180,0,4530,7920,1200,4790])
 assert.deepEqual(mm(world(node('置物格石材背板'))),[7210,1200,4530,7890,1440,4546])
 assert.equal(nodes.filter(n=>n.name==='浅柜门').length,2)
 assert.equal(nodes.filter(n=>n.name==='浅柜层板').length,4)
-for(const n of ['置物格灯带','浅柜顶灯带'])node(n)
+node('置物格灯带')
+assert(!nodes.some(n=>n.name==='浅柜顶灯带'||n.name==='柜顶灯槽背板'))
 const recess=new Box3(new Vector3(7.211,1.202,4.56),new Vector3(7.889,1.432,4.80))
 for(const n of nodes.filter(n=>n.mesh!==undefined))assert(!world(n).intersectsBox(recess),'置物格被遮挡 '+n.name)
 const sides=nodes.filter(n=>n.name==='浅柜侧收口').map(world)

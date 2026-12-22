@@ -123,11 +123,20 @@
 <g id="doors" inkscape:label="主卫内移门与主卧内开门" inkscape:groupmode="layer"><title>主卫内移门与主卧内开门</title>
 <rect x="6270" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
 <rect x="7015" y="5970" width="35" height="220" fill="#20383f" stroke="none" stroke-width="0" rx="0"/>
+<g data-wc-side="left">
+<path d="M7012 5980A704 704 0 0 0 6308 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
+<rect id="wc-leaf-left" x="6308" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<path d="M6350 5380h49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="6308" cy="5980" r="16" fill="#0b7169"/>
+<text x="6810" y="6420" fill="#0b7169" font-weight="600" font-size="83" text-anchor="middle">主卧厕间 · 左铰内开</text>
+</g>
+<g data-wc-side="right" display="none">
 <path d="M6308 5980A704 704 0 0 1 7012 5276" fill="none" stroke="#0b7169" stroke-width="8" stroke-dasharray="30 22"/>
-<rect id="closet-leaf" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
+<rect id="wc-leaf-right" x="6972" y="5276" width="40" height="704" fill="#cbe5df" stroke="#0b7169" stroke-width="8" rx="0"/>
 <path d="M6970 5380h-49v94" fill="none" stroke="#20383f" stroke-width="9" stroke-dasharray="none"/>
 <circle cx="7012" cy="5980" r="16" fill="#0b7169"/>
-<text x="6810" y="6420" fill="#0b7169" font-weight="600" font-size="83" text-anchor="middle">原衣帽间门 · 右铰内开</text>
+<text x="6810" y="6420" fill="#0b7169" font-weight="600" font-size="83" text-anchor="middle">主卧厕间 · 原右铰内开</text>
+</g>
 <text x="4690" y="3295" fill="#0b7169" font-weight="600" font-size="93" text-anchor="middle">门净宽 650</text>
 <path d="M4990 3265H5620l-90 -48m90 48l-90 48" fill="none" stroke="#0b7169" stroke-width="9" stroke-dasharray="none"/>
 <text x="4640" y="4170" fill="#20383f" font-weight="700" font-size="128" text-anchor="middle">餐厅</text>
@@ -177,8 +186,8 @@
 <path d="M7860 4790H8250L8490 4560H9200" fill="none" stroke="#0b7169" stroke-width="7" stroke-dasharray="none"/>
 <circle cx="7860" cy="4790" r="20" fill="#0b7169"/>
 <text x="8830" y="4210" fill="#0b7169" font-weight="700" font-size="86" text-anchor="middle">水箱半墙高 1200</text>
-<text x="8830" y="4380" fill="#20383f" font-weight="400" font-size="78" text-anchor="middle">上设浅柜 680 × 230</text>
-<text x="8830" y="4502" fill="#526f76" font-weight="400" font-size="69" text-anchor="middle">柜底高 1440 · 带灯</text>
+<text x="8830" y="4380" fill="#20383f" font-weight="400" font-size="78" text-anchor="middle">到顶吊柜 680 × 230</text>
+<text x="8830" y="4502" fill="#526f76" font-weight="400" font-size="69" text-anchor="middle">底高 1440 · 顶高 2540</text>
 <text x="8890" y="5170" fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">马桶前方</text>
 <text x="8890" y="5330" fill="#0b7169" font-weight="700" font-size="99" text-anchor="middle">约 670</text>
 <text x="8890" y="5620" fill="#526f76" font-weight="400" font-size="76" text-anchor="middle">壁挂马桶</text>

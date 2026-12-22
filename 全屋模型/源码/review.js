@@ -1,5 +1,5 @@
 import {machineSize,openingSize,sideGap,clearance,serviceDepth,base,ceiling} from './laundry.js'
-import {bedroomDoor} from './data.js'
+import {bedroomDoor,CUT} from './data.js'
 import {schemes} from './fitout.js'
 import {shelfStyles} from './child.js'
 import {entries} from './bath-entry.js'
@@ -36,19 +36,43 @@ export const views=[
  ['看桌左端',8,[6490,1830,4950,330,1350,-.05,75]],
  ['看西墙',8,[6480,840,4300,1280,1390,-.045,66]],
  ['看南墙',8,[5660,770,5810,2110,1190,-.27,85]],
- ['吊轨近景',1,[3990,3200,5325,3540,2090,.108,38]]
+ ['吊轨近景',1,[3990,3200,5325,3540,2090,.108,38]],
+ ['开门俯视'],
+ ['卧室看门',4,[6660,7860,6660,5520,1290,-.084,73]],
+ ['吊柜近景',5,[7410,5750,7510,4610,1680,.094,91]]
 ]
 export const fixtures=[
- ['hinge','厕间门',2],['slider','主卫门',20],['child','儿童房门',11],
- ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间浅柜',7],['wardrobe','床尾衣柜',18],['guestWardrobe','次卧衣柜',26]
+ ['hinge','厕间门',36],['slider','主卫门',20],['child','儿童房门',11],
+ ['upper','洗烘吊柜',5],['drum','洗衣机门',5],['niche','嵌入柜门',5],['storage','厕间吊柜',37],['wardrobe','床尾衣柜',18],['guestWardrobe','次卧衣柜',26]
 ]
 export function doors(layout){
- const {door,bathDoor,child,childDoor,panels,drum,nicheDoors,storageDoors}=layout.fittings
+ const {door,wcDoor,bathDoor,child,childDoor,panels,drum,nicheDoors,storageDoors}=layout.fittings
  const values=[1,1,1,0,0,0,0,0,0],targets=values.slice()
+ // 俯视对比时标出门扇截面和扫掠弧，随门轴镜像，不写入实体模型。
+ const wcPlan=new T.Group(),marker=new T.Group()
+ layout.caps.add(wcPlan)
+ wcPlan.add(marker)
+ const ink=new T.MeshBasicMaterial({color:0x08796e}),h=CUT/1000
+ const leaf=new T.Mesh(new T.BoxGeometry(.704,.006,.04),ink)
+ leaf.position.set(.352,h+.006,.02)
+ marker.add(leaf)
+ const hub=new T.Mesh(new T.CylinderGeometry(.03,.03,.008,32),new T.MeshBasicMaterial({color:0x174039}))
+ hub.position.y=h+.014
+ wcPlan.add(hub)
+ const dash=new T.BoxGeometry(.012,.003,.036)
+ for(let i=0;i<18;i++){
+  const a=(i+.5)*Math.PI/36,line=new T.Mesh(dash,ink)
+  line.position.set(.704*Math.cos(a),h+.002,-.704*Math.sin(a))
+  line.rotation.y=a
+  wcPlan.add(line)
+ }
  function apply(){
+  wcPlan.position.copy(door.position)
+  wcPlan.scale.x=wcDoor.sign
+  marker.rotation.y=Math.PI/2*values[0]
   layout.fittings.wardrobe.apply(values[7])
   layout.fittings.wardrobe.guest.apply(values[8])
-  door.rotation.y=-Math.PI/2*values[0]
+  door.rotation.y=wcDoor.sign*Math.PI/2*values[0]
   bathDoor.apply(values[1])
   child.rotation.y=Math.PI/2*values[2]
   panels.forEach((m,i)=>m.rotation.y=(i?-1:1)*Math.PI/2*values[3])
@@ -70,7 +94,7 @@ export function doors(layout){
  }
  function blocks(x,z,r){
   if(layout.fittings.shelves.blocks(x,z,r)||bathDoor.blocks(x,z,r)||layout.fittings.wardrobe.blocks(x,z,r))return true
-  for(const [pivot,dx,dz,len] of [[child,1,0,childDoor.width],[door,-1,0,704]]){
+  for(const [pivot,dx,dz,len] of [[child,1,0,childDoor.width],[door,wcDoor.sign,0,door.userData.leaf]]){
    const p=pivot.position,t=pivot.rotation.y
    const u=dx*Math.cos(t)+dz*Math.sin(t),v=dz*Math.cos(t)-dx*Math.sin(t)
    const a=x-p.x*1000,b=z-p.z*1000,d=T.MathUtils.clamp(a*u+b*v,0,len)
@@ -80,23 +104,33 @@ export function doors(layout){
  }
  function animation(model){
   const d=model.getObjectByName(door.name)
-  const turns=[-Math.PI/2,0,0,-Math.PI/2].flatMap(t=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),t).toArray())
+  const openAngle=wcDoor.sign*Math.PI/2
+  const turns=[openAngle,0,0,openAngle].flatMap(t=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),t).toArray())
   return new T.AnimationClip('主卧厕间及主卫门',-1,[
    new T.QuaternionKeyframeTrack(d.uuid+'.quaternion',[0,1.2,2.2,3.4],turns),
    bathDoor.track(model,[0,1.2,2.2,3.4])
   ])
  }
- return {values,targets,apply,advance,blocks,animation}
+ return {values,targets,apply,advance,blocks,animation,wcPlan}
 }
 export function review(active,motion,preview){
- const order=[15,16,17,0,1,2,3,4,5,25,12,13,6,7,8,9,10,11]
+ const order=[15,16,17,0,1,2,3,4,5,25,12,13,6,8,9,10,11]
  const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
- const other=fixtures.filter(([id])=>id!=='child'&&id!=='slider'&&id!=='wardrobe'&&id!=='guestWardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
+ const other=fixtures.filter(([id])=>id!=='hinge'&&id!=='storage'&&id!=='child'&&id!=='slider'&&id!=='wardrobe'&&id!=='guestWardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
  return `<div id="detail"><strong>${schemes[active]}</strong>
- <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和浅柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
+ <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
  ${active?`<section class="doorCompare">
+ <strong>主卧厕间 · 内开门对比</strong>
+ <div class="choice">
+ <button data-wc-side="left">新版 · 左铰内开</button><button data-wc-side="right">原版 · 右铰内开</button>
+ </div>
+ <div class="choice">${[35,36,7,37].map(i=>`<button data-focus="${i}">${views[i][0]}</button>`).join('')}</div>
+ <div class="choice"><button data-door="hinge"></button><button data-door="storage"></button></div>
+ <p class="sub">从主卧看，左侧是小盆，右侧是马桶。左铰门全开时距小盆前沿约 206 mm，需核对盆柜抽屉行程。</p>
+ </section>
+ <section class="doorCompare">
  <strong>儿童房书架对比</strong>
  <div class="choice">${Object.entries(shelfStyles).map(([key,[label]])=>
   `<button data-shelf-style="${key}">${label}</button>`).join('')}</div>

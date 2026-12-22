@@ -41,7 +41,6 @@ line('M325 1670v-160h-70v24','#94775a',20)
 svg.push('</g>')
 rect(left,Y(top),width,top-bottom,'url(#grain)',ink)
 line('M'+axis+' '+Y(top)+'V'+Y(bottom),'#50392c',6)
-rect(left,0,width,Y(top),'url(#wash)',ink)
 rect(left,Y(bottom),width,bottom-sill,'url(#wash)',ink)
 rect(left+15,Y(bottom)+7,width-30,9,'#fff5c6')
 rect(7180-wcWest,Y(sill),740,20,'#ecd9c3',muted)
@@ -52,7 +51,7 @@ rect(axis-178,Y(411),356,37,'#fff',muted,15)
 line('M-40 2540h'+(wcWidth+80),ink,7)
 dimension(-85,2540,2540,'吊顶 2540',true)
 dimension(0,2645,wcWidth,'净宽 '+wcWidth)
-dimension(left,-72,width,'浅柜 '+width)
+dimension(left,-72,width,'吊柜 '+width)
 for(const [a,b,v] of [[0,sill,'台面 '+sill],[sill,bottom,bottom-sill],[bottom,top,'柜高 '+(top-bottom)]])dimension(1925,Y(a),b-a,v,true)
 svg.push('</g><g transform="translate(2370 545) scale(.8)">')
 const full=wallFace-back
@@ -76,8 +75,8 @@ dimension(0,2645,full,full)
 dimension(full,2645,520,'外伸 520')
 line('M230 45H945M230 560H945M130 1105H945M272 1500H945M125 1810H945',rust,3)
 for(const [y,label,desc] of [
- [45,'柜顶灯槽','距吊顶 '+Y(top)+'，暖光向上洗墙'],
- [560,'浅橡木对开浅柜','深 '+depth+'，门面退进 '+(full-depth)+'，柜底高 '+bottom],
+ [45,'柜体到顶','顶高 '+top+'，柜高 '+(top-bottom)+'，复核开门顶缝'],
+ [560,'浅橡木对开吊柜','深 '+depth+'，门面退进 '+(full-depth)+'，柜底高 '+bottom],
  [1105,'开放置物格','净高 '+(bottom-sill)+'，石材背板，柜底嵌灯'],
  [1500,'双档冲水面板','中心高 1025，预留检修通道'],
  [1810,'暗装水箱和支架','半墙含台面高 '+sill+'，总深 '+full]
