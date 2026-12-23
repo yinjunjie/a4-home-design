@@ -4,6 +4,11 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 // 竖井沿原中心线 X=6370 对称缩窄，北边贴墙。床按平面图试摆，保留已标出的干涉。
+// 西北角原洗衣机排水竖井单独保留。西窗从西墙内侧量，窗宽仍沿用原估值。
+export const drainShaft=[4270,0,150,150]
+const [west,,drainWidth,drainDepth]=drainShaft
+export const drainRight=west+drainWidth
+const windowLeft=west+100
 export const childShaft=[6010,0,720,310]
 const [shaftX,,shaftWidth,shaftDepth]=childShaft
 const finish=18, left=shaftX-finish, right=shaftX+shaftWidth+finish, front=shaftDepth+finish
@@ -17,13 +22,16 @@ const wallZ=2500, hingeZ=2561
 
 // 与分层 SVG 共用原点，北窗内沿 Z=0。保留房间 0–9 的编号，合并原房间 8、10、11。
 export function childLayout({walls,floors,spaces,measures}){
- spaces[8]={name:'儿童房',area:'约 7.94 ㎡',size:'3650 × 2120 + 入口 1130 × 380',view:[4930,1950,6170,590,1340,-.13,82],
-  photos:[],note:'两段浅橡木护墙板接至窗台，南墙床头配浅绿软靠。床尾与竖井饰面重叠 28 × 208 mm。'}
+ spaces[8]={name:'儿童房',area:'约 7.92 ㎡',size:'3650 × 2120 + 入口 1130 × 380',view:[4930,1950,6170,590,1340,-.13,82],
+  photos:[],note:'西北角原洗衣机排水竖井 150 × 150 mm，西窗洞左沿距西墙内侧约 100 mm。两段浅橡木护墙板接至窗台，南墙床头配浅绿软靠。床尾与竖井饰面重叠 28 × 208 mm。'}
  spaces.length=10
  spaces[1].photos=[...spaces[1].photos,'餐厅向北阳台视角']
  spaces[5].view=[6700,5540,7100,4720,1320,-.24,90]
  spaces[6].view=[6370,3470,6760,2440,1430,-.25,94]
- walls[0]=[...walls[0].slice(0,5),walls[0][5].map((h,i)=>i?[...h.slice(0,5),i===1?'儿童房西窗':'儿童房东窗']:h)]
+ const [kitchen,win,east]=walls[0][5]
+ walls[0]=[...walls[0].slice(0,5),[kitchen,
+  [windowLeft,windowLeft+win[1]-win[0],...win.slice(2,5),'儿童房西窗'],
+  [...east.slice(0,5),'儿童房东窗']]]
  walls[6]=['x',wallZ,wallZ+100,4270,5400,[[openingLeft,openingRight,0,2200,'门','儿童房']]]
  walls[7]=['z',5400,5550,2120,2370,[]]
  walls[8]=['z',5400,5550,2370,4530,[walls[8][5].at(-1)]]
@@ -73,7 +81,7 @@ export const shelfStyles={
  base:['原版 · 通宽洞洞板','浅橡木洞洞板宽 600 mm，从桌面连续到顶。'],
  A:['A · 暖白竖井','暖白竖井配到顶白色洞洞板，保留 272 mm 深的整块书架侧板。'],
  B:['B · 局部侧板','后侧保留 100 mm，前侧敞开 172 mm。圆角层板配金属书挡，承重待核。'],
- D:['D · 左墙书架','书架移到左端，朝书桌开口。占桌面 260 mm，余宽约 1462 mm。'],
+ D:['D · 左墙书架','书架从排水竖井南侧起排，沿墙宽 450 mm，桌面余宽约 1462 mm。需核对开窗。'],
  E:['E · 西墙悬空书架','四层双列，底高 800 mm。距打开的门扇约 154 mm，须核实墙体承重与锚固。'],
  F:['F · 南墙矮书柜','三层，高 1050 mm。床侧留 520 mm，须复核床下抽屉行程，柜体固定防倾倒。']
 }
@@ -111,13 +119,14 @@ function buildShelves({box,round,add,group,layers}){
   box(left-70,113,10,112,1334,144,'paper','洞洞板画卡')
  })
  function lamp(x){
-  round(x,230,750,85,16,'sage').name='台灯底座'
-  round(x,230,766,9,357,'brass')
-  round(x+100,230,1122,9,210,'brass','x')
-  round(x+200,230,1025,46,103,'sage','y',95)
-  round(x+200,230,1023,90,5,'light')
+  const z=260 // 底座后缘离竖井南面 25 mm
+  round(x,z,750,85,16,'sage').name='台灯底座'
+  round(x,z,766,9,357,'brass')
+  round(x+100,z,1122,9,210,'brass','x')
+  round(x+200,z,1025,46,103,'sage','y',95)
+  round(x+200,z,1023,90,5,'light')
  }
- parts('儿童房 · 书桌',[...center,'E','F'],'窗边台灯',()=>lamp(4430))
+ parts('儿童房 · 书桌',[...center,'E','F'],'窗边台灯',()=>lamp(4460))
  parts('儿童房 · 书桌',['D'],'左墙书架旁台灯',()=>lamp(4710))
 
  const layer='儿童房 · 开放书架',inner=left+finish,clearWidth=shelfWidth-2*finish
@@ -131,7 +140,7 @@ function buildShelves({box,round,add,group,layers}){
    if(west)box(4530+z-600,582-x-w,d,w,h,t,key,name)
    else box(inner+x,z,w,d,h,t,key,name)
   }
-  const x=west?[24,228,46,186,26,260][row]:[18,332,54,280,32,362][row]
+  const x=west?[24,145,46,62,26,175][row]:[18,332,54,280,32,362][row]
   upright(piece,y,row,x,[10,7,8,10,9,6][row],558)
   if(!west&&(row===0||row===3)){
    const stackX=row===0?450:24
@@ -180,11 +189,11 @@ function buildShelves({box,round,add,group,layers}){
   })
  })
  parts(layer,['D'],'D · 左墙书架',()=>{
-  // 北侧从护墙板外表面起，避开窗洞和左端台灯。
-  box(4270,finish,back,600-finish,750,H-750,wood,'左墙书架背板')
-  for(const z of [finish,600-finish])box(4270+back,z,260-back,finish,750,H-750,wood,'左墙书架侧板')
+  // 北端齐排水竖井南面，前沿仍齐桌沿。
+  box(west,drainDepth,back,600-drainDepth,750,H-750,wood,'左墙书架背板')
+  for(const z of [drainDepth,600-finish])box(west+back,z,260-back,finish,750,H-750,wood,'左墙书架侧板')
   rows((y,i)=>{
-   box(4270+back,2*finish,260-back,600-3*finish,y+pitch-finish,finish,wood,'左墙书架层板')
+   box(west+back,drainDepth+finish,260-back,600-drainDepth-2*finish,y+pitch-finish,finish,wood,'左墙书架层板')
    books(y,i,true)
   })
  })
@@ -276,18 +285,21 @@ export function buildChild({home,group,box,block,round,add,layers},northWindows,
    panels.add(box(start,0,panelWidth,finish,bottom,height,wood,'窗下护墙板'))
   }
  }
- wainscot('书桌上方护墙板',4270,deskWidth,750,northWindows[1][2],3)
+ wainscot('书桌上方护墙板',drainRight,left-drainRight,750,northWindows[1][2],3)
  wainscot('床尾护墙板',right,7920-right,skirtingHeight,northWindows[2][2],2)
  group('儿童房 · 书桌')
- box(4270,0,deskWidth,600,718,32,wood,'书桌台面')
- box(4270,0,deskWidth,20,0,718,wood,'书桌背板')
+ // 两段台面共用木纹坐标，左后角留出整根竖井。
+ box(west,drainDepth,deskWidth,600-drainDepth,718,32,wood,'书桌台面')
+ box(drainRight,0,left-drainRight,drainDepth,718,32,wood,'书桌台面靠窗段')
+ box(drainRight,0,left-drainRight,20,0,718,wood,'书桌背板')
  box(left-24,20,24,560,0,718,wood,'书桌侧板')
- box(4280,25,410,534,0,718,wood,'抽屉柜')
+ box(4280,drainDepth+5,410,559-drainDepth-5,0,718,wood,'抽屉柜')
  for(let i=0;i<4;i++){
   box(4283,559,404,22,35+169*i,156,wood,'书桌抽面')
   box(4300,559,370,7,192+i*169,10,'trim','抽屉拉槽')
  }
- block(4270,0,deskWidth,600)
+ block(west,drainDepth,deskWidth,600-drainDepth)
+ block(drainRight,0,left-drainRight,drainDepth)
  // 书、铅笔和小台灯
  for(let i=0;i<2;i++){
   const book=soft('练习册',4820,186,316,235,750+i*18,17,i?'paper':'sage',4)

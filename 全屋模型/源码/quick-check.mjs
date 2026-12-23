@@ -50,7 +50,16 @@ export async function quickCheck(page,scopes){
    move(1,0)
    const northEdge=bounds('主卫 · 移门')[2]
    check(entries.length===1&&entries[0].visible,'儿童房门槛重复或缺失')
-   check(a4.spaces[8].area==='约 7.94 ㎡','儿童房面积异常')
+   check(a4.spaces[8].area==='约 7.92 ㎡','儿童房面积异常')
+   const drain=bounds('儿童房西北角 · 原洗衣机排水竖井')
+   check(drain.join()==='4270,0,0,4420,2700,150'&&a4.blocks.some(b=>b.join()==='4270,0,4420,150'),'西北角排水竖井或碰撞范围错误')
+   const win=bounds('儿童房西窗')
+   check(win[0]-drain[0]===100&&win[3]-win[0]===1080&&drain[3]-win[0]===50,'西窗相对西墙或排水竖井位置错误')
+   check(bounds('书桌台面').join()==='4270,718,150,5992,750,600'&&bounds('书桌台面靠窗段').join()==='4420,718,0,5992,750,150','书桌左后角未留缺口')
+   for(const name of ['书桌背板','抽屉柜','窗下护墙板','儿童房西窗 · 窗台','儿童房西窗 · 窗台出挑','台灯底座','左墙书架背板','左墙书架侧板','左墙书架层板','书脊']){
+    const meshes=parts(name)
+    check(meshes.length&&meshes.every(b=>!overlap(b,drain)),name+' 与排水竖井冲突或缺失')
+   }
    const door=bounds(entries[0]),x=(door[0]+door[3])/2
    check(door[2]===2500&&door[5]===2600&&door[3]-door[0]===bedroomDoor.opening,'儿童房墙位或门洞错误')
    const drawings=Object.entries(sheets).filter(([name])=>/全屋平面|儿童房家具平面/.test(name))
@@ -60,7 +69,12 @@ export async function quickCheck(page,scopes){
     const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
     check(doc.querySelector('[data-shelf="F"]:not([display]) #south-low')&&
      !doc.querySelector('[data-shelf]:not([display]) #bookcase-footprint'),'默认图纸未显示 F 南墙矮柜 '+name)
-    check(svg.includes('齐厨房南墙')&&svg.includes('约 7.94 m²'),'儿童房门位或面积错误 '+name)
+    const shaft=doc.getElementById('nw-drain')
+    check(shaft&&['x','y','width','height'].map(k=>shaft.getAttribute(k)).join()==='4270,0,150,150'&&
+     doc.getElementById('opening-1').getAttribute('transform')==='translate(4370 -240) rotate(0)'&&
+     doc.getElementById('worktop').getAttribute('d')==='M4420 0H5992V600H4270V150H4420Z'&&
+     doc.getElementById('west-shelf').getAttribute('height')==='450','西北角图纸与模型不一致 '+name)
+    check(svg.includes('齐厨房南墙')&&svg.includes('约 7.92 m²'),'儿童房门位或面积错误 '+name)
    }
    check(bounds('书桌侧洞洞板').join()==='5992,750,0,6010,2700,600','洞洞板应从北墙延伸至桌沿')
    check(get('洞洞板 · 圆孔').material.map.repeat.toArray().join()==='18,60','孔阵列错误')
@@ -105,7 +119,7 @@ export async function quickCheck(page,scopes){
      check(visible('书挡横杆').length===6&&bounds('圆角书架层板')[5]===600,'B 金属书挡或圆角层板错误')
     }
     if(key==='D'){
-     check(bounds('左墙书架层板').join()==='4279,1057,36,4530,1075,582','D 书架未移至左墙')
+     check(bounds('左墙书架层板').join()==='4279,1057,168,4530,1075,582','D 书架未移至左墙')
      const lamp=bounds(visible('台灯底座')[0])
      check(lamp[0]>4530&&visible('练习册').every(m=>!overlap(bounds(m),lamp)),'D 版台灯干涉')
     }

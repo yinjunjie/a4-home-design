@@ -2,7 +2,7 @@ import {wallWest} from './laundry.js'
 import {buildWardrobe} from './wardrobe.js'
 import {furnish} from './furniture.js'
 import {showerOpen} from './shower.js'
-import {childLayout,buildChild,childShaft} from './child.js'
+import {childLayout,buildChild,childShaft,drainShaft,drainRight} from './child.js'
 import * as T from 'three'
 import {H,CUT,bedroomDoor,floors as originalFloors,walls as originalWalls,spaces as originalRooms,measures as originalMeasures} from './data.js'
 import {createFitout,schemes} from './fitout.js'
@@ -150,7 +150,11 @@ function buildShell(){
      block(...rect(p,q,a,a+80));continue
     }
    }
-   if(y>0)run(p-18,q+18,y,35,'sill',a-20,b+20,'窗台')
+   if(name==='儿童房西窗'){
+    // 窗洞左侧约 50 mm 在竖井后，窗台伸入室内的部分让开竖井。
+    run(p-18,q+18,y,35,'sill',a-20,b,'儿童房西窗 · 窗台')
+    run(drainRight,q+18,y,35,'sill',b,b+20,'儿童房西窗 · 窗台出挑')
+   }else if(y>0)run(p-18,q+18,y,35,'sill',a-20,b+20,'窗台')
    let count=wide>2400?3:wide>1100?2:1
    const rail=(l,r,k,v)=>run(l,r,k,v,'coal',mid-36,mid+36,name+' · 窗框')
    rail(p,q,y,57);rail(p,q,top-60,60)
@@ -190,8 +194,11 @@ function buildShell(){
  rail(0,11010,4050,35);rail(0,9800,35,1210);rail(4015,9800,35,1210)
  for(let x of [18,1350,2700,4030])box(x-18,11006,36,44,0,1140,'coal')
  group('墙体')
- for(let [x,z,w,d] of [[1550,2020,470,300],[3620,0,400,435],[7180,4040,740,350],addition?childShaft:[5960,0,820,410]]){
-  box(x,z,w,d,0,H,'plaster','管井',true);block(x,z,w,d)
+ const shafts=[[1550,2020,470,300],[3620,0,400,435],[7180,4040,740,350],addition?childShaft:[5960,0,820,410]]
+ if(addition)shafts.push(drainShaft)
+ for(const shaft of shafts){
+  const [x,z,w,d]=shaft
+  box(x,z,w,d,0,H,'plaster',shaft===drainShaft?'儿童房西北角 · 原洗衣机排水竖井':'管井',true);block(x,z,w,d)
   caps.add(box(x,z,w,d,CUT-2,3,'cap'))
  }
 }

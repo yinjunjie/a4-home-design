@@ -168,7 +168,7 @@ export function review(active,motion,preview){
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active?other:''}${moves}</div>
  <p class="sub alternatives" id="operation"><span class="active">点击试开，再次点击关闭。</span><span>B 门拉手可能挡住拉篮，演示先收起相邻部件。</span></p>
- ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房<span id="childArea"></span> · 桌高 750 · 床面高 450 mm。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
+ ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房<span id="childArea"></span> · 桌高 750 · 床面高 450 mm。西北角原洗衣机排水竖井 150 × 150 mm，西窗左沿距西墙内侧约 100 mm，左侧约 50 mm 被遮挡。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
  <button class="outline minor" id="showPlan">查看全屋平面图</button>
  <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"><button id="other" hidden></button></div><input id="file" type="file" accept=".glb"></details></div>`
 }

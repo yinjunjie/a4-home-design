@@ -316,8 +316,11 @@ for(const [name,range] of [['上拉篮',[824,1905]],['下拉篮',[130,818]]]){
   const [l,h]=height(n);assert(l>=range[0]&&h<=range[1],name+n.name+' 超出门板范围')
  }
 }
-assert.deepEqual(span(node('书桌台面')),[4270,718,0,5992,750,600])
-assert.deepEqual(span(node('书桌上方护墙板')),[4270,750,0,5992,1000,18])
+assert.deepEqual(span(node('儿童房西北角 · 原洗衣机排水竖井')),[4270,0,0,4420,2700,150])
+assert.deepEqual(span(node('儿童房西窗')),[4370,1000,-125,5450,2270,-115])
+assert.deepEqual(span(node('书桌台面')),[4270,718,150,5992,750,600])
+assert.deepEqual(span(node('书桌台面靠窗段')),[4420,718,0,5992,750,150])
+assert.deepEqual(span(node('书桌上方护墙板')),[4420,750,0,5992,1000,18])
 assert.deepEqual(span(node('床尾护墙板')),[6748,12,0,7920,1000,18])
 assert.deepEqual(span(node('儿童房床头板')),[6720,450,2096,7920,950,2120])
 assert.deepEqual(span(node('床头软靠')),[6756,478,2040,7884,914,2096])

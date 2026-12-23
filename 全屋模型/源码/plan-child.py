@@ -12,6 +12,9 @@ svg='{http://www.w3.org/2000/svg}'
 ink='{http://www.inkscape.org/namespaces/inkscape}'
 navy,green,grey,light='#20353c','#08776e','#526e76','#d0ebe3'
 floor='#faf0dc'
+drain=150
+west=4270
+window_left=west+100
 orig=ET.parse(str(root/'A4原始户型.svg')).getroot()
 def get(g,i):
     [node]=g.xpath('.//*[@id=$i]',i=i)
@@ -115,6 +118,16 @@ def remodel(name=None):
         for pre in ['opening-','opening-width-']:
             n=get(g,pre+str(i))
             rename(n,t+' · '+n.findtext(svg+'title').split(' · ')[1])
+    # 原图保留。局改窗洞沿用原估宽度，左沿从西墙内侧量。
+    window=get(g,'opening-1')
+    width=int(window.get('data-width-mm'))
+    right=window_left+width
+    attr(window,transform=f'translate({window_left} -240) rotate(0)')
+    attr(get(g,'opening-width-1'),transform=f'translate({window_left+width//2} -120) rotate(0)')
+    attr(get(g,'wall-0-from-3530'),width=window_left-3530)
+    attr(get(g,'wall-0-from-5720'),x=right,width=6930-right,id=f'wall-0-from-{right}')
+    pipe=rect(get(g,'shafts'),west,0,drain,drain,'url(#shaft-lines)',stroke='#966219',stroke_width=7,id='nw-drain')
+    add(pipe,'title').text='西北角原洗衣机排水竖井 150 × 150 mm'
     rename(get(g,'walls'),'保留墙体 · 属性待核')
     attr(get(g,'wall-8-from-2050'),id='main-west',y=2370,height=2160)
     rect(get(g,'walls'),5400,2120,150,250,navy,id='south-corner')
@@ -125,9 +138,9 @@ def remodel(name=None):
     shaft=get(g,'shaft-3')
     attr(shaft,stroke='#966219',stroke_width=20)
     text(get(g,'shafts'),6370,257,'保留竖井',136,'#714909',700)
-    label=group(get(g,'rooms'),'child-label','儿童房 · 图示面积约 7.83 平方米')
+    label=group(get(g,'rooms'),'child-label','儿童房 · 图示面积约 7.81 平方米')
     text(label,6170,1050,'儿童房',275,navy,700)
-    text(label,6170,1342,'约 7.83 m²',196,grey)
+    text(label,6170,1342,'约 7.81 m²',196,grey)
     text(label,6170,1630,'3650 × 2120',166,green,600)
     dims=get(g,'dimensions')
     remove_labels(dims,['进深 950'])
@@ -190,7 +203,7 @@ def comparison():
             panel.append(layer)
         text(page,x+40,4210,caption,157,navy,500,'start')
     line(page,'M290 4430H9330','#acbfbe',9)
-    text(page,305,4700,'保留北侧两扇窗和原竖井。按原图估算，扣除竖井（820 × 410）后，儿童房净面积约 7.83 m²。',151,green,600,'start')
+    text(page,305,4700,'保留双窗。扣除原图窗间竖井（820 × 410）和西北排水竖井（150 × 150）后约 7.81 m²。',151,green,600,'start')
     text(page,305,4940,'改作卧室前，请核实楼上卫生间位置、阳台并入条件和墙体结构。图示尺寸待现场复测。',144,grey,500,'start')
     return page
 

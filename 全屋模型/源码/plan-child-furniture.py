@@ -16,7 +16,8 @@ def write(g,name,w):
 navy, green, grey = base['navy'],base['green'],base['grey']
 wood, trim, oak, teal, linen = 'url(#oak)', '#956133', '#e7bf8b', '#235e61', '#fffdf8'
 # 单位 mm，原图 X 向东，Y 向南。宽 1200 为用户指定，其余为图上推算或设计建议。
-west,east,south = 4270,7920,2120
+west,east,south = base['west'],7920,2120
+drain=base['drain']
 sx,ex,sy = 5960,6780,410
 finish,depth,bed_width = 18,600,1200
 left,right,front = sx-finish, ex+finish, sy+finish
@@ -70,11 +71,11 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     desk_width = desk_right-west
     d=group(f,'desk',f'北窗书桌 · {desk_width} × {depth}')
     rect(d,west,depth,desk_width,17,'#4b392a',opacity='.10')
-    rect(d,west,0,desk_width,depth,wood,stroke=trim,stroke_width=5,id='worktop')
+    path(d,f'M{west+drain} 0H{desk_right}V{depth}H{west}V{drain}H{west+drain}Z',wood,trim,5,id='worktop')
     line(d,f'M{west} 580H{desk_right}',trim,3)
     if detail:
         drawer=shelf_layer(d,'base A B E F') if full_height_bookcase else d
-        rect(drawer,4300,23,390,550,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
+        rect(drawer,4280,drain+5,410,559-drain-5,'none',stroke=trim,stroke_width=4,stroke_dasharray='18 13')
         text(drawer,4495,330,'桌下抽屉',61,trim,600)
         # 摊开的书
         book=add(d,'g',transform='translate(5610 315) rotate(-10)')
@@ -99,7 +100,7 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
     path(seat,'M4895 977 Q5125 1060 5355 977 L5367 1033 Q5125 1126 4883 1033Z',wood,trim,5)
     if full_height_bookcase:
         panels = group(f,'window-panels','两侧窗下护墙板 · 顶齐窗台板下沿')
-        for start,end in [(west,cover_left),(cover_right,east)]:
+        for start,end in [(west+drain,cover_left),(cover_right,east)]:
             rect(panels,start,0,end-start,finish,oak,stroke=trim,stroke_width=3)
         # 背面贴竖井完成面，前沿与书桌齐平，右端沿用原浅台边界。
         shelf_back = shaft_depth+finish
@@ -135,9 +136,9 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
         if detail:
             dim(south_case,6200,bed,1978,1880,'520',68)
         d=shelf_layer(shelf,'D')
-        rect(d,west,finish,260,depth-finish,wood,stroke=trim,stroke_width=5,id='west-shelf')
+        rect(d,west,drain,260,depth-drain,wood,stroke=trim,stroke_width=5,id='west-shelf')
         for i,c in enumerate(['#305e61','#6e8878','#b16a47','#b18d53','#6b8394','#996348']):
-            rect(d,west+30,60+i*39,173,31,c,rx=2)
+            rect(d,west+30,drain+30+i*39,173,31,c,rx=2)
         if detail:
             text(d,west+130,493,'书架',62,navy,700)
             text(low,6356,490,'下柜台面',65,navy,600)
@@ -180,7 +181,7 @@ def fit(g,detail=False,rectangular_bed=False,full_height_bookcase=False):
         rect(headboard,bed+36,south-80,bed_width-72,56,'#a8bfb2',rx=24,stroke=teal,stroke_width=3)
     text(t,7320,1110,'矩形床' if rectangular_bed else '榻榻米',133 if detail else 161,navy,700)
     text(t,7320,1270,'1200 × 2000' if rectangular_bed else '床宽 1200',91 if detail else 114,green,600)
-    area = ((east-west)*south+1130*380-(shaft_right-shaft_left)*shaft_depth)/1_000_000
+    area = ((east-west)*south+1130*380-drain**2-(shaft_right-shaft_left)*shaft_depth)/1_000_000
     if detail:
         text(t,7320,1847,'床头朝南',71,grey,500)
         text(f,5960,1425,'儿童房',160,navy,700)
@@ -259,8 +260,16 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
         text(note,8500,-984,'A4 户型    /    单位 mm    /    北 ↑',75,grey,500,'end')
         line(note,'M3680 -824H8500',navy,8)
         dim(note,4270,7920,-633,-493,'净宽 3650',74)
+        text(note,4290,-505,'左窗距西墙约 100',60,green,600,'start')
+        line(note,'M4370 -470V-241',green,4,stroke_dasharray='12 10')
+        line(note,'M4270 -291H4370M4270 -315V-268M4370 -315V-268',green,5)
+        line(note,'M4345 75H4150V-410H4000','#966219',5)
+        circle(note,4345,75,12,'#966219')
+        text(note,3680,-542,'原洗衣机',67,navy,600,'start')
+        text(note,3680,-448,'排水竖井',67,navy,600,'start')
+        text(note,3680,-341,'150 × 150',66,'#966219',600,'start')
         cover_left,cover_right = (reduced_sx-finish,reduced_ex+finish) if rectangular_bed else (left,right)
-        desk_width = int(get(src,'worktop').get('width'))
+        desk_width = (cover_left if full_height_bookcase else left)-west
         side_width = east-cover_right
         side_label = f'右侧净宽 {side_width}' if rectangular_bed else f'床尾 {side_width}'
         for a,b,c in [(west,west+desk_width,f'书桌 {desk_width}'),(cover_left,cover_right,f'含饰面 {cover_right-cover_left}'),(cover_right,east,side_label)]:
@@ -305,7 +314,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
                 text(layer,6075,1090,caption,70,navy,500)
                 text(layer,6075,1186,extra,70,navy,500)
             d=shelf_layer(note,'D')
-            text(d,6075,1090,'左墙书架 582 × 260',70,navy,500)
+            text(d,6075,1090,'左墙书架 450 × 260',70,navy,500)
             text(d,6075,1186,'桌面余宽 1462',70,navy,500)
         else:
             rect(note,5942,428,778,172,'none',stroke=green,stroke_width=9)
@@ -317,7 +326,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
         line(note,'M3680 2650H8500','#afc6c5',5)
         if rectangular_bed:
             shrink = reduced_sx-sx
-            text(note,3680,2804,f'竖井北边及中心线不动，左右各收 {shrink}，饰面按 {finish}。红区为含饰面重叠范围 {overlap} × {cover_bottom-bed_top}。',82,navy,500,'start')
+            text(note,3680,2804,f'窗间竖井北边及中心线不动，左右各收 {shrink}，饰面按 {finish}。红区为含饰面重叠范围 {overlap} × {cover_bottom-bed_top}。',82,navy,500,'start')
             arrangement = '床右侧贴东墙，床头贴南墙。床尺寸为外尺寸，图示尺寸待现场复测。'
             if full_height_bookcase:
                 arrangement = '桌面至顶设整块洞洞板，北墙至桌沿宽 600。窗下护墙板齐窗台下沿约 1000，床头顶高约 950。待复测。'
@@ -325,7 +334,7 @@ def sheet(src,zoom=False,rectangular_bed=False,full_height_bookcase=False):
                     ('base',arrangement),
                     ('A','A · 暖白竖井，侧面白色洞洞板到顶 304 × 1930。书架保留 272 深的整侧板。'),
                     ('B','B · 暖白竖井，白色洞洞板到顶 304 × 1930。局部侧板留 100，前侧敞开 172。圆角层板承重待核。'),
-                    ('D','D · 到顶书架移至左墙，开口朝东，竖井侧白色洞洞板到顶 304 × 1930。核对开窗及窗帘空间。'),
+                    ('D','D · 到顶书架从排水竖井南侧起排，开口朝东。书架会遮挡部分窗面，需核对开窗及窗帘空间。'),
                     ('E','E · 西墙四层悬架，距桌沿 80，距全开门扇约 154。白色洞洞板到顶。复核墙体承重和锚固。'),
                     ('F','F · 南墙三层矮柜，柜前距桌沿 1280，距床侧 520。白色洞洞板到顶。核对抽屉行程与防倾倒固定。')]:
                     text(shelf_layer(note,style),3680,2942,label,74,grey,500,'start')
