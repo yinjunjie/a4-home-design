@@ -47,9 +47,7 @@ export const doubleB={
   const door=node('ClosetDoor_A',6308,5980)
   local(door,'门芯',-352,1082,20,704,2140,36,'wood')
   for(const side of [-1,1]){
-   const panel=local(door,'木饰面',-352,1082,20+side*19,698,2136,2,'wcOak')
-   const uv=panel.geometry.attributes.uv
-   for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*698/2136)
+   local(door,'木饰面',-352,1082,20+side*19,698,2136,2,'veneer')
    for(const y of [344,1860])local(door,'门扇嵌条',-352,y,20+side*20,696,5,2,'brass')
    local(door,'锁座',-624,995,20+side*22,52,148,6,'coal')
    local(door,'把手底座',-624,1010,20+side*44,19,20,42,'brass')

@@ -255,7 +255,7 @@ assert.equal(matNames[material('主卫吊顶')].name,'gypsum')
 // 只给主卧独立厕间换色，主卫沿用原墙地砖和白吊顶。
 for(const [key,parts] of Object.entries({
  wcStone:['主卧厕间 · 墙砖','主卧厕间 · 地面','水箱墙正面','浅柜侧收口'],
- wcOak:['浅柜门','浅柜层板','浅柜侧板','浅柜背板','壁挂盆柜','盆柜抽面','木饰面'],wcTop:['半墙台面','置物格石材背板'],
+ wcOak:['浅柜门','浅柜层板','浅柜侧板','浅柜背板','壁挂盆柜','盆柜抽面'],veneer:['木饰面'],wcTop:['半墙台面','置物格石材背板'],
  wcMetal:['双档冲水面板','镜框'],wcMirror:['小盆镜'],
  bath:['双盆 B · 墙砖','主卫 · 地面']
 }))for(const part of parts)assert.equal(matNames[material(part)].name,key,part)

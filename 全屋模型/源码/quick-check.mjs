@@ -324,9 +324,11 @@ export async function quickCheck(page,scopes){
     parts('浅柜层板').some(b=>b[4]===ceiling),'厕间吊柜未到顶')
    check(!a4.home.getObjectByName('柜顶灯槽背板')&&!a4.home.getObjectByName('浅柜顶灯带')&&
     bounds('置物格石材背板').join()==='7210,1200,4530,7890,1440,4546'&&bounds('置物格灯带')[4]===1440,'厕间灯槽或置物格异常')
+   const faces=door.getObjectsByProperty('name','木饰面')
+   check(faces.length===2&&faces.every(m=>m.material.name==='veneer'&&m.material.color.getHex()===0xb3997b),'厕间门扇两面应保留原木饰面')
    const wood=get('浅柜门').material
    check(wood.name==='wcOak'&&wood.map,'缺少厕间木纹材质')
-   for(const name of ['浅柜门','浅柜侧板','浅柜背板','浅柜层板','壁挂盆柜','盆柜抽面','木饰面']){
+   for(const name of ['浅柜门','浅柜侧板','浅柜背板','浅柜层板','壁挂盆柜','盆柜抽面']){
     const panels=a4.home.getObjectsByProperty('name',name)
     check(panels.length&&panels.every(m=>m.material.map===wood.map&&m.material.color.equals(wood.color)),'厕间木饰面不一致 '+name)
    }
