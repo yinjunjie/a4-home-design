@@ -41,9 +41,9 @@ def paint(defs):
         add(gd,'stop',offset='0%',stop_color=a)
         add(gd,'stop',offset='100%',stop_color=b)
 def shelf_layer(parent,styles):
-    # 独立 SVG 默认呈现原版，网页按当前书架方案显示对应图层。
+    # 独立 SVG 默认呈现 F 南墙矮书柜，网页按当前书架方案显示对应图层。
     layer=add(parent,'g',data_shelf=styles)
-    if 'base' not in styles.split():
+    if 'F' not in styles.split():
         attr(layer,display='none')
     return layer
 

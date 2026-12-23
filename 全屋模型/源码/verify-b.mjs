@@ -255,7 +255,7 @@ assert.equal(matNames[material('主卫吊顶')].name,'gypsum')
 // 只给主卧独立厕间换色，主卫沿用原墙地砖和白吊顶。
 for(const [key,parts] of Object.entries({
  wcStone:['主卧厕间 · 墙砖','主卧厕间 · 地面','水箱墙正面','浅柜侧收口'],
- wcOak:['浅柜门','浅柜层板','盆柜抽面'],wcTop:['半墙台面','置物格石材背板'],
+ wcOak:['浅柜门','浅柜层板','浅柜侧板','浅柜背板','壁挂盆柜','盆柜抽面','木饰面'],wcTop:['半墙台面','置物格石材背板'],
  wcMetal:['双档冲水面板','镜框'],wcMirror:['小盆镜'],
  bath:['双盆 B · 墙砖','主卫 · 地面']
 }))for(const part of parts)assert.equal(matNames[material(part)].name,key,part)
@@ -323,16 +323,17 @@ assert.deepEqual(span(node('儿童房床头板')),[6720,450,2096,7920,950,2120])
 assert.deepEqual(span(node('床头软靠')),[6756,478,2040,7884,914,2096])
 assert(!world(node('床头软靠')).intersectsBox(world(node('枕头朝南'))))
 assert.deepEqual(span(node('书架台面')),[5992,718,328,6720,750,600])
-assert.deepEqual(span(node('儿童房 · 开放书架')),[6010,750,328,6720,2700,600])
-assert.deepEqual(span(node('书桌侧洞洞板')),[5992,750,0,6010,2700,600])
-assert.equal(nodes.filter(n=>n.name==='开放书架层板').length,6)
+assert.deepEqual(span(node('南墙矮柜背板')),[5440,42,2111,6200,1050,2120])
+assert.deepEqual(span(node('局部洞洞板')),[5981,770,9,5992,2700,313])
+assert.equal(nodes.filter(n=>n.name==='南墙矮柜层板').length,3)
+assert(!nodes.some(n=>n.name==='开放书架层板'||n.name==='书桌侧洞洞板'))
 assert.deepEqual(nodes.filter(n=>n.name==='书架下柜门').map(span),[
  [5994,42,582,6354,715,600],[6358,42,582,6718,715,600]
 ])
 assert(nodes.some(n=>n.name==='管井'&&span(n).join()==='6010,0,0,6730,2700,310'))
-assert.deepEqual(span(node('竖井可拆饰面')),[6010,0,310,6748,2700,328])
+assert.deepEqual(span(node('竖井暖白可拆饰面')),[6010,0,310,6748,2700,328])
 assert.deepEqual(span(node('矩形床垫')),[6720,350,120,7920,450,2120])
-assert.deepEqual(mm(world(node('矩形床垫')).intersect(world(node('竖井东饰面')))),[6730,350,120,6748,450,310])
+assert.deepEqual(mm(world(node('矩形床垫')).intersect(world(node('竖井东侧暖白饰面')))),[6730,350,120,6748,450,310])
 assert(!nodes.some(n=>/客卫|家政台|固定侧封板/.test(n.name)))
 const wallEnds=nodes.filter(n=>n.name==='墙体'&&n.mesh!==undefined).map(span)
 assert(wallEnds.some(b=>b.join()==='4270,0,2500,4380,2700,2600'))

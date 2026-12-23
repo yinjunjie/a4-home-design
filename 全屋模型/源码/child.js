@@ -247,7 +247,7 @@ function buildShelves({box,round,add,group,layers}){
   style=key
   for(const g of sets)g.visible=g.userData.shelfStyles.includes(key)
  }
- select('base')
+ select('F')
  return {select,blocks,get style(){return style},prune(model){
   for(const g of sets)if(!g.visible)model.getObjectByName(g.name).removeFromParent()
  }}

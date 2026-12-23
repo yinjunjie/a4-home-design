@@ -15,12 +15,13 @@ function texture(kind){
  for(let y=0;y<s;y++)for(let x=0;x<s;x++){
   let i=(y*s+x)*4,col,d
   if(kind==='wcOak'){
-   // 浅橡木弦切纹，柜门竖排，盆柜抽屉横排。
-   const u=x+19*n(x/145,y/255)+4*n(x/44,y/180)
-   const ring=u/9+1.7*n(x/46,y/196)+.14*n(x/8,y/50)
-   col=[175,128,82]
-   d=16*(n(u/55,y/400)-.5)+17*(n(u/3,y/105)-.5)+9*(rand()-.5)
-     -12*Math.pow(Math.abs(Math.cos(ring)),10)+5*n(u/12,y/36)
+   // 按浅米色木样模拟疏密不一的年轮与细木孔，保留盆柜抽面的横向排纹。
+   const u=x+34*n(x/152,y/325)+5*n(x/52,y/184)+.8*n(x/8,y/35)
+   const ring=u/10+2*n(u/52,y/273)
+   col=[218,197,177]
+   d=16*(n(u/57,y/400)-.5)+12*(n(u/3,y/105)-.5)+15*(rand()-.5)
+     -(8+28*n(u/13,y/38))*Math.pow(Math.abs(Math.cos(ring)),20)
+     +9*n(u/12,y/130)-5*n(u/1.6,y/9)
   }else if(kind==='wcStone'){
    // 暖米色石纹，浅色细缝。与主卫原有的灰砖使用独立材质。
    const u=x+Math.floor(x/512)*109,v=y+Math.floor(y/256)*329
@@ -64,7 +65,7 @@ for(let [name,color] of Object.entries({
  white:0xfdfbf5,door:0x8f8174,gray:0x76767a,quartz:0xf3f0e9,kitchen:0xd3d1c9,taupe:0xb8b2a8,
  basin:0xe1dfd9,chrome:0xbebebe,glass:0x96c1c4,mirror:0xb7c6c8,light:0xffefce,
  marble:0xffffff,cove:0xffefcf,veneer:0xb3997b,entry:0x544036,pearl:0xd5d2ca,cap:0x514e48,base:0xb2a99a,stone:0xffffff,bath:0xffffff,oak:0xffffff,
- wcStone:0xffffff,wcMetal:0xb29c82,wcButton:0xc1ab90,wcTrim:0x795736,wcTop:0xead5bc,wcCeiling:0xebd6c1,wcMirror:0xffffff
+ wcStone:0xffffff,wcMetal:0xb29c82,wcButton:0xc1ab90,wcTop:0xead5bc,wcCeiling:0xebd6c1,wcMirror:0xffffff
 })){
  const m=mats[name]=new T.MeshStandardMaterial({color,roughness:.78,metalness:0})
  if(maps[name]){m.map=texture(name);m.roughness=name==='wcOak'?.69:name==='oak'?.55:.32}

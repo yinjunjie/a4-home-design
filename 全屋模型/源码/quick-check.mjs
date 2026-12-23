@@ -57,6 +57,9 @@ export async function quickCheck(page,scopes){
    check(drawings.length===7,'儿童房图纸数量异常')
    for(const [name,src] of drawings){
     const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
+    const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
+    check(doc.querySelector('[data-shelf="F"]:not([display]) #south-low')&&
+     !doc.querySelector('[data-shelf]:not([display]) #bookcase-footprint'),'默认图纸未显示 F 南墙矮柜 '+name)
     check(svg.includes('齐厨房南墙')&&svg.includes('约 7.94 m²'),'儿童房门位或面积错误 '+name)
    }
    check(bounds('书桌侧洞洞板').join()==='5992,750,0,6010,2700,600','洞洞板应从北墙延伸至桌沿')
@@ -67,7 +70,8 @@ export async function quickCheck(page,scopes){
    }
    const {shelves}=a4.fittings
    a4.viewDetail(29)
-   check(shelves.style==='base','默认书架应为通宽洞洞板')
+   check(shelves.style==='F'&&document.querySelector('[data-shelf-style=F]').getAttribute('aria-pressed')==='true'&&
+    !a4.allowed(6010,1910),'默认书架应为 F 南墙矮书柜')
    const visible=name=>a4.home.getObjectsByProperty('name',name).filter(m=>{
     for(let p=m;p;p=p.parent)if(!p.visible)return false
     return true
@@ -129,7 +133,7 @@ export async function quickCheck(page,scopes){
       doc.getElementById('short-pegboard')&&!doc.getElementById('bookcase-footprint')&&!doc.getElementById('desk-pegboard')
     }),key+' 图纸未切换')
    }
-   a4.setShelfStyle('base')
+   a4.setShelfStyle('F')
    a4.viewDetail(28)
    check(a4.doors.targets[2]===0,'房内看门应先展示关门效果')
    const eye=a4.eye.position.clone()
@@ -320,6 +324,12 @@ export async function quickCheck(page,scopes){
     parts('浅柜层板').some(b=>b[4]===ceiling),'厕间吊柜未到顶')
    check(!a4.home.getObjectByName('柜顶灯槽背板')&&!a4.home.getObjectByName('浅柜顶灯带')&&
     bounds('置物格石材背板').join()==='7210,1200,4530,7890,1440,4546'&&bounds('置物格灯带')[4]===1440,'厕间灯槽或置物格异常')
+   const wood=get('浅柜门').material
+   check(wood.name==='wcOak'&&wood.map,'缺少厕间木纹材质')
+   for(const name of ['浅柜门','浅柜侧板','浅柜背板','浅柜层板','壁挂盆柜','盆柜抽面','木饰面']){
+    const panels=a4.home.getObjectsByProperty('name',name)
+    check(panels.length&&panels.every(m=>m.material.map===wood.map&&m.material.color.equals(wood.color)),'厕间木饰面不一致 '+name)
+   }
    const obstacles=['小盆 · 450 × 280','小盆镜','镜灯','壁挂盆柜','盆柜抽面','壁挂马桶 · 520','水箱墙正面','浅柜侧板'].flatMap(parts)
    check(wcDoor.side==='left','默认应为左铰内开')
    a4.viewDetail(35)
@@ -366,7 +376,7 @@ export async function quickCheck(page,scopes){
     }
    }
    document.querySelector('#close').click()
-   a4.setShelfStyle('base');move(0,0);move(6,0)
+   a4.setShelfStyle('F');move(0,0);move(6,0)
   }
   if(scopes.includes('wardrobe')){
    const {wardrobe}=a4.fittings
@@ -512,7 +522,7 @@ export async function previewAreas(page,scopes){
     },{style,view})
     writeFileSync('output/preview/child-'+style+'-'+view+'.png',Buffer.from(png,'base64'))
    }
-   await page.evaluate(()=>a4.setShelfStyle('base'))
+   await page.evaluate(()=>a4.setShelfStyle('F'))
   }
  }
 }

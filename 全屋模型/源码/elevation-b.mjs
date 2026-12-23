@@ -8,7 +8,7 @@ const svg=[`<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm"
 <title>双盆 B · 主卧厕间北墙立面与水箱墙剖面</title>
 <defs>
 <linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ffe6b2"/><stop offset="1" stop-color="#827668"/></linearGradient>
-<pattern id="grain" width="32" height="180" patternUnits="userSpaceOnUse"><rect width="32" height="180" fill="#b7895c"/><path d="M8 0q3 90 0 180M16 0q-3 90 0 180M28 0v180" stroke="#996942" opacity=".5" fill="none" stroke-width="2"/></pattern>
+<pattern id="grain" width="32" height="180" patternUnits="userSpaceOnUse"><rect width="32" height="180" fill="#dac5b1"/><path d="M8 0q3 90 0 180M16 0q-3 90 0 180M28 0v180" stroke="#af947b" opacity=".5" fill="none" stroke-width="2"/></pattern>
 <pattern id="horizontal" href="#grain" patternTransform="rotate(90)"/>
 </defs>`]
 function rect(x,y,w,h,c,s='none',r=0){svg.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${s}" stroke-width="4"/>`)}
@@ -22,7 +22,7 @@ function dimension(x,y,length,label,vertical=false){
 }
 rect(0,0,4200,2970,'#fbfaf6')
 text(150,165,'双盆 B    /    主卧厕间',86,ink,700)
-text(4040,155,'暖米色石纹  /  浅橡木  /  香槟色五金      ·      A3   1∶12.5      ·      mm',48,teal,500,'end')
+text(4040,155,'暖米色石纹  /  浅米色木纹  /  香槟色五金      ·      A3   1∶12.5      ·      mm',48,teal,500,'end')
 line('M150 235H4050',ink,5)
 text(360,365,'01    从主卧看向北墙',55,teal,600)
 text(2370,365,'02    沿马桶中心剖切',55,teal,600)
@@ -34,7 +34,7 @@ svg.push(`<g transform="translate(${offset} 0)">`)
 line('M1050 0V2540','#cdb69c',2)
 rect(70,Y(2074),510,994,'#c3b19e','#ae885e')
 rect(68,Y(2092),514,18,'#ffedc1',muted)
-rect(107,Y(797),436,477,'url(#horizontal)','#795736',6)
+rect(107,Y(797),436,477,'url(#horizontal)','#9e826a',6)
 line('M107 1982h436',muted,6)
 rect(100,Y(870),450,77,'#fff',muted,16)
 line('M325 1670v-160h-70v24','#94775a',20)
@@ -66,8 +66,8 @@ rect(full,Y(1102),12,154,'#ae9479',ink)
 rect(full,Y(375),520,229,'#fff',muted,90)
 rect(full,Y(411),520,37,'#fff',muted,16)
 rect(0,Y(top),depth,top-bottom,'#f4dfc8',rust)
-for(const h of [bottom,bottom+340,bottom+680,top-18])rect(15,Y(h+18),depth-35,18,'#b7895c')
-rect(depth-18,Y(top),18,top-bottom,'#b7895c')
+for(const h of [bottom,bottom+340,bottom+680,top-18])rect(15,Y(h+18),depth-35,18,'#dac5b1')
+rect(depth-18,Y(top),18,top-bottom,'#dac5b1')
 rect(0,Y(bottom),16,bottom-sill,'url(#wash)')
 rect(22,Y(bottom),130,10,'#ffd27f',rust)
 dimension(0,-70,depth,depth)
@@ -76,7 +76,7 @@ dimension(full,2645,520,'外伸 520')
 line('M230 45H945M230 560H945M130 1105H945M272 1500H945M125 1810H945',rust,3)
 for(const [y,label,desc] of [
  [45,'柜体到顶','顶高 '+top+'，柜高 '+(top-bottom)+'，复核开门顶缝'],
- [560,'浅橡木对开吊柜','深 '+depth+'，门面退进 '+(full-depth)+'，柜底高 '+bottom],
+ [560,'浅米色木纹对开吊柜','深 '+depth+'，门面退进 '+(full-depth)+'，柜底高 '+bottom],
  [1105,'开放置物格','净高 '+(bottom-sill)+'，石材背板，柜底嵌灯'],
  [1500,'双档冲水面板','中心高 1025，预留检修通道'],
  [1810,'暗装水箱和支架','半墙含台面高 '+sill+'，总深 '+full]

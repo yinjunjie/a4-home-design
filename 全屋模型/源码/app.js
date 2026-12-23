@@ -272,12 +272,12 @@ function paint(){
 }
 
 function fold(state){$('rooms').hidden=state;$('reopen').hidden=!state;if(W)fit()}
-// 独立图默认左铰、原版书架。网页按当前选择组合两组独立图层。
+// 独立图默认左铰、F 南墙矮书柜。网页按当前选择组合两组独立图层。
 function drawingSource(name){
  const src=sheets[name+'.svg'],fittings=layouts[active].fittings
  if(!fittings)return src
  const style=fittings.shelves.style,side=fittings.wcDoor.side
- const changeShelf=style!=='base'&&/全屋平面|儿童房家具平面/.test(name)
+ const changeShelf=/全屋平面|儿童房家具平面/.test(name)
  const changeDoor=side!=='left'&&name.startsWith(schemes[active])&&name.includes('平面')
  if(!changeShelf&&!changeDoor)return src
  const xml=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
