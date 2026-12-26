@@ -187,6 +187,7 @@
 <rect x="0" y="0" width="1080" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
 <rect x="0" y="83" width="1080" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
 <rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="522" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
 <rect x="1044" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
 </g>
 <g id="opening-2" inkscape:label="儿童房东窗 · 窗洞 980 × 1270 mm（暂估）" transform="translate(6930 -240) rotate(0)" data-width-mm="980" data-sill-mm="1000" data-head-mm="2270"><title>儿童房东窗 · 窗洞 980 × 1270 mm（暂估）</title>
@@ -220,18 +221,17 @@
 <rect x="0" y="0" width="2710" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
 <rect x="0" y="83" width="2710" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
 <rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
-<rect x="885" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
-<rect x="1789" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="930" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
 <rect x="2674" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
 </g>
 <g id="opening-12" inkscape:label="南阳台 · 推拉门洞 2780 × 2300 mm（暂估）" transform="translate(775 9550) rotate(0)" data-width-mm="2780" data-sill-mm="0" data-head-mm="2300"><title>南阳台 · 推拉门洞 2780 × 2300 mm（暂估）</title>
 <rect x="0" y="0" width="2780" height="250" fill="#f1f1ea" stroke="none" stroke-width="0"/>
 <rect x="0" y="-10" width="35" height="270" fill="#20353c" stroke="none" stroke-width="0"/>
 <rect x="2745" y="-10" width="35" height="270" fill="#20353c" stroke="none" stroke-width="0"/>
-<path d="M0 38H2780M0 212H2780" stroke="#739094" stroke-width="14" fill="none"/>
-<rect x="0" y="66" width="950" height="52" fill="#c5dcde" stroke="#20353c" stroke-width="15"/>
-<rect x="915" y="130" width="950" height="52" fill="#c5dcde" stroke="#20353c" stroke-width="15"/>
-<rect x="1830" y="66" width="950" height="52" fill="#c5dcde" stroke="#20353c" stroke-width="15"/>
+<path d="M35 92H2745" stroke="#739094" stroke-width="9" fill="none"/>
+<rect x="1358" y="69" width="1322" height="46" fill="#c5dcde" stroke="#20353c" stroke-width="12"/>
+<path d="M35 158H2745" stroke="#739094" stroke-width="9" fill="none"/>
+<rect x="1374" y="135" width="1370" height="46" fill="#c5dcde" stroke="#20353c" stroke-width="12"/>
 </g>
 <g id="opening-13" inkscape:label="次卧 · 门洞 900 × 2260 mm（暂估）" transform="translate(0 6300) rotate(90)" data-width-mm="900" data-sill-mm="0" data-head-mm="2260"><title>次卧 · 门洞 900 × 2260 mm（暂估）</title>
 <rect x="0" y="0" width="900" height="250" fill="#faf7f0" stroke="none" stroke-width="0"/>
@@ -242,17 +242,18 @@
 <rect x="0" y="0" width="2630" height="240" fill="#f4fbfc" stroke="#556c73" stroke-width="14"/>
 <rect x="0" y="83" width="2630" height="74" fill="#c0d9db" stroke="#20353c" stroke-width="13"/>
 <rect x="0" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
-<rect x="859" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
-<rect x="1735" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="1613" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
 <rect x="2594" y="66" width="36" height="108" fill="#20353c" stroke="none" stroke-width="0"/>
 </g>
 <g id="south-rail" inkscape:label="南阳台栏杆"><title>南阳台栏杆</title>
 <path d="M18 9800V11028H4032V9800" stroke="#20353c" stroke-width="46" fill="none"/>
-<path d="M75 9800V10970H3975V9800" stroke="#739094" stroke-width="12" fill="none"/>
-<rect x="-19" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+<path d="M152 9800V10898H3898V9800" stroke="#739094" stroke-width="12" fill="none"/>
+<rect x="-11" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
 <rect x="1313" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
 <rect x="2663" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
-<rect x="3995" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="3987" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
+<rect x="180" y="10540" width="96" height="96" fill="#556c73" stroke="#20353c" stroke-width="8"/>
+<circle cx="228" cy="10468" r="32" fill="#556c73" stroke="#20353c" stroke-width="8"/>
 </g>
 </g>
 <g id="fixed" inkscape:label="固定设施 · 位置与尺寸待复测" inkscape:groupmode="layer"><title>固定设施 · 位置与尺寸待复测</title>

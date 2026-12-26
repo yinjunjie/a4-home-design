@@ -3,11 +3,11 @@ import {mats} from './finish.js'
 export const schemes=['精装现状','双盆 B']
 const doors=[['冷冻',130,688],['冷藏',824,1081]]
 const cube=new T.BoxGeometry()
-const colors={face:0x78797b,edge:0x414344,case:0xbfc6c5,bin:0xbed2d3,seal:0x515b61,
+const colors={face:0x84868b,edge:0x414344,case:0xbfc6c5,bin:0xbed2d3,seal:0x515b61,
  timber:0xba9065,veneer2:0xd4af86,linen:0xddd6c9,sage:0x849388,clay:0xac6245,
  navy:0x424e59,honey:0xc99047,blue:0x607887,duct:0x648786}
 const palette={...mats}
-for(const [k,color] of Object.entries(colors))palette[k]=new T.MeshStandardMaterial({color,name:k,roughness:k==='face'?.38:.7})
+for(const [k,color] of Object.entries(colors))palette[k]=new T.MeshStandardMaterial({color,name:k,roughness:k==='face'?.22:.7})
 function part(parent,name,x=0,y=0,z=0){
  const g=new T.Group();g.name=name;g.position.set(x/1000,y/1000,z/1000);parent.add(g);return g
 }

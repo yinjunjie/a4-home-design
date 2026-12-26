@@ -1,3 +1,5 @@
+import {outlook} from './outlook.js'
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {wallWest,wcWest,fridgeGap,partition,machineSize,openingSize,cabinetSize,sideGap,clearance,serviceDepth} from './laundry.js'
 import {entries} from './bath-entry.js'
 import * as T from 'three'
@@ -50,15 +52,45 @@ glossy.rotation.x=-Math.PI/2;glossy.position.y=.001
 glossy.material.fragmentShader=glossy.material.fragmentShader.replace('color ), 1.0','color ), 0.205')
 glossy.material.transparent=true;glossy.material.depthWrite=false
 scene.add(glossy)
-const sun=new T.DirectionalLight(0xffefdd,1.62)
+// 镜柜和地面共用一次额外渲染的预算，仅在卫浴附近启用对应的镜面。
+const mirror=new Reflector(new T.PlaneGeometry(1,1),{color:0xaaaeb2,textureWidth:640,textureHeight:480,multisample:0,clipBias:.002})
+scene.add(mirror)
+const mirrors=layouts.map(({home})=>['主卫','客卫'].map(name=>home.getObjectByName(name+' · 镜面')).filter(Boolean))
+function reflections(){
+ const on=mode==='walk'&&!preview&&wallMode===0
+ const {x,z}=eye.position
+ const panel=on&&x>5.35&&z<4.58&&mirrors[active][z<2.24?1:0]
+ if(panel)panel.getWorldPosition(mirror.position)
+ mirror.visible=!!panel
+ glossy.visible=on&&!panel
+ if(panel){
+  panel.getWorldQuaternion(mirror.quaternion)
+  mirror.scale.set(panel.scale.x,panel.scale.y,1)
+  mirror.translateZ(panel.scale.z/2+.0007)
+ }
+}
+// 仅对抛光面和五金补充室内高光，保持护墙板、木地板和石材本色。
+if(render.extensions.has('EXT_color_buffer_float')){
+ const studio=new RoomEnvironment(),generator=new T.PMREMGenerator(render)
+ const env=generator.fromScene(studio,.035,.1,100,{size:64}).texture
+ const polished={face:.48,kitchen:.34,chrome:.65,steel:.55,bronze:.62,counter:.22,glass:.35,graphite:.2,vanity:.18}
+ for(const v of layouts)v.home.traverse(m=>{
+  if(m.isMesh&&Object.hasOwn(polished,m.material.name)){
+   m.material.envMap=env;m.material.envMapIntensity=polished[m.material.name]
+  }
+ })
+ studio.dispose();generator.dispose()
+}
+const sun=new T.DirectionalLight(0xfff6ea,.88)
 sun.position.set(6,11,12);sun.target.position.set(2,0,5)
-sun.castShadow=true
+sun.castShadow=true;sun.shadow.radius=5
 Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:.5,far:38})
 sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00035;sun.shadow.normalBias=.012
-scene.add(new T.HemisphereLight(0xfffbf1,0xd6d5d6,2.02),sun,sun.target)
-const fill=new T.DirectionalLight(0xe4f0ff,.52);fill.position.set(-5,5,-2);scene.add(fill)
-for(const [x,y,z] of [[6.5,2.31,3.28],[6.9,2.32,5.5],[6.1,2.34,1.28]]){
- const l=new T.PointLight(0xffefda,1.22,3.7,1.6)
+scene.add(new T.HemisphereLight(0xfffbf7,0xdcdce0,2.32),sun,sun.target)
+const fill=new T.DirectionalLight(0xeaf4ff,.46);fill.position.set(-5,5,-2);scene.add(fill)
+for(const [x,y,z,power,range] of [[6.5,2.31,3.28,1.1,3.7],[6.9,2.32,5.5,1.22,3.7],[6.1,2.34,1.28,1.22,3.7],
+ [6.32,1.18,2.6,.19,1.25],[7.68,1.18,1.56,.18,1.16]]){
+ const l=new T.PointLight(y<1.2?0xffce8a:0xffe6c5,power,range,1.55)
  l.position.set(x,y,z);scene.add(l)
 }
 for(let v of layouts)v.layers['顶面'].traverse(m=>m.castShadow=false)
@@ -85,37 +117,7 @@ ctx.filter='blur(17px)';ctx.fillStyle='#252726'
 for(let [x,z,u,v] of floors)ctx.fillRect((x+5900)/16-10,(z+2500)/16-8,(u-x)/16+20,(v-z)/16+21)
 let shade=new T.Mesh(new T.PlaneGeometry(16.384,16.384),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadow),transparent:true,depthWrite:false,opacity:.28}))
 shade.position.set(2.292,-.17,5.692);shade.rotation.x=-Math.PI/2;scene.add(shade)
-const outside=new T.Group()
-const sky=new T.Mesh(new T.SphereGeometry(80,48,24),new T.ShaderMaterial({side:T.BackSide,
- vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'varying vec3 p;void main(){float h=normalize(p).y; vec3 c=mix(vec3(.80,.85,.84),vec3(.47,.72,.92),smoothstep(.0,.6,h));gl_FragColor=vec4(mix(vec3(.63,.72,.60),c,smoothstep(-.45,.0,h)),1.);}'
-}))
-outside.add(sky)
-// 仅用于判断室内视野的示意天际线，无实景定位数据。
-function tower(color,glass){
- let c=document.createElement('canvas');c.width=256;c.height=1024
- let g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,256,1024)
- for(let j=0;j<32;j++)for(let i=0;i<8;i++){
-  g.fillStyle=(i+j*11)%7===1?'#ced5d4':glass
-  g.fillRect(i*32+4,j*32+6,23,22)
-  g.fillStyle='#ffffff55';g.fillRect(i*32+15,j*32+6,1,22)
- }
- let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace
- return new T.MeshBasicMaterial({map:t})
-}
-const facades=[tower('#d2c6b8','#9aa9a9'),tower('#e1dbd3','#9daeb6'),tower('#d2d9da','#abbdc3')]
-for(let i=0;i<45;i++){
- let angle=i*2.4,r=33+i%5*6,h=31+Math.sin(i*18)*7
- let b=new T.Mesh(new T.BoxGeometry(7,h,7),facades[i%3])
- b.position.set(Math.cos(angle)*r,-31+h/2,Math.sin(angle)*r);outside.add(b)
-}
-let park=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshBasicMaterial({color:0x9eaf8a}))
-park.rotation.x=-Math.PI/2;park.position.y=-15;outside.add(park)
-for(let i=0;i<102;i++){
- let t=i*2.4,r=17+i%7*2
- let m=new T.Mesh(new T.IcosahedronGeometry(2+i%5*.46,1),new T.MeshBasicMaterial({color:[0x879f77,0x738e67,0x99b088][i%3]}))
- m.position.set(2+Math.cos(t)*r,-11+i%4,5+Math.sin(t)*r);outside.add(m)
-}
+const outside=outlook()
 scene.add(outside)
 const ortho=new T.OrthographicCamera(-8,8,8,-8,.1,130),eye=new T.PerspectiveCamera(68,1,.024,140)
 const orbit=new OrbitControls(ortho,canvas);orbit.minZoom=.55;orbit.maxZoom=6
@@ -148,7 +150,6 @@ function setShell(){
  for(let m of altered.values()){m.clippingPlanes=wallMode===1?[plane]:null;m.needsUpdate=true}
  for(let g of clipped)g.visible=wallMode!==2
  caps.visible=!preview&&wallMode===1
- glossy.visible=mode==='walk'&&!preview&&wallMode===0
  home.traverse(m=>{if(m.name==='过门封板')m.visible=mode==='walk'||wallMode===0})
  layers['顶面'].visible=ceiling
  layers['吊柜'].visible=mode==='walk'||wallMode===0
@@ -259,7 +260,7 @@ function paint(){
   bath.section.visible=focus===22||focus===24||bath.style!=='original'
  }
  document.querySelector('main').classList.toggle('facadeView',[6,20,21,22,34].includes(focus)&&panel==='variants')
- glossy.visible=mode==='walk'&&!preview&&wallMode===0
+ reflections()
  render.render(scene,camera)
  let placed=[]
  for(let [el,pos] of items){
