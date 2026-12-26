@@ -1,6 +1,6 @@
 // 由原始模型数据生成 01 精装现状。二维 x,y 对应三维 x,z，单位 mm。
 import { writeFileSync } from 'node:fs'
-import { walls, floors, spaces, bedroomDoor } from './data.js'
+import { walls, floors, spaces, bedroomDoor, windowStyles, balconyPanels, utilityBasin, southRail } from './data.js'
 
 const out = []
 const emit = s => out.push(s)
@@ -162,22 +162,27 @@ for(const [i,{horizontal,a,b,p,q,sill,top,kind,name}] of openings.entries()) {
   if(kind==='窗') {
     rect(0,0,w,t,'#f4fbfc',grey,14)
     rect(0,t/2-37,w,74,'#c0d9db',ink,13)
-    const count=w>2400?3:w>1100?2:1
-    for(let j=0;j<=count;j++) rect(Math.max(0,Math.min(w-36,Math.round(w*j/count)-18)),t/2-54,36,108,ink)
+    const {split}=windowStyles[name]
+    for(const pos of [0,...(split?[Math.round(w*split)-18]:[]),w-36])rect(pos,t/2-54,36,108,ink)
   } else {
     rect(0,0,w,t,'#f1f1ea')
     for(const x of [0,w-35]) rect(x,-10,35,t+20,ink)
     if(name==='南阳台') {
-      line(`M0 38H${w}M0 212H${w}`,fine,14)
-      for(let j=0;j<3;j++) rect(Math.round(j*(w-35)/3),j===1?130:66,Math.ceil((w-35)/3)+35,52,'#c5dcde',ink,15)
+      for(const [l,r,track] of balconyPanels(w)){
+        line(`M35 ${t/2+track}H${w-35}`,fine,9)
+        rect(l,t/2+track-23,r-l,46,'#c5dcde',ink,12)
+      }
     }
   }
   end()
 }
 group('south-rail','南阳台栏杆')
 line('M18 9800V11028H4032V9800',ink,46)
-line('M75 9800V10970H3975V9800',fine,12)
-for(const x of [18,1350,2700,4032]) rect(x-37,10989,74,72,ink)
+const {curb,posts,drain:[dx,dz]}=southRail
+line(`M${curb} 9800V${11050-curb}H${4050-curb}V9800`,fine,12)
+for(const x of posts) rect(x-37,10989,74,72,ink)
+rect(dx-48,dz-48,96,96,grey,ink,8)
+circle(dx,dz-120,32,grey,ink,8)
 end()
 end()
 
@@ -242,9 +247,12 @@ function shower(id,d,x,y){
 }
 shower('master-shower','M7915 4040H7080V2375H7915',7580,3274)
 shower('guest-shower','M6790 0V580L7250 1010H7910V0',7550,460)
-group('utility-sink','北阳台 · 家政池占位',at(4745,15,90))
-unit(0,0,675,475)
-sink(104,90,420,320)
+const pool=utilityBasin
+group('utility-sink','北阳台 · 深池及上方壁挂热水器',at(pool.x,pool.z+pool.d,-90))
+rect(pool.z+pool.d-150,0,150,150,'url(#shaft-lines)',ink,14)
+unit(0,0,pool.d,pool.w)
+sink(32,48,pool.d-64,pool.w-80)
+rect(66,0,pool.d-132,164,'none',grey,12,'stroke-dasharray="30 20"')
 end()
 end()
 

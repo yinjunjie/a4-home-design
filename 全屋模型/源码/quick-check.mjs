@@ -3,7 +3,7 @@ import {unitWidth,unitDepth,northFront,top,sideGap,clearance} from './laundry.js
 import {diningViews} from './dining-review.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 
-const views={child:11,laundry:5,entry:6,bath:20,shower:12,wc:7,wardrobe:18,living:15,dining:6}
+const views={video:null,child:11,laundry:5,entry:6,bath:20,shower:12,wc:7,wardrobe:18,living:15,dining:6}
 
 export function checkScopes(scopes,preview){
  if((preview&&!scopes.length)||scopes.some(s=>!Object.hasOwn(views,s))){
@@ -41,6 +41,35 @@ export async function quickCheck(page,scopes){
    a4.doors.targets[i]=value
    a4.doors.advance(2)
    check(a4.doors.values[i]===value,'开合未完成 '+i)
+  }
+  if(scopes.includes('video')){
+   for(const id of [0,1]){
+    a4.choose(id)
+    const panels=parts('南阳台 · 玻璃门扇')
+    check(panels.length===2&&!overlap(...panels)&&panels.every(p=>p[0]>2100),'阳台双轨门未叠收在东侧')
+    for(let z=9275;z<=10400;z+=25)check(a4.allowed(1450,z),'南阳台西侧通行受阻 '+z)
+    check(!a4.allowed(2870,9675)&&!a4.allowed(1450,10800),'可穿过阳台玻璃或栏杆')
+    check(get('南阳台 · 地面').material!==get('客厅 · 地面').material,'室内和露台应采用不同石材')
+    for(const [name,axis,sign] of [['次卧南窗',-1789.4,1],['主卧南窗',5708.5,-1]]){
+     const split=parts(name+' · 中梃'),handle=bounds(name+' · 窗执手')
+     check(split.length===1&&Math.abs((split[0][0]+split[0][3])/2-axis)<=.5&&sign*(handle[0]-axis)>0,name+' 分格或执手错误')
+     get(name+' · 防护横杆')
+    }
+    check(parts('电视墙 · 侧灯带').length===2&&parts('主卫 · 镜灯').length===2,'灯带缺失')
+    check(parts('主卫 · 台盆 · 盆内壁').length===2&&bounds('厨房 · 窗下台面 · 盆内壁')[1]===690,'台盆或深槽错误')
+    check(get('主卫窗 · 玻璃').material.name==='frost','主卫窗缺少磨砂玻璃')
+    check(!a4.allowed(-710,6335)&&a4.allowed(-710,6800),'次卧门扇与通道碰撞异常')
+    for(const name of ['客卫 · 镜面','北阳台 · 深池','北阳台 · 壁挂热水器','衣帽间 · 内开门']){
+     check(!!a4.home.getObjectByName(name)===!id,'现状设施归属错误 '+name)
+    }
+    for(const {name,view:[x,z]} of a4.spaces)check(a4.allowed(x,z),'房间默认机位受阻 '+id+' '+name)
+   }
+   for(const [key,src] of Object.entries(sheets).filter(([k])=>/原始户型|全屋平面/.test(k))){
+    const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
+    const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
+    check(doc.querySelectorAll('[data-width-mm="2780"] rect[height="46"]').length===2,key+' 推拉门图纸错误')
+    check(!!doc.getElementById('utility-sink')===key.startsWith('A4原始'),key+' 北阳台图纸错误')
+   }
   }
   if(scopes.includes('child')){
    const entries=a4.home.getObjectsByProperty('name','儿童房 · 门洞通铺')
@@ -309,7 +338,15 @@ export async function quickCheck(page,scopes){
    }
    document.querySelector('#drawing').click()
    const barnPlans=Array.from(document.querySelectorAll('figure img')).slice(0,2)
-   check(barnPlans.length===2&&barnPlans.every(el=>el.alt.includes('谷仓门')&&el.src===sheets[el.alt+'.svg']),'谷仓门图纸未切换')
+   // 全屋图按书架与厕间门款动态裁剪，显示后的 URI 会与未裁剪底图不同。
+   check(barnPlans.length===2&&barnPlans.every((el,i)=>{
+    const name='双盆 B谷仓门'+(i?'平面':'全屋平面 · 窄拉篮')
+    if(el.alt!==name||!sheets[name+'.svg'])return false
+    if(i)return el.src===sheets[name+'.svg']
+    const doc=new DOMParser().parseFromString(decodeURIComponent(el.src.split(',').slice(1).join(',')),'image/svg+xml')
+    return doc.getElementById('south-low')&&[2865,3590].every(y=>
+     doc.querySelector('rect[x="5310"][y="'+y+'"][width="40"][height="800"]'))
+   }),'谷仓门图纸未切换')
    document.querySelector('#close').click()
    a4.setBathStyle('original')
    check(!get('主卫 · 谷仓门组件').visible,'谷仓门五金未隐藏')
@@ -478,6 +515,33 @@ export async function quickCheck(page,scopes){
 export async function previewAreas(page,scopes){
  mkdirSync('output/preview',{recursive:true})
  for(const scope of scopes){
+  if(scope==='video'){
+   // 0031 室内与 0032 阳台的相近机位。截图只写入本地预览缓存。
+   for(const [name,id,room,from,to,fov] of [
+    ['secondary',0,7,[-2,1.36,6.61],[-2.08,1.33,9.2],57],
+    ['living',0,0,[3.52,1.42,8.22],[0,1.4,8.18],58],
+    ['doors',0,0,[2.09,1.39,6.4],[2.18,1.28,9.65],59],
+    ['kitchen',0,3,[2.71,1.44,2.07],[2.81,1.2,.31],72],
+    ['service',0,10,[5.46,1.34,.61],[4.27,1.23,.42],92],
+    ['guest',0,8,[5.73,1.44,1.57],[7.7,1.26,1.33],68],
+    ['master',1,4,[5.83,1.39,6.55],[6.1,1.27,9.53],60],
+    ['vanity',0,6,[6.57,1.39,4.25],[6.3,1.21,2.36],72],
+    ['terrace',1,9,[3.61,1.46,10.19],[.87,.71,11.13],66],
+    ['skyline',1,9,[1.9,1.59,10.49],[2.3,1.45,21],54]
+   ]){
+    const data=await page.evaluate(({id,room,from,to,fov})=>{
+     if(a4.active!==id)a4.choose(id)
+     a4.switchMode('walk',room)
+     const cam=a4.eye
+     cam.clearViewOffset();cam.position.set(...from);cam.lookAt(...to);cam.fov=fov
+     cam.updateProjectionMatrix();a4.paint()
+     return document.querySelector('#stage').toDataURL().split(',')[1]
+    },{id,room,from,to,fov})
+    writeFileSync('output/preview/video-'+name+'.png',Buffer.from(data,'base64'))
+   }
+   await page.evaluate(()=>a4.switchMode('bird',0))
+   continue
+  }
   const data=await page.evaluate(({view,scope,entry})=>{
    a4.viewDetail(view)
    a4.doors.targets.splice(0,8,0,1,0,0,0,0,0,0)

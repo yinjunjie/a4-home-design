@@ -1,3 +1,5 @@
+import {vanity,kitchenSink,utility,handShower} from './wet-fixtures.js'
+import {glazing,balcony,openLeaf} from './openings.js'
 import {wallWest} from './laundry.js'
 import {buildWardrobe} from './wardrobe.js'
 import {furnish} from './furniture.js'
@@ -92,7 +94,7 @@ function ambient(){
 const stoneAreas=[]
 function floorFinish(x,z,w,d,key,name){
  box(x,z,w,d,-18,18,key,name,true)
- if(key==='stone')stoneAreas.push([x,z,w,d])
+ if(key==='stone'&&name!=='厨房 · 地面')stoneAreas.push([x,z,w,d])
 }
 function buildShell(){
  function buildFloor([x,z,r,b,id,key]){
@@ -113,6 +115,21 @@ function buildShell(){
    if(y<CUT&&y+h>CUT){
     let cap=run(p,q,CUT-2,3,'cap');caps.add(cap)
    }
+   // 卫浴与北阳台按墙段贴砖，窗洞、门洞随实体墙裁切。
+   const tile=(l,r,side)=>{
+    l=Math.max(l,p);r=Math.min(r,q)
+    if(l<r)run(l,r,y,h,'bath',side>0?b:a-4,side>0?b+4:a,'窗边墙砖',true)
+   }
+   if(a===7920)tile(2370,4390,-1)
+   if(!addition){
+    if(a===-240){tile(4270,5820,1);tile(5960,7920,1)}
+    if(a===4020)tile(0,950,1)
+    if(a===5820)tile(0,950,-1)
+    if(a===950)tile(4270,5820,-1)
+    if(a===4390)tile(5550,7920,-1)
+    if(a===5400)tile(1200,2120,1)
+    if(a===2120)tile(5550,7920,-1)
+   }
    if(y===0){
     block(...coords)
     if(!(addition&&a===wallWest))run(p,q,0,SKIRTING_HEIGHT,'trim',a-7,b+7,'踢脚线')
@@ -125,7 +142,7 @@ function buildShell(){
    const inset=name==='主卫移门'?35:0
    wall(cursor,p-inset,0,H);wall(p-inset,q+inset,0,y)
    wall(p-inset,q+inset,top,H-top);cursor=q+inset
-   let mid=(a+b)/2,wide=q-p
+   let mid=(a+b)/2
    group('门窗')
    if(y===0){
     group('地面')
@@ -142,7 +159,11 @@ function buildShell(){
      if(name==='衣帽间'||name==='儿童房')block(...rect(u,u+jamb,a-20,b+20),false)
     }
     run(p,q,top-45,45,'door',a-20,b+20)
-    if(kind==='门'&&name!=='入户')continue
+    if(kind!=='推拉门'&&name!=='入户'){
+     // 双盆 B 的原衣帽间门已由厕间左右铰交互接管。
+     if(!addition||name!=='衣帽间')openLeaf({box,round,block},name,a,b,p,q)
+     continue
+    }
     if(name==='入户'){
      run(p+35,q-35,0,top-45,'entry',a+20,a+80,'入户门')
      run(q-360,q-355,40,top-130,'coal',a+80,a+85)
@@ -155,50 +176,20 @@ function buildShell(){
     run(p-18,q+18,y,35,'sill',a-20,b,'儿童房西窗 · 窗台')
     run(drainRight,q+18,y,35,'sill',b,b+20,'儿童房西窗 · 窗台出挑')
    }else if(y>0)run(p-18,q+18,y,35,'sill',a-20,b+20,'窗台')
-   let count=wide>2400?3:wide>1100?2:1
-   const rail=(l,r,k,v)=>run(l,r,k,v,'coal',mid-36,mid+36,name+' · 窗框')
-   rail(p,q,y,57);rail(p,q,top-60,60)
-   for(let i=0;i<=count;i++){
-    let u=p+i*wide/count
-    rail(Math.max(p,u-26),Math.min(q,u+26),y,top-y)
-   }
-   if(name==='南阳台'){
-    for(let u of [p+68,q-93]){
-     run(u,u+25,890,215,'steel',mid-56,mid-30,'推拉门拉手')
-     run(u+5,u+20,915,164,'shadow',mid-58,mid-56)
-    }
-    for(let k of [-52,52])run(p,q,0,10,'steel',mid+k-6,mid+k+6,'推拉门轨道')
-   }
-   if(name==='次卧南窗'||name==='主卧南窗'||name==='客卫窗')rail(p,q,y+825,36)
-   if(kind==='窗'){
-    run(p,q,y,top-y,'glass',mid-5,mid+5,name)
-   }else{
-    // 漫游时从中间开启的玻璃扇通行
-    if(count===3){
-     for(let s of [p,q-wide/3]){
-      run(s,s+wide/3,0,top,'glass',mid-6,mid+6,name)
-      block(...rect(s,s+wide/3,mid-30,mid+30),false)
-     }
-    }
-   }
+   glazing({run,rect,block},p,q,y,top,mid,name)
   }
   wall(cursor,end,0,H)
  }
  floors.forEach(buildFloor)
  walls.forEach(buildWall)
  group('南阳台 · 护栏')
- function rail(x,z,w,d){
-  box(x,z,w,d,0,90,'trim');box(x,z,w,d,90,1050,'glass');box(x-8,z-8,w+16,d+16,1140,45,'coal')
-  block(x,z,w,d,false)
- }
- rail(0,11010,4050,35);rail(0,9800,35,1210);rail(4015,9800,35,1210)
- for(let x of [18,1350,2700,4030])box(x-18,11006,36,44,0,1140,'coal')
+ balcony({box,round,block})
  group('墙体')
  const shafts=[[1550,2020,470,300],[3620,0,400,435],[7180,4040,740,350],addition?childShaft:[5960,0,820,410]]
  if(addition)shafts.push(drainShaft)
  for(const shaft of shafts){
   const [x,z,w,d]=shaft
-  box(x,z,w,d,0,H,'plaster',shaft===drainShaft?'儿童房西北角 · 原洗衣机排水竖井':'管井',true);block(x,z,w,d)
+  box(x,z,w,d,0,H,!addition&&x===5960?'bath':'plaster',shaft===drainShaft?'儿童房西北角 · 原洗衣机排水竖井':'管井',true);block(x,z,w,d)
   caps.add(box(x,z,w,d,CUT-2,3,'cap'))
  }
 }
@@ -219,7 +210,24 @@ function trim(){
   panels(5365,2054,2476,4,'oat','餐厅东墙护墙板')
  }else if(!addition)panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
  box(8,7220,45,2230,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'marble','电视墙 · 白色纹理岩板',true)
- for(let z of [7740,8930])box(53,z,3,2,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'taupe')
+ for(const z of [7216,9450]){
+  box(8,z,47,5,12,2498,'light','电视墙 · 侧灯带')
+  box(56,z,2,4,12,2498,'cove','电视墙 · 灯槽')
+ }
+ // 窗侧端板与电视墙的阴缝，灯光由侧边向墙面衰减。
+ box(8,9455,26,95,12,2498,'oat','电视墙 · 窗侧端板')
+ box(34,9455,2,94,12,2498,'pearl','电视墙 · 侧光底板')
+ const beam=add(new T.PlaneGeometry(2.498,.092),'wash',37,1261,9502,'电视墙 · 暖光')
+ beam.rotation.set(0,Math.PI/2,-Math.PI/2,'YXZ')
+ beam.castShadow=beam.receiveShadow=false
+ // 门侧仅有 20 mm 收边，避免发光面伸到次卧门洞内。
+ box(8,7200,29,16,12,2498,'pearl','电视墙 · 门侧收口')
+ for(let i=0;i<4;i++)box(-3640,6075+762.5*i,14,760,12,2498,'pearl','次卧 · 西墙墙板',true)
+ for(const z of [6590,8500]){
+  for(const y of [315,635])box(-3626,z,6,y===635?246:86,y,82,'ash','次卧 · 插座面板')
+ }
+ box(-268,7340,18,160,1140,84,'coal','次卧 · 开关')
+ box(-268,7810,18,328,318,82,'ash','次卧 · 插座面板')
  panels(9,5100,1180,3,'pearl')
  for(let z=5630;z<5930;z+=16)box(33,z,9,13,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat')
  for(let z of [8320,9140])for(let y of z===8320?[305,1070]:[305]){
@@ -229,27 +237,36 @@ function trim(){
    for(let t of [18,43])box(68,z-188+i*75+t,3,6,y+32,12,'shadow')
   }
  }
- for(let [x,z,y] of [[58,7610,320],[4015,8290,340],[7882,6700,340],[7882,6700,634],[7882,8980,340],[7882,8980,634],[5359,3240,350],[-3645,7670,300]]){
+ for(let [x,z,y] of [[58,7610,320],[4015,8290,340],[7882,6700,340],[7882,6700,634],[7882,8980,340],[7882,8980,634],[5359,3240,350],[-3625,7670,300]]){
   if(addition&&x===5359)continue
   box(x,z,5,120,y,83,'trim');box(x-1,z+15,7,37,y+12,57,'coal')
  }
  group('顶面')
  for(let [x,z,w,d] of [[1550,0,2470,2320],[4270,0,1550,950],[5550,2370,2370,2020],[5550,1200,2370,920],[5960,0,1960,1200],[4270,1200,1130,1400]]){
   if(z===2370){
-   if(!addition){
-    box(x,z,w,d,H-160,160,'gypsum','主卫吊顶')
-    box(6300,3240,500,220,2532,8,'light','主卫顶灯')
-   }
+   if(!addition)box(x,z,w,d,H-160,160,'gypsum','主卫吊顶')
    continue
   }
   if(addition&&x>=4270)continue
   box(x,z,w,d,H-160,160,'ivory')
-  for(let j=300;j<w;j+=300)box(x+j,z,3,d,H-162,3,'sill')
-  box(x+w/2-215,z+d/2-145,430,290,H-166,7,'light')
+  if(x===4270&&z===0){
+   box(4880,155,430,398,H-165,5,'sill','北阳台 · 检修框')
+   box(4885,160,420,388,H-166,4,'ivory','北阳台 · 检修板')
+  }
+  if(x===1550){
+   for(const u of [630,1510])round(2745,u,H-166,37,6,'coal').name='厨房 · 筒灯'
+   round(2710,990,H-194,57,34,'white').name='厨房 · 感应器'
+  }else if(x!==5960)for(const u of [-80,80])round(x+w/2+u,z+d*.66,H-166,33,6,'coal')
+
  }
  box(0,9800,4050,1250,H-110,110,'plaster')
- for(let j=230;j<4050;j+=230)box(j,9800,3,1250,H-113,4,'ash')
- for(let j of [600,3400])round(j,10410,H-119,47,10,'black')
+ for(const [x,z,w,d] of [[0,10910,4050,140],[0,9800,138,1110],[3912,9800,138,1110]]){
+  box(x,z,w,d,2528,62,'ivory','阳台 · 边吊')
+  box(x,z,w,d,2524,4,'shadow','阳台 · 顶部阴缝')
+ }
+ box(280,10020,450,440,2586,4,'sill','阳台 · 检修口')
+ box(285,10025,440,430,2585,2,'plaster','阳台 · 检修板')
+ for(let j of [910,3400])round(j,10410,H-119,47,10,'black')
  function soffit(x,z,w,d,depth=280){
   for(let [l,t,a,b] of [[x,z,w,depth],[x,z+d-depth,w,depth],[x,z+depth,depth,d-2*depth],[x+w-depth,z+depth,depth,d-2*depth]]){
    if(addition&&x===2100&&t===z){
@@ -260,7 +277,7 @@ function trim(){
    box(l,t,a,b,H-185,185,'ivory')
    box(l+9,t+9,a-18,b-18,H-188,3,'ivory')
   }
-  if(x!==-3650)cove(x+depth,z+depth,w-2*depth,d-2*depth)
+  cove(x+depth,z+depth,w-2*depth,d-2*depth)
   if(x===0||x===2100)return
   for(let k of [x+depth/2,x+w-depth/2])for(let u of [.27,.72]){
    // 西侧南端的原筒灯在衣柜上方，试排隐藏，现场需移位。
@@ -274,11 +291,12 @@ function trim(){
   box(x,z,w,d,H-13,13,'black')
   for(let j=0;j<4;j++){
    let k=100+j*620
-   if(w<d)box(x+8,z+k,19,215,H-14,2,'steel')
-   else box(x+k,z+8,215,18,H-14,2,'steel')
+   // 轨道内的小光源共用点阵贴图，避免每颗灯珠增加一次绘制。
+   if(w<d)box(x-90,z+k+98,215,19,H-14,2,'track','客餐厅 · 轨道灯组').rotation.y=Math.PI/2
+   else box(x+k,z+8,215,18,H-14,2,'track','客餐厅 · 轨道灯组')
   }
  }
- for(let [x,z] of [[2025,7740],[3710,4220],[4800,1790],[1050,5520],[2710,1180],[6680,3380],[6810,1510],[2000,10400]]){
+ for(const [x,z] of [[2025,7740],[3710,4220],[6850,7790],[-1830,7400]]){
   for(let i=-1;i<2;i++)round(x,z+i*140,H-9,37,9,'coal')
  }
 }
@@ -289,23 +307,23 @@ function tap(x,z,y,sign=1,finish){
  round(x,z+150*sign,y+165,15,38,finish??'chrome')
  box(x+21,z-10,13,66,y+73,18,finish??'steel')
 }
+const plumbing={box,round,block,tap,add}
 function cabinets(){
  // 双冰箱和窄拉篮由 createFitout 统一构建。
  group('厨房 · 橱柜')
  function lower(x,z,w,d,n,side){
   block(x,z,w,d)
   box(x+18,z+18,w-36,d-36,0,105,'shadow')
-  box(x,z,w,d,105,740,'trim')
+  box(x,z,w,d,105,side?740:554,'trim')
   for(let i=0;i<n;i++){
    if(!side)box(x+i*w/n,z+d,w/n-4,18,106,693,'kitchen','地柜')
    else box(side>0?x+w:x-18,z+i*d/n,18,d/n-4,106,693,'kitchen','地柜')
   }
-  box(x-15,z,w+30,d+10,844,42,'quartz','石英石台面')
+  if(side)box(x-15,z,w+30,d+10,844,42,'counter','厨房 · 侧台面')
+  else box(x,z+d,w,18,799,45,'shadow','厨房 · 拉手槽')
  }
  lower(1565,0,2040,565,4,0);lower(1565,575,530,1430,3,1);lower(3425,575,580,1050,2,-1)
- box(1560,15,2030,23,885,65,'quartz')
- box(2310,116,790,390,887,12,'black');box(2340,137,730,345,899,4,'screen')
- round(2710,322,904,37,5,'chrome');tap(2730,81,888)
+ kitchenSink(plumbing)
  box(1610,785,445,775,887,20,'black','灶台')
  for(let z of [986,1368]){
   round(1810,z,908,137,16,'steel');round(1810,z,924,110,14,'black')
@@ -317,7 +335,9 @@ function cabinets(){
   box(1550,35+i*495,350,490,1590,920,'kitchen','吊柜')
   box(3660,441+i*290,360,285,1590,920,'kitchen','吊柜')
  }
- box(1560,752,395,855,1500,90,'black','油烟机')
+ box(1560,752,395,855,1500,90,'steel','油烟机')
+ for(let i=0;i<5;i++)box(1955,1102+i*29,3,12,1540,12,'light','油烟机 · 按键')
+ for(let i=0;i<26;i++)box(1630,802+i*29,314,14,1487,5,'coal','油烟机 · 滤网')
  box(1580,770,480,820,1491,16,'steel')
  group('厨房 · 橱柜')
  box(3415,1638,605,682,0,2510,'kitchen','电器高柜');block(3415,1638,605,682)
@@ -326,31 +346,17 @@ function cabinets(){
  box(3376,1652,13,656,1230,155,'steel')
  for(let z of [1740,2220])round(3360,z,1310,39,42,'black','x')
  box(3330,1680,45,595,1165,30,'steel')
- for(let y of [310,1610,2110])box(3410,1650,8,657,y,6,'trim')
+ for(const y of [310,765,1385,2110]){
+  box(3410,1650,8,657,y,5,'trim','电器高柜 · 分缝')
+  const k=y+(y===1385?48:-48)
+  for(const j of [1860,2090])box(3380,j,35,11,k,11,'chrome')
+  box(3374,1854,11,253,k,13,'steel','电器高柜 · 拉手')
+ }
  if(addition)return
- group('北阳台 · 家政台')
- box(4270,10,460,665,0,861,'sill','北阳台 · 家政台占位');block(4270,10,460,665)
- box(4270,15,475,675,861,25,'quartz')
- box(4360,128,348,415,887,5,'steel','家政池');tap(4330,237,890)
+ group('北阳台 · 家政设备')
+ utility(plumbing)
 }
 function bathrooms(){
- function basin(x,z,w,n,sign,depth=500){
-  const extra=depth-500
-  box(x,z,w,depth-(extra?8:0),255,538,'coal','悬空浴室柜');block(x,z,w,depth)
-  box(x,extra?z:z-12,w,extra?depth:524,797,109,'white','台盆')
-  let front=z+(sign>0?depth-(extra?8:0):-8)
-  for(let j=0;j<n;j++){
-   let cx=x+(j+.5)*w/n
-   for(let k of [-1,0])box(cx+k*w/n/2+3,front,w/n/2-6,8,276,473,'shadow')
-   box(cx-230,z+extra+98,460,314,906,5,'basin')
-   box(cx-200,z+extra+108,400,290,911,2,'sill')
-   round(cx,z+extra+250,913,19,5,'chrome')
-   tap(cx,z+extra+(sign>0?57:443),906,sign)
-  }
-  let mz=z+(sign>0?7:473)
-  box(x,mz,w,20,1110,1020,'mirror','镜面')
-  box(x,mz-3,w,26,1110,12,'brass')
- }
  function wc(x,z){
   box(x,z,175,381,0,705,'white','坐便器水箱')
   box(x-3,z-5,185,391,705,22,'quartz')
@@ -369,6 +375,7 @@ function bathrooms(){
   box(x+wide-34,z,30,28,25,2075,'black')
   box(x-22,z+d*.42,25,24,812,360,'steel')
   let fx=x+wide-82,fz=z+d*.54
+  handShower(plumbing,fx,fz)
   round(fx,fz,915,16,1020,'chrome')
   round(fx-126,fz,1930,14,280,'chrome','x')
   round(fx-254,fz,1880,113,49,'chrome')
@@ -377,8 +384,7 @@ function bathrooms(){
   block(x,z,wide,d,false)
  }
  group('主卫 · 洁具')
- const [vanityX,vanityWidth,basinCount]=addition?.vanity??[5580,1480,2]
- basin(vanityX,2370,vanityWidth,basinCount,1,addition?.vanityDepth)
+ vanity(plumbing,5580,2370,1480,2)
  if(addition)showerOpen({group,box,round,block,add})
  else {wc(5550,3270);shower(7080,2375,1665,835)}
  if(addition)return
@@ -393,7 +399,7 @@ function bathrooms(){
   section.add(g);block(...rect)
  }
  turn(()=>wc(0,0),6550,420,[6169,420,381,650])
- turn(()=>basin(0,0,1050,1,1),7920,1040,[7420,1040,500,1050])
+ turn(()=>vanity(plumbing,0,0,1050,1),7920,1040,[7410,1040,510,1050])
  const corners=[[6790,0],[6790,580],[7250,1010],[7910,1010]]
  for(let i=1;i<corners.length;i++){
   let [x,z]=corners[i-1],[u,v]=corners[i],d=Math.hypot(u-x,v-z)
@@ -404,14 +410,18 @@ function bathrooms(){
   box(x-11,z-11,22,22,34,2063,'black')
  }
  block(6790,0,1120,580,false);block(7010,580,900,215,false);block(7250,795,660,215,false)
+ handShower(plumbing,7840,460)
  round(7840,460,875,15,1150,'chrome');round(7700,460,2020,13,300,'chrome','x')
  round(7550,460,1970,118,47,'chrome');round(7840,460,920,30,255,'chrome','z')
  round(7700,770,1,43,5,'steel');box(7010,762,24,25,820,355,'steel')
+ for(const [x,z] of [[7360,2020],[6940,855]]){
+  box(x,z,72,72,0,5,'steel','客卫 · 地漏')
+  for(let i=0;i<5;i++)box(x+8,z+8+12*i,56,5,5,1,'coal')
+ }
  for(let [x,z,w,d] of [[5550,2370,2370,2020],[5960,0,1960,1200],[5550,1200,2370,920]]){
   group('墙体')
-  if(addition&&z===2370)continue
   if(z!==1200)box(x,z,9,d,0,H,'bath','墙砖',true);if(z!==2370)box(x+w-9,z,9,d,0,H,'bath','墙砖',true)
-  if(z!==0&&z!==1200)box(x,z,w,9,0,H,'bath','墙砖',true)
+  if(z===2370)box(x,z,w,9,0,H,'bath','墙砖',true)
  }
 }
 buildShell();trim();detail2026();cabinets();bathrooms()
@@ -463,7 +473,7 @@ function detail2026(){
  block(4335,6178,42,bedroomDoor.leaf,false)
  for(let y of [900,1000])round(4389,6920,y,27,32,'black','x')
  box(4400,6780,25,149,988,19,'black','卧室门把手')
- for(let y of [210,1840])round(4348,6182,y,12,120,'brass')
+ for(let y of [210,1070,1840])round(4348,6182,y,12,120,'black')
  group('饰面')
  for(let j=0;j<4;j++)box(4270,6180+837.5*j,12,835,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
  // 饰面随衣帽间门洞裁切，避免覆盖门套和通道。
@@ -483,20 +493,28 @@ function detail2026(){
  group('顶面')
  box(0,5100,2100,850,H-185,185,'ivory','玄关吊顶')
  box(3940,5940,18,3590,H-193,8,'light','客厅东侧灯带')
- function grille(x,z,length,master){
-  let name=master?'主卧':'客餐厅'
-  let run=(s,t,w,d,y,h,key,part)=>
+ function grille(x,z,length,name,side=false){
+  const run=(s,t,w,d,y,h,key,part)=>side?
+   box(x-t-d,z+s,d,w,y,h,key,name+part):
    box(x+s,z+t,w,d,y,h,key,name+part)
   run(0,1,length,9,H-150,117,'white',' · 送风框')
   run(9,10,length-18,6,H-141,100,'black',' · 送风口')
   for(let j=1;j<6;j++)run(9,16,length-18,3,H-141+16*j,4,'taupe',' · 送风百叶')
-  let a=master?length+120:2380
+  let a=name==='客餐厅'?2380:length+120
   run(0,-276,a,226,H-195,12,'sill',' · 回风框')
   run(5,-270,a-10,214,H-197,3,'black',' · 回风口')
   for(let j=0;j<15;j++)run(6,-267+j*14,a-12,4,H-199,2,'gray',' · 回风百叶')
  }
- grille(1420,6285,1230,false)
- grille(4560,6460,1080,true)
+ grille(1420,6285,1230,'客餐厅')
+ grille(4560,6460,1080,'主卧')
+ grille(-530,6360,1120,'次卧',true)
+ // 原交付主卫的暖风设备，局改白色平顶维持现有布置。
+ if(!addition){
+  box(6430,3660,462,338,2527,13,'white','主卫 · 风暖面板')
+  for(let i=0;i<14;i++)box(6692+i*12,3670,8,312,2525,2,'coal','主卫 · 风暖格栅')
+  for(const x of [6020,6620])round(x,2670,2531,36,9,'black')
+  for(const z of [5100,5260])round(6670,z,H-8,36,8,'black')
+ }
 }
 
 return {id,home,layers,blocks,caps,motion,fittings,floors,walls,spaces,measures,stoneAreas}
