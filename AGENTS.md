@@ -36,7 +36,11 @@
 
 ## 在 Codex Cloud 继续
 
-私有项目 `yinjunjie/a4-home-design`，只在 `main` 分支上修改、提交和推送。每次开始前先检查 `git status -sb`，用 `git fetch origin main` 更新远端记录。若云端任务自动创建了临时分支，先保留已有改动，再切换到跟踪 `origin/main` 的本地 `main`。在 `main` 上执行 `git merge --ff-only origin/main`，核对主分支已包含远端最新修改后再编辑或重建。若有分叉，先核对并保留双方改动。不要主动创建或推送 `work` 分支。原图、历史版本和交付物都在仓库内，Google 云盘另存迁移时的快照。Git 与云盘不会自动互相更新。跨设备时继续打开同一云端任务，换任务前将需要保留的变更提交并推送到 `origin/main`。
+私有项目 `yinjunjie/a4-home-design`，只在 `main` 分支上修改、提交和推送。每次开始前先检查 `git status -sb`，用 `git fetch origin main` 更新远端记录。若云端任务自动创建了临时分支，先保留已有改动，再切换到跟踪 `origin/main` 的本地 `main`。在 `main` 上执行 `git merge --ff-only origin/main`，核对主分支已包含远端最新修改后再编辑或重建。若有分叉，先核对并保留双方改动。不要主动创建或推送 `work` 分支。
+
+本项目与 Google Drive（Google 云端硬盘）无关。不要在 Google Drive 中查找、读取、上传或同步项目文件。项目资料以仓库和用户直接提供的文件为准。
+
+跨设备时继续打开同一云端任务，换任务前将需要保留的变更提交并推送到 `origin/main`。
 
 ### 推送后同步公开发布
 
