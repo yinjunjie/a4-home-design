@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420mm" height="297mm" viewBox="0 0 1960 1386" xml:lang="zh-CN"
+     font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
+     fill="#202528" stroke-linejoin="miter" stroke-linecap="butt" role="img" aria-labelledby="title description">
+  <title id="title">A4 户型 · 住宅承重结构</title>
+  <desc id="description">根据《住宅承重结构》照片重绘，参照 A4 原始户型校正透视。墙段及洞口为估绘。工作阳台东侧 L 形墙和北窗西端待核。仅供识图，不可据此拆改或开洞。</desc>
+  <defs>
+    <pattern id="common-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(42)">
+      <path d="M5 0V10" stroke="#bfc3c5" stroke-width="1"/>
+    </pattern>
+    <pattern id="acoustic" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(42)">
+      <rect width="4.5" height="4.5" fill="#f6f6f6"/>
+      <path d="M2.25 0V4.5" stroke="#2d3336" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="brick" patternUnits="userSpaceOnUse" width="13" height="10">
+      <rect width="13" height="10" fill="#fff"/>
+      <path d="M0 2.5H13 M0 7.5H13 M3 2.5V7.5 M9.5 0V2.5 M9.5 7.5V10" stroke="#373c40" stroke-width="1.15"/>
+    </pattern>
+    <pattern id="pc-shear" patternUnits="userSpaceOnUse" width="6.5" height="6.5" patternTransform="rotate(42)">
+      <rect width="6.5" height="6.5" fill="#909599"/>
+      <path d="M3.25 0V6.5" stroke="#171b1d" stroke-width="1.9"/>
+    </pattern>
+    <pattern id="pc-envelope" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(42)">
+      <rect width="7" height="7" fill="#fff"/>
+      <path d="M3.5 0V7" stroke="#303437" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="pc-unit" patternUnits="userSpaceOnUse" width="14" height="20">
+      <rect width="14" height="20" fill="#fff"/>
+      <path d="M0 10H14 M7 1V7 M7 13V19" stroke="#42474b" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="pc-vertical" xlink:href="#pc-unit" patternTransform="rotate(90)"/>
+    <pattern id="pc-south" xlink:href="#pc-unit" patternTransform="translate(0 10)"/>
+    <style>
+      .structure {stroke:#191e21;stroke-width:2.15;fill:#fff}
+      .shear {fill:#777e82}
+      .prefab {fill:url(#pc-shear)}
+      .envelope {fill:url(#pc-envelope)}
+      .unit {fill:url(#pc-unit)}
+      .vertical {fill:url(#pc-vertical)}
+      .fine {stroke:#343a3d;stroke-width:1.45;fill:none}
+      .room {font-size:23px;letter-spacing:1.6px;text-anchor:middle}
+      .small {font-size:15px;text-anchor:middle}
+      .note {font-size:21px}
+      .check {fill:#924417}
+    </style>
+  </defs>
+
+  <g inkscape:groupmode="layer" inkscape:label="图框与标题" id="sheet">
+    <rect width="1960" height="1386" fill="#fff"/>
+    <path d="M28 28H1932V1358H28Z M28 132H1932 M1460 132V1358" stroke="#272d30" stroke-width="2" fill="none"/>
+    <text x="78" y="97" font-size="46" font-weight="700" letter-spacing="5">住宅承重结构</text>
+    <text x="1403" y="92" font-size="30" text-anchor="end" letter-spacing="3">A4 户型</text>
+    <text x="1696" y="90" text-anchor="middle" font-size="25" letter-spacing="4">照片重绘图</text>
+  </g>
+
+  <!-- 平面各层使用相同局部原点。图面坐标只控制绘图比例，不代表实测值。 -->
+  <g inkscape:groupmode="layer" inkscape:label="公共区域 · 楼梯与电梯" id="common" transform="translate(94 196)">
+    <path d="M0 0H535V280H590V510H0Z M20 530H380V610H20Z" fill="url(#common-hatch)"/>
+    <g class="fine" id="stairs">
+      <path d="M20 160H137 M20 186H137 M20 212H137 M20 238H137 M20 264H137 M20 290H137 M20 316H137 M20 342H137 M20 368H137
+               M159 160H270 M159 186H270 M159 212H270 M159 238H203 M159 264H252 M159 290H270 M159 316H270 M159 342H270 M159 368H270"/>
+      <path fill="white" d="M137 375V154H159V210L215 237L232 231L227 243L270 263V273L216 248L219 239L209 245L159 221V375Z"/>
+      <path d="M143 369V160H153V369Z M153 213L212 241 M223 242L270 267"/>
+      <path d="M81 368V83H211V213 M211 368V270"/>
+      <path fill="#202528" d="M207 201H215L211 228Z M207 278H215L211 254Z"/>
+    </g>
+    <g class="fine" id="lift">
+      <path d="M333 30H493V176H333Z M333 38H493 M338 44H488V161H460V171H367V161H338Z M338 44L488 161 M338 161L488 44"/>
+      <path d="M315 62H327V120H315Z M367 161H372V169H455V161H460 M370 176V195H365V202 M456 176V195H463V202 M290 185H370 M456 185H535"/>
+    </g>
+    <g class="structure shear">
+      <path d="M0 390V0H70V20H20V390Z"/>
+      <path d="M220 0H290V220H270V20H220Z"/>
+      <path d="M290 0H535V20H290Z"/>
+      <path d="M290 200H367V220H290Z M462 200H535V220H462Z"/>
+      <path fill="#fff" d="M270 220H290V390H270Z"/>
+    </g>
+    <g class="fine">
+      <path d="M70 0H220 M70 7H220 M70 13H220 M70 20H220"/>
+      <path d="M20 610L34 542H380 M0 510V506H20V510 M270 510V506H290V510"/>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="门窗洞口与阳台" id="openings" class="fine" transform="translate(94 196)">
+    <path id="north-windows" d="M605 0H755 M605 7H755 M605 13H755 M605 20H755
+                              M830 0H990 M830 7H990 M830 13H990 M830 20H990
+                              M1100 0H1200 M1100 7H1200 M1100 13H1200 M1100 20H1200"/>
+    <path id="bath-window" d="M1200 330V425 M1207 330V425 M1213 330V425 M1220 330V425"/>
+    <path id="south-windows" d="M80 940H320 M80 947H320 M80 953H320 M80 960H320
+                               M895 970H1135 M895 977H1135 M895 983H1135 M895 990H1135"/>
+    <g id="balcony">
+      <path d="M380 990V1140H840V990 M385 990V1135H835V990 M391 990V1129H829V990" stroke-width="2.1"/>
+      <path d="M400 990V1119H820V990" stroke="#676d70"/>
+      <circle cx="422" cy="1004" r="5"/>
+    </g>
+    <g id="equipment-platform">
+      <path d="M1220 240H1298V445H1220V425H1278V260H1220Z" stroke-width="2"/>
+      <path d="M1228 335H1264V420H1228Z M1234 341H1258V414H1234Z M1225 348H1231V354H1225Z M1225 401H1231V407H1225Z M1258 347H1267V352H1258Z M1258 403H1267V408H1258Z"/>
+      <path d="M1252 384V394 M1249 338H1262V345H1249Z" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="剪力墙及预制剪力墙" id="bearing" class="structure" transform="translate(94 196)">
+    <g class="shear" id="kitchen-and-entry">
+      <path d="M535 50V0H585V20H555V50Z M535 235H555V260H590V280H535Z"/>
+      <path d="M775 0H830V140H810V20H775Z M810 230H830V280H720V260H810Z"/>
+      <path d="M590 370H610V520H545V500H590Z"/>
+    </g>
+    <g class="shear" id="east-facade">
+      <path d="M1200 0H1220V40H1200Z M1200 210H1220V260H1140V240H1200Z"/>
+      <path d="M1200 425H1220V465H1200Z M1200 550H1220V590H1200Z M1200 770H1220V810H1200Z"/>
+    </g>
+    <g class="shear" id="master-bedroom">
+      <path d="M810 765H830V805H810Z M810 935H830V970H875V990H770V970H810Z"/>
+      <path d="M1200 935H1220V990H1155V970H1200Z"/>
+    </g>
+    <g class="shear" id="multipurpose-room">
+      <path d="M0 510H50V530H0Z M250 510H290V530H250Z"/>
+      <path d="M0 680H20V720H0Z M0 880H20V940H60V960H0Z"/>
+      <path d="M380 875H400V970H445V990H380V960H340V940H380Z"/>
+    </g>
+    <g class="prefab" id="precast-shear-walls">
+      <path d="M535 50H555V235H535Z"/>
+      <path d="M1200 40H1220V210H1200Z M1200 465H1220V550H1200Z M1200 810H1220V935H1200Z"/>
+      <path d="M810 805H830V935H810Z"/>
+      <path d="M50 510H250V530H50Z M0 720H20V880H0Z"/>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="砌块墙、隔音墙及其他预制构件" id="partitions" class="structure" transform="translate(94 196)">
+    <g id="block-walls">
+      <path d="M590 260H605V280H590Z M695 260H720V280H695Z M810 140H830V230H810Z M830 120H840V140H830Z"/>
+      <path d="M590 280H610V370H590Z"/>
+      <path d="M935 230H945V240H1140V260H945V460H1017V470H945V610H1017V620H925V600H935Z"/>
+      <path d="M1095 460H1105V425H1200V435H1115V460H1200V470H1095Z M1095 610H1200V620H1095Z"/>
+      <path d="M810 610H840V630H830V765H810Z"/>
+      <path d="M370 510H410V530H370Z M380 530H400V650H380V630H20V610H380Z M380 745H400V875H380Z"/>
+      <path d="M0 610H20V680H0Z"/>
+    </g>
+    <path id="acoustic-lining" fill="url(#acoustic)" d="M20 630H33V940H20Z"/>
+    <path class="envelope" d="M290 510H370V530H290Z M0 530H20V610H0Z"/>
+    <path class="fine" d="M290 516H370 M290 524H370 M6 530V610 M14 530V610"/>
+    <g class="unit" id="horizontal-units">
+      <path d="M585 0H605V20H585Z M755 0H775V20H755Z M1010 0H1100V20H1010Z"/>
+      <path d="M60 940H80V960H60Z M320 940H340V960H320Z"/>
+      <path fill="url(#pc-south)" d="M445 970H465V990H445Z M750 970H770V990H750Z M875 970H895V990H875Z M1135 970H1155V990H1135Z"/>
+    </g>
+    <path class="vertical" id="vertical-units" d="M1200 260H1220V330H1200Z M1200 590H1220V770H1200Z"/>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="管井、烟井与公共竖井" id="shafts" transform="translate(94 196)">
+    <g class="structure">
+      <path d="M759 20H769V50H810V60H759Z M1010 55H1085V20H1095V65H1010Z"/>
+      <path d="M555 228H600V260H555Z"/>
+      <path d="M535 280H590V410H535V391H545V400H580V290H535Z"/>
+    </g>
+    <g class="fine">
+      <path d="M769 50L775 26H810 M1010 55L1018 29H1085 M1115 460L1125 438H1200"/>
+      <path d="M545 290H580V400H545Z M545 290L580 400 M580 290L545 400 M565 410H590V500H565Z M565 410L590 500"/>
+    </g>
+    <g class="small">
+      <text x="790" y="43" font-size="14">水井</text>
+      <text x="1049" y="48">水井</text>
+      <text x="577" y="250">烟井</text>
+      <text x="1160" y="455">水井</text>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="原图房间名称" id="labels" class="room" transform="translate(94 196)">
+    <text x="678" y="154">厨房</text>
+    <text x="910" y="90">工作阳台</text>
+    <text x="1078" y="157">卫生间</text>
+    <text x="1070" y="375">主卫</text>
+    <text x="1249" y="292" font-size="18" letter-spacing="0">设备<tspan x="1249" dy="23">平台</tspan></text>
+    <text x="1070" y="549">衣帽间</text>
+    <text x="762" y="457">餐厅</text>
+    <text x="605" y="803">客厅</text>
+    <text x="205" y="797">多功能房</text>
+    <text x="1014" y="803">主卧</text>
+    <text x="610" y="1063">阳台</text>
+    <rect x="575" y="548" width="86" height="33" rx="4" class="fine"/>
+    <text x="618" y="572" font-size="19" letter-spacing="1">A4户型</text>
+  </g>
+
+  <!-- 以下两处只表达照片可见的轮廓和灰度，不将未核实墙体并入剪力墙层。 -->
+  <g inkscape:groupmode="layer" inkscape:label="工作阳台 · 待核位置" id="unverified" transform="translate(94 196)">
+    <path id="work-balcony-return" class="structure" style="fill:#93989b"
+          d="M990 0H1010V140H955V145H945V140H920V120H990Z">
+      <title>东侧 L 形墙按照片灰色绘制，是否为剪力墙待核实</title>
+    </path>
+    <g stroke="#924417" stroke-width="1.8" fill="#fff">
+      <path d="M848 -16V10 M1000 -16V82" fill="none"/>
+      <circle cx="848" cy="10" r="3.5"/><circle cx="1000" cy="82" r="3.5"/>
+      <circle cx="848" cy="-31" r="15"/><circle cx="1000" cy="-31" r="15"/>
+    </g>
+    <g class="check" text-anchor="middle" font-weight="700" font-size="19">
+      <text x="848" y="-24">1</text><text x="1000" y="-24">2</text>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="原图图例" id="legend" transform="translate(1506 196)">
+    <rect width="380" height="64" fill="#f0f2f3"/>
+    <path d="M0 0H380V610H0Z M175 0V610 M0 64H380 M0 142H380 M0 220H380 M0 298H380 M0 376H380 M0 454H380 M0 532H380" class="fine"/>
+    <g text-anchor="middle" font-size="23" font-weight="700">
+      <text x="87" y="41">图　例</text><text x="278" y="41">名　称</text>
+    </g>
+    <g class="structure">
+      <rect class="shear" x="31" y="88" width="113" height="30"/>
+      <rect fill="url(#acoustic)" x="31" y="166" width="113" height="30"/>
+      <rect fill="url(#brick)" x="31" y="244" width="113" height="30"/>
+      <rect x="31" y="322" width="113" height="30"/>
+      <rect class="prefab" x="31" y="400" width="113" height="30"/>
+      <rect class="envelope" x="31" y="478" width="113" height="30"/>
+      <rect class="unit" x="31" y="556" width="113" height="30"/>
+    </g>
+    <g text-anchor="middle" font-size="23">
+      <text x="278" y="111">剪力墙</text>
+      <text x="278" y="189">隔音墙</text>
+      <text x="278" y="267">砖墙</text>
+      <text x="278" y="345">砌块墙</text>
+      <text x="278" y="423">预制剪力墙</text>
+      <text x="278" y="501">预制围护墙</text>
+      <text x="278" y="579">预制构件</text>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="核实事项与读图说明" id="notes" transform="translate(1506 875)">
+    <text class="check" y="0" font-size="25" font-weight="700">工作阳台待核部位</text>
+    <path d="M0 20H380 M0 264H380" class="fine"/>
+    <g fill="none" stroke="#924417" stroke-width="1.8">
+      <circle cx="16" cy="64" r="15"/><circle cx="16" cy="158" r="15"/>
+    </g>
+    <g class="check" text-anchor="middle" font-weight="700" font-size="19">
+      <text x="16" y="71">1</text><text x="16" y="165">2</text>
+    </g>
+    <g class="note">
+      <text x="50" y="71" font-weight="700">北窗西端</text>
+      <text x="50" y="106">照片中窗框与墙段的分界不清。</text>
+      <text x="50" y="165" font-weight="700">东侧 L 形墙</text>
+      <text x="50" y="200">按原图灰度描绘，是否为剪力墙</text>
+      <text x="50" y="233">需查结构施工图。</text>
+      <text y="312">墙段分界和洞口位置按照片估绘，</text>
+      <text y="347">不可量取施工尺寸。</text>
+      <text y="401" font-weight="700">拆改或开洞前，请由结构专业人员</text>
+      <text y="436" font-weight="700">核对原结构施工图并现场复核。</text>
+    </g>
+  </g>
+</svg>
