@@ -15,7 +15,8 @@ floor='#faf0dc'
 drain=150
 west=4270
 window_left=west+100
-orig=ET.parse(str(root/'A4原始户型.svg')).getroot()
+# 仅继承户型底图。结构分段和对应图例只适用于精装现状。
+orig=ET.fromstring(subprocess.check_output(['node',str(Path(__file__).with_name('plan.mjs')),'--layout']))
 def get(g,i):
     [node]=g.xpath('.//*[@id=$i]',i=i)
     return node

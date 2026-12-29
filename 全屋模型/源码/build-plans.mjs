@@ -7,7 +7,7 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 const cache='output/build/plans.json'
 const bath='../双盆版/', base=bath+'双盆B-主卫原外移门'
 const groups=[
- ['plan',['data.js'],['../A4原始户型.svg']],
+ ['plan',['data.js','wall-structure.mjs'],['../A4原始户型.svg']],
  ['plan-b',['laundry.js','plan-shower.mjs','shower.js'],[base+'局部平面.svg']],
  ['elevation-b',['wc-storage.js','laundry.js'],[bath+'主卧厕间-北墙立面.svg']],
  ['laundry-sheet',['laundry.js'],[bath+'洗烘机位尺寸.svg']],
