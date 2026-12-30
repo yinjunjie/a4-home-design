@@ -95,8 +95,8 @@
     <g transform="translate(2155.0 860.0) rotate(90) scale(1)" id="B-desk">
       <rect x="-850.0" y="-275.0" width="1700.0" height="550.0" rx="20" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
       <path d="M-828.0 243.0H828.0" fill="none" stroke="#906139" stroke-width="5"/>
-      <circle cx="-464.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
-      <path d="M-464.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
+      <circle cx="-194.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
+      <path d="M-194.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
       <g transform="translate(728.0 -140.0) rotate(12) scale(1)">
         <rect x="-74" y="-95" width="150" height="190" rx="8" fill="#e3a76b" stroke="#906139" stroke-width="4"/>
         <rect x="-60" y="-90" width="134" height="172" rx="6" fill="#fffaf3" stroke="#906139" stroke-width="4"/>
@@ -112,7 +112,7 @@
       <rect x="-182" y="-185" width="364" height="317" rx="78" fill="#e2ebe8" stroke="#a4baba" stroke-width="5"/>
       <rect x="-181" y="135" width="362" height="68" rx="28" fill="#94b8ac" stroke="#126b63" stroke-width="5"/>
     </g>
-    <g transform="translate(2155.0 150.0) rotate(0) scale(1)" id="B-book" inkscape:label="桌面左端五层到顶书柜 · 开口朝南" data-support="B-desk" data-height-mm="1950">
+    <g transform="translate(2310.0 285.0) rotate(90) scale(1)" id="B-book" inkscape:label="桌面左端五层到顶书柜 · 背靠东墙，开口朝西" data-support="B-desk" data-height-mm="1950">
       <rect x="-275.0" y="-140" width="550" height="280" rx="8" fill="#dbe5f1" stroke="#455e7e" stroke-width="8"/>
       <rect x="-251.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
       <rect x="-203.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>
@@ -146,10 +146,10 @@
       <text x="1850.0" y="-40" font-size="94" fill="#126b63" font-weight="650" text-anchor="middle">3700</text>
     </g>
     <path d="M0 -218V-378M2450 -218V-378M0 3820V4030M1485 3820V4030M2680 0H2935M2680 3700H2935" fill="none" stroke="#a4baba" stroke-width="4"/>
-    <text x="1650" y="205" font-size="94" fill="#455e7e" font-weight="650" text-anchor="end">到顶书柜</text>
+    <text x="1650" y="205" font-size="94" fill="#455e7e" font-weight="650" text-anchor="end">到顶书柜 · 朝西</text>
     <text x="1650" y="330" font-size="80" fill="#455e7e" font-weight="500" text-anchor="end">550 × 280</text>
-    <path d="M1690 160H1880" fill="none" stroke="#455e7e" stroke-width="5"/>
-    <circle cx="1880" cy="160" r="12" fill="#455e7e"/>
+    <path d="M1690 160H2170" fill="none" stroke="#455e7e" stroke-width="5"/>
+    <circle cx="2170" cy="160" r="12" fill="#455e7e"/>
     <g transform="translate(0 1320) rotate(0) scale(1)">
       <path d="M-45 0H1445M0 -44V45M1400 -44V45" fill="none" stroke="#126b63" stroke-width="5"/>
       <path d="M-21 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
@@ -161,5 +161,5 @@
   <path d="M105 2620H1995" fill="none" stroke="#20383e" stroke-width="4"/>
   <text x="105" y="2720" font-size="51" fill="#126b63" font-weight="650" text-anchor="start">主卧厕间净约 815 × 1615，保留原地面。</text>
   <text x="105" y="2805" font-size="46" fill="#20383e" font-weight="500" text-anchor="start">壁挂马桶靠竖井，西侧挂迷你台盆。墙排及免地锚支架须现场核实。</text>
-  <text x="105" y="2890" font-size="41" fill="#51676e" font-weight="450" text-anchor="start">左端书柜从桌面到顶高 1950，余下桌面 1420 × 550。隐形门向内贴北墙开。</text>
+  <text x="105" y="2890" font-size="41" fill="#51676e" font-weight="450" text-anchor="start">书柜背靠东墙，开口朝西。柜前桌深 290，右侧桌面 1150 × 550。</text>
 </svg>

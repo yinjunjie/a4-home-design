@@ -21,7 +21,7 @@ export const eastViews={
  41:['床尾看床',6,[6170,2670,6410,5730,1430,-.33,72]],
  42:['主卧看门',4,[7300,7940,7520,5990,1340,-.12,67]],
  43:['厕间内景',5,[7540,5855,7470,4620,1430,-.53,90]],
- 44:['厕间俯视'],45:['到顶书柜',6,[6360,3830,7550,2560,1520,.095,75]]
+ 44:['厕间俯视'],45:['到顶书柜',6,[5880,3280,7800,2650,1600,.065,72]]
 }
 export function eastLayout({walls,floors,spaces,measures},moved){
  if(moved){
@@ -34,7 +34,7 @@ export function eastLayout({walls,floors,spaces,measures},moved){
  spaces[5]={name:'主卧厕间',size:'815 × 1615',area:'约 1.32 ㎡',view:eastViews[43][2],photos:[],
   note:'保留原地面。壁挂马桶背靠竖井，西墙挂迷你盆。墙排、支架和防水条件待核实。'}
  spaces[6]={name:'儿童房',size:'北段 2450 · 南段 1485 · 进深 3700',area:'约 7.14 ㎡',view:eastViews[40][2],photos:['主卫'],
-  note:'原主卫与衣帽间合并。左端书柜到顶，西侧为隐形门，床头朝南，从床尾上下床。实景为改造前。'}
+  note:'原主卫与衣帽间合并。桌面左端的到顶书柜背靠东墙，开口朝西，西侧为隐形门，床头朝南，从床尾上下床。实景为改造前。'}
  floors[5]=[7135,4420,7950,6035,5,'oak']
  floors[6]=[5525,2360,7975,4070,6,'oak']
  floors.push([5525,4070,7010,6060,6,'oak'])
@@ -74,31 +74,32 @@ export function buildEast(api,caps,moved){
  box(7405,2370,550,1700,718,32,'maple','儿童房 B · 连续桌面')
  for(const z of [2380,4032])box(7425,z,515,28,0,718,'maple','落地桌腿')
  box(7900,2408,25,1624,583,135,'maple','桌后横撑')
- // 桌面左端到顶，五层开口朝南。背板与东窗之间保留 380 mm 墙段。
+ // 书柜背贴东墙，南端到窗洞留 110 mm。只在柜底补齐桌后 20 mm 缝隙。
+ box(7955,2370,20,550,718,32,'maple','儿童房 B · 柜底补板')
  const base=750,th=18,levels=Array.from({length:6},(_,i)=>base+Math.round((H-base-th)*i/5))
- box(7405,2370,550,16,base,H-base,'maple','儿童房 B · 书柜背板')
- for(const x of [7405,7937])box(x,2386,th,264,base,H-base,'maple','书柜侧板')
- for(const y of levels)box(7423,2386,514,264,y,th,'maple','书柜层板')
+ box(7959,2370,16,550,base,H-base,'maple','儿童房 B · 书柜背板')
+ for(const z of [2370,2902])box(7695,z,264,th,base,H-base,'maple','书柜侧板')
+ for(const y of levels)box(7695,2388,264,514,y,th,'maple','书柜层板')
  for(const [index,count] of [11,8,6,9].entries()){
   const y=levels[index]+th
   for(let i=0;i<count;i++){
-   const h=200+(i*37+y)%90,x=7440+i*34,key=['sage','paper','indigo','clay','oat'][i%5]
-   box(x,2410,32,198,y,h,key,'书脊')
-   box(x+3,2608,26,1,y+h-52,4,'white','书签')
+   const h=200+(i*37+y)%90,z=2405+i*34,key=['sage','paper','indigo','clay','oat'][i%5]
+   box(7737,z,198,32,y,h,key,'书脊')
+   box(7736,z+3,1,26,y+h-52,4,'white','书签')
   }
  }
- for(let i=0;i<3;i++)box(7780,2408,139,212,levels[1]+th+i*30,28,['sage','paper','clay'][i],'平放书籍')
- for(const [x,index,key] of [[7690,2,'sage'],[7444,4,'oat'],[7690,4,'paper']]){
+ for(let i=0;i<3;i++)box(7725,2745,212,139,levels[1]+th+i*30,28,['sage','paper','clay'][i],'平放书籍')
+ for(const [z,index,key] of [[2655,2,'sage'],[2409,4,'oat'],[2655,4,'paper']]){
   const y=levels[index]+th
-  soft(x,2398,222,224,y,188,key,6,'收纳盒')
-  soft(x-3,2395,228,230,y+188,18,key,4,'收纳盒盖')
-  box(x+81,2622,60,3,y+114,14,'trim','收纳盒拉环')
+  soft(7723,z,224,222,y,188,key,6,'收纳盒')
+  soft(7720,z-3,230,228,y+188,18,key,4,'收纳盒盖')
+  box(7720,z+81,3,60,y+114,14,'trim','收纳盒拉环')
  }
- round(7855,2756,750,75,14,'brass')
- round(7855,2756,764,8,359,'brass')
- round(7755,2756,1123,8,216,'brass','x')
- round(7655,2756,1027,40,96,'sage','y',83)
- round(7655,2756,1025,75,3,'light')
+ round(7855,3026,750,75,14,'brass').name='儿童房 B · 台灯底座'
+ round(7855,3026,764,8,359,'brass')
+ round(7755,3026,1123,8,216,'brass','x')
+ round(7655,3026,1027,40,96,'sage','y',83)
+ round(7655,3026,1025,75,3,'light')
  box(7530,3830,242,174,750,15,'clay','笔记本')
  box(7532,3833,237,168,765,7,'paper','内页')
  round(7670,3900,777,5,155,'indigo','x')

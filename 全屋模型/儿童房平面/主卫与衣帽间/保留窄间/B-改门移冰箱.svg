@@ -906,8 +906,8 @@
     <g transform="translate(2155.0 860.0) rotate(90) scale(1)" id="B-desk">
       <rect x="-850.0" y="-275.0" width="1700.0" height="550.0" rx="20" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
       <path d="M-828.0 243.0H828.0" fill="none" stroke="#906139" stroke-width="5"/>
-      <circle cx="-464.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
-      <path d="M-464.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
+      <circle cx="-194.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
+      <path d="M-194.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
       <g transform="translate(728.0 -140.0) rotate(12) scale(1)">
         <rect x="-74" y="-95" width="150" height="190" rx="8" fill="#e3a76b" stroke="#906139" stroke-width="4"/>
         <rect x="-60" y="-90" width="134" height="172" rx="6" fill="#fffaf3" stroke="#906139" stroke-width="4"/>
@@ -922,7 +922,7 @@
       <rect x="-182" y="-185" width="364" height="317" rx="78" fill="#e2ebe8" stroke="#a4baba" stroke-width="5"/>
       <rect x="-181" y="135" width="362" height="68" rx="28" fill="#94b8ac" stroke="#126b63" stroke-width="5"/>
     </g>
-    <g transform="translate(2155.0 150.0) rotate(0) scale(1)" id="B-book" inkscape:label="桌面左端五层到顶书柜 · 开口朝南" data-support="B-desk" data-height-mm="1950">
+    <g transform="translate(2310.0 285.0) rotate(90) scale(1)" id="B-book" inkscape:label="桌面左端五层到顶书柜 · 背靠东墙，开口朝西" data-support="B-desk" data-height-mm="1950">
       <rect x="-275.0" y="-140" width="550" height="280" rx="8" fill="#dbe5f1" stroke="#455e7e" stroke-width="8"/>
       <rect x="-251.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
       <rect x="-203.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>

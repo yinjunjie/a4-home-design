@@ -31,9 +31,9 @@ plans = {
     'A': dict(name='北墙长桌', book=(0,1010,280,600), desk=(970,20,1400,600),
               chair=(1370,655,440,440), bed=(20,1680,1200,2000), angle=0,
               benefit='右侧采光，东窗前留空', trade='书柜靠入口，建议做矮柜并固定。'),
-    'B': dict(name='东窗书桌', book=(1880,DESK_TOP,550,280), desk=(1880,DESK_TOP,550,SHAFT_NORTH-DESK_TOP),
+    'B': dict(name='东窗书桌', book=(2170,DESK_TOP,280,550), desk=(1880,DESK_TOP,550,SHAFT_NORTH-DESK_TOP),
               chair=(1400,640,440,440), bed=(265,1680,1200,2000), angle=90,
-              benefit='桌面左端到顶书柜 · 隐形门', trade='柜口朝南，余下桌面 1420 × 550。'),
+              benefit='桌面左端到顶书柜 · 隐形门', trade='背靠东墙，开口朝西。整深桌面余长 1150。'),
     'C': dict(name='床尾横桌', book=(840,15,1400,280), desk=(760,1110,1000,520),
               chair=(980,635,440,440), bed=(20,1680,1200,2000), angle=180,
               benefit='北墙长书柜，桌子分隔床尾', trade='从桌子左侧上下床，开口宽 740。')
@@ -81,8 +81,9 @@ def validate():
     dx,dy,dw,dl=plans['B']['desk']
     assert dy+dl == wall_top('B') == SHAFT_NORTH and 1610 <= dx < dx+dw <= 2450
     bx,by,bw,bd=plans['B']['book']
-    assert (bx,by,bw)==(dx,dy,dw) and dl-bd==1420
-    assert by+bd < 3030-2360  # 柜体在东窗北侧墙段内
+    assert bx+bw == 2450 and bx-dx == 290 and by == dy and dl-bd == 1150
+    assert bx+bw-(dx+dw) == 20  # 柜底补板宽度
+    assert 3030-2360-(by+bd) == 110  # 柜体在东窗北侧墙段内
     assert plans['B']['bed'][0] + plans['B']['bed'][2] == 1485-20
     for k,p in plans.items():
         parts={n:p[n] for n in ['bed','desk','chair','book']}
@@ -95,7 +96,7 @@ def validate():
             assert hypot(x,max(0,y-155,155-y-h))>=800,(k,n)
         for (n,(x,y,w,h)),(m,(a,b,u,v)) in combinations(parts.items(),2):
             if k=='B' and {n,m}=={'desk','book'}:
-                continue  # 桌上柜与桌面叠放，已检查柜底完全落在桌面内
+                continue  # 桌上柜与桌面叠放，柜底东端有 20 mm 补板
             assert x+w<=a or a+u<=x or y+h<=b or b+v<=y,(k,n,m)
         # 床尾连续 600 宽、600 深的落脚区
         x0={'A':400,'B':500,'C':100}[k]
@@ -142,9 +143,9 @@ def furniture(g,k,detail):
     box(c,-181,135,362,68,'#94b8ac',teal,5,28)
     x,y,w,h=p['book']
     a=max(w,h)
-    v=group(g,x+w/2,y+h/2,-90 if h>w else 0,id=k+'-book')
+    v=group(g,x+w/2,y+h/2,90 if k=='B' else -90 if h>w else 0,id=k+'-book')
     if k=='B':
-        v.set(I+'label','桌面左端五层到顶书柜 · 开口朝南')
+        v.set(I+'label','桌面左端五层到顶书柜 · 背靠东墙，开口朝西')
         v.set('data-support','B-desk')
         v.set('data-height-mm','1950')
     box(v,-a/2,-140,a,280,shelf,blue,8,8)
@@ -330,10 +331,10 @@ def local(g,k):
         dim(g,280,1330,940)
         path(g,"M1220 1340V1660",rule,4)
     else:
-        txt(g,1650,205,'到顶书柜',94,blue,650,'end')
+        txt(g,1650,205,'到顶书柜 · 朝西',94,blue,650,'end')
         txt(g,1650,330,'550 × 280',80,blue,500,'end')
-        path(g,'M1690 160H1880',blue,5)
-        node(g,'circle',cx=1880,cy=160,r=12,fill=blue)
+        path(g,'M1690 160H2170',blue,5)
+        node(g,'circle',cx=2170,cy=160,r=12,fill=blue)
         dim(g,0,1320,1400)
         path(g,"M1400 1115V1335",rule,4)
 
@@ -361,7 +362,7 @@ def detail_b():
     path(g,'M105 2620H1995',ink,4)
     txt(g,105,2720,'主卧厕间净约 815 × 1615，保留原地面。',51,teal,650,'start')
     txt(g,105,2805,'壁挂马桶靠竖井，西侧挂迷你台盆。墙排及免地锚支架须现场核实。',46,ink,500,'start')
-    txt(g,105,2890,'左端书柜从桌面到顶高 1950，余下桌面 1420 × 550。隐形门向内贴北墙开。',41,mute,450,'start')
+    txt(g,105,2890,'书柜背靠东墙，开口朝西。柜前桌深 290，右侧桌面 1150 × 550。',41,mute,450,'start')
     return g
 
 
@@ -478,7 +479,7 @@ def whole(k):
         if a.get('y')=='13090':a.text='儿童房按墙身内边试排，竖井包覆保留，其他房间沿用局改图。床从床尾上下，侧边余量不作通道。'
         if a.get('y')=='13400':a.text='门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及原湿区改卧室条件。'
         if k=='B' and a.get('y')=='13090':
-            a.text='儿童房西侧为北铰内开隐形门，桌面左端书柜到顶。主卧厕间保留原地面，墙排、支架及防水待核。'
+            a.text='儿童房西侧为北铰内开隐形门，到顶书柜背靠东墙，开口朝西。主卧厕间保留原地面，墙排、支架及防水待核。'
     for x,heading,lines in [
         (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
         (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('到顶书柜' if k=='B' else '书柜','book'),('座椅','chair')]])]:

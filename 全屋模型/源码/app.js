@@ -315,7 +315,7 @@ function content(){
    B:'728 × 272，侧板深 100，前侧敞开 172'
   })[shelf]??'728 × 272'],['书桌侧洞洞板',shelf==='base'?'宽 600 × 高 1950，北墙至桌沿':'宽 304 × 高 '+whitePegHeight+'，白色到顶'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:active===2&&moved?[['双柜合计','1200 × 600，朝西'],['柜南侧距墙面','0（贴墙）'],['南侧冰箱开度','约 83°，按现有拉手估算'],['主卧隐形门洞','910 × 2260，北侧留 80'],['门扇','827 × 2198，北铰内开']]:[['原位置占地','约 0.72 ㎡']])])+
   (active===2?'<h3>儿童房 B · 试排尺寸</h3>'+table([
-   ['床外廓','1200 × 2000'],['东窗书桌','1700 × 550，高 750'],['左端到顶书柜','550 × 280，高 '+(H-750)+'，五层'],['余下桌面','1420 × 550'],
+   ['床外廓','1200 × 2000'],['东窗书桌','1700 × 550，高 750'],['东墙到顶书柜','550 × 280，高 '+(H-750)+'，五层朝西'],['柜前桌深','290'],['右侧桌面','1150 × 550'],
    ['儿童房隐形门','门扇 730 × 2136 × 38，北铰内开'],['主卧厕间门扇','630，右铰内开'],['壁挂马桶','360 × 480'],['水箱墙','深 200，高 1200'],
    ['西墙迷你盆','320 × 170，高 840'],['全开时盆沿至把手','约 497']
   ]):'')+
@@ -388,7 +388,16 @@ function syncReview(){
 function doorIndex(b){
  return b.dataset.door==='master'?3:fixtures.findIndex(([id])=>id===b.dataset.door)
 }
+function syncTrial(){
+ const east=active===2&&!preview
+ const open=east&&motion.actions.every(a=>a.target)
+ const button=$('trial')
+ button.querySelector('span').textContent=open?'关冰箱门':'试开门'
+ button.title=east?(open?'关闭双冰箱的四扇门':'打开双冰箱的四扇门'):'查看冰箱与开门控制'
+ button.classList.toggle('active',open)
+}
 function syncActions(conflict=false){
+ syncTrial()
  document.querySelectorAll('[data-door]').forEach(b=>{
   const i=doorIndex(b)
   const on=!!doorState?.targets[i]
@@ -410,6 +419,7 @@ function selectOther(state){
  const east=active===2&&!state
  $('schemebar').classList.toggle('eastMode',east)
  $('eastModes').hidden=!east
+ syncTrial()
  for(const b of document.querySelectorAll('[data-east-layout]'))syncButton(b,+b.dataset.eastLayout===+moved)
  if(alternate)alternate.visible=state
  syncOther()
@@ -733,7 +743,14 @@ function frame(t){
 for(const b of document.querySelectorAll('[data-tone]'))b.onclick=()=>setTone(+b.dataset.tone,true)
 for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>choose(+b.dataset.plan)
 for(const b of document.querySelectorAll('[data-east-layout]'))b.onclick=()=>setEastLayout(b.dataset.eastLayout==='1')
-$('trial').onclick=()=>viewDetail(0)
+$('trial').onclick=()=>{
+ viewDetail(0)
+ if(active!==2)return
+ // 儿童房 B 的两版均只有四扇冰箱门。再次点击可在动画中途反向。
+ const target=motion.actions.every(a=>a.target)?0:1
+ for(const a of motion.actions)a.target=target
+ syncActions()
+}
 selectOther(false)
 if(innerWidth<720)fold(true)
 resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)

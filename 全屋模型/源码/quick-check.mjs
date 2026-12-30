@@ -490,7 +490,8 @@ export async function quickCheck(page,scopes){
    for(const [name,rect] of [
     ['儿童房 B · 床台',[5790,190,4040,6990,340,6040]],
     ['儿童房 B · 连续桌面',[7405,718,2370,7955,750,4070]],
-    ['儿童房 B · 书柜背板',[7405,750,2370,7955,2700,2386]],
+    ['儿童房 B · 书柜背板',[7959,750,2370,7975,2700,2920]],
+    ['儿童房 B · 柜底补板',[7955,718,2370,7975,750,2920]],
     ['主卧厕间 · 地面',[7135,-18,4420,7950,0,6035]],
     ['儿童房 B · 隐蔽水箱墙',[7135,0,4420,7950,1175,4620]],
     ['壁挂马桶 · 盖板',[7363,421,4620,7723,453,5100]],
@@ -498,9 +499,21 @@ export async function quickCheck(page,scopes){
    ])check(bounds(name).every((n,j)=>Math.abs(n-rect[j])<=1),name+' 位置错误 '+bounds(name))
    const shelves=parts('书柜层板').sort((a,b)=>a[1]-b[1])
    check(shelves.length===6&&shelves[0][1]===750&&shelves[5][4]===2700&&
-    shelves.every((b,i)=>b[5]===2650&&(!i||b[1]-shelves[i-1][4]>=368)),'到顶书柜分层错误')
+    shelves.every((b,i)=>b[0]===7695&&b[3]===7959&&b[2]===2388&&b[5]===2902&&(!i||b[1]-shelves[i-1][4]>=368)),'到顶书柜分层错误')
    check(parts('书柜侧板').every(b=>b[1]===750&&b[4]===2700)&&
-    bounds('儿童房东侧窗 · 玻璃')[2]>2650,'书柜顶高或窗边位置错误')
+    bounds('儿童房东侧窗 · 玻璃')[2]>2920&&bounds('儿童房 B · 台灯底座')[2]>2920,'书柜高度、窗边或台灯位置错误')
+   check(parts('收纳盒拉环').every(b=>b[3]===7723)&&parts('书签').every(b=>b[3]===7737),'书柜内物品朝向错误')
+   function tryFridges(){
+    const roomDoors=a4.doors.targets.slice()
+    for(const target of [1,0]){
+     click('#trial')
+     a4.motion.advance(2)
+     check(a4.motion.actions.length===4&&a4.motion.actions.every(a=>a.progress===target),'试开门未切换四扇冰箱门')
+     check(document.querySelector('#trial span').textContent===(target?'关冰箱门':'试开门'),'试开门文字未同步')
+     check(document.querySelector('[data-focus="'+(a4.eastMoved?49:0)+'"]').classList.contains('active'),'试开门机位错误')
+     check(a4.doors.targets.join()===roomDoors.join(),'试开冰箱误动房门')
+    }
+   }
    const hidden=get('儿童房 B · 隐形门'),face=get('儿童房 B · 北侧墙板')
    check(!parts('儿童房 · 门套').length&&hidden.material===face.material,'隐形门饰面或门套错误')
    for(let deg=0;deg<=90;deg++){
@@ -536,13 +549,15 @@ export async function quickCheck(page,scopes){
    click('#size');a4.switchMode('bird',0)
    check(!a4.eastMoved&&!document.querySelector('#eastModes').hidden,'默认未进入原布局')
    const original=a4.home
-   click('#variants')
+   tryFridges()
    click('[data-focus="46"]')
    const pose=a4.camera.position.clone(),zoom=a4.camera.zoom
    click('[data-east-layout="1"]')
    check(a4.eastMoved&&a4.active===2&&a4.home.visible&&!original.visible,'未切换到改门移冰箱')
    check(a4.camera.position.equals(pose)&&a4.camera.zoom===zoom,'切换布局时俯视机位变化')
    check(!parts('主卧 · 内开木门').length&&!a4.allowed(4800,6050),'原主卧门未封闭')
+   tryFridges()
+   click('[data-focus="46"]')
    const bank=get('帝泽 · 双冰箱')
    check(bank.position.x===4.765&&bank.position.z===4.725&&bank.rotation.y===-Math.PI/2,'冰箱位置或朝向错误')
    const southFace=bounds('主卧 · 原门封墙外饰面')[2]
