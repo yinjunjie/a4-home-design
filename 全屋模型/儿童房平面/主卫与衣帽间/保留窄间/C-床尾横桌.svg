@@ -865,7 +865,7 @@
     <text x="2742" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">新建墙身</text>
     <rect x="3940" y="12620" width="330" height="142" fill="url(#infill-hatch)" stroke="#126962" stroke-width="13"/>
     <text x="4382" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">封闭门洞</text>
-    <text x="-4940" y="13400" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及检修条件。</text>
+    <text x="-4940" y="13400" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及原湿区改卧室条件。</text>
   </g>
   <g transform="translate(5525 2360) rotate(0) scale(1)" id="child-furniture" inkscape:groupmode="layer" inkscape:label="儿童房家具">
     <g transform="translate(20 1680) rotate(0) scale(1)" id="C-bed">

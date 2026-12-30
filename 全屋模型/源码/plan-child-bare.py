@@ -29,7 +29,6 @@ plans = {
               chair=(980,635,440,440), bed=(20,1680,1200,2000), angle=180,
               benefit='北墙长书柜，桌子分隔床尾', trade='从桌子左侧上下床，开口宽 740。')
 }
-access = (1810,1110,600,600)
 
 
 def node(g, kind, **a):
@@ -79,7 +78,6 @@ def validate():
             assert x+w<=limit,(k,n)
             # 开门扫掠区，含执手余量
             assert hypot(x,max(0,y-155,155-y-h))>=800,(k,n)
-        parts['clear']=access
         for (n,(x,y,w,h)),(m,(a,b,u,v)) in combinations(parts.items(),2):
             assert x+w<=a or a+u<=x or y+h<=b or b+v<=y,(k,n,m)
         # 床尾连续 600 宽、600 深的落脚区
@@ -173,9 +171,6 @@ def local(g,k):
     box(g,1610,1710,840,350,'url(#pipe)',amber,7)
     box(g,1780,1770,500,230,'#fff1d0',r=24)
     txt(g,2030,1920,'保留竖井',91,amber,650)
-    box(g,*access,'none',amber,6,12,stroke_dasharray='22 22')
-    txt(g,2110,1404,'检修预留',82,amber,600)
-    txt(g,2110,1525,'600 × 600',75,amber)
     furniture(g,k,True)
     dim(g,0,-315,2450)
     dim(g,0,3990,1485)
@@ -224,7 +219,7 @@ def sheet():
         txt(a,110,2577,p['trade'],43,mute,450,'start')
     path(g,'M100 2680H4100',ink,4)
     txt(g,110,2785,'三案均从床尾上下床。床按外廓 1200 × 2000 试排，南段余宽合计 285，不作通道。',45,ink,600,'start')
-    txt(g,110,2875,'仅扣除儿童房一侧墙面饰层，竖井包覆保留。尺寸为图纸估算，须复测床架、窗扇及检修口，核实原湿区改卧室条件。',40,mute,400,'start')
+    txt(g,110,2875,'仅扣除儿童房一侧墙面饰层，竖井包覆保留。尺寸为图纸估算，须复测床架和窗扇，核实原湿区改卧室条件。',40,mute,400,'start')
     txt(g,4090,2785,'西侧内开门 800  ·  东窗 980',43,teal,600,'end')
     txt(g,4090,2875,'A3 横向原大打印',40,mute,500,'end')
     return g
@@ -286,6 +281,7 @@ def whole(k):
         if a.text=='局改平面图':a.text='儿童房家具平面'
         if a.text.startswith('主卫与衣帽间'):a.text=k+'  /  '+p['name']
         if a.get('y')=='13090':a.text='儿童房按墙身内边试排，竖井包覆保留，其他房间沿用局改图。床从床尾上下，侧边余量不作通道。'
+        if a.get('y')=='13400':a.text='门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及原湿区改卧室条件。'
     for x,heading,lines in [
         (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
         (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('书柜','book'),('座椅','chair')]])]:
