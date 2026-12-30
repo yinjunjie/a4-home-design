@@ -155,8 +155,9 @@ function buildShell(){
     }else run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
+    if(east&&name==='儿童房')continue // 暗框及门板由 buildEast 生成
     if(name==='主卫移门')continue // 由各门款的门框单独收口
-    const jamb=name==='儿童房'&&!east?40:35
+    const jamb=name==='儿童房'?40:35
     for(let u of [p-inset,q-jamb+inset]){
      run(u,u+jamb,0,top,'door',a-20,b+20,name+' · 门套')
      if(['衣帽间','儿童房','主卧厕间'].includes(name))block(...rect(u,u+jamb,a-20,b+20),false)
@@ -164,7 +165,7 @@ function buildShell(){
     run(p,q,top-45,45,'door',a-20,b+20)
     if(kind!=='推拉门'&&name!=='入户'){
      // 双盆 B 的原衣帽间门已由厕间左右铰交互接管。
-     if(east&&['儿童房','主卧厕间'].includes(name))continue
+     if(east&&name==='主卧厕间')continue
      if(!addition||name!=='衣帽间')openLeaf({box,round,block},name,a,b,p,q)
      continue
     }
@@ -209,9 +210,10 @@ function trim(){
  box(4006,6400,11,94,320,82,'trim','墙插')
  panels(7889,6180,3350,5,'oat')
  if(east){
-  panels(5365,3280,2640,4,'oat','餐厅东墙护墙板')
-  panels(5365,2070,385,1,'oat','餐厅东墙护墙板')
-
+  // 门头沿用墙板的竖缝，窄边收口遮蔽暗框。
+  box(5365,2070,24,442,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','儿童房 B · 北侧墙板')
+  box(5365,2512,24,736,2151,H-2151,'oat','儿童房 B · 门头墙板')
+  for(let i=0;i<4;i++)box(5365,3248+i*668,24,664,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','餐厅东墙护墙板')
  }else if(!addition)panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
  box(8,7220,45,2230,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'marble','电视墙 · 白色纹理岩板',true)
  for(const z of [7216,9450]){

@@ -311,8 +311,8 @@ function content(){
    B:'728 × 272，侧板深 100，前侧敞开 172'
   })[shelf]??'728 × 272'],['书桌侧洞洞板',shelf==='base'?'宽 600 × 高 1950，北墙至桌沿':'宽 304 × 高 '+whitePegHeight+'，白色到顶'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
   (active===2?'<h3>儿童房 B · 试排尺寸</h3>'+table([
-   ['床外廓','1200 × 2000'],['东窗书桌','1700 × 550，高 750'],['左端书柜','550 × 280，高 760'],['余下桌面','1420 × 550'],
-   ['儿童房门扇','730，向北墙开启'],['主卧厕间门扇','630，右铰内开'],['壁挂马桶','360 × 480'],['水箱墙','深 200，高 1200'],
+   ['床外廓','1200 × 2000'],['东窗书桌','1700 × 550，高 750'],['左端到顶书柜','550 × 280，高 '+(H-750)+'，五层'],['余下桌面','1420 × 550'],
+   ['儿童房隐形门','门扇 730 × 2136 × 38，北铰内开'],['主卧厕间门扇','630，右铰内开'],['壁挂马桶','360 × 480'],['水箱墙','深 200，高 1200'],
    ['西墙迷你盆','320 × 170，高 840'],['全开时盆沿至把手','约 497']
   ]):'')+
   (active===1?'<h3>客厅与卧室</h3>'+table([['电视','75 英寸，屏幕中心高 1050'],['三联电视柜','宽 2100 × 深 350 × 高 480，按照片估算'],['柜顶至电视下沿','约 95，复核柜后插座与走线'],['两卧衣柜','各宽 2200 × 深 600 × 高 2500，拉手另凸 28'],['柜门','Poliform Cover 风格 · 奶咖荔枝皮纹，四扇各占 550，内部待定'],['主卧西墙','房门全开后余 125，窗帘侧留 200'],['次卧西北角','沿北墙，门朝南，距全开的房门约 330']]):'')+
@@ -385,7 +385,7 @@ function syncActions(conflict=false){
  document.querySelectorAll('[data-door]').forEach(b=>{
   const i=fixtures.findIndex(([id])=>id===b.dataset.door)
   const on=!!doorState?.targets[i]
-  syncButton(b,on,(on?'关':'开')+fixtures[i][1])
+  syncButton(b,on,(on?'关':'开')+(active===2&&i===2?'隐形门':fixtures[i][1]))
  })
  for(const el of document.querySelectorAll('[data-move]')){
   const a=motion.actions.find(item=>item.id===el.dataset.move)
@@ -460,6 +460,7 @@ function viewDetail(n){
    ortho.zoom=Math.min(6,height/(wc?2.25:4.27),width/(wc?1.66:3.02))
    ortho.updateProjectionMatrix();orbit.update()
   }else{
+   if(n===39)doorState.targets[2]=0
    const [,room,pose]=eastViews[n]
    switchMode('walk',room,n)
    const pos=pose.slice()
@@ -579,9 +580,9 @@ function options(){
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
   const i=fixtures.findIndex(([k])=>k===b.dataset.door)
   if(active===2){
-   const child=i===2
-   if(!(child?[38,39,40,41,45]:[38,42,43,44]).includes(focus))viewDetail(child?39:42)
-   doorState.targets[i]=1-doorState.targets[i];syncActions();return
+   const child=i===2,next=1-doorState.targets[i]
+   if(!(child?[38,39]:[38,42,43,44]).includes(focus))viewDetail(child?39:42)
+   doorState.targets[i]=next;syncActions();return
   }
   const n=fixtures[i][2]
   if(![3,10,n].includes(focus)&&!(n===36&&[2,35].includes(focus))&&!(n===37&&focus===7)&&!(b.dataset.door==='niche'&&focus===25)&&!(n===18&&focus===23)&&!(n===11&&[19,24,28,32,33].includes(focus))&&!(n===20&&[6,21,22,24,34].includes(focus)))viewDetail(n)

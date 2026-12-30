@@ -127,7 +127,7 @@ export function review(active,motion,preview){
  ${east?`<section class="doorCompare">
  <strong>东窗书桌与南侧单人床</strong>
  <div class="choice">${eastButtons([38,39,40,45,41])}<button data-door="child"></button></div>
- <p class="sub">桌面 1700 × 550，左端书柜占 280，余长 1420 mm。床宽 1200，长 2000 mm，从床尾上下床。</p>
+ <p class="sub">桌面左端设五层到顶书柜，余下桌面 1420 × 550 mm。隐形门与餐厅墙板齐平，向内贴北墙开启。</p>
  </section><section class="doorCompare">
  <strong>主卧厕间 · 815 × 1615 mm</strong>
  <div class="choice">${eastButtons([44,42,43])}<button data-door="hinge"></button></div>

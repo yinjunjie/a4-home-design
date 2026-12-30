@@ -1,23 +1,23 @@
 // 东窗书桌 B。与 plan-child-bare.py 共用墙身内角 (5525,2360)，单位 mm。
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {CUT} from './data.js'
+import {CUT,H} from './data.js'
 import {counter} from './wet-fixtures.js'
 
 export const eastSheets=['儿童房 B · 全屋布置','儿童房 B · 东窗书桌','儿童房 B · 主卧厕间']
 export const eastViews={
- 38:['局部俯视'],39:['儿童房入口',1,[4770,3370,6500,2730,1380,-.13,72]],
+ 38:['局部俯视'],39:['隐形门正面',1,[3470,3850,5365,3050,1290,-.04,68]],
  40:['东窗书桌',6,[5770,3730,7550,3110,1300,-.24,72]],
  41:['床尾看床',6,[6170,2670,6410,5730,1430,-.33,72]],
  42:['主卧看门',4,[7300,7940,7520,5990,1340,-.12,67]],
  43:['厕间内景',5,[7540,5855,7470,4620,1430,-.53,90]],
- 44:['厕间俯视'],45:['书柜近景',6,[6440,3640,7650,2520,1250,-.12,61]]
+ 44:['厕间俯视'],45:['到顶书柜',6,[6360,3830,7550,2560,1520,.095,75]]
 }
 export function eastLayout({walls,floors,spaces,measures}){
  spaces[5]={name:'主卧厕间',size:'815 × 1615',area:'约 1.32 ㎡',view:eastViews[43][2],photos:[],
   note:'保留原地面。壁挂马桶背靠竖井，西墙挂迷你盆。墙排、支架和防水条件待核实。'}
  spaces[6]={name:'儿童房',size:'北段 2450 · 南段 1485 · 进深 3700',area:'约 7.14 ㎡',view:eastViews[40][2],photos:['主卫'],
-  note:'原主卫与衣帽间合并。书柜放在桌面左端，床头朝南，从床尾上下床。实景为改造前。'}
+  note:'原主卫与衣帽间合并。左端书柜到顶，西侧为隐形门，床头朝南，从床尾上下床。实景为改造前。'}
  floors[5]=[7135,4420,7950,6035,5,'oak']
  floors[6]=[5525,2360,7975,4070,6,'oak']
  floors.push([5525,4070,7010,6060,6,'oak'])
@@ -57,18 +57,26 @@ export function buildEast(api,caps){
  box(7405,2370,550,1700,718,32,'maple','儿童房 B · 连续桌面')
  for(const z of [2380,4032])box(7425,z,515,28,0,718,'maple','落地桌腿')
  box(7900,2408,25,1624,583,135,'maple','桌后横撑')
- // 北端整深书柜，开口朝南。
- box(7405,2370,550,16,750,760,'maple','儿童房 B · 书柜背板')
- for(const x of [7405,7937])box(x,2386,18,264,750,760,'maple','书柜侧板')
- for(const y of [750,1110,1492])box(7423,2386,514,264,y,18,'maple','书柜层板')
- for(const [y,count] of [[768,11],[1128,8]]){
+ // 桌面左端到顶，五层开口朝南。背板与东窗之间保留 380 mm 墙段。
+ const base=750,th=18,levels=Array.from({length:6},(_,i)=>base+Math.round((H-base-th)*i/5))
+ box(7405,2370,550,16,base,H-base,'maple','儿童房 B · 书柜背板')
+ for(const x of [7405,7937])box(x,2386,th,264,base,H-base,'maple','书柜侧板')
+ for(const y of levels)box(7423,2386,514,264,y,th,'maple','书柜层板')
+ for(const [index,count] of [11,8,6,9].entries()){
+  const y=levels[index]+th
   for(let i=0;i<count;i++){
    const h=200+(i*37+y)%90,x=7440+i*34,key=['sage','paper','indigo','clay','oat'][i%5]
    box(x,2410,32,198,y,h,key,'书脊')
    box(x+3,2608,26,1,y+h-52,4,'white','书签')
   }
  }
- for(let i=0;i<3;i++)box(7780,2408,139,212,1128+i*30,28,['sage','paper','clay'][i],'平放书籍')
+ for(let i=0;i<3;i++)box(7780,2408,139,212,levels[1]+th+i*30,28,['sage','paper','clay'][i],'平放书籍')
+ for(const [x,index,key] of [[7690,2,'sage'],[7444,4,'oat'],[7690,4,'paper']]){
+  const y=levels[index]+th
+  soft(x,2398,222,224,y,188,key,6,'收纳盒')
+  soft(x-3,2395,228,230,y+188,18,key,4,'收纳盒盖')
+  box(x+81,2622,60,3,y+114,14,'trim','收纳盒拉环')
+ }
  round(7855,2756,750,75,14,'brass')
  round(7855,2756,764,8,359,'brass')
  round(7755,2756,1123,8,216,'brass','x')
@@ -117,27 +125,47 @@ export function buildEast(api,caps){
   round(x,z,2679,72,3,'light')
  }
  group('门窗')
- function leaf(name,x,z,length,sign){
+ // 门洞 2480–3280，框内两侧各留 3 mm。门板外表面与餐厅墙板同在 X=5365。
+ for(const z of [2480,3248]){
+  box(5389,z,136,32,0,2151,'oat','儿童房 B · 暗框')
+  block(5389,z,136,32,false)
+ }
+ box(5389,2480,136,800,2151,49,'oat','儿童房 B · 暗框门楣')
+ function leaf(name,x,z,length,sign,flush=false){
   const pivot=new T.Group()
   pivot.name=name+' · 门轴'
   pivot.position.set(x/1000,0,z/1000)
   layers['门窗'].add(pivot)
   const attach=m=>{pivot.add(m);return m}
-  attach(box(sign>0?0:-length,-19,length,38,12,2136,'maple',name+' · 内开门'))
   const end=sign*(length-112)
-  attach(round(end,0,985,25,82,'coal','z'))
-  for(const side of [-1,1]){
-   attach(round(end,side*42,985,10,42,'coal','z'))
-   attach(round(end-sign*44,side*63,985,9,88,'coal','x'))
+  if(flush){
+   // 本地 X 沿门扇，Z 指向餐厅。双面指槽共用中间背板，不凸出完成面。
+   const shape=new T.Shape()
+   shape.moveTo(0,0);shape.lineTo(length,0);shape.lineTo(length,2136);shape.lineTo(0,2136);shape.closePath()
+   const slot=new T.Path()
+   slot.moveTo(645,918);slot.lineTo(645,1098);slot.lineTo(665,1098);slot.lineTo(665,918);slot.closePath()
+   shape.holes.push(slot)
+   const panel=new T.ExtrudeGeometry(shape,{depth:38,bevelEnabled:false})
+   panel.scale(.001,.001,.001)
+   attach(add(panel,'oat',0,12,0,'儿童房 B · 隐形门'))
+   attach(box(645,17,20,4,930,180,'trim','隐形门 · 指槽内衬'))
+   for(const v of [1,32])attach(box(662,v,3,5,930,180,'brass','隐形门 · 扣边'))
+  }else{
+   attach(box(-length,-19,length,38,12,2136,'maple',name+' · 内开门'))
+   attach(round(end,0,985,25,82,'coal','z'))
+   for(const side of [-1,1]){
+    attach(round(end,side*42,985,10,42,'coal','z'))
+    attach(round(end-sign*44,side*63,985,9,88,'coal','x'))
+   }
   }
   const cut=new T.Group()
   cut.position.copy(pivot.position)
-  const top=new T.Mesh(new T.BoxGeometry(length/1000,.004,.038),new T.MeshBasicMaterial({color:0x987252}))
-  top.position.set(sign*length/2000,(CUT+2)/1000,0)
+  const top=new T.Mesh(new T.BoxGeometry(length/1000,.004,.038),new T.MeshBasicMaterial({color:flush?0xc5bbae:0x987252}))
+  top.position.set(sign*length/2000,(CUT+2)/1000,flush?.019:0)
   cut.add(top);caps.add(cut)
-  return {pivot,cut,length,sign}
+  return {pivot,cut,length,sign,flush}
  }
- return {wc:leaf('主卧厕间',7865,6035,630,-1),child:leaf('儿童房',5525,2515,730,1)}
+ return {wc:leaf('主卧厕间',7865,6035,630,-1),child:leaf('儿童房',5403,2515,730,1,true)}
 }
 
 export function eastDoors({wc,child}){
@@ -156,9 +184,10 @@ export function eastDoors({wc,child}){
   return changed
  }
  function blocks(x,z,r){
-  return leaves.some(([{pivot,sign,length}])=>{
+  return leaves.some(([{pivot,sign,length,flush}])=>{
    const dx=x-pivot.position.x*1000,dz=z-pivot.position.z*1000,t=pivot.rotation.y
    const u=sign*(dx*Math.cos(t)-dz*Math.sin(t)),v=dx*Math.sin(t)+dz*Math.cos(t)
+   if(flush)return Math.hypot(u-T.MathUtils.clamp(u,0,length),v-T.MathUtils.clamp(v,0,38))<=r
    return Math.hypot(u-T.MathUtils.clamp(u,0,length),v)<r+19||
     Math.abs(v)<r+72&&u>length-200-r&&u<length-112+r
   })

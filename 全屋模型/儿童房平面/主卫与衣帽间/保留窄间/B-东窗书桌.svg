@@ -420,11 +420,11 @@
       <rect x="2663" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
       <rect x="3995" y="10989" width="74" height="72" fill="#20353c" stroke="none" stroke-width="0"/>
     </g>
-    <g id="opening-west" transform="translate(5525 2480) rotate(90)" data-width-mm="800" inkscape:label="西侧门 · 北铰向内贴北墙开 · 暂定门洞 800 mm">
-      <title>西侧门 · 北铰向内贴北墙开 · 暂定门洞 800 mm</title>
+    <g id="opening-west" transform="translate(5525 2480) rotate(90)" data-width-mm="800" inkscape:label="儿童房隐形门 · 北铰内开 · 门洞 800，门扇 730">
+      <title>儿童房隐形门 · 北铰内开 · 门洞 800，门扇 730</title>
       <rect x="0" y="0" width="800" height="125" fill="#f1f1ea"/>
-      <rect x="0" y="-10" width="35" height="145" fill="#126962"/>
-      <rect x="765" y="-10" width="35" height="145" fill="#126962"/>
+      <rect x="0" y="0" width="32" height="160" fill="#126962"/>
+      <rect x="768" y="0" width="32" height="160" fill="#126962"/>
     </g>
     <g id="opening-south" transform="translate(7200 6035)" data-width-mm="700" inkscape:label="主卧通往窄间 · 东铰向窄间内开 · 暂定门洞 700 mm">
       <title>主卧通往窄间 · 东铰向窄间内开 · 暂定门洞 700 mm</title>
@@ -538,11 +538,10 @@
       <rect x="-15" y="0" width="38" height="830" fill="#f6eee3" stroke="#20353c" stroke-width="14"/>
       <path d="M22 718h41v-88" stroke="#556c73" stroke-width="16" fill="none"/>
     </g>
-    <g id="swing-west" transform="translate(5525 2515) matrix(0 1 1 0 0 0)" data-leaf-mm="730" inkscape:label="西侧门 · 北铰向内贴北墙开">
-      <title>西侧门 · 北铰向内贴北墙开</title>
+    <g id="swing-west" transform="translate(5403 2515) matrix(0 1 1 0 0 0)" data-leaf-mm="730" inkscape:label="儿童房隐形门 · 北铰内开 · 门洞 800，门扇 730">
+      <title>儿童房隐形门 · 北铰内开 · 门洞 800，门扇 730</title>
       <path d="M730 0A730 730 0 0 1 0 730" stroke="#148775" stroke-width="14" fill="none" stroke-dasharray="52 32"/>
-      <rect x="-15" y="0" width="38" height="730" fill="#e3f2e9" stroke="#126962" stroke-width="14"/>
-      <path d="M22 618h41v-88" stroke="#126962" stroke-width="16" fill="none"/>
+      <rect x="0" y="0" width="38" height="730" fill="#e3f2e9" stroke="#126962" stroke-width="14"/>
     </g>
     <g id="swing-south" transform="translate(7865 6035) rotate(180)" data-leaf-mm="630" inkscape:label="主卧通往窄间 · 东铰向窄间内开">
       <title>主卧通往窄间 · 东铰向窄间内开</title>
@@ -849,7 +848,7 @@
     <text x="-1535" y="12764" font-size="187" fill="#126962" text-anchor="start" font-weight="500">尺寸（mm）</text>
     <path d="M190 12700h405" stroke="#739094" stroke-width="15" fill="none" stroke-dasharray="60 40"/>
     <text x="718" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">门扇开启示意</text>
-    <text x="-4940" y="13090" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">主卧厕间保留原地面，靠竖井设壁挂马桶，西墙挂迷你台盆。墙排、支架及防水条件待核。</text>
+    <text x="-4940" y="13090" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">儿童房西侧为北铰内开隐形门，桌面左端书柜到顶。主卧厕间保留原地面，墙排、支架及防水待核。</text>
     <g id="scale" inkscape:label="图形比例尺 · 3 m" transform="translate(6070 12652) rotate(0)">
       <title>图形比例尺 · 3 m</title>
       <rect x="0" y="0" width="1000" height="98" fill="#20353c" stroke="#20353c" stroke-width="14"/>
@@ -925,7 +924,7 @@
       <rect x="-182" y="-185" width="364" height="317" rx="78" fill="#e2ebe8" stroke="#a4baba" stroke-width="5"/>
       <rect x="-181" y="135" width="362" height="68" rx="28" fill="#94b8ac" stroke="#126b63" stroke-width="5"/>
     </g>
-    <g transform="translate(2155.0 150.0) rotate(0) scale(1)" id="B-book" inkscape:label="桌面左端书柜 · 开口朝南" data-support="B-desk">
+    <g transform="translate(2155.0 150.0) rotate(0) scale(1)" id="B-book" inkscape:label="桌面左端五层到顶书柜 · 开口朝南" data-support="B-desk" data-height-mm="1950">
       <rect x="-275.0" y="-140" width="550" height="280" rx="8" fill="#dbe5f1" stroke="#455e7e" stroke-width="8"/>
       <rect x="-251.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
       <rect x="-203.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>
@@ -951,7 +950,7 @@
   <g transform="translate(5080 10200) rotate(0) scale(1)">
     <text x="0" y="0" font-size="192" fill="#126b63" font-weight="700" text-anchor="start">家具尺寸（mm）</text>
     <text x="0" y="340" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">书桌  1700 × 550</text>
-    <text x="0" y="635" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">桌上书柜  550 × 280</text>
+    <text x="0" y="635" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">到顶书柜  550 × 280</text>
     <text x="0" y="930" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">座椅  440 × 440</text>
   </g>
 </svg>

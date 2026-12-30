@@ -490,12 +490,26 @@ export async function quickCheck(page,scopes){
    for(const [name,rect] of [
     ['儿童房 B · 床台',[5790,190,4040,6990,340,6040]],
     ['儿童房 B · 连续桌面',[7405,718,2370,7955,750,4070]],
-    ['儿童房 B · 书柜背板',[7405,750,2370,7955,1510,2386]],
+    ['儿童房 B · 书柜背板',[7405,750,2370,7955,2700,2386]],
     ['主卧厕间 · 地面',[7135,-18,4420,7950,0,6035]],
     ['儿童房 B · 隐蔽水箱墙',[7135,0,4420,7950,1175,4620]],
     ['壁挂马桶 · 盖板',[7363,421,4620,7723,453,5100]],
     ['主卧厕间 · 迷你台盆',[7135,728,5230,7305,840,5550]]
    ])check(bounds(name).every((n,j)=>Math.abs(n-rect[j])<=1),name+' 位置错误 '+bounds(name))
+   const shelves=parts('书柜层板').sort((a,b)=>a[1]-b[1])
+   check(shelves.length===6&&shelves[0][1]===750&&shelves[5][4]===2700&&
+    shelves.every((b,i)=>b[5]===2650&&(!i||b[1]-shelves[i-1][4]>=368)),'到顶书柜分层错误')
+   check(parts('书柜侧板').every(b=>b[1]===750&&b[4]===2700)&&
+    bounds('儿童房东侧窗 · 玻璃')[2]>2650,'书柜顶高或窗边位置错误')
+   const hidden=get('儿童房 B · 隐形门'),face=get('儿童房 B · 北侧墙板')
+   check(!parts('儿童房 · 门套').length&&hidden.material===face.material,'隐形门饰面或门套错误')
+   for(let deg=0;deg<=90;deg++){
+    move(2,deg/90)
+    const b=bounds(hidden)
+    check(b[2]>=2515&&b[5]<=3247&&b[4]<2151&&b[3]<=6133,'门扇与暗框或家具冲突 '+deg)
+    if(!deg)check(b.join()==='5365,12,2515,5403,2148,3245'&&b[0]===bounds(face)[0],'餐厅侧未齐平')
+    if(deg===90)check(b.join()==='5403,12,2515,6133,2148,2553','门未贴北墙开启')
+   }
    check(parts('管井').some(b=>b.join()==='7135,0,4070,7975,2700,4420'),'保留竖井位置错误')
    check(parts('墙体').some(b=>b.join()==='7010,0,4070,7135,2700,6060'),'新墙未对齐竖井')
    for(const {name,view:[x,z]} of a4.spaces)check(a4.allowed(x,z),'默认机位受阻 '+name)
@@ -508,9 +522,11 @@ export async function quickCheck(page,scopes){
    if(!document.querySelector('#drawer.review'))click('#variants')
    for(const n of [38,39,40,41,42,43,44,45]){
     click('[data-focus="'+n+'"]')
+    if(n===39)check(a4.doors.targets[2]===0,'隐形门正面未展示关门状态')
     check((a4.camera===a4.ortho)===[38,44].includes(n),'详情视角错误 '+n)
    }
    click('[data-door=hinge]');check(!a4.doors.targets[0],'厕间门按钮错误')
+   click('[data-door=child]');check(a4.doors.targets[2]===1,'隐形门未打开')
    click('[data-door=child]');check(!a4.doors.targets[2],'儿童房门按钮错误')
    move(0,1);move(2,1)
    click('#showPlan')
@@ -566,10 +582,12 @@ export async function previewAreas(page,scopes){
  mkdirSync('output/preview',{recursive:true})
  for(const scope of scopes){
   if(scope==='east'){
-   for(const n of [0,38,40,41,43,44,45]){
+   for(const n of [0,38,40,41,43,44,45,39,'open']){
     const png=await page.evaluate(n=>{
      if(a4.active!==2)a4.choose(2)
-     if(n)a4.viewDetail(n)
+     if(n==='open')a4.doors.targets[2]=1
+     else if(n)a4.viewDetail(n)
+     a4.doors.advance(2)
      const cam=a4.camera
      cam.clearViewOffset()
      if(n===38||n===44)cam.zoom=Math.min((cam.top-cam.bottom)/(n===38?4.5:2.4),(cam.right-cam.left)/3.1)

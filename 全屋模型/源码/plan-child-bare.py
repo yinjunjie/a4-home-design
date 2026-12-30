@@ -32,7 +32,7 @@ plans = {
               benefit='右侧采光，东窗前留空', trade='书柜靠入口，建议做矮柜并固定。'),
     'B': dict(name='东窗书桌', book=(1880,DESK_TOP,550,280), desk=(1880,DESK_TOP,550,SHAFT_NORTH-DESK_TOP),
               chair=(1400,640,440,440), bed=(265,1680,1200,2000), angle=90,
-              benefit='书柜放在桌面左端，北墙腾空', trade='柜口朝南，余下桌面 1420 × 550。'),
+              benefit='桌面左端到顶书柜 · 隐形门', trade='柜口朝南，余下桌面 1420 × 550。'),
     'C': dict(name='床尾横桌', book=(840,15,1400,280), desk=(760,1110,1000,520),
               chair=(980,635,440,440), bed=(20,1680,1200,2000), angle=180,
               benefit='北墙长书柜，桌子分隔床尾', trade='从桌子左侧上下床，开口宽 740。')
@@ -143,8 +143,9 @@ def furniture(g,k,detail):
     a=max(w,h)
     v=group(g,x+w/2,y+h/2,-90 if h>w else 0,id=k+'-book')
     if k=='B':
-        v.set(I+'label','桌面左端书柜 · 开口朝南')
+        v.set(I+'label','桌面左端五层到顶书柜 · 开口朝南')
         v.set('data-support','B-desk')
+        v.set('data-height-mm','1950')
     box(v,-a/2,-140,a,280,shelf,blue,8,8)
     for j in range(int(a//48)-1):
         xx=-a/2+24+48*j
@@ -289,12 +290,18 @@ def local(g,k):
     box(g,2450,670,200,980,'#e0f2f5',mute,7)
     path(g,'M2515 670V1650M2585 670V1650M2450 712H2650M2450 1608H2650',mute,7)
     txt(group(g,2790,1160,-90),0,0,'东窗 980',84,mute,550)
-    for j in (120,885):box(g,-100,j,100,35,teal)
-    path(g,'M0 885A730 730 0 0 0 730 155',teal,7,stroke_dasharray='32 26')
-    box(g,0,136,730,38,'#c6e4dc',teal,6)
-    path(g,'M650 174v37h-68',teal,9)
+    if k=='B':
+        # 餐厅完成面外移 35，门轴设于门板内缘 X=5403。
+        for j in (120,888):box(g,-160,j,160,32,teal)
+        path(g,'M-122 885A730 730 0 0 0 608 155',teal,7,stroke_dasharray='32 26')
+        box(g,-122,155,730,38,'#c6e4dc',teal,6)
+    else:
+        for j in (120,885):box(g,-100,j,100,35,teal)
+        path(g,'M0 885A730 730 0 0 0 730 155',teal,7,stroke_dasharray='32 26')
+        box(g,0,136,730,38,'#c6e4dc',teal,6)
+        path(g,'M650 174v37h-68',teal,9)
     path(g,'M-344 531H75l-65 -36m65 36-65 36',teal,12)
-    txt(g,-184,439,'入口',85,teal,600)
+    txt(g,-206 if k=='B' else -184,439,'隐形门' if k=='B' else '入口',85,teal,600)
     txt(g,-184,673,'800',83,teal,600)
     if k=='B':
         wc=group(g,1610,2060)
@@ -322,7 +329,7 @@ def local(g,k):
         dim(g,280,1330,940)
         path(g,"M1220 1340V1660",rule,4)
     else:
-        txt(g,1650,205,'桌上书柜',94,blue,650,'end')
+        txt(g,1650,205,'到顶书柜',94,blue,650,'end')
         txt(g,1650,330,'550 × 280',80,blue,500,'end')
         path(g,'M1690 160H1880',blue,5)
         node(g,'circle',cx=1880,cy=160,r=12,fill=blue)
@@ -353,7 +360,7 @@ def detail_b():
     path(g,'M105 2620H1995',ink,4)
     txt(g,105,2720,'主卧厕间净约 815 × 1615，保留原地面。',51,teal,650,'start')
     txt(g,105,2805,'壁挂马桶靠竖井，西侧挂迷你台盆。墙排及免地锚支架须现场核实。',46,ink,500,'start')
-    txt(g,105,2890,'书柜固定于桌面左端，余下桌面 1420 × 550。床侧距隔墙约 20，从床尾上下床。',41,mute,450,'start')
+    txt(g,105,2890,'左端书柜从桌面到顶高 1950，余下桌面 1420 × 550。隐形门向内贴北墙开。',41,mute,450,'start')
     return g
 
 
@@ -436,7 +443,18 @@ def whole(k):
     a=get(g,'opening-west')
     a.set('transform','translate(5525 2480) rotate(90)')
     for r,h in zip(a.findall(S+'rect'),(125,145,145)):r.set('height',str(h))
-    get(g,'swing-west').set('transform','translate(5525 2515) matrix(0 1 1 0 0 0)')
+    swing=get(g,'swing-west')
+    sx=5403 if k=='B' else 5525
+    swing.set('transform',f'translate({sx} 2515) matrix(0 1 1 0 0 0)')
+    if k=='B':
+        for elem in (a,swing):
+            title='儿童房隐形门 · 北铰内开 · 门洞 800，门扇 730'
+            elem.set(I+'label',title)
+            elem.find(S+'title').text=title
+        for rect,x in zip(a.findall(S+'rect')[1:],(0,768)):
+            rect.attrib.update({'x':str(x),'y':'0','height':'160','width':'32'})
+        swing.find(S+'rect').set('x','0')
+        swing.remove(swing.findall(S+'path')[-1])
     a=get(g,'opening-7')
     a.findall(S+'rect')[0].set('height','200')
     for ident in ('infill','new-partition'):
@@ -459,10 +477,10 @@ def whole(k):
         if a.get('y')=='13090':a.text='儿童房按墙身内边试排，竖井包覆保留，其他房间沿用局改图。床从床尾上下，侧边余量不作通道。'
         if a.get('y')=='13400':a.text='门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及原湿区改卧室条件。'
         if k=='B' and a.get('y')=='13090':
-            a.text='主卧厕间保留原地面，靠竖井设壁挂马桶，西墙挂迷你台盆。墙排、支架及防水条件待核。'
+            a.text='儿童房西侧为北铰内开隐形门，桌面左端书柜到顶。主卧厕间保留原地面，墙排、支架及防水待核。'
     for x,heading,lines in [
         (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
-        (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('桌上书柜' if k=='B' else '书柜','book'),('座椅','chair')]])]:
+        (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('到顶书柜' if k=='B' else '书柜','book'),('座椅','chair')]])]:
         a=group(g,x,10200)
         txt(a,0,0,heading,192,teal,700,'start')
         for j,line in enumerate(lines):txt(a,0,340+j*295,line,171,ink,500,'start')
