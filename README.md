@@ -1,6 +1,14 @@
 # A4 全屋模型与平面图
 
-[下载打开全屋模型.html](全屋模型/打开全屋模型.html)，用 Chrome 或 Edge 离线查看。默认进入**双盆 B · 方案 2 内移门**，顶部可切换到精装现状。网页包含住宅图纸和室内照片。
+[在线查看全屋模型](https://yinjunjie.github.io/a4-home-model-viewer/) · [下载单文件网页](全屋模型/打开全屋模型.html)后用 Chrome 或 Edge 离线打开。
+
+默认进入**双盆 B · 方案 2 内移门**。顶部可切换「精装现状」「双盆 B」「儿童房 B」。本源码仓库公开，包含户型图、室内实拍、独立模型和历史备份。查看站只同步内嵌图纸和照片的单文件网页。
+
+## 儿童房 B · 门位与冰箱布局
+
+选择「儿童房 B」，在第二排切换[原布局](全屋模型/儿童房平面/主卫与衣帽间/保留窄间/B-东窗书桌.svg)和[改门移冰箱](全屋模型/儿童房平面/主卫与衣帽间/保留窄间/B-改门移冰箱.svg)。原布局保留厨房门旁的双冰箱。改动版将主卧入口移到西墙，双冰箱移到餐厅东墙。打开「局改详情」→「门位与冰箱俯视」可在同一视角对比，点「试开门」查看冰箱开门空间。
+
+两版共用[儿童房布置](全屋模型/儿童房平面/主卫与衣帽间/保留窄间/B-东窗书桌局部平面.svg)和[主卧厕间](全屋模型/儿童房平面/主卫与衣帽间/保留窄间/B-主卧厕间放大平面.svg)。门洞和柜体尺寸、开门余量及现场复测事项见[使用与复测](全屋模型/使用与复测.md)。
 
 ## 双盆 B · 主卫门对比
 
@@ -68,21 +76,23 @@
 
 日常以[最新网页](全屋模型/打开全屋模型.html)为准。独立 GLB、PNG 图纸和整套预览随定稿刷新，可能与最新网页有差异。
 
-使用 Node.js 22 或 24、Chromium、Python 3 和 lxml。项目根目录运行一次 `bash cloud-setup.sh` 准备 Node 依赖与浏览器。可通过 CHROMIUM_PATH、PYTHON 指定程序。生成 PNG 图纸还需要 Inkscape 和中文字体。以下命令在 `全屋模型/源码` 执行，每次按需选一条。
+使用 Node.js 22 或 24、Chrome 或 Chromium、Python 3 和 lxml。Windows 本地开发在 `全屋模型/源码` 运行 `npm ci` 安装锁定版本的依赖。Linux 云端环境可在仓库根目录运行 `bash cloud-setup.sh`。可通过 `CHROMIUM_PATH`、`PYTHON` 指定程序。生成 PNG 图纸还需要 Inkscape 和中文字体。以下命令在 `全屋模型/源码` 执行，每次按需选一条。
 
 | 命令 | 用途 |
 | --- | --- |
 | `npm run build` 或 `npm run quick` | 默认快速更新，单文件打包并离线检查，成功后替换网页 |
 | `npm run build -- child laundry entry` | 快速更新，同时检查指定区域，参数可多选 |
 | `npm run local -- laundry` | 快速更新并在 `output/preview/laundry.png` 生成局部效果图，可指定多个区域 |
-| `npm run deliver` | 定稿时依次运行 `build:full`、`verify:core`、`gallery`，包含八份 GLB、全套图纸与预览、完整验证，饰面检查仅执行一次 |
+| `npm run deliver` | 定稿时依次运行 `build:full`、`verify:core`、`gallery`，包含 11 份 GLB、全套图纸与预览、完整验证，饰面检查仅执行一次 |
 
-区域参数包括儿童房 `child`、洗烘 `laundry`、入户 `entry`、主卫门 `bath`、淋浴 `shower`、主卧厕间 `wc`、衣柜 `wardrobe`、客厅 `living`、餐厅 `dining`。局部检查直接读取新网页中的场景。快速模式不导出 GLB，不调用 Inkscape，不批量截图。初次生成或输入与输出变动时更新相关 SVG 图组，压缩素材按内容复用。`output/` 可重新生成，无需提交。
+区域参数包括儿童房 B 两版布局 `east`、双盆 B 的儿童房 `child`、实拍校准项 `video`、洗烘 `laundry`、入户 `entry`、主卫门 `bath`、淋浴 `shower`、主卧厕间 `wc`、衣柜 `wardrobe`、客厅 `living`、餐厅 `dining`。局部检查直接读取新网页中的场景。快速模式不导出 GLB，不调用 Inkscape，不批量截图。初次生成或输入与输出变动时更新相关 SVG 图组，压缩素材按内容复用。`output/` 可重新生成，无需提交。
 
-按需独立运行 `npm run verify:quick -- child` 检查现有网页、`npm run plans` 刷新图纸、`npm run export:glb` 从现有网页导出八份 GLB 及全屋预览、`npm run verify` 验证现有完整交付物，或 `npm run gallery` 刷新全套效果图。独立导出前确认网页已更新。
+按需独立运行 `npm run verify:quick -- child` 检查现有网页、`npm run plans` 刷新图纸、`npm run export:glb` 从现有网页导出 11 份 GLB 及全屋预览、`npm run verify` 验证现有完整交付物，或 `npm run gallery` 刷新全套效果图。仓库当前保留上次定稿的 8 份 GLB，独立导出前确认网页已更新。
 
 每次推送到 `main`，GitHub Actions 都会检查并同步[公开查看站](https://yinjunjie.github.io/a4-home-model-viewer/)。仅发布全屋模型网页，包含内嵌图纸和室内实拍。网页内容相同则跳过重复提交。
 
 ## 历史与原始资料
+
+当前 `main` 已移除两段实拍视频，检出最新版本无需下载约 1.97 GB 的视频。查看、构建和校验模型均无需原片。[实拍校准记录](全屋模型/使用与复测.md#实拍校准与待复测项)保留视频编号、时间点和待复测项。需要在本地对照原片时，可放入 Git 已忽略的 `全屋模型/素材/视频/` 目录。
 
 双盆 A 和两套单盆版已移至[方案归档](全屋模型/历史版本/2026-12-18-方案归档/说明.md)。[历史网页](全屋模型/历史版本/历史网页与旧入口.zip)和[合并前模型](全屋模型/历史版本/合并前)继续保留。恢复旧网页请另建目录解压。原始资料见[户型图](全屋模型/素材/户型图)和[室内实拍](全屋模型/素材/室内实拍)。

@@ -1,5 +1,6 @@
 node_modules/
 /全屋模型/源码/output/
+/全屋模型/素材/视频/
 /迁移备份/
 .env
 .env.*
