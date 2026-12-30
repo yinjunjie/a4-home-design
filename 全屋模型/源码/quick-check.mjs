@@ -84,11 +84,19 @@ export async function quickCheck(page,scopes){
     const original=key.startsWith('A4原始')
     check(!!doc.getElementById('structure-key')===original,key+' 墙体图例归属错误')
     if(original){
-     for(const type of ['shear','pc','block','unit','acoustic','enclosure','unknown']){
+     for(const type of ['shear','pc','block','unit','acoustic','enclosure']){
       check(doc.querySelector(`[data-wall-type="${type}"]`),key+' 缺少墙段 '+type)
      }
-     for(const id of ['wall-6-from-5300','wall-7-from-0']){
-      check(doc.getElementById(id)?.getAttribute('data-wall-type')==='review','工作阳台 L 形墙待核标记缺失')
+     for(const id of ['wall-0-from-4270','wall-0-from-5720','wall-6-from-5300','wall-7-from--40']){
+      check(doc.getElementById(id)?.getAttribute('data-wall-type')==='shear','工作阳台剪力墙标注错误 '+id)
+     }
+     check(doc.getElementById('wall-finishes')&&doc.getElementById('west-lining')?.getAttribute('width')==='150','原始户型饰层缺失')
+     for(let i=0;i<22;i++){
+      const wall=doc.getElementById('wall-'+i)
+      const thickness=[8,11,12,13].includes(i)?100:200
+      const side=wall.dataset.axis==='x'?'height':'width'
+      const parts=[...wall.querySelectorAll('rect')]
+      check(parts.length&&parts.every(r=>+r.getAttribute(side)===thickness),'原始户型墙厚异常 '+i)
      }
     }
    }

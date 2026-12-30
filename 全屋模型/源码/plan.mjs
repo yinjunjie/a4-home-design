@@ -1,10 +1,12 @@
 // 由原始模型数据生成 01 精装现状。二维 x,y 对应三维 x,z，单位 mm。
 import { writeFileSync } from 'node:fs'
-import { walls, floors, spaces, bedroomDoor, windowStyles, balconyPanels, utilityBasin, southRail } from './data.js'
-import { definitions, names, sections, wallFill } from './wall-structure.mjs'
+import { walls as modelWalls, floors as modelFloors, spaces, bedroomDoor, windowStyles, balconyPanels, utilityBasin, southRail } from './data.js'
+import { definitions, names, sections, wallFill, originalWalls, originalFloors } from './wall-structure.mjs'
 
 // 局改图沿用未分类的底图，避免把原始结构的图例套在改动后的墙段上。
 const structure = !process.argv.includes('--layout')
+const walls=structure?originalWalls(modelWalls):modelWalls
+const floors=structure?originalFloors(modelFloors):modelFloors
 const out = []
 const emit = s => out.push(s)
 const ink = '#20353c', teal = '#126962', grey = '#556c73', fine = '#739094'
@@ -27,15 +29,14 @@ const end = () => emit('</g>')
 const layer = (id,title,extra='') => group(id,title,'inkscape:groupmode="layer" '+extra)
 const at = (x,y,angle=0) => `transform="translate(${x} ${y}) rotate(${angle})"`
 function segment(kind,x,y,w,h,id){
-  const edge=kind==='review'?'#b3681e':ink
-  rect(x,y,w,h,wallFill(kind),edge,kind==='review'?26:16,`id="${id}" data-wall-type="${kind}" inkscape:label="${names[kind]}"`)
+  rect(x,y,w,h,wallFill(kind),ink,16,`id="${id}" data-wall-type="${kind}" inkscape:label="${names[kind]}"`)
 }
 emit(`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
  width="310mm" height="326mm" viewBox="-5600 -2650 15500 16300" xml:lang="zh-CN"
  font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif" stroke-linejoin="round">
 <title>A4 原始户型平面图 · 精装现状${structure?' · 墙体结构':''}</title>
-<desc>上北下南。每单位一毫米，原大打印 1:50。按 A4侯工户型图.jpg、A4开发商户型图.png、实景及全屋模型整理。${structure?'墙段按《住宅承重结构》照片比对，分界为估位。工作阳台东侧 L 形墙疑为剪力墙，须查原结构图。不得据此拆改。':'尺寸与面积未经现场复测，墙色不代表承重属性。'}</desc>
+<desc>上北下南。每单位一毫米，原大打印 1:50。按 A4侯工户型图.jpg、A4开发商户型图.png、实景及全屋模型整理。${structure?'墙段按《住宅承重结构》照片比对，分界为估位。工作阳台北窗两侧短墙及与客卫之间的 L 形墙按业主确认为剪力墙。不得据此拆改。':'尺寸与面积未经现场复测，墙色不代表承重属性。'}</desc>
 <defs>
   <pattern id="shaft-lines" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <rect width="84" height="84" fill="#e4ebea"/><path d="M0 0V84" stroke="#708588" stroke-width="20"/>
@@ -52,22 +53,23 @@ const outline = (x,y,w,h) => rect(x,y,w,h,paper,grey,16)
 const arc = d => line(d,fine,14,'stroke-dasharray="64 40"')
 layer('common','楼梯间与电梯厅 · 按户型图估绘')
 group('stairs','双跑楼梯、北窗与南侧平台')
-rect(-3890,-240,210,3900,ink)
-rect(-3680,-240,500,240,ink)
-rect(-1700,-240,710,240,ink)
-rect(-3180,-240,1480,240,'#f4fbfc',grey,14)
-rect(-3180,-157,1480,74,'#c0d9db',ink,13)
-rect(-1200,0,210,1950,ink)
-outline(-1200,1950,210,1710)
+const west=walls[20][1], side=structure?200:210, north=walls[0][2], right=-990-side
+rect(west,-240,side,3900,ink)
+rect(west+side,-240,-3180-west-side,240+north,ink)
+rect(-1700,-240,710,240+north,ink)
+rect(-3180,-240,1480,240+north,'#f4fbfc',grey,14)
+rect(-3180,-157+north/2,1480,74,'#c0d9db',ink,13)
+rect(right,north,side,1950-north,ink)
+outline(right,1950,side,1710)
 if(structure){
-  segment('shear',-3890,4860,500,240,'stair-sw')
-  segment('pc',-3390,4860,2050,240,'stair-south')
-  segment('shear',-1340,4860,350,240,'stair-se')
+  segment('shear',west,4860,-3390-west,200,'stair-sw')
+  segment('pc',-3390,4860,2050,200,'stair-south')
+  segment('shear',-1340,4860,350,200,'stair-se')
 }else rect(-3890,4860,2900,240,ink)
 // 两跑各八级，剖断线穿过右跑，箭头标注上下行。
 for(let n=0;n<=8;n++) {
   const y=1390+n*260
-  line(`M-3680 ${y}H-2550M-2330 ${y}H-1200`,grey,14)
+  line(`M${west+side} ${y}H-2550M-2330 ${y}H${right}`,grey,14)
 }
 outline(-2550,1330,220,2200)
 line('M-2490 3470V1390H-2390V3470Z',grey,14)
@@ -77,17 +79,17 @@ emit(`<path d="M-1834 1740h88l-44 258ZM-1834 2680h88l-44 -250Z" fill="${ink}"/>`
 label(-2440,1080,'楼梯',185,grey,500)
 end()
 group('stair-doors','楼梯间两侧门 · 向南侧平台开启')
-for(const [x,sign] of [[-3785,1],[-1095,-1]]){
+for(const [x,sign] of [[west+side/2,1],[right+side/2,-1]]){
   group(sign>0?'stair-west':'stair-east',sign>0?'楼梯西门':'楼梯东门',`transform="translate(${x} 4780) scale(${sign} 1)"`)
-  outline(-105,-1120,210,45)
-  outline(-105,35,210,45)
+  outline(-side/2,-1120,side,45)
+  outline(-side/2,35,side,45)
   outline(0,-25,1050,50)
   arc('M0 -1050A1050 1050 0 0 1 1050 0')
   end()
 }
 end()
 group('lift','电梯井、轿厢及南向层门')
-if(structure)segment('shear',-990,-240,2310,240,'lift-north')
+if(structure)segment('shear',-990,-240,2315,200,'lift-north')
 else outline(-990,-240,2310,240)
 outline(-565,105,1480,1490)
 line('M-565 188H915M-510 242H860V1450H575V1542H-225V1450H-349L-510 1289ZM-510 242L860 1450M860 242L-434 1365',grey,16)
@@ -96,27 +98,29 @@ outline(-300,1542,950,53)
 line('M175 1542V1595M-990 1660H1320',grey,16)
 for(const [x,w] of [[-990,740],[600,720]])outline(x,1660,w,94)
 if(structure){
-  segment('shear',-990,1754,700,196,'lift-sw')
-  segment('shear',640,1754,680,196,'lift-se')
+  segment('shear',-990,1750,700,200,'lift-sw')
+  segment('shear',640,1750,685,200,'lift-se')
 }
 line('M-990 1950H-295L-269 1754M619 1754L645 1950H1320',grey,20)
 rect(-105,695,560,300,paper)
 label(175,918,'电梯',180,grey,500)
 end()
 group('lift-lobby','电梯厅、厨房外侧凹位及南侧围护')
-line('M-990 4860H-250M-990 5100H-250',grey,16)
-line('M-3890 5100V5835H-3650V5100M-3650 5835L-3520 5230L-250 5100M-250 5100V5835',grey,15)
-line('M1320 2500H1870M1320 2500V3880H1870M1320 3690H1420M1420 2500V3780H1870M1420 3690L1530 2650L1870 2500',grey,17)
 if(structure){
-  segment('enclosure',-990,4860,740,240,'lobby-south')
-  segment('enclosure',-3890,5100,240,735,'lobby-west')
-  line('M1420 2500L1870 3690M1870 2500L1420 3690M1660 3880V4860L1870 4860V3880ZM1660 3880L1870 4860',grey,13)
+  segment('enclosure',-990,4860,765,200,'lobby-south')
+  segment('enclosure',west,5060,200,800,'lobby-west')
+  line('M-3825 5860L-3520 5230L-225 5060M1325 2560V3880H1875M1325 3690H1420M1420 2560V3780H1875',grey,16)
+  line('M1420 2560L1875 3690M1875 2560L1420 3690M1675 3880V4860H1875V3880ZM1675 3880L1875 4860',grey,13)
+}else{
+  line('M-990 4860H-250M-990 5100H-250',grey,16)
+  line('M-3890 5100V5835H-3650V5100M-3650 5835L-3520 5230L-250 5100M-250 5100V5835',grey,15)
+  line('M1320 2500H1870M1320 2500V3880H1870M1320 3690H1420M1420 2500V3780H1870M1420 3690L1530 2650L1870 2500',grey,17)
 }
 label(120,2980,'电梯厅',210,grey,500)
 end()
 end()
 
-layer('equipment-platform','主卫东侧 · 外挑设备平台及外机（按户型图估绘）')
+layer('equipment-platform','主卫东侧 · 外挑设备平台及外机（按户型图估绘）',structure?at(15,0):'')
 rect(8160,2120,800,2090,'#f5f8f8',grey,18)
 rect(8160,2370,600,1640,paper,grey,15)
 if(structure){
@@ -144,15 +148,29 @@ end()
 
 // 洞口直接从墙中分段扣除，隐藏门窗图层后仍保留净空。
 const openings = []
+const finishes=[]
+const finishColor='#93acac'
+function facing(horizontal,a,b,pos,to,runs){
+  for(const [j,[start,minus,plus]] of runs.entries()){
+    const lo=Math.max(start,pos),hi=Math.min(to,runs[j+1]?.[0]??to)
+    if(hi<=lo)continue
+    for(const [edge,depth] of [[a-minus,minus],[b,plus]]){
+      if(depth)finishes.push(horizontal?[lo,edge,hi-lo,depth]:[edge,lo,depth,hi-lo])
+    }
+  }
+}
+const beforeWalls=out.length
 layer('walls',structure?'墙体结构 · 按照片分段估绘':'原始墙体 · 不区分承重属性')
-for(const [i,[axis,a,b,start,stop,holes]] of walls.entries()) {
+for(const [i,[axis,a,b,start,stop,holes,name,faces]] of walls.entries()) {
   const horizontal = axis==='x'
-  group('wall-'+i,`墙 ${i+1} · 厚 ${b-a} mm`,`data-axis="${axis}"`)
+  const title=structure?`${name} · 墙身 ${b-a} mm`:`墙 ${i+1} · 厚 ${b-a} mm`
+  group('wall-'+i,title,`data-axis="${axis}"`+(structure?` data-core-mm="${b-a}"`:''))
   let pos=start
   function piece(to) {
     if(to<pos) throw Error('墙体洞口相交或越界')
     if(to===pos) return
     if(structure){
+      facing(horizontal,a,b,pos,to,faces)
       for(const [lo,hi,kind] of sections(i,pos,to)){
         const box=horizontal?[lo,a,hi-lo,b-a]:[a,lo,b-a,hi-lo]
         segment(kind,...box,`wall-${i}-from-${lo}`)
@@ -174,23 +192,38 @@ for(const [i,[axis,a,b,start,stop,holes]] of walls.entries()) {
   }
   for(const [p,q,sill,top,kind,name] of holes) {
     piece(p)
-    openings.push({horizontal,a,b,p,q,sill,top,kind,name})
+    // 门窗套跨越两侧饰面，洞宽保持模型原值。
+    const [,minus,plus]=structure?faces.findLast(([start])=>start<=p):[0,0,0]
+    openings.push({horizontal,a:a-minus,b:b+plus,p,q,sill,top,kind,name})
     pos=q
   }
   piece(stop)
   end()
 }
 if(structure){
-  // 多功能房西侧内衬按照片示意，画在墙线内，不另扣房间净距。
-  segment('acoustic',-3730,6075,80,3050,'west-lining')
+  // 次卧 3800 轴距扣掉 3400 净宽、两边半墙和粉刷，余 150。
+  segment('acoustic',-3825,6085,150,3050,'west-lining')
 }
 end()
+if(structure){
+  // 饰层放在墙身下方，交接处由墙身遮盖。补齐外凸阳角和内衬粉刷。
+  const body=out.splice(beforeWalls)
+  layer('wall-finishes','墙面饰层 · 厨卫每面 40，其他每面 25 mm（估算）')
+  finishes.push([-3675,6085,25,3050],[4275,2560,25,25],[2075,5060,25,25],
+    [4050,5935,25,225],[4075,6160,200,25],[5425,6160,100,25],[4050,9760,25,25])
+  for(const box of finishes)rect(...box,finishColor)
+  end()
+  out.push(...body)
+}
 layer('shafts','管井 · 按模型估位')
-for(const [i,box] of [[1550,2020,470,300],[3620,0,400,435],[7180,4040,740,350],[5960,0,820,410]].entries())
+const shafts=structure?[[1565,2020,470,300],[3635,0,400,435],[7135,4070,800,350],[6115,0,820,410]]
+  :[[1550,2020,470,300],[3620,0,400,435],[7180,4040,740,350],[5960,0,820,410]]
+for(const [i,box] of shafts.entries())
   rect(...box,'url(#shaft-lines)',ink,20,`id="shaft-${i}"`)
 if(structure){
   group('shaft-names','烟井及水井')
-  for(const [x,y,title] of [[1785,2220,'烟井'],[3820,270,'管井'],[7550,4260,'水井'],[6370,255,'水井']]){
+  for(const [i,[left,top,w,h]] of shafts.entries()){
+    const x=left+w/2,y=top+h/2+50,title=['烟井','管井','水井','水井'][i]
     rect(x-160,y-142,320,178,'#f8fcfc',grey,8)
     label(x,y,title,124,ink,500)
   }
@@ -220,7 +253,7 @@ for(const [i,{horizontal,a,b,p,q,sill,top,kind,name}] of openings.entries()) {
   }
   end()
 }
-group('south-rail','南阳台栏杆')
+group('south-rail','南阳台栏杆',structure?at(0,-15):'')
 line('M18 9800V11028H4032V9800',ink,46)
 const {curb,posts,drain:[dx,dz]}=southRail
 line(`M${curb} 9800V${11050-curb}H${4050-curb}V9800`,fine,12)
@@ -237,7 +270,7 @@ function sink(x,y,w,h) {
   circle(x+w/2,y+h*.60,20,grey,grey,5)
   rect(x+w/2-15,y-44,30,110,paper,grey,12,'rx="12"')
 }
-group('kitchen','厨房 · 地柜、水槽、灶具与电器高柜')
+group('kitchen','厨房 · 地柜、水槽、灶具与电器高柜',structure?at(15,0):'')
 unit(1565,0,2040,565)
 unit(1565,575,530,1430)
 unit(3425,575,580,1050)
@@ -254,9 +287,9 @@ line('M3415 1638L4020 2320M3415 2320L4020 1638',fine,12)
 end()
 group('fridges','厨房门旁 · 原位双冰箱柜（每组暂按 600 × 600 mm）')
 for(let i=0;i<2;i++){
-  // 厨房门洞右沿 3050，墙外沿 4270。两侧各留 10 mm，含 9 mm 半线宽。
+  // 沿用厨房门洞右沿 3050，冰箱柜与门洞之间留 10 mm。
   const x=3060+600*i
-  group('fridge-'+i,'冰箱 '+(i?'B':'A'),at(x,2600))
+  group('fridge-'+i,'冰箱 '+(i?'B':'A'),at(x,bounds(1)[1]))
   rect(0,0,600,600,'#d7e0e1',ink,18)
   line('M18 535H582M52 565H210',ink,18)
   label(300,327,'冰箱',157,ink,500)
@@ -271,13 +304,13 @@ function wc(id,x,y,angle) {
   circle(85,190,24)
   end()
 }
-wc('master-wc',5550,3270,0)
-wc('guest-wc',6550,420,90)
-group('master-vanity','主卫 · 双台盆')
+wc('master-wc',bounds(6)[0],3270,0)
+wc('guest-wc',structure?6705:6550,420,90)
+group('master-vanity','主卫 · 双台盆',structure?at(15,30):'')
 unit(5580,2370,1480,500)
 for(const x of [5660,6400]) sink(x,2480,580,330)
 end()
-group('guest-vanity','客卫 · 台盆',at(7920,1040,90))
+group('guest-vanity','客卫 · 台盆',at(bounds(8)[2],1040,90))
 unit(0,0,1050,500)
 sink(217,110,615,330)
 end()
@@ -289,10 +322,10 @@ function shower(id,d,x,y){
   circle(x,y,40,'#d5e7e7',fine)
   end()
 }
-shower('master-shower','M7915 4040H7080V2375H7915',7580,3274)
-shower('guest-shower','M6790 0V580L7250 1010H7910V0',7550,460)
+shower('master-shower',structure?'M7930 4070H7095V2405H7930':'M7915 4040H7080V2375H7915',7580,3274)
+shower('guest-shower',structure?'M6935 0V580L7395 1010H7925V0':'M6790 0V580L7250 1010H7910V0',7550,460)
 const pool=utilityBasin
-group('utility-sink','北阳台 · 深池及上方壁挂热水器',at(pool.x,pool.z+pool.d,-90))
+group('utility-sink','北阳台 · 深池及上方壁挂热水器',at(bounds(10)[0],pool.z+pool.d+bounds(10)[1],-90))
 rect(pool.z+pool.d-150,0,150,150,'url(#shaft-lines)',ink,14)
 unit(0,0,pool.d,pool.w)
 sink(32,48,pool.d-64,pool.w-80)
@@ -349,7 +382,7 @@ room(1,3710,4180,248,false)
 room(3,2780,1110,201)
 room(4,6100,7770,260)
 room(5,6250,4980,220)
-room(6,6560,3120,186)
+room(6,structure?6625:6560,structure?3135:3120,186)
 room(7,-1950,7520,252)
 room(8,6840,1365,195)
 room(9,2025,10370,220)
@@ -389,19 +422,20 @@ function floorDim(n,vertical,offset,from){
 }
 floorDim(3,false,-810,-240)
 floorDim(10,false,-810,-240)
-floorDim(3,true,1190,1320)
-floorDim(7,true,-4470,-3890)
-floorDim(8,true,9410,[8160,8960])
-floorDim(6,true,9410,[8960,8160])
-for(const i of [5,4]) floorDim(i,true,9410,8160)
+const east=walls[10][2]
+floorDim(3,true,1190,walls[1][1])
+floorDim(7,true,-4470,west)
+floorDim(8,true,9410,[east,east+800])
+floorDim(6,true,9410,[east+800,east])
+for(const i of [5,4]) floorDim(i,true,9410,east)
 floorDim(9,true,4760,4050)
-for(const [i,edge] of [[7,9365],[9,11050],[4,9770]]) floorDim(i,false,11720,edge)
+for(const [i,edge] of [[7,walls[21][2]],[9,bounds(9)[3]],[4,walls[16][2]]]) floorDim(i,false,11720,edge)
 floorDim(0,false,8970)
 floorDim(0,true,3620)
 floorDim(1,false,4830)
 floorDim(1,true,2530)
 label(7480,5240,'净宽 2400',151,teal,600)
-for(const [n,x,y] of [[6,6560,3620],[8,6840,1890]]) {
+for(const [n,x,y] of [[6,structure?6625:6560,3620],[8,6840,1890]]) {
   const [left,,right]=bounds(n)
   label(x,y,'净宽 '+(right-left),158,teal,600)
 }
@@ -427,11 +461,14 @@ label(r,-1910,structure?'精装交付现状    /    墙体结构':'精装交付�
 line(`M${l} -1540H${r}`,ink,22)
 label(l,-805,'建筑面积约 120 m²',211,grey,400,'start')
 if(structure){
-  label(l,-465,'墙体按《住宅承重结构》照片标注',182,grey,400,'start')
-  const amber='#a65b19'
-  label(7750,-1030,'工作阳台 L 形墙待核',187,amber,700,'end')
-  line('M7760 -875H6160V-550L5890 -255V-120',amber,15)
-  circle(5890,-120,43,amber,paper,12)
+  label(l,-465,'墙体类别参照《住宅承重结构》照片',182,grey,400,'start')
+  group('wall-schedule','墙身与单面饰层厚度估算 · mm')
+  label(-1110,-1260,'墙厚推算（mm）',182,ink,600,'start')
+  for(const [y,h,title] of [[-975,200,'厚墙 200'],[-695,100,'薄隔墙 100'],[-460,40,'单面饰层 25 或 40']]){
+    rect(-1110,y-h/2,340,h,h===40?finishColor:paper,h===40?finishColor:ink,12)
+    label(-645,y+60,title,164,ink,500,'start')
+  }
+  end()
 }
 group('north','指北针',at(8840,-815))
 circle(0,0,310,'none',fine,14)
@@ -442,16 +479,16 @@ end()
 line(`M${l} 12260H${r}`,ink,20)
 if(structure){
   group('structure-key','墙体图例 · 砖墙仅列图例')
-  const keys=[['shear','pc','block','acoustic','brick'],['review','enclosure','unit','unknown','shaft']]
+  const keys=[['shear','pc','block','acoustic'],['enclosure','unit','brick','shaft']]
   for(const [row,types] of keys.entries())for(const [col,kind] of types.entries()){
-    const x=l+[0,2300,4600,6720,8840][col],y=12490+row*373
+    const x=l+col*2750,y=12490+row*373
     const pipe=kind==='shaft'
-    rect(x,y,399,174,pipe?'url(#shaft-lines)':wallFill(kind),kind==='review'?'#b3681e':ink,18)
-    const text=pipe?'管井':kind==='review'?'疑似剪力墙（待核）':names[kind]
-    label(x+510,y+154,text,178,kind==='review'?'#a65b19':ink,500,'start')
+    rect(x,y,399,174,pipe?'url(#shaft-lines)':wallFill(kind),ink,18)
+    const text=pipe?'管井':kind==='brick'?'砖墙（仅图例）':names[kind]
+    label(x+510,y+154,text,178,ink,500,'start')
   }
   end()
-  label(l,13425,'单位 mm，尺寸沿用户型图。墙段分界按照片估绘，砖墙仅列图例。拆改前须核对结构施工图并经专业复核。',166,grey,400,'start')
+  label(l,13425,'单位 mm。墙身不含饰面，厨卫单面按 40、其余按 25 估算。次卧西侧另计约 150 隔音层。拆改前须核对结构施工图并经专业复核。',166,grey,400,'start')
 }else{
   rect(l,12620,330,142,ink)
   label(l+442,12764,'现状墙体',187,ink,500,'start')
