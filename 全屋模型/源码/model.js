@@ -25,7 +25,7 @@ if(addition){
  childLayout(plan)
 }
 if(east)eastLayout({walls,floors,spaces,measures},moved)
-measures.push(moved?[movedFridges.face,5170,movedFridges.face+600,5170]:addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
+measures.push(moved?[movedFridges.face,5270,movedFridges.face+600,5270]:addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
 let section
 function group(key){

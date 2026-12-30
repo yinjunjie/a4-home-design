@@ -115,9 +115,14 @@ export function createFitout(id,home,block,custom=null){
   custom.build({bank,box,block})
   if(width>1200)storage(bank,actions,width-1200)
  }else block(3080,2600,1200,600)
+ // 柜门动画与漫游碰撞采用同一开度，贴墙的 B 柜受外凸拉手限制。
+ function openingAngle(a){
+  const degrees=a.id.startsWith('B')?(custom?.bOpenDegrees??90):90
+  return a.progress*T.MathUtils.degToRad(degrees)
+ }
  function update(a){
   if(a.slide)a.node.position.z=.465*a.progress
-  else a.node.rotation.y=-a.side*a.progress*Math.PI/2
+  else a.node.rotation.y=-a.side*openingAngle(a)
  }
  function reset(){for(let a of actions){a.target=0;a.progress=0;update(a)}}
  reset()
@@ -137,7 +142,7 @@ export function createFitout(id,home,block,custom=null){
   return actions.some(a=>{
    if(!a.progress)return false
    if(a.slide)return u>1200-r&&u<width+r&&v>-r&&v<465*a.progress+r+20
-   let angle=a.progress*Math.PI/2,dx=(u-a.hinge)*a.side
+   let angle=openingAngle(a),dx=(u-a.hinge)*a.side
    let along=dx*Math.cos(angle)+v*Math.sin(angle),across=v*Math.cos(angle)-dx*Math.sin(angle)
    return along>-r&&along<596+r&&across>-119-r&&across<r+26
   })

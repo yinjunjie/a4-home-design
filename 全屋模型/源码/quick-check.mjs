@@ -544,7 +544,10 @@ export async function quickCheck(page,scopes){
    check(a4.camera.position.equals(pose)&&a4.camera.zoom===zoom,'切换布局时俯视机位变化')
    check(!parts('主卧 · 内开木门').length&&!a4.allowed(4800,6050),'原主卧门未封闭')
    const bank=get('帝泽 · 双冰箱')
-   check(bank.position.x===4.765&&bank.position.z===4.625&&bank.rotation.y===-Math.PI/2,'冰箱位置或朝向错误')
+   check(bank.position.x===4.765&&bank.position.z===4.725&&bank.rotation.y===-Math.PI/2,'冰箱位置或朝向错误')
+   const southFace=bounds('主卧 · 原门封墙外饰面')[2]
+   check(southFace===5925&&bounds('柜顶通长封板')[5]===southFace&&
+    Math.max(...parts('18 mm 侧板').map(b=>b[5]))===southFace,'冰箱柜南端未贴墙')
    check(a4.allowed(3600,2900)&&!a4.allowed(5000,5250)&&a4.motion.actions.length===4,'冰箱柜碰撞或配置错误')
    for(const {name,view:[x,z]} of a4.spaces)check(a4.allowed(x,z),'新布局默认机位受阻 '+name)
    check(get('主卧 · 隐形门').material===get('主卧 · 隐形门北板').material,'主卧门饰面错误')
@@ -559,12 +562,19 @@ export async function quickCheck(page,scopes){
    for(let step=1;step<=90;step++){
     a4.motion.advance(1/(90*1.7))
     for(const {node} of a4.motion.actions){
-     const handle=bounds(node.getObjectByName('拉手'))
-     check(handle[2]>3280&&handle[5]<5925,'冰箱把手与儿童房门或南墙冲突 '+step)
+     node.traverse(part=>{
+      if(!part.isMesh)return
+      const b=bounds(part)
+      check(b[2]>3280&&b[5]<southFace,part.name+'与儿童房门或南墙冲突 '+step)
+     })
     }
    }
    a4.motion.advance(2)
-   check(a4.motion.actions.every(a=>a.progress===1),'移位后冰箱开门失败')
+   for(const {id,node,progress} of a4.motion.actions){
+    const south=id.startsWith('B'),deg=Math.abs(node.rotation.y)*180/Math.PI
+    check(progress===1&&Math.abs(deg-(south?83:90))<.01,'冰箱开度错误 '+id)
+    if(south)check(southFace-bounds(node.getObjectByName('拉手'))[5]===1,'贴墙把手余量错误 '+id)
+   }
    click('#shut');a4.motion.advance(2)
    click('[data-focus="47"]');check(!a4.doors.targets[3],'主卧正面未关门')
    click('[data-door="master"]');check(a4.doors.targets[3],'主卧门按钮错误')

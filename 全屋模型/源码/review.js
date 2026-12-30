@@ -123,7 +123,7 @@ export function review(active,motion,preview,moved=false){
  const eastButtons=ids=>ids.map(i=>`<button data-focus="${i}">${eastViews[i][0]}</button>`).join('')
  const east=active===2
  return `<div id="detail"><strong>${schemes[active]}</strong>
- <p class="sub">${east&&moved?'主卧北门封墙，西墙开隐形门。双冰箱沿餐厅东墙布置，朝西，距南墙 100 mm。':east?'原主卫与衣帽间改为儿童房及主卧厕间。客卫、北阳台和厨房旁双冰箱保留。':!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
+ <p class="sub">${east&&moved?'主卧北门封墙，西墙开隐形门。双冰箱沿餐厅东墙朝西，南侧贴墙。按现有拉手估算，南侧 B 柜可开约 83°。':east?'原主卫与衣帽间改为儿童房及主卧厕间。客卫、北阳台和厨房旁双冰箱保留。':!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
  ${east?`<section class="doorCompare">
  <strong>主卧入口与餐厅 · ${moved?'改门移冰箱':'原布局'}</strong>
  <div class="choice">${eastButtons(moved?[46,47,48]:[46])}${moved?'<button data-door="master"></button>':''}</div>

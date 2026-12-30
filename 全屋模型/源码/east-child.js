@@ -6,15 +6,16 @@ import {counter} from './wet-fixtures.js'
 
 export const eastSheets=['儿童房 B · 全屋布置','儿童房 B · 东窗书桌','儿童房 B · 主卧厕间']
 export const movedSheet='儿童房 B · 改门移冰箱'
-// 东墙饰面 X=5365，主卧北墙餐厅侧饰面 Z=5925。柜背靠墙，南侧余 100。
-export const movedFridges={face:4765,start:4625,end:5825,build({block}){
+// 东墙饰面 X=5365，主卧北墙餐厅侧饰面 Z=5925。柜背与南侧均贴墙。
+// B 柜轴心距墙 2，拉手外凸 25，近端距轴 198。83° 时还剩约 1.3 mm。
+export const movedFridges={face:4765,start:5925-1200,end:5925,bOpenDegrees:83,build({block}){
  block(this.face,this.start,600,this.end-this.start)
 }}
 const masterStart=6180+80,masterEnd=masterStart+bedroomDoor.opening
 export const eastViews={
  46:['门位与冰箱俯视'],47:['主卧隐形门',0,[1620,6890,4020,6760,1320,-.04,63]],
  48:['主卧内看门',4,[6490,7970,4230,6620,1420,-.10,66]],
- 49:['移位后冰箱',1,[2440,5100,4765,5225,1310,-.025,66]],
+ 49:['移位后冰箱',1,[2440,5200,4765,5325,1310,-.025,66]],
  38:['局部俯视'],39:['隐形门正面',1,[3470,3850,5365,3050,1290,-.04,68]],
  40:['东窗书桌',6,[5770,3730,7550,3110,1300,-.24,72]],
  41:['床尾看床',6,[6170,2670,6410,5730,1430,-.33,72]],
@@ -26,7 +27,7 @@ export function eastLayout({walls,floors,spaces,measures},moved){
  if(moved){
   walls[14]=[...walls[14].slice(0,5),[]]
   walls[15]=['z',4050,4270,6180,9800,[[masterStart,masterEnd,0,2260,'门','主卧隐形门']]]
-  spaces[1].note='双冰箱沿儿童房外墙南段布置，柜门朝西。柜体合计宽 1200，深 600 mm。'
+  spaces[1].note='双冰箱南侧贴墙，柜门朝西。柜体合计宽 1200，深 600 mm。'
   spaces[4].note='北侧原门洞封墙，西侧改北铰内开隐形门。墙体属性、暗管和门头需复核。'
   measures.push([4050,masterStart,4050,masterEnd],[5065,movedFridges.start,5065,movedFridges.end])
  }

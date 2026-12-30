@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="310mm" height="326mm" viewBox="-5600 -2650 15500 16300" xml:lang="zh-CN" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif" stroke-linejoin="round">
   <title>A4 儿童房 B · 改门移冰箱</title>
-  <desc>主卧北门封墙，西墙新开隐形门。双冰箱顺时针旋转 90°，移至餐厅东墙。</desc>
+  <desc>主卧北门封墙，西墙新开隐形门。双冰箱顺时针旋转 90°，移至餐厅东墙，南侧紧贴墙面。</desc>
   <defs>
     <pattern id="shaft-lines" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="84" height="84" fill="#e4ebea"/>
@@ -465,13 +465,13 @@
     </g>
     <g id="fridges" inkscape:label="双冰箱 · 柜门朝西 · 1200 × 600">
       <title>双冰箱 · 柜门朝西 · 1200 × 600</title>
-      <g id="fridge-0" inkscape:label="冰箱 A" transform="translate(5365 4625) rotate(90)">
+      <g id="fridge-0" inkscape:label="冰箱 A" transform="translate(5365 4725) rotate(90)">
         <title>冰箱 A</title>
         <rect x="0" y="0" width="600" height="600" fill="#d7e0e1" stroke="#20353c" stroke-width="18"/>
         <path d="M18 535H582M52 565H210" stroke="#20353c" stroke-width="18" fill="none"/>
         <text x="300" y="350" font-size="157" fill="#20353c" text-anchor="middle" font-weight="500" transform="rotate(-90 300 300)">冰箱</text>
       </g>
-      <g id="fridge-1" inkscape:label="冰箱 B" transform="translate(5365 5225) rotate(90)">
+      <g id="fridge-1" inkscape:label="冰箱 B" transform="translate(5365 5325) rotate(90)">
         <title>冰箱 B</title>
         <rect x="0" y="0" width="600" height="600" fill="#d7e0e1" stroke="#20353c" stroke-width="18"/>
         <path d="M18 535H582M52 565H210" stroke="#20353c" stroke-width="18" fill="none"/>
@@ -862,7 +862,7 @@
     <text x="2742" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">新建墙身</text>
     <rect x="3940" y="12620" width="330" height="142" fill="url(#infill-hatch)" stroke="#126962" stroke-width="13"/>
     <text x="4382" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">封闭门洞</text>
-    <text x="-4940" y="13400" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">双冰箱柜朝西，合计 1200 × 600，南侧留 100 mm。开洞前须核实承重属性、门头及管线。</text>
+    <text x="-4940" y="13400" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">双冰箱柜朝西，合计 1200 × 600，南侧贴墙，需复核拉手开门余量。开洞前须核实承重属性、门头及管线。</text>
   </g>
   <g transform="translate(7135 4420) rotate(0) scale(1)">
     <g transform="translate(0 0) rotate(0) scale(1)" id="B-wc" data-floor="preserved" inkscape:label="主卧厕间 · 保留原地面">

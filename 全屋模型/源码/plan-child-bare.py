@@ -492,7 +492,7 @@ def moved_plan():
     """沿用底图完成面坐标，主卧北墙内面 y=6185，模型中为 6180。"""
     g=whole('B')
     g.find(S+'title').text='A4 儿童房 B · 改门移冰箱'
-    g.find(S+'desc').text='主卧北门封墙，西墙新开隐形门。双冰箱顺时针旋转 90°，移至餐厅东墙。'
+    g.find(S+'desc').text='主卧北门封墙，西墙新开隐形门。双冰箱顺时针旋转 90°，移至餐厅东墙，南侧紧贴墙面。'
     f=get(g,'wall-finishes')
     for r in [get(g,'wall-15-part-0')]+[f.find(S+f'rect[@x="{x}"][@y="6160"]') for x in (4050,4275)]:
         south=deepcopy(r)
@@ -506,7 +506,8 @@ def moved_plan():
     for y in (5935,6160):
         box(f,4350,y,910,25,'#89bdb0')
     box(f,5365,4525,35,1400,'#91a7a7')
-    box(f,4050,5925,1350,10,'#91a7a7')
+    south_face=5925
+    box(f,4050,south_face,1350,10,'#91a7a7')
     opening=get(g,'opening-10')
     opening.set('transform','translate(4300 6265) rotate(90)')
     for jamb,x in zip(opening.findall(S+'rect')[1:],(0,873)):
@@ -525,7 +526,7 @@ def moved_plan():
         elem.find(S+'title').text=label
     for i in range(2):
         unit=get(g,f'fridge-{i}')
-        unit.set('transform',f'translate(5365 {4625+i*600}) rotate(90)')
+        unit.set('transform',f'translate(5365 {south_face-1200+i*600}) rotate(90)')
         unit.find(S+'text').attrib.update({'transform':'rotate(-90 300 300)','y':'350'})
     get(g,'dim-餐厅净宽').set('transform','translate(2100 3560)')
     old=get(g,'dim-餐厅南侧开间')
@@ -533,7 +534,7 @@ def moved_plan():
     for a in get(g,'sheet').findall(S+'text'):
         if a.text.startswith('B  /'):a.text='B  /  改门移冰箱'
         if a.get('y')=='13090':a.text='主卧北门封墙，西墙新开隐形门，北铰内开。门洞暂按 910 × 2260，距北墙 80 mm。'
-        if a.get('y')=='13400':a.text='双冰箱柜朝西，合计 1200 × 600，南侧留 100 mm。开洞前须核实承重属性、门头及管线。'
+        if a.get('y')=='13400':a.text='双冰箱柜朝西，合计 1200 × 600，南侧贴墙，需复核拉手开门余量。开洞前须核实承重属性、门头及管线。'
     return g
 
 
