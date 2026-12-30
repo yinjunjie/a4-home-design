@@ -48,6 +48,7 @@ async function bundle(){
  }
  const eastDir='../儿童房平面/主卫与衣帽间/保留窄间/'
  embed('儿童房 B · 改门移冰箱',read(eastDir+'B-改门移冰箱.svg'))
+ embed('儿童房 B · 冰箱朝北',read(eastDir+'B-改门移冰箱朝北.svg'))
  for(const [title,file] of [['全屋布置','东窗书桌'],['东窗书桌','东窗书桌局部平面'],['主卧厕间','主卧厕间放大平面']])
   embed('儿童房 B · '+title,read(eastDir+'B-'+file+'.svg'))
  embed('儿童房家具平面 · 书架布局',read('../儿童房平面/家具布置/儿童房家具平面-竖井720×310-到顶书架.svg'))
@@ -72,10 +73,10 @@ async function bundle(){
 
 async function exportGLB(page){
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb','A4双盆B-主卫隐形门.glb','A4双盆B-主卫内移门.glb','A4双盆B-主卫巴士移门.glb','A4双盆B-主卫原外移门.glb','A4双盆B-主卫幽灵门.glb','A4双盆B-主卫谷仓门.glb','A4儿童房B.glb','A4儿童房B-改门移冰箱.glb']
+ const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb','A4双盆B-主卫隐形门.glb','A4双盆B-主卫内移门.glb','A4双盆B-主卫巴士移门.glb','A4双盆B-主卫原外移门.glb','A4双盆B-主卫幽灵门.glb','A4双盆B-主卫谷仓门.glb','A4儿童房B.glb','A4儿童房B-改门移冰箱.glb','A4儿童房B-改门移冰箱朝北.glb']
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>{
-   if(i===9||i===10){a4.choose(2);a4.setEastLayout(i===10);return}
+   if(i>=9){a4.choose(2);a4.setEastLayout(i-9);return}
    a4.choose(i===0?0:1)
    if(i>=2){
     a4.setChildStyle(i===2?'C':'wood')

@@ -37,7 +37,7 @@ function grille(g,y,name){
 function appliance(bank,i,actions){
  let side=i===0?1:-1,letter=i?'B':'A'
  const g=part(bank,'独立柜 '+letter,600*i)
- for(const x of [0,582])box(g,'18 mm 侧板',x,0,-600,18,2510,580,'edge')
+ for(const x of [0,582])box(g,'18 mm 侧板',x,0,-600,18,2510,580,'face')
  box(g,'承托底板',18,112,-600,564,18,580,'edge')
  box(g,'踢脚上沿',18,94,-58,564,18,38,'face')
  box(g,'踢脚下沿',18,0,-58,564,32,38,'face')
@@ -105,9 +105,10 @@ function jar(g,x,y,z,i){
 }
 export function createFitout(id,home,block,custom=null){
  const face=custom?.face??3080,start=custom?.start??3200
- const width=custom?custom.end-start:1200
+ const width=custom?(custom.width??custom.end-start):1200
  const bank=part(home,'帝泽 · 双冰箱',face,0,start)
- bank.rotation.y=id?-Math.PI/2:0
+ bank.rotation.y=custom?.rotation??(id?-Math.PI/2:0)
+ const cos=Math.cos(bank.rotation.y),sin=Math.sin(bank.rotation.y)
  const actions=[]
  appliance(bank,0,actions);appliance(bank,1,actions)
  box(bank,'柜顶通长封板',0,2463,-20,1200,47,20,'face')
@@ -115,9 +116,9 @@ export function createFitout(id,home,block,custom=null){
   custom.build({bank,box,block})
   if(width>1200)storage(bank,actions,width-1200)
  }else block(3080,2600,1200,600)
- // 柜门动画与漫游碰撞采用同一开度，贴墙的 B 柜受外凸拉手限制。
+ // 柜门动画与漫游碰撞采用同一开度，贴墙的柜门受外凸拉手限制。
  function openingAngle(a){
-  const degrees=a.id.startsWith('B')?(custom?.bOpenDegrees??90):90
+  const degrees=(a.id[0]==='A'?custom?.aOpenDegrees:custom?.bOpenDegrees)??90
   return a.progress*T.MathUtils.degToRad(degrees)
  }
  function update(a){
@@ -138,7 +139,7 @@ export function createFitout(id,home,block,custom=null){
  }
  // 从房屋坐标转到柜面坐标，然后计算门扇与人体的最近距离。
  function obstructs(x,z,r=145){
-  const u=id?z-start:x-face,v=id?face-x:z-start
+  const u=cos*(x-face)-sin*(z-start),v=sin*(x-face)+cos*(z-start)
   return actions.some(a=>{
    if(!a.progress)return false
    if(a.slide)return u>1200-r&&u<width+r&&v>-r&&v<465*a.progress+r+20

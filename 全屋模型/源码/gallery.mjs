@@ -10,6 +10,7 @@ try{
  page.on('pageerror',console.error)
  await openModel(page)
  await page.waitForFunction(()=>!!window.a4)
+ await page.evaluate(()=>a4.choose(1))
  async function capture(file,view,{closed=false,open=false,niche=false,storage=false,wardrobe=false,service=false,actions=[],doorStyle=null,bath=null,bathOpen=false}={}){
   const data=await page.evaluate(({view,closed,open,niche,storage,wardrobe,service,actions,doorStyle,bath,bathOpen})=>{
    if(bath)a4.setBathStyle(bath)

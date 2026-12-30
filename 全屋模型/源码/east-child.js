@@ -3,16 +3,24 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {CUT,H,bedroomDoor} from './data.js'
 import {counter} from './wet-fixtures.js'
+import {buildIsland} from './island.js'
 
 export const eastSheets=['儿童房 B · 全屋布置','儿童房 B · 东窗书桌','儿童房 B · 主卧厕间']
-export const movedSheet='儿童房 B · 改门移冰箱'
+export const layoutSheets=[eastSheets[0],'儿童房 B · 改门移冰箱','儿童房 B · 冰箱朝北']
+export const northFridgeView=[4765,3340,4765,5325,1290,-.02,73]
 // 东墙饰面 X=5365，主卧北墙餐厅侧饰面 Z=5925。柜背与南侧均贴墙。
 // B 柜轴心距墙 2，拉手外凸 25，近端距轴 198。83° 时还剩约 1.3 mm。
 export const movedFridges={face:4765,start:5925-1200,end:5925,bOpenDegrees:83,build({block}){
  block(this.face,this.start,600,this.end-this.start)
 }}
+// 朝北时，柜面局部原点在东端，A 柜铰链靠东墙。
+export const northFridges={face:5365,start:5925-600,width:1200,rotation:Math.PI,aOpenDegrees:83,build({block}){
+ block(this.face-this.width,this.start,this.width,600)
+}}
 const masterStart=6180+80,masterEnd=masterStart+bedroomDoor.opening
 export const eastViews={
+ 50:['岛台近景',1,[5070,5760,3100,4550,1430,-.47,63]],
+ 51:['岛台俯视'],
  46:['门位与冰箱俯视'],47:['主卧隐形门',0,[1620,6890,4020,6760,1320,-.04,63]],
  48:['主卧内看门',4,[6490,7970,4230,6620,1420,-.10,66]],
  49:['移位后冰箱',1,[2440,5200,4765,5325,1310,-.025,66]],
@@ -24,13 +32,15 @@ export const eastViews={
  44:['厕间俯视'],45:['到顶书柜',6,[5880,3280,7800,2650,1600,.065,72]]
 }
 export function eastLayout({walls,floors,spaces,measures},moved){
+ spaces[1].view=moved?[2450,5750,3650,3570,1500,-.46,63]:eastViews[50][2]
  if(moved){
   walls[14]=[...walls[14].slice(0,5),[]]
   walls[15]=['z',4050,4270,6180,9800,[[masterStart,masterEnd,0,2260,'门','主卧隐形门']]]
-  spaces[1].note='双冰箱南侧贴墙，柜门朝西。柜体合计宽 1200，深 600 mm。'
+  spaces[1].note=(moved===2?'双冰箱东侧贴墙，柜门朝北。':'双冰箱南侧贴墙，柜门朝西。')+'柜体合计宽 1200，深 600 mm。'
   spaces[4].note='北侧原门洞封墙，西侧改北铰内开隐形门。墙体属性、暗管和门头需复核。'
-  measures.push([4050,masterStart,4050,masterEnd],[5065,movedFridges.start,5065,movedFridges.end])
+  measures.push([4050,masterStart,4050,masterEnd],moved===2?[4165,5625,5365,5625]:[5065,movedFridges.start,5065,movedFridges.end])
  }
+ spaces[1].note+=moved?'岛台靠厨房南墙，餐桌向南伸。':'岛台靠西墙，餐桌向东伸。'
  spaces[5]={name:'主卧厕间',size:'815 × 1615',area:'约 1.32 ㎡',view:eastViews[43][2],photos:[],
   note:'保留原地面。壁挂马桶背靠竖井，西墙挂迷你盆。墙排、支架和防水条件待核实。'}
  spaces[6]={name:'儿童房',size:'北段 2450 · 南段 1485 · 进深 3700',area:'约 7.14 ㎡',view:eastViews[40][2],photos:['主卫'],
@@ -193,6 +203,7 @@ export function buildEast(api,caps,moved){
   box(4044,masterStart,226,910,2214,46,'oat','主卧 · 暗框门楣')
   fittings.master=leaf('主卧',4058,masterStart+(bedroomDoor.opening-bedroomDoor.leaf)/2,bedroomDoor.leaf,1,true,2198)
  }
+ fittings.island=buildIsland(api.home,moved)
  return fittings
 }
 

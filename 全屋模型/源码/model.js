@@ -1,4 +1,4 @@
-import {eastLayout,buildEast,movedFridges} from './east-child.js'
+import {eastLayout,buildEast,movedFridges,northFridges} from './east-child.js'
 import {vanity,kitchenSink,utility,handShower} from './wet-fixtures.js'
 import {glazing,balcony,openLeaf} from './openings.js'
 import {wallWest} from './laundry.js'
@@ -14,9 +14,9 @@ import {maps,mats} from './finish.js'
 // 按主卧实景估算，墙板与格栅下沿齐踢脚线顶。单位 mm。
 const SKIRTING_HEIGHT=12
 
-export function createVariant(id,addition=null,moved=false){
+export function createVariant(id,addition=null,moved=0){
 const east=id===2
-const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])+(moved?' · 改门移冰箱':'')
+const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])+(moved===2?' · 改门移冰箱朝北':moved?' · 改门移冰箱':'')
 const walls=originalWalls.slice(),floors=originalFloors.slice(),spaces=originalRooms.map(o=>({...o})),measures=originalMeasures.slice()
 spaces[1].note='厨房门旁为两台独立嵌入式冰箱，合计柜宽暂估 1200 mm。'
 if(addition){
@@ -25,7 +25,7 @@ if(addition){
  childLayout(plan)
 }
 if(east)eastLayout({walls,floors,spaces,measures},moved)
-measures.push(moved?[movedFridges.face,5270,movedFridges.face+600,5270]:addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
+measures.push(moved===2?[4765,northFridges.start,4765,5925]:moved?[movedFridges.face,5270,movedFridges.face+600,5270]:addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
 let section
 function group(key){
@@ -444,7 +444,7 @@ function bathrooms(){
  }
 }
 buildShell();trim();detail2026();cabinets();bathrooms()
-const motion=createFitout(moved?1:east?0:id,home,block,moved?movedFridges:addition?.fridges)
+const motion=createFitout(moved?1:east?0:id,home,block,moved===2?northFridges:moved?movedFridges:addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
 const fittings=east?buildEast(api,caps,moved):addition?.build(api)
 if(addition){

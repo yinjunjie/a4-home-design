@@ -10,7 +10,8 @@ try{
  await openModel(p)
  await p.waitForFunction(()=>!!window.a4)
  const click=s=>p.locator(s).click(),settle=()=>p.waitForFunction(()=>a4.doors.values.every((v,i)=>v===a4.doors.targets[i]))
- assert.equal(await p.evaluate(()=>a4.active),1)
+ assert.deepEqual(await p.evaluate(()=>[a4.active,a4.eastMoved]),[2,false])
+ await click('#doubleB')
  assert.equal(await p.evaluate(()=>a4.fittings.bathDoor.style),'inside')
  assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B','儿童房 B'])
  const reports=await p.evaluate(async()=>{

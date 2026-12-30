@@ -480,7 +480,40 @@ def whole_dimensions(g):
     depth.find(S+'title').text=depth.get(I+'label')
 
 
-def whole(k):
+def dining_island(g,moved):
+    """沿用 3D 的完成面坐标。静态图默认收起，网页随桌长切换。"""
+    depth=get(g,'dim-餐厅进深')
+    width=get(g,'dim-餐厅净宽')
+    label=get(g,'label-1').find(S+'text')
+    label.set('font-size','202')
+    if moved:
+        label.attrib.update({'x':'3645','y':'5320'})
+        width.set('transform','translate(2100 3560)')
+        width.find(S+'text').set('x','2770')
+    else:
+        label.attrib.update({'x':'4670','y':'4650'})
+        width.set('transform','translate(2100 3610)')
+        depth.set('transform','translate(5190 5935) rotate(-90)')
+    origin=(3645,2600,90) if moved else (2116,4395,0)
+    table=group(g,*origin,id='dining-island')
+    table.set(I+'label','四人岛台餐桌 · 沿长边伸缩')
+    box(table,0,-445,466,890,oak,brown,9,22)
+    box(table,20,-425,426,850,'#fdfaf2',brown,5,12)
+    for length in (1856,2099):
+        state=node(table,'g',data_island_mm=length)
+        if length==2099:state.set('display','none')
+        for index in (0,1):
+            x=round(465+(length-465-66)*(.25+index*.5))
+            for side in (-1,1):
+                y=-259 if not moved and side==-1 else 424*side
+                box(state,x-222,y-210,444,420,oak if side==1 else '#ead8ba',brown,8,48)
+                box(state,x-207,y+side*195-17,414,34,brown,r=16)
+        box(state,466,-405,length-466,810,'#fffdf8',brown,10,16)
+        txt(state,(length+466)//2,-30,'岛台餐桌',144,ink,700)
+        txt(state,(length+466)//2,153,f'{length} × 890',119,brown)
+
+
+def whole(k,moved=False):
     g=E.parse(BASE,E.XMLParser(remove_blank_text=True)).getroot()
     p=plans[k]
     g.find(S+'title').text=f'A4 儿童房家具平面 · {k} {p["name"]}'
@@ -558,7 +591,9 @@ def whole(k):
     b.set(I+'groupmode','layer');b.set(I+'label','儿童房家具')
     furniture(b,k,False)
     txt(b,2030,1932,'竖井',131,amber,700)
-    if k=='B':whole_dimensions(g)
+    if k=='B':
+        whole_dimensions(g)
+        dining_island(g,moved)
     for a in get(g,'sheet').findall(S+'text'):
         if a.text=='局改平面图':a.text='儿童房与主卧厕间平面' if k=='B' else '儿童房家具平面'
         if a.text.startswith('主卫与衣帽间'):a.text=k+'  /  '+p['name']
@@ -577,11 +612,13 @@ def whole(k):
     return g
 
 
-def moved_plan():
+def moved_plan(north=False):
     """沿用底图完成面坐标，主卧北墙内面 y=6185，模型中为 6180。"""
-    g=whole('B')
-    g.find(S+'title').text='A4 儿童房 B · 改门移冰箱'
-    g.find(S+'desc').text='主卧北门封墙，西墙新开隐形门。双冰箱顺时针旋转 90°，移至餐厅东墙，南侧紧贴墙面。'
+    g=whole('B',moved=True)
+    name='改门移冰箱朝北' if north else '改门移冰箱'
+    direction,side=('北','东') if north else ('西','南')
+    g.find(S+'title').text='A4 儿童房 B · '+name
+    g.find(S+'desc').text=f'主卧北门封墙，西墙新开隐形门。双冰箱柜门朝{direction}，{side}侧紧贴墙面。'
     f=get(g,'wall-finishes')
     for r in [get(g,'wall-15-part-0')]+[f.find(S+f'rect[@x="{x}"][@y="6160"]') for x in (4050,4275)]:
         south=deepcopy(r)
@@ -608,22 +645,22 @@ def moved_plan():
     swing.remove(swing.findall(S+'path')[-1])
     bank=get(g,'fridges')
     bank.attrib.pop('transform')
-    for elem,label in [(bank,'双冰箱 · 柜门朝西 · 1200 × 600'),
+    for elem,label in [(bank,f'双冰箱 · 柜门朝{direction} · 1200 × 600'),
                        (opening,'主卧西墙 · 暂估门洞 910 × 2260'),
                        (swing,'主卧隐形门 · 北铰内开 · 门扇 827')]:
         elem.set(I+'label',label)
         elem.find(S+'title').text=label
     for i in range(2):
         unit=get(g,f'fridge-{i}')
-        unit.set('transform',f'translate(5365 {south_face-1200+i*600}) rotate(90)')
-        unit.find(S+'text').attrib.update({'transform':'rotate(-90 300 300)','y':'350'})
-    get(g,'dim-餐厅净宽').set('transform','translate(2100 3560)')
+        x,y,angle=(5365-i*600,south_face,180) if north else (5365,south_face-1200+i*600,90)
+        unit.set('transform',f'translate({x} {y}) rotate({angle})')
+        unit.find(S+'text').attrib.update({'transform':f'rotate({-angle} 300 300)','y':'350'})
     old=get(g,'dim-餐厅南侧开间')
     old.getparent().remove(old)
     for a in get(g,'sheet').findall(S+'text'):
-        if a.text.startswith('B  /'):a.text='B  /  改门移冰箱'
+        if a.text.startswith('B  /'):a.text='B  /  '+name
         if a.get('y')=='13090':a.text='主卧北门封墙，西墙新开隐形门，北铰内开。门洞暂按 910 × 2260，距北墙 80 mm。'
-        if a.get('y')=='13400':a.text='双冰箱柜朝西，合计 1200 × 600，南侧贴墙，需复核拉手开门余量。开洞前须核实承重属性、门头及管线。'
+        if a.get('y')=='13400':a.text=f'双冰箱柜朝{direction}，合计 1200 × 600，{side}侧贴墙，需复核拉手开门余量。开洞前须核实承重属性、门头及管线。'
     return g
 
 
@@ -638,6 +675,7 @@ if __name__=='__main__':
     validate()
     OUT.mkdir(parents=True,exist_ok=True)
     save(moved_plan(),'B-改门移冰箱',3720)
+    save(moved_plan(north=True),'B-改门移冰箱朝北',3720)
     save(detail_b(),'B-东窗书桌局部平面',2100)
     save(wc_detail(),'B-主卧厕间放大平面',2100)
     save(sheet(),'儿童房三案对照',4200)

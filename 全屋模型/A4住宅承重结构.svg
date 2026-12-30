@@ -5,7 +5,7 @@
      font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif"
      fill="#202528" stroke-linejoin="miter" stroke-linecap="butt" role="img" aria-labelledby="title description">
   <title id="title">A4 户型 · 住宅承重结构</title>
-  <desc id="description">根据《住宅承重结构》照片重绘，参照 A4 原始户型校正透视。墙段及洞口为估绘。工作阳台东侧 L 形墙和北窗西端待核。仅供识图，不可据此拆改或开洞。</desc>
+  <desc id="description">根据《住宅承重结构》照片重绘，参照 A4 原始户型校正透视。墙段及洞口为估绘。仅供识图，不可据此拆改或开洞。</desc>
   <defs>
     <pattern id="common-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(42)">
       <path d="M5 0V10" stroke="#bfc3c5" stroke-width="1"/>
@@ -43,7 +43,6 @@
       .room {font-size:23px;letter-spacing:1.6px;text-anchor:middle}
       .small {font-size:15px;text-anchor:middle}
       .note {font-size:21px}
-      .check {fill:#924417}
     </style>
   </defs>
 
@@ -184,20 +183,9 @@
     <text x="618" y="572" font-size="19" letter-spacing="1">A4户型</text>
   </g>
 
-  <!-- 以下两处只表达照片可见的轮廓和灰度，不将未核实墙体并入剪力墙层。 -->
-  <g inkscape:groupmode="layer" inkscape:label="工作阳台 · 待核位置" id="unverified" transform="translate(94 196)">
+  <g inkscape:groupmode="layer" inkscape:label="工作阳台东侧墙" id="work-balcony" transform="translate(94 196)">
     <path id="work-balcony-return" class="structure" style="fill:#93989b"
-          d="M990 0H1010V140H955V145H945V140H920V120H990Z">
-      <title>东侧 L 形墙按照片灰色绘制，是否为剪力墙待核实</title>
-    </path>
-    <g stroke="#924417" stroke-width="1.8" fill="#fff">
-      <path d="M848 -16V10 M1000 -16V82" fill="none"/>
-      <circle cx="848" cy="10" r="3.5"/><circle cx="1000" cy="82" r="3.5"/>
-      <circle cx="848" cy="-31" r="15"/><circle cx="1000" cy="-31" r="15"/>
-    </g>
-    <g class="check" text-anchor="middle" font-weight="700" font-size="19">
-      <text x="848" y="-24">1</text><text x="1000" y="-24">2</text>
-    </g>
+          d="M990 0H1010V140H955V145H945V140H920V120H990Z"/>
   </g>
 
   <g inkscape:groupmode="layer" inkscape:label="原图图例" id="legend" transform="translate(1506 196)">
@@ -226,25 +214,14 @@
     </g>
   </g>
 
-  <g inkscape:groupmode="layer" inkscape:label="核实事项与读图说明" id="notes" transform="translate(1506 875)">
-    <text class="check" y="0" font-size="25" font-weight="700">工作阳台待核部位</text>
-    <path d="M0 20H380 M0 264H380" class="fine"/>
-    <g fill="none" stroke="#924417" stroke-width="1.8">
-      <circle cx="16" cy="64" r="15"/><circle cx="16" cy="158" r="15"/>
-    </g>
-    <g class="check" text-anchor="middle" font-weight="700" font-size="19">
-      <text x="16" y="71">1</text><text x="16" y="165">2</text>
-    </g>
+  <g inkscape:groupmode="layer" inkscape:label="读图说明" id="notes" transform="translate(1506 1000)">
+    <text font-size="25" font-weight="700">读图说明</text>
+    <path d="M0 20H380" class="fine"/>
     <g class="note">
-      <text x="50" y="71" font-weight="700">北窗西端</text>
-      <text x="50" y="106">照片中窗框与墙段的分界不清。</text>
-      <text x="50" y="165" font-weight="700">东侧 L 形墙</text>
-      <text x="50" y="200">按原图灰度描绘，是否为剪力墙</text>
-      <text x="50" y="233">需查结构施工图。</text>
-      <text y="312">墙段分界和洞口位置按照片估绘，</text>
-      <text y="347">不可量取施工尺寸。</text>
-      <text y="401" font-weight="700">拆改或开洞前，请由结构专业人员</text>
-      <text y="436" font-weight="700">核对原结构施工图并现场复核。</text>
+      <text y="68">墙段分界和洞口位置按照片估绘，</text>
+      <text y="103">不可量取施工尺寸。</text>
+      <text y="157" font-weight="700">拆改或开洞前，请由结构专业人员</text>
+      <text y="192" font-weight="700">核对原结构施工图并现场复核。</text>
     </g>
   </g>
 </svg>

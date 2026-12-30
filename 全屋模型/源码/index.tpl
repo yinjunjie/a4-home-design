@@ -120,7 +120,7 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 #schemebar [data-plan]{justify-content:center}
 #schemebar.eastMode,main.review #schemebar.eastMode{display:grid;grid-template-columns:repeat(3,1fr);width:min(342px,98vw)}
 #schemebar.eastMode [data-tone],#schemebar.eastMode .divider{display:none}
-#eastModes:not([hidden]){display:grid;grid-template-columns:1fr 1.32fr;grid-column:1 / span 2;grid-row:2;background:#edf2ef;padding:2px;border-radius:9px;gap:2px}
+#eastModes:not([hidden]){display:grid;grid-template-columns:.8fr 1fr 1fr;grid-column:1 / span 2;grid-row:2;background:#edf2ef;padding:2px;border-radius:9px;gap:2px}
 #schemebar #eastModes button{padding:5px 2px;justify-content:center}
 #schemebar #eastModes button.active{background:white;color:var(--green);box-shadow:0 1px 3px #16382d24}
 #schemebar.eastMode #trial{grid-column:3;grid-row:2;align-self:stretch;justify-content:center}
@@ -132,7 +132,7 @@ main.facadeView #rooms,main.facadeView #reopen{display:none}
 </header>
 <main>
 <canvas id="stage" tabindex="0"></canvas><div id="labels"></div>
-<div class="card" id="schemebar"><button id="base" data-plan="0">精装现状</button><button id="doubleB" data-plan="1" title="嵌入柜朝主卫，主卧厕间半高水箱墙上设浅柜">双盆 B</button><button id="eastChild" data-plan="2" title="原主卫与衣帽间改儿童房，竖井南侧保留主卧厕间">儿童房 B</button><i class="divider"></i><button data-tone="0" title="餐厅墙面与窄拉篮 · 暖灰米色"><i class="swatch cream"></i>暖灰米色</button><button data-tone="1" title="餐厅墙面与窄拉篮 · 浅橡木竖纹"><i class="swatch oak"></i>浅橡木竖纹</button><div id="eastModes" role="group" aria-label="儿童房 B 布局" hidden><button data-east-layout="0">原布局</button><button data-east-layout="1">改门移冰箱</button></div><button id="trial">@icon(refrigerator)<span>试开门</span></button></div>
+<div class="card" id="schemebar"><button id="base" data-plan="0">精装现状</button><button id="doubleB" data-plan="1" title="嵌入柜朝主卫，主卧厕间半高水箱墙上设浅柜">双盆 B</button><button id="eastChild" data-plan="2" title="原主卫与衣帽间改儿童房，竖井南侧保留主卧厕间">儿童房 B</button><i class="divider"></i><button data-tone="0" title="餐厅墙面与窄拉篮 · 暖灰米色"><i class="swatch cream"></i>暖灰米色</button><button data-tone="1" title="餐厅墙面与窄拉篮 · 浅橡木竖纹"><i class="swatch oak"></i>浅橡木竖纹</button><div id="eastModes" role="group" aria-label="儿童房 B 布局" hidden><button data-east-layout="0">原布局</button><button data-east-layout="1" title="改门移冰箱 · 靠东墙朝西">冰箱朝西</button><button data-east-layout="2" title="改门移冰箱 · 靠南墙朝北">冰箱朝北</button></div><button id="trial">@icon(refrigerator)<span>试开门</span></button></div>
 <section id="rooms" class="panel"><div class="title"><h2>空间导航</h2><button class="ii" id="collapse" aria-label="收起导航">@icon(panel-left-close)</button></div><div id="list"></div></section>
 <button id="reopen" class="card" hidden>@icon(panel-left-open)空间</button>
 <div id="tools" class="card">

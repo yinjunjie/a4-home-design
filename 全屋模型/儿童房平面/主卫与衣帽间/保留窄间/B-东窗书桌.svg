@@ -559,7 +559,7 @@
     </g>
     <g id="label-1" inkscape:label="餐厅 · 客餐厅共 27.42 ㎡">
       <title>餐厅 · 客餐厅共 27.42 ㎡</title>
-      <text x="3710" y="4180" font-size="248" fill="#20353c" text-anchor="middle" font-weight="700">餐厅</text>
+      <text x="4670" y="4650" font-size="202" fill="#20353c" text-anchor="middle" font-weight="700">餐厅</text>
     </g>
     <g id="label-3" inkscape:label="厨房 · 5.40 ㎡">
       <title>厨房 · 5.40 ㎡</title>
@@ -709,7 +709,7 @@
       <path d="M3548 62l104 -124" stroke="#126962" stroke-width="20" fill="none"/>
       <text x="1800" y="-69" font-size="198" fill="#126962" text-anchor="middle" font-weight="600">3600</text>
     </g>
-    <g id="dim-餐厅净宽" inkscape:label="餐厅净宽 · 3300 mm" transform="translate(2100 4830) rotate(0)">
+    <g id="dim-餐厅净宽" inkscape:label="餐厅净宽 · 3300 mm" transform="translate(2100 3610)">
       <title>餐厅净宽 · 3300 mm</title>
       <path d="M-85 0H3385" stroke="#126962" stroke-width="10" fill="none"/>
       <path d="M0 -90V90" stroke="#739094" stroke-width="9" fill="none"/>
@@ -718,7 +718,7 @@
       <path d="M3248 62l104 -124" stroke="#126962" stroke-width="20" fill="none"/>
       <text x="1650" y="-69" font-size="198" fill="#126962" text-anchor="middle" font-weight="600">3300</text>
     </g>
-    <g id="dim-餐厅进深" inkscape:label="餐厅进深 · 3350 mm" transform="translate(2530 5935) rotate(-90)">
+    <g id="dim-餐厅进深" inkscape:label="餐厅进深 · 3350 mm" transform="translate(5190 5935) rotate(-90)">
       <title>餐厅进深 · 3350 mm</title>
       <path d="M-85 0H3435" stroke="#126962" stroke-width="10" fill="none"/>
       <path d="M0 -90V90" stroke="#739094" stroke-width="9" fill="none"/>
@@ -967,6 +967,36 @@
       <path d="M-37.800000000000004 50.400000000000006l75.60000000000001 -100.80000000000001" fill="none" stroke="#126b63" stroke-width="19.8"/>
       <path d="M777.2 50.400000000000006l75.60000000000001 -100.80000000000001" fill="none" stroke="#126b63" stroke-width="19.8"/>
       <text x="407.5" y="-64.8" font-size="180" fill="#126b63" font-weight="650" text-anchor="middle">815</text>
+    </g>
+  </g>
+  <g transform="translate(2116 4395) rotate(0) scale(1)" id="dining-island" inkscape:label="四人岛台餐桌 · 沿长边伸缩">
+    <rect x="0" y="-445" width="466" height="890" rx="22" fill="#f2d7ae" stroke="#906139" stroke-width="9"/>
+    <rect x="20" y="-425" width="426" height="850" rx="12" fill="#fdfaf2" stroke="#906139" stroke-width="5"/>
+    <g data-island-mm="1856">
+      <rect x="574" y="-469" width="444" height="420" rx="48" fill="#ead8ba" stroke="#906139" stroke-width="8"/>
+      <rect x="589" y="-471" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="574" y="214" width="444" height="420" rx="48" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <rect x="589" y="602" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="1237" y="-469" width="444" height="420" rx="48" fill="#ead8ba" stroke="#906139" stroke-width="8"/>
+      <rect x="1252" y="-471" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="1237" y="214" width="444" height="420" rx="48" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <rect x="1252" y="602" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="466" y="-405" width="1390" height="810" rx="16" fill="#fffdf8" stroke="#906139" stroke-width="10"/>
+      <text x="1161" y="-30" font-size="144" fill="#20383e" font-weight="700" text-anchor="middle">岛台餐桌</text>
+      <text x="1161" y="153" font-size="119" fill="#906139" font-weight="500" text-anchor="middle">1856 × 890</text>
+    </g>
+    <g data-island-mm="2099" display="none">
+      <rect x="635" y="-469" width="444" height="420" rx="48" fill="#ead8ba" stroke="#906139" stroke-width="8"/>
+      <rect x="650" y="-471" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="635" y="214" width="444" height="420" rx="48" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <rect x="650" y="602" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="1419" y="-469" width="444" height="420" rx="48" fill="#ead8ba" stroke="#906139" stroke-width="8"/>
+      <rect x="1434" y="-471" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="1419" y="214" width="444" height="420" rx="48" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <rect x="1434" y="602" width="414" height="34" rx="16" fill="#906139" stroke="none" stroke-width="0"/>
+      <rect x="466" y="-405" width="1633" height="810" rx="16" fill="#fffdf8" stroke="#906139" stroke-width="10"/>
+      <text x="1282" y="-30" font-size="144" fill="#20383e" font-weight="700" text-anchor="middle">岛台餐桌</text>
+      <text x="1282" y="153" font-size="119" fill="#906139" font-weight="500" text-anchor="middle">2099 × 890</text>
     </g>
   </g>
   <g transform="translate(-3460 10200) rotate(0) scale(1)">
