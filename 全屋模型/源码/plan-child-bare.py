@@ -1,0 +1,310 @@
+"""从局改图出儿童房全屋平面和三案对照。python3 plan-child-bare.py
+局部坐标以墙身西北内角 (5525, 2360) 为原点，东、南为正，单位 mm。
+"""
+from pathlib import Path
+from itertools import combinations
+from math import hypot
+import subprocess
+from lxml import etree as E
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / 'A4主卫与衣帽间局改平面图.svg'
+OUT = ROOT / '儿童房平面' / '主卫与衣帽间' / '保留窄间'
+SVG = 'http://www.w3.org/2000/svg'
+INK = 'http://www.inkscape.org/namespaces/inkscape'
+S, I = '{'+SVG+'}', '{'+INK+'}'
+ink, teal, mute, rule = '#20383e', '#126b63', '#51676e', '#a4baba'
+oak, brown, amber = '#f2d7ae', '#906139', '#97561f'
+blue, shelf = '#455e7e', '#dbe5f1'
+font = "'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif"
+# 家具均按外廓给出左上角及宽、深。床头朝南。椅子为拉出状态。
+plans = {
+    'A': dict(name='北墙长桌', book=(0,1010,280,600), desk=(970,20,1400,600),
+              chair=(1370,655,440,440), bed=(20,1680,1200,2000), angle=0,
+              benefit='右侧采光，东窗前留空', trade='书柜靠入口，建议做矮柜并固定。'),
+    'B': dict(name='东窗书桌', book=(850,15,900,280), desk=(1880,10,550,1100),
+              chair=(1400,340,440,440), bed=(265,1680,1200,2000), angle=90,
+              benefit='书桌面窗，中央留空', trade='桌面临窗，须核实窗扇和防坠限位。'),
+    'C': dict(name='床尾横桌', book=(840,15,1400,280), desk=(760,1110,1000,520),
+              chair=(980,635,440,440), bed=(20,1680,1200,2000), angle=180,
+              benefit='北墙长书柜，桌子分隔床尾', trade='从桌子左侧上下床，开口宽 740。')
+}
+access = (1810,1110,600,600)
+
+
+def node(g, kind, **a):
+    return E.SubElement(g, S+kind, {k.replace('_','-'):str(v) for k,v in a.items()})
+
+
+def box(g,x,y,w,h,fill,stroke='none',sw=0,r=0,**kw):
+    return node(g,'rect',x=x,y=y,width=w,height=h,rx=r,fill=fill,stroke=stroke,stroke_width=sw,**kw)
+
+
+def path(g,d,c=ink,w=6,f='none',**kw):
+    return node(g,'path',d=d,fill=f,stroke=c,stroke_width=w,**kw)
+
+
+def txt(g,x,y,t,sz=85,c=ink,wt=500,anchor='middle'):
+    a=node(g,'text',x=x,y=y,font_size=sz,fill=c,font_weight=wt,text_anchor=anchor)
+    a.text=t
+    return a
+
+
+def group(g,x=0,y=0,angle=0,scale=1,**kw):
+    return node(g,'g',transform=f'translate({x} {y}) rotate({angle}) scale({scale})',**kw)
+
+
+def get(g,key):
+    a=g.find(f'.//*[@id="{key}"]')
+    assert a is not None,key
+    return a
+
+
+def validate():
+    base=E.parse(BASE)
+    for key,shape in [('wall-8-part-2',(5425,3280,100,1245)),('wall-9-part-0',(5525,2160,2450,200)),
+                      ('new-partition',(7010,4320,100,1740)),('shaft-2',(7135,4070,800,350)),
+                      ('infill',(6270,6060,780,100))]:
+        assert tuple(int(get(base,key).get(k)) for k in ('x','y','width','height'))==shape,key
+    assert get(base,'opening-7').get('transform').startswith('translate(8175 3030)')
+    assert get(base,'opening-west').get('data-width-mm')=='800'
+    assert get(base,'swing-west').get('data-leaf-mm')=='730'
+    assert 2450*1710+1610*250+1485*1740==7175900
+    for k,p in plans.items():
+        parts={n:p[n] for n in ['bed','desk','chair','book']}
+        assert p['bed'][2:]==(1200,2000)
+        for n,(x,y,w,h) in parts.items():
+            assert x>=0 and y>=0 and y+h<=3700
+            limit=1485 if y+h>1960 else 1610 if y+h>1710 else 2450
+            assert x+w<=limit,(k,n)
+            # 开门扫掠区，含执手余量
+            assert hypot(x,max(0,y-155,155-y-h))>=800,(k,n)
+        parts['clear']=access
+        for (n,(x,y,w,h)),(m,(a,b,u,v)) in combinations(parts.items(),2):
+            assert x+w<=a or a+u<=x or y+h<=b or b+v<=y,(k,n,m)
+        # 床尾连续 600 宽、600 深的落脚区
+        x0={'A':400,'B':500,'C':100}[k]
+        for n,(x,y,w,h) in parts.items():
+            assert x+w<=x0 or x>=x0+600 or y+h<=1080 or y>=1680,(k,n,'床尾')
+
+
+def furniture(g,k,detail):
+    p=plans[k]
+    x,y,w,h=p['bed']
+    b=group(g,x,y,id=k+'-bed')
+    box(b,0,0,w,h,'#93b7ad',teal,9,32)
+    box(b,20,20,1160,1895,'#fcfbf4',teal,5,26)
+    box(b,20,20,1160,1410,'#d4e9e1','#69978d',5,24)
+    for j in range(4):
+        path(b,f'M48 {140+36*j}H1152','#a3c8b9',8)
+    box(b,16,1200,1168,200,'#9dc8b8','#639289',5,24)
+    path(b,'M45 1350H1155','#ecf5ec',8)
+    box(b,180,1500,840,344,'#fffdf7','#769b94',6,86)
+    path(b,'M260 1545Q596 1602 940 1545M260 1799Q600 1755 940 1799','#bfd5cc',6)
+    txt(b,600,690,'单人床',110 if detail else 154,ink,700)
+    txt(b,600,844,'1200 × 2000',95 if detail else 123,teal,600)
+    if detail:txt(b,600,1704,'床头',80,teal)
+    x,y,w,h=p['desk']
+    a=max(w,h)/2
+    d=min(w,h)/2
+    t=group(g,x+w/2,y+h/2,p['angle'],id=k+'-desk')
+    box(t,-a,-d,2*a,2*d,oak,brown,8,20)
+    path(t,f'M{-a+22} {d-32}H{a-22}',brown,5)
+    node(t,'circle',cx=-a+106,cy=-d+103,r=66,fill='#fff6d9',stroke=brown,stroke_width=6)
+    path(t,f'M{-a+106} {-d+103}l80 40',brown,9)
+    note=group(t,a-122,-d+135,12)
+    box(note,-74,-95,150,190,'#e3a76b',brown,4,8)
+    box(note,-60,-90,134,172,'#fffaf3',brown,4,6)
+    path(note,'M-36 -40H48M-36 -10H48M-36 20H15',rule,5)
+    u=group(t,0,0,-180 if k=='C' else 0)
+    txt(u,0,20 if detail else 50,'书桌',102 if detail else 137,ink,700)
+    if detail:txt(u,0,145,f'{max(w,h)} × {min(w,h)}',80,brown,600)
+    x,y,w,h=p['chair']
+    c=group(g,x+w/2,y+h/2,p['angle'],id=k+'-chair')
+    box(c,-220,-220,440,440,'#fffdf9',mute,8,110)
+    box(c,-182,-185,364,317,'#e2ebe8',rule,5,78)
+    box(c,-181,135,362,68,'#94b8ac',teal,5,28)
+    x,y,w,h=p['book']
+    a=max(w,h)
+    v=group(g,x+w/2,y+h/2,-90 if h>w else 0,id=k+'-book')
+    box(v,-a/2,-140,a,280,shelf,blue,8,8)
+    for j in range(int(a//48)-1):
+        xx=-a/2+24+48*j
+        box(v,xx,-115,41,165+(j%4)*12,['#7892ab','#f8f3de','#adc1d1','#ce9575'][j%4],blue,3,4)
+    box(v,-177,-95,354,190,'#f0f5fa',blue,4,14)
+    txt(v,0,36,'书柜',100 if detail else 129,blue,700)
+
+
+def dim(g,x,y,n,vert=False):
+    a=group(g,x,y,-90 if vert else 0)
+    path(a,f'M-45 0H{n+45}M0 -44V45M{n} -44V45',teal,5)
+    for j in (0,n):path(a,f'M{j-21} 30l42 -60',teal,10)
+    txt(a,n/2,-40,str(n),94,teal,650)
+
+
+def local(g,k):
+    box(g,0,0,2450,1710,'#faf8f1')
+    box(g,0,1710,1610,250,'#faf8f1')
+    box(g,0,1960,1485,1740,'#faf8f1')
+    box(g,1610,2060,815,1615,'#f0f1ee')
+    for x,y,w,h in [(-100,-200,2750,200),(-100,0,100,120),(-100,920,100,2880),
+                    (2450,0,200,670),(2450,1650,200,2150),(0,3700,1675,100),(2375,3700,75,100)]:
+        box(g,x,y,w,h,ink)
+    box(g,1485,1960,100,1740,teal)
+    box(g,1585,1960,25,1740,rule)
+    box(g,2425,2060,25,1615,rule)
+    box(g,745,3700,780,100,'url(#fill-wall)',teal,6)
+    box(g,2450,670,200,980,'#e0f2f5',mute,7)
+    path(g,'M2515 670V1650M2585 670V1650M2450 712H2650M2450 1608H2650',mute,7)
+    txt(group(g,2790,1160,-90),0,0,'东窗 980',84,mute,550)
+    for j in (120,885):box(g,-100,j,100,35,teal)
+    path(g,'M0 885A730 730 0 0 0 730 155',teal,7,stroke_dasharray='32 26')
+    box(g,0,136,730,38,'#c6e4dc',teal,6)
+    path(g,'M650 174v37h-68',teal,9)
+    path(g,'M-344 531H75l-65 -36m65 36-65 36',teal,12)
+    txt(g,-184,439,'入口',85,teal,600)
+    txt(g,-184,673,'800',83,teal,600)
+    for j in (1675,2340):box(g,j,3675,35,125,mute)
+    path(g,'M1710 3675A630 630 0 0 1 2340 3045',mute,6,stroke_dasharray='30 25')
+    box(g,2321,3045,38,630,'#fff',mute,6)
+    txt(g,2015,2510,'保留窄间',96,mute,600)
+    txt(g,2015,2665,'主卧进入',82,mute)
+    txt(g,2015,3980,'主卧侧',87,mute)
+    box(g,1610,1710,840,350,'url(#pipe)',amber,7)
+    box(g,1780,1770,500,230,'#fff1d0',r=24)
+    txt(g,2030,1920,'保留竖井',91,amber,650)
+    box(g,*access,'none',amber,6,12,stroke_dasharray='22 22')
+    txt(g,2110,1404,'检修预留',82,amber,600)
+    txt(g,2110,1525,'600 × 600',75,amber)
+    furniture(g,k,True)
+    dim(g,0,-315,2450)
+    dim(g,0,3990,1485)
+    dim(g,2880,3700,3700,True)
+    path(g,'M0 -218V-378M2450 -218V-378M0 3820V4030M1485 3820V4030M2680 0H2935M2680 3700H2935',rule,4)
+    if k=='C':
+        dim(g,20,1490,740)
+        path(g,"M20 1510V1660",rule,4)
+    elif k=='A':
+        dim(g,280,1330,940)
+        path(g,"M1220 1340V1660",rule,4)
+    else:
+        dim(g,0,1320,1400)
+        path(g,"M1400 815V1335",rule,4)
+
+
+def sheet():
+    g=E.Element(S+'svg',nsmap={None:SVG,'inkscape':INK},width='420mm',height='297mm',
+                viewBox='0 0 4200 2970',attrib={'font-family':font,'stroke-linejoin':'round'})
+    node(g,'title').text='A4 儿童房家具平面 · 保留主卧侧窄间 · 三案对照'
+    defs=node(g,'defs')
+    for name,bg,col,rot in [('pipe','#fff1d0','#ddba7a',45),('fill-wall','#cfece1',teal,-42)]:
+        pat=node(defs,'pattern',id=name,width=70,height=70,patternUnits='userSpaceOnUse',patternTransform=f'rotate({rot})')
+        box(pat,0,0,70,70,bg)
+        path(pat,'M35 0V70',col,6)
+    box(g,0,0,4200,2970,'white')
+    txt(g,100,150,'A4',109,teal,700,'start')
+    txt(g,306,148,'儿童房家具平面',92,ink,700,'start')
+    txt(g,3810,140,'原主卫与衣帽间局改    /    墙身内约 7.18 m²    /    1∶25    /    mm',46,mute,500,'end')
+    path(g,'M100 233H4100',ink,5)
+    path(g,'M4000 45l-42 120 42 -28 42 28Z',teal,3,teal)
+    txt(g,3905,141,'北',46,teal,600)
+    for j,(k,p) in enumerate(plans.items()):
+        a=group(g,1400*j,0,id='plan-'+k)
+        a.set(I+'groupmode','layer');a.set(I+'label',k+' · '+p['name'])
+        if j:path(a,'M0 300V2630',rule,2)
+        txt(a,110,370,k,82,teal,700,'start')
+        txt(a,219,365,p['name'],62,ink,700,'start')
+        if k=='A':txt(a,1290,360,'优先考虑',42,teal,600,'end')
+        local(group(a,180,600,scale=.4),k)
+        path(a,'M110 2286H1290',rule,2)
+        def wh(n):
+            w,h=p[n][2:];return f'{max(w,h)} × {min(w,h)}'
+        txt(a,110,2384,p['benefit'],50,ink,650,'start')
+        txt(a,110,2483,f'书桌  {wh("desk")}   ·   书柜  {wh("book")}',44,teal,550,'start')
+        txt(a,110,2577,p['trade'],43,mute,450,'start')
+    path(g,'M100 2680H4100',ink,4)
+    txt(g,110,2785,'三案均从床尾上下床。床按外廓 1200 × 2000 试排，南段余宽合计 285，不作通道。',45,ink,600,'start')
+    txt(g,110,2875,'仅扣除儿童房一侧墙面饰层，竖井包覆保留。尺寸为图纸估算，须复测床架、窗扇及检修口，核实原湿区改卧室条件。',40,mute,400,'start')
+    txt(g,4090,2785,'西侧内开门 800  ·  东窗 980',43,teal,600,'end')
+    txt(g,4090,2875,'A3 横向原大打印',40,mute,500,'end')
+    return g
+
+
+def whole(k):
+    g=E.parse(BASE,E.XMLParser(remove_blank_text=True)).getroot()
+    p=plans[k]
+    g.find(S+'title').text=f'A4 儿童房家具平面 · {k} {p["name"]}'
+    g.find(S+'desc').text='仅儿童房内侧不计饰面。竖井、主卧侧窄间和门洞沿用局改方案。'
+    # 只裁掉房内侧的饰层。外侧、相邻房间和竖井包覆保持原样。
+    f=get(g,'wall-finishes')
+    for r in list(f.findall(S+'rect')):
+        x,y,w,h=[int(r.get(a)) for a in ['x','y','width','height']]
+        if x==5525 and y==2050:
+            r.set('height','310')
+        elif (x,y) in [(5525,3280),(5525,4525),(5525,2360),(6985,4320)]:
+            f.remove(r)
+        elif (x,y)==(7935,-40):
+            r.set('height','2400')
+        elif (x,y)==(7935,4010):
+            r.set('y','4070')
+            r.set('height','350')
+        elif y==6035 and x in (5525,6270,7050):
+            if x==7050:
+                r.set('x','7110');r.set('width','90')
+            else:f.remove(r)
+    get(g,'floor-combined').set('d','M5525 2360H7975V4070H7135V4320H7010V6060H5525Z')
+    for id in ['dim-north-width','dim-south-width','dim-alcove-width','alteration-notes','wall-schedule','wall-basis']:
+        a=get(g,id);a.getparent().remove(a)
+    a=get(g,'dim-total-depth')
+    a.set('transform','translate(9410 6060) rotate(-90)')
+    a.set(I+'label','儿童房进深 3700 mm')
+    a.find(S+'title').text='儿童房进深 3700 mm'
+    for e in a.findall(S+'path'):
+        e.set('d',e.get('d').replace('3720','3785').replace('3635','3700').replace('3583','3648'))
+    a.find(S+'text').text='3700';a.find(S+'text').set('x','1850')
+    a=get(g,'opening-west')
+    a.set('transform','translate(5525 2480) rotate(90)')
+    for r,h in zip(a.findall(S+'rect'),(125,145,145)):r.set('height',str(h))
+    get(g,'swing-west').set('transform','translate(5525 2515) matrix(0 1 1 0 0 0)')
+    a=get(g,'opening-7')
+    a.findall(S+'rect')[0].set('height','200')
+    for ident in ('infill','new-partition'):
+        wall=get(g,ident)
+        wall.set('data-total-mm','125')
+        wall.set(I+'label',wall.get(I+'label').split(' · ')[0]+' · 墙身 100，外侧粉刷 25 mm')
+    get(g,'wall-finishes').set(I+'label','相邻房间饰层 · 儿童房墙内侧不计饰面')
+    get(g,'wall-finishes').find(S+'title').text='相邻房间饰层 · 儿童房墙内侧不计饰面'
+    for n,idx,depth in [(8,2,125),(9,0,240),(12,0,125),(13,0,125)]:
+        get(g,f'wall-{n}-part-{idx}').set('data-total-mm',str(depth))
+    for ident in ['wall-8-part-1','wall-10-part-0','wall-10-part-1','wall-13-part-1']:
+        get(g,ident).attrib.pop('data-total-mm',None)
+    b=group(g,5525,2360,id='child-furniture')
+    b.set(I+'groupmode','layer');b.set(I+'label','儿童房家具')
+    furniture(b,k,False)
+    txt(b,2030,1932,'竖井',131,amber,700)
+    for a in get(g,'sheet').findall(S+'text'):
+        if a.text=='局改平面图':a.text='儿童房家具平面'
+        if a.text.startswith('主卫与衣帽间'):a.text=k+'  /  '+p['name']
+        if a.get('y')=='13090':a.text='儿童房按墙身内边试排，竖井包覆保留，其他房间沿用局改图。床从床尾上下，侧边余量不作通道。'
+    for x,heading,lines in [
+        (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
+        (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('书柜','book'),('座椅','chair')]])]:
+        a=group(g,x,10200)
+        txt(a,0,0,heading,192,teal,700,'start')
+        for j,line in enumerate(lines):txt(a,0,340+j*295,line,171,ink,500,'start')
+    return g
+
+
+def save(g,name,width):
+    file=OUT/(name+'.svg')
+    E.indent(g,space='  ')
+    E.ElementTree(g).write(str(file),encoding='utf-8',xml_declaration=True,pretty_print=True)
+    subprocess.run(['inkscape',str(file),'-w',str(width),'-o',str(file.with_suffix('.png'))],check=True)
+
+
+if __name__=='__main__':
+    validate()
+    OUT.mkdir(parents=True,exist_ok=True)
+    save(sheet(),'儿童房三案对照',4200)
+    for key,p in plans.items():
+        save(whole(key),key+'-'+p['name'],3720)
