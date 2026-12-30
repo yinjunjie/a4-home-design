@@ -12,7 +12,7 @@ try{
  const click=s=>p.locator(s).click(),settle=()=>p.waitForFunction(()=>a4.doors.values.every((v,i)=>v===a4.doors.targets[i]))
  assert.equal(await p.evaluate(()=>a4.active),1)
  assert.equal(await p.evaluate(()=>a4.fittings.bathDoor.style),'inside')
- assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B'])
+ assert.deepEqual(await p.locator('[data-plan]').allTextContents(),['精装现状','双盆 B','儿童房 B'])
  const reports=await p.evaluate(async()=>{
   if(Object.keys(sheets).some(k=>/双盆 A|单盆|方案 A|侧封板/.test(k))||!sheets['洗烘机位尺寸.svg']||!sheets['主卧厕间 · 北墙立面.svg'])throw Error('图纸版本不符')
   for(const name of ['A4侯工户型图.jpg','A4开发商户型图.png']){

@@ -30,7 +30,7 @@ export const windowStyles={
  '主卧南窗':{split:.35,upper:0,bar:825},
  '厨房窗':{split:.5},
  '北阳台窗':{split:.5},'儿童房西窗':{split:.5},
- '客卫窗':{},'儿童房东窗':{},'主卫窗':{}
+ '客卫窗':{},'儿童房东窗':{},'主卫窗':{},'儿童房东侧窗':{}
 }
 // 洞口西侧留通道，活动扇滑到东侧。两个偏移量分别表示室内轨和室外轨。
 export function balconyPanels(width){

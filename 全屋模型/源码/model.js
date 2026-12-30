@@ -1,3 +1,4 @@
+import {eastLayout,buildEast} from './east-child.js'
 import {vanity,kitchenSink,utility,handShower} from './wet-fixtures.js'
 import {glazing,balcony,openLeaf} from './openings.js'
 import {wallWest} from './laundry.js'
@@ -14,6 +15,7 @@ import {maps,mats} from './finish.js'
 const SKIRTING_HEIGHT=12
 
 export function createVariant(id,addition=null){
+const east=id===2
 const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])
 const walls=originalWalls.slice(),floors=originalFloors.slice(),spaces=originalRooms.map(o=>({...o})),measures=originalMeasures.slice()
 spaces[1].note='厨房门旁为两台独立嵌入式冰箱，合计柜宽暂估 1200 mm。'
@@ -22,7 +24,8 @@ if(addition){
  addition.layout(plan)
  childLayout(plan)
 }
-measures.push(id?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
+if(east)eastLayout({walls,floors,spaces,measures})
+measures.push(addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
 let section
 function group(key){
@@ -120,7 +123,7 @@ function buildShell(){
     l=Math.max(l,p);r=Math.min(r,q)
     if(l<r)run(l,r,y,h,'bath',side>0?b:a-4,side>0?b+4:a,'窗边墙砖',true)
    }
-   if(a===7920)tile(2370,4390,-1)
+   if(!east&&a===7920)tile(2370,4390,-1)
    if(!addition){
     if(a===-240){tile(4270,5820,1);tile(5960,7920,1)}
     if(a===4020)tile(0,950,1)
@@ -153,14 +156,15 @@ function buildShell(){
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
     if(name==='主卫移门')continue // 由各门款的门框单独收口
-    const jamb=name==='儿童房'?40:35
+    const jamb=name==='儿童房'&&!east?40:35
     for(let u of [p-inset,q-jamb+inset]){
      run(u,u+jamb,0,top,'door',a-20,b+20,name+' · 门套')
-     if(name==='衣帽间'||name==='儿童房')block(...rect(u,u+jamb,a-20,b+20),false)
+     if(['衣帽间','儿童房','主卧厕间'].includes(name))block(...rect(u,u+jamb,a-20,b+20),false)
     }
     run(p,q,top-45,45,'door',a-20,b+20)
     if(kind!=='推拉门'&&name!=='入户'){
      // 双盆 B 的原衣帽间门已由厕间左右铰交互接管。
+     if(east&&['儿童房','主卧厕间'].includes(name))continue
      if(!addition||name!=='衣帽间')openLeaf({box,round,block},name,a,b,p,q)
      continue
     }
@@ -185,7 +189,7 @@ function buildShell(){
  group('南阳台 · 护栏')
  balcony({box,round,block})
  group('墙体')
- const shafts=[[1550,2020,470,300],[3620,0,400,435],[7180,4040,740,350],addition?childShaft:[5960,0,820,410]]
+ const shafts=[[1550,2020,470,300],[3620,0,400,435],east?[7135,4070,840,350]:[7180,4040,740,350],addition?childShaft:[5960,0,820,410]]
  if(addition)shafts.push(drainShaft)
  for(const shaft of shafts){
   const [x,z,w,d]=shaft
@@ -204,10 +208,10 @@ function trim(){
  box(4006,6350,11,86,1220,86,'black','客厅开关')
  box(4006,6400,11,94,320,82,'trim','墙插')
  panels(7889,6180,3350,5,'oat')
- if(id&&!addition){
-  // 从客卫门套南缘铺到柜端，保证过道和餐厅之间不留断开的白墙。
-  box(5389,2054,10,2476,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'trim','东墙拼缝底衬')
-  panels(5365,2054,2476,4,'oat','餐厅东墙护墙板')
+ if(east){
+  panels(5365,3280,2640,4,'oat','餐厅东墙护墙板')
+  panels(5365,2070,385,1,'oat','餐厅东墙护墙板')
+
  }else if(!addition)panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
  box(8,7220,45,2230,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'marble','电视墙 · 白色纹理岩板',true)
  for(const z of [7216,9450]){
@@ -238,13 +242,13 @@ function trim(){
   }
  }
  for(let [x,z,y] of [[58,7610,320],[4015,8290,340],[7882,6700,340],[7882,6700,634],[7882,8980,340],[7882,8980,634],[5359,3240,350],[-3625,7670,300]]){
-  if(addition&&x===5359)continue
+  if((addition||east)&&x===5359)continue
   box(x,z,5,120,y,83,'trim');box(x-1,z+15,7,37,y+12,57,'coal')
  }
  group('顶面')
  for(let [x,z,w,d] of [[1550,0,2470,2320],[4270,0,1550,950],[5550,2370,2370,2020],[5550,1200,2370,920],[5960,0,1960,1200],[4270,1200,1130,1400]]){
   if(z===2370){
-   if(!addition)box(x,z,w,d,H-160,160,'gypsum','主卫吊顶')
+   if(!addition&&!east)box(x,z,w,d,H-160,160,'gypsum','主卫吊顶')
    continue
   }
   if(addition&&x>=4270)continue
@@ -383,11 +387,12 @@ function bathrooms(){
   round(x+210,z+205,25,46,5,'steel')
   block(x,z,wide,d,false)
  }
- group('主卫 · 洁具')
- vanity(plumbing,5580,2370,1480,2)
- if(addition)showerOpen({group,box,round,block,add})
- else {wc(5550,3270);shower(7080,2375,1665,835)}
- if(addition)return
+ if(!east){
+  group('主卫 · 洁具')
+  vanity(plumbing,5580,2370,1480,2)
+  if(addition){showerOpen({group,box,round,block,add});return}
+  wc(5550,3270);shower(7080,2375,1665,835)
+ }
  group('客卫 · 洁具')
  // 旋转洁具使台盆面向房门，重新登记全局碰撞位置
  function turn(make,x,z,rect){
@@ -419,16 +424,17 @@ function bathrooms(){
   for(let i=0;i<5;i++)box(x+8,z+8+12*i,56,5,5,1,'coal')
  }
  for(let [x,z,w,d] of [[5550,2370,2370,2020],[5960,0,1960,1200],[5550,1200,2370,920]]){
+  if(east&&z===2370)continue
   group('墙体')
   if(z!==1200)box(x,z,9,d,0,H,'bath','墙砖',true);if(z!==2370)box(x+w-9,z,9,d,0,H,'bath','墙砖',true)
   if(z===2370)box(x,z,w,9,0,H,'bath','墙砖',true)
  }
 }
 buildShell();trim();detail2026();cabinets();bathrooms()
-const motion=createFitout(id,home,block,addition?.fridges)
+const motion=createFitout(east?0:id,home,block,addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
-const fittings=addition?.build(api)
-if(fittings){
+const fittings=east?buildEast(api,caps):addition?.build(api)
+if(addition){
  Object.assign(fittings,buildChild(api,walls[0][5],SKIRTING_HEIGHT))
  fittings.child=fittings.childDoor.pivot
  furnish(api,spaces)
@@ -477,8 +483,8 @@ function detail2026(){
  group('饰面')
  for(let j=0;j<4;j++)box(4270,6180+837.5*j,12,835,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
  // 饰面随衣帽间门洞裁切，避免覆盖门套和通道。
- const [,,northFace,,,[ [closetStart] ]]=walls.find(w=>w[5].some(h=>h[5]==='衣帽间'))
- for(let x of [5420,6000])box(x,northFace,Math.min(560,closetStart-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
+ const [,,northFace,,,[ [closetStart] ]]=walls.find(w=>w[5].some(h=>h[5]===(east?'主卧厕间':'衣帽间')))
+ for(let x of (east?[5420,6000,6580,7160]:[5420,6000]))box(x,northFace,Math.min(560,closetStart-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
  for(let [z,n] of [[7180,1],[7480,3],[8180,2]]){
   for(let y of [340,1040]){
    if(z===7180&&y>500)continue
@@ -509,7 +515,7 @@ function detail2026(){
  grille(4560,6460,1080,'主卧')
  grille(-530,6360,1120,'次卧',true)
  // 原交付主卫的暖风设备，局改白色平顶维持现有布置。
- if(!addition){
+ if(!addition&&!east){
   box(6430,3660,462,338,2527,13,'white','主卫 · 风暖面板')
   for(let i=0;i<14;i++)box(6692+i*12,3670,8,312,2525,2,'coal','主卫 · 风暖格栅')
   for(const x of [6020,6620])round(x,2670,2531,36,9,'black')

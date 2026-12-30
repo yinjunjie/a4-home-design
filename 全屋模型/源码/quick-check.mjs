@@ -3,7 +3,7 @@ import {unitWidth,unitDepth,northFront,top,sideGap,clearance} from './laundry.js
 import {diningViews} from './dining-review.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 
-const views={video:null,child:11,laundry:5,entry:6,bath:20,shower:12,wc:7,wardrobe:18,living:15,dining:6}
+const views={east:38,video:null,child:11,laundry:5,entry:6,bath:20,shower:12,wc:7,wardrobe:18,living:15,dining:6}
 
 export function checkScopes(scopes,preview){
  if((preview&&!scopes.length)||scopes.some(s=>!Object.hasOwn(views,s))){
@@ -481,6 +481,46 @@ export async function quickCheck(page,scopes){
    check(bounds('主卧厕间 · 地面')[3]-bounds('主卧厕间 · 地面')[0]===1825,'主卧厕间净宽错误')
    for(const tone of [1,0]){a4.setTone(tone);check(a4.tone===tone,'餐厅饰面切换失败')}
   }
+  if(scopes.includes('east')||!scopes.length){
+   const click=s=>document.querySelector(s).click()
+   click('#eastChild')
+   check(a4.active===2&&a4.spaces.length===12,'儿童房 B 顶部切换失败')
+   check(!a4.home.getObjectByName('主卫 · 镜面')&&!a4.home.getObjectByName('双层窄拉篮'),'旧主卫或移位冰箱残留')
+   for(const name of ['客卫 · 镜面','北阳台 · 深池','帝泽 · 双冰箱'])get(name)
+   for(const [name,rect] of [
+    ['儿童房 B · 床台',[5790,190,4040,6990,340,6040]],
+    ['儿童房 B · 连续桌面',[7405,718,2370,7955,750,4070]],
+    ['儿童房 B · 书柜背板',[7405,750,2370,7955,1510,2386]],
+    ['主卧厕间 · 地面',[7135,-18,4420,7950,0,6035]],
+    ['儿童房 B · 隐蔽水箱墙',[7135,0,4420,7950,1175,4620]],
+    ['壁挂马桶 · 盖板',[7363,421,4620,7723,453,5100]],
+    ['主卧厕间 · 迷你台盆',[7135,728,5230,7305,840,5550]]
+   ])check(bounds(name).every((n,j)=>Math.abs(n-rect[j])<=1),name+' 位置错误 '+bounds(name))
+   check(parts('管井').some(b=>b.join()==='7135,0,4070,7975,2700,4420'),'保留竖井位置错误')
+   check(parts('墙体').some(b=>b.join()==='7010,0,4070,7135,2700,6060'),'新墙未对齐竖井')
+   for(const {name,view:[x,z]} of a4.spaces)check(a4.allowed(x,z),'默认机位受阻 '+name)
+   for(const [i,x,z] of [[0,7540,6035],[2,5525,2880]]){
+    check(a4.allowed(x,z),'开门后通道阻塞 '+i)
+    move(i,0);check(!a4.allowed(x,z),'可穿过关门 '+i);move(i,1)
+   }
+   for(let z=5320;z<6500;z+=20)check(a4.allowed(7540,z),'厕间通行受阻 '+z)
+   check(!a4.allowed(6640,6100)&&!a4.allowed(6500,4800)&&!a4.allowed(7750,3610),'封门或家具碰撞缺失')
+   if(!document.querySelector('#drawer.review'))click('#variants')
+   for(const n of [38,39,40,41,42,43,44,45]){
+    click('[data-focus="'+n+'"]')
+    check((a4.camera===a4.ortho)===[38,44].includes(n),'详情视角错误 '+n)
+   }
+   click('[data-door=hinge]');check(!a4.doors.targets[0],'厕间门按钮错误')
+   click('[data-door=child]');check(!a4.doors.targets[2],'儿童房门按钮错误')
+   move(0,1);move(2,1)
+   click('#showPlan')
+   check(document.querySelectorAll('figure img[alt^="儿童房 B"]').length===3,'儿童房 B 图纸不全')
+   click('#size')
+   check(document.querySelector('#contents').textContent.includes('815 × 1615'),'尺寸表缺失')
+   click('#size');a4.switchMode('bird',0)
+   click('#base');check(a4.active===0&&a4.spaces[6].name==='主卫','精装切换失败')
+   click('#doubleB');check(a4.active===1&&a4.fittings.bathDoor,'双盆 B 切换失败')
+  }
   if(!scopes.length){
    document.querySelector('#variants').click()
    const drawer=document.querySelector('#drawer'),details=drawer.querySelector('details')
@@ -525,6 +565,22 @@ export async function quickCheck(page,scopes){
 export async function previewAreas(page,scopes){
  mkdirSync('output/preview',{recursive:true})
  for(const scope of scopes){
+  if(scope==='east'){
+   for(const n of [0,38,40,41,43,44,45]){
+    const png=await page.evaluate(n=>{
+     if(a4.active!==2)a4.choose(2)
+     if(n)a4.viewDetail(n)
+     const cam=a4.camera
+     cam.clearViewOffset()
+     if(n===38||n===44)cam.zoom=Math.min((cam.top-cam.bottom)/(n===38?4.5:2.4),(cam.right-cam.left)/3.1)
+     cam.updateProjectionMatrix();a4.paint()
+     return document.querySelector('#stage').toDataURL().split(',')[1]
+    },n)
+    writeFileSync('output/preview/east-'+n+'.png',Buffer.from(png,'base64'))
+   }
+   await page.evaluate(()=>{document.querySelector('#variants').click();a4.choose(1);a4.switchMode('bird',0)})
+   continue
+  }
   if(scope==='video'){
    // 0031 室内与 0032 阳台的相近机位。截图只写入本地预览缓存。
    for(const [name,id,room,from,to,fov] of [

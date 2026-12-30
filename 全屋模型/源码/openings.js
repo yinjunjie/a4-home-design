@@ -27,7 +27,8 @@ export function glazing({run,rect,block},p,q,y,top,mid,name){
   return
  }
  const {split,upper,bar}=windowStyles[name]
- const face=bar||name==='主卫窗'?-1:1
+ const east=name==='主卫窗'||name==='儿童房东侧窗'
+ const face=bar||east?-1:1
  surround(p,q,y+35,top,53,0,84)
  const m=split?p+Math.round((q-p)*split):0
  if(m)frame(m-30,m+30,y+88,top-y-141,0,76,'coal','中梃')
@@ -40,13 +41,13 @@ export function glazing({run,rect,block},p,q,y,top,mid,name){
    const w=casement?41:0
    if(casement){
     surround(l,r,b,t,w,face*12,78)
-    const onLeft=name==='主卫窗'||i===1,x=onLeft?l+24:r-24
+    const onLeft=east||i===1,x=onLeft?l+24:r-24
     const k=bar?b+167:b+(t-b)*.4
     frame(x-12,x+12,k,80,face*56,12,'black','执手座')
     frame(x-10,x+10,k+27,23,face*77,37,'black','执手座')
     frame(x-9,x+9,k-68,120,face*98,19,'coal','窗执手')
    }
-   const key=name==='主卫窗'||name==='客卫窗'?'frost':'glass'
+   const key=east||name==='客卫窗'?'frost':'glass'
    if(!split||bar)frame(l+w,r-w,b+w,t-b-2*w,w?face*12:0,10,key,'玻璃')
   }
   if(bar&&opens){

@@ -2,7 +2,7 @@ import * as T from 'three'
 import {utilityBasin} from './data.js'
 
 // 在实体台面开孔，侧壁向内收分，曲面底与落水口相接。全部采用本地毫米坐标。
-function counter({add,round},x,z,w,d,y,thickness,key,label,holes){
+export function counter({add,round},x,z,w,d,y,thickness,key,label,holes){
  const outer=new T.Shape()
  outer.moveTo(0,0);outer.lineTo(w,0);outer.lineTo(w,-d);outer.lineTo(0,-d);outer.closePath()
  for(const [u,v,a,b,h,finish] of holes){

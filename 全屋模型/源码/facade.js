@@ -21,7 +21,7 @@ for(const m of [wallWood,wood])m.onBeforeCompile=shader=>{
 export const wallFinishes=[wallNeutral,wallWood]
 export function prepareFacade(layout){
  const panels=[]
- if(!layout.id)return ()=>{}
+ if(layout.id!==1)return ()=>{}
  const root=layout.home,bank=root.getObjectByName('帝泽 · 双冰箱')
  root.updateMatrixWorld(true)
  const p=new T.Vector3()

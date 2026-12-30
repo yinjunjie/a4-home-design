@@ -1,5 +1,6 @@
 import {machineSize,openingSize,sideGap,clearance,serviceDepth,base,ceiling} from './laundry.js'
 import {bedroomDoor,CUT} from './data.js'
+import {eastViews} from './east-child.js'
 import {schemes} from './fitout.js'
 import {shelfStyles} from './child.js'
 import {entries} from './bath-entry.js'
@@ -115,13 +116,23 @@ export function doors(layout){
 }
 export function review(active,motion,preview){
  const order=[15,16,17,0,1,2,3,4,5,25,12,13,6,8,9,10,11]
- const buttons=order.map(i=>active||[0,1,2,3,6].includes(i)?
+ const buttons=order.map(i=>active===1||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}">${views[i][0]}</button>`:'').join('')
  const moves=motion.actions.map(a=>`<button data-move="${a.id}">${a.label}</button>`).join('')
  const other=fixtures.filter(([id])=>id!=='hinge'&&id!=='storage'&&id!=='child'&&id!=='slider'&&id!=='wardrobe'&&id!=='guestWardrobe').map(([id,t])=>`<button data-door="${id}">${t}</button>`).join('')
+ const eastButtons=ids=>ids.map(i=>`<button data-focus="${i}">${eastViews[i][0]}</button>`).join('')
+ const east=active===2
  return `<div id="detail"><strong>${schemes[active]}</strong>
- <p class="sub">${!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
- ${active?`<section class="doorCompare">
+ <p class="sub">${east?'原主卫与衣帽间改为儿童房及主卧厕间。客卫、北阳台和厨房旁双冰箱保留。':!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
+ ${east?`<section class="doorCompare">
+ <strong>东窗书桌与南侧单人床</strong>
+ <div class="choice">${eastButtons([38,39,40,45,41])}<button data-door="child"></button></div>
+ <p class="sub">桌面 1700 × 550，左端书柜占 280，余长 1420 mm。床宽 1200，长 2000 mm，从床尾上下床。</p>
+ </section><section class="doorCompare">
+ <strong>主卧厕间 · 815 × 1615 mm</strong>
+ <div class="choice">${eastButtons([44,42,43])}<button data-door="hinge"></button></div>
+ <p class="sub">门全开时盆沿至把手约 497 mm。保留原地面，墙排、固定支架及防水待核。改卧室前需核实上层用途与改造条件。</p>
+ </section>`:active?`<section class="doorCompare">
  <strong>主卧厕间 · 内开门对比</strong>
  <div class="choice">
  <button data-wc-side="left">新版 · 左铰内开</button><button data-wc-side="right">原版 · 右铰内开</button>
@@ -164,11 +175,11 @@ export function review(active,motion,preview){
  </div>
  <p class="sub">门墙齐厨房南墙 · 与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">浅橡木门 · 双面竖纹</span></span></p>
  </section>`:''}
- <div class="choice">${buttons}</div>
+ <div class="choice">${east?'<button data-focus="0">冰箱正面</button><button data-focus="6">餐厅整墙</button>':buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
- <div class="pair">${active?other:''}${moves}</div>
+ <div class="pair">${active===1?other:''}${moves}</div>
  <p class="sub alternatives" id="operation"><span class="active">点击试开，再次点击关闭。</span><span>B 门拉手可能挡住拉篮，演示先收起相邻部件。</span></p>
- ${active?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房<span id="childArea"></span> · 桌高 750 · 床面高 450 mm。西北角原洗衣机排水竖井 150 × 150 mm，西窗左沿距西墙内侧约 100 mm，左侧约 50 mm 被遮挡。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
+ ${active===1?`<section>洗烘叠放（无侧板）· 宽 × 深 × 高（mm）<br>整组 ${machineSize}<br>净空 <b>${openingSize}</b><br>左右各留 ${sideGap}，顶留 ${clearance}，机后另留 ${serviceDepth}<br>白柜底 ${base} · 平顶 ${ceiling}</section><p class="sub">儿童房<span id="childArea"></span> · 桌高 750 · 床面高 450 mm。西北角原洗衣机排水竖井 150 × 150 mm，西窗左沿距西墙内侧约 100 mm，左侧约 50 mm 被遮挡。床尾与竖井饰面重叠 28 × 208 mm。施工前复核窗边防坠、结构及排水。</p>`:''}
  <button class="outline minor" id="showPlan">查看全屋平面图</button>
  <details ${preview?"open":""}><summary>本地 GLB 预览</summary><div id="options"><button id="other" hidden></button></div><input id="file" type="file" accept=".glb"></details></div>`
 }
