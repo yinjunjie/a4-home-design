@@ -115,7 +115,7 @@
     <rect x="0" y="9785" width="4050" height="1250" fill="#e6f1ee" stroke="none" stroke-width="0" id="floor-10" inkscape:label="南阳台"/>
     <rect x="4300" y="-15" width="1550" height="950" fill="#e6f1ee" stroke="none" stroke-width="0" id="floor-11" inkscape:label="北阳台"/>
     <rect x="4300" y="1185" width="1100" height="1400" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-12" inkscape:label="北过道"/>
-    <path id="floor-combined" fill="#f8f5ed" d="M5525 2360H7975V4070H7135V4320H7010V6060H5525Z" inkscape:label="合并空间"/>
+    <path id="floor-combined" fill="#f8f5ed" d="M5525 2360H7975V4070H7010V6060H5525Z" inkscape:label="合并空间"/>
     <rect x="7135" y="4420" width="815" height="1615" fill="#f5ecdf" id="floor-alcove" inkscape:label="竖井南侧空间"/>
   </g>
   <g id="wall-finishes" inkscape:groupmode="layer" inkscape:label="相邻房间饰层 · 儿童房墙内侧不计饰面">
@@ -191,7 +191,7 @@
     <rect fill="#91a7a7" x="5525" y="1160" width="40" height="40"/>
     <rect fill="#91a7a7" x="4050" y="9560" width="25" height="225"/>
     <rect fill="#91a7a7" x="-250" y="9360" width="25" height="400"/>
-    <rect fill="#89bdb0" x="7110" y="4320" width="25" height="1715"/>
+    <rect fill="#89bdb0" x="7110" y="4070" width="25" height="1965"/>
     <rect fill="#89bdb0" x="6270" y="6160" width="780" height="25"/>
   </g>
   <g id="walls" inkscape:label="现状墙身 · 不含饰面，承重属性待核" inkscape:groupmode="layer">
@@ -306,7 +306,7 @@
   </g>
   <g id="alterations" inkscape:label="局改 · 新墙与封门" inkscape:groupmode="layer">
     <title>局改 · 新墙与封门</title>
-    <rect x="7010" y="4320" width="100" height="1740" fill="#148775" id="new-partition" stroke="none" stroke-width="9" inkscape:label="新隔墙 · 墙身 100，外侧粉刷 25 mm" data-total-mm="125"/>
+    <rect x="7010" y="4070" width="100" height="1990" fill="#148775" id="new-partition" stroke="none" stroke-width="9" inkscape:label="新隔墙 · 墙身 100，外侧粉刷 25 mm" data-total-mm="125"/>
     <rect x="6270" y="6060" width="780" height="100" fill="url(#infill-hatch)" stroke="#126962" stroke-width="5" id="infill" inkscape:label="封原门 · 墙身 100，外侧粉刷 25 mm" data-total-mm="125"/>
   </g>
   <g id="shafts" inkscape:label="管井 · 外包尺寸估绘" inkscape:groupmode="layer">
@@ -883,12 +883,12 @@
       <text x="600" y="690" font-size="154" fill="#20383e" font-weight="700" text-anchor="middle">单人床</text>
       <text x="600" y="844" font-size="123" fill="#126b63" font-weight="600" text-anchor="middle">1200 × 2000</text>
     </g>
-    <g transform="translate(2155.0 560.0) rotate(90) scale(1)" id="B-desk">
-      <rect x="-550.0" y="-275.0" width="1100.0" height="550.0" rx="20" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
-      <path d="M-528.0 243.0H528.0" fill="none" stroke="#906139" stroke-width="5"/>
-      <circle cx="-444.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
-      <path d="M-444.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
-      <g transform="translate(428.0 -140.0) rotate(12) scale(1)">
+    <g transform="translate(2155.0 860.0) rotate(90) scale(1)" id="B-desk">
+      <rect x="-850.0" y="-275.0" width="1700.0" height="550.0" rx="20" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <path d="M-828.0 243.0H828.0" fill="none" stroke="#906139" stroke-width="5"/>
+      <circle cx="-744.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
+      <path d="M-744.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
+      <g transform="translate(728.0 -140.0) rotate(12) scale(1)">
         <rect x="-74" y="-95" width="150" height="190" rx="8" fill="#e3a76b" stroke="#906139" stroke-width="4"/>
         <rect x="-60" y="-90" width="134" height="172" rx="6" fill="#fffaf3" stroke="#906139" stroke-width="4"/>
         <path d="M-36 -40H48M-36 -10H48M-36 20H15" fill="none" stroke="#a4baba" stroke-width="5"/>
@@ -897,7 +897,7 @@
         <text x="0" y="50" font-size="137" fill="#20383e" font-weight="700" text-anchor="middle">书桌</text>
       </g>
     </g>
-    <g transform="translate(1620.0 560.0) rotate(90) scale(1)" id="B-chair">
+    <g transform="translate(1620.0 860.0) rotate(90) scale(1)" id="B-chair">
       <rect x="-220" y="-220" width="440" height="440" rx="110" fill="#fffdf9" stroke="#51676e" stroke-width="8"/>
       <rect x="-182" y="-185" width="364" height="317" rx="78" fill="#e2ebe8" stroke="#a4baba" stroke-width="5"/>
       <rect x="-181" y="135" width="362" height="68" rx="28" fill="#94b8ac" stroke="#126b63" stroke-width="5"/>
@@ -934,7 +934,7 @@
   </g>
   <g transform="translate(5080 10200) rotate(0) scale(1)">
     <text x="0" y="0" font-size="192" fill="#126b63" font-weight="700" text-anchor="start">家具尺寸（mm）</text>
-    <text x="0" y="340" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">书桌  1100 × 550</text>
+    <text x="0" y="340" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">书桌  1700 × 550</text>
     <text x="0" y="635" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">书柜  900 × 280</text>
     <text x="0" y="930" font-size="171" fill="#20383e" font-weight="500" text-anchor="start">座椅  440 × 440</text>
   </g>

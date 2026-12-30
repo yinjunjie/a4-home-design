@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="210mm" height="297mm" viewBox="0 0 2100 2970" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linejoin="round">
+  <title>B · 儿童房东窗书桌平面</title>
+  <defs>
+    <pattern id="pipe" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="70" height="70" rx="0" fill="#fff1d0" stroke="none" stroke-width="0"/>
+      <path d="M35 0V70" fill="none" stroke="#ddba7a" stroke-width="6"/>
+    </pattern>
+    <pattern id="fill-wall" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+      <rect x="0" y="0" width="70" height="70" rx="0" fill="#cfece1" stroke="none" stroke-width="0"/>
+      <path d="M35 0V70" fill="none" stroke="#126b63" stroke-width="6"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="2100" height="2970" rx="0" fill="white" stroke="none" stroke-width="0"/>
+  <text x="105" y="155" font-size="110" fill="#126b63" font-weight="700" text-anchor="start">B</text>
+  <text x="225" y="150" font-size="78" fill="#20383e" font-weight="700" text-anchor="start">儿童房 · 东窗书桌</text>
+  <text x="1995" y="145" font-size="42" fill="#51676e" font-weight="500" text-anchor="end">上北下南   /   1∶20   /   mm</text>
+  <path d="M105 230H1995" fill="none" stroke="#20383e" stroke-width="4"/>
+  <g transform="translate(390 505) rotate(0) scale(0.5)">
+    <rect x="0" y="0" width="2450" height="1710" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
+    <rect x="0" y="1710" width="1485" height="1990" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
+    <rect x="1610" y="2060" width="815" height="1615" rx="0" fill="#f0f1ee" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="-200" width="2750" height="200" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="0" width="100" height="120" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="920" width="100" height="2880" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="2450" y="0" width="200" height="670" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="2450" y="1650" width="200" height="2150" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="0" y="3700" width="1675" height="100" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="2375" y="3700" width="75" height="100" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="1485" y="1710" width="100" height="1990" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <rect x="1585" y="1710" width="25" height="1990" rx="0" fill="#a4baba" stroke="none" stroke-width="0"/>
+    <rect x="2425" y="2060" width="25" height="1615" rx="0" fill="#a4baba" stroke="none" stroke-width="0"/>
+    <rect x="745" y="3700" width="780" height="100" rx="0" fill="url(#fill-wall)" stroke="#126b63" stroke-width="6"/>
+    <rect x="2450" y="670" width="200" height="980" rx="0" fill="#e0f2f5" stroke="#51676e" stroke-width="7"/>
+    <path d="M2515 670V1650M2585 670V1650M2450 712H2650M2450 1608H2650" fill="none" stroke="#51676e" stroke-width="7"/>
+    <g transform="translate(2790 1160) rotate(-90) scale(1)">
+      <text x="0" y="0" font-size="84" fill="#51676e" font-weight="550" text-anchor="middle">东窗 980</text>
+    </g>
+    <rect x="-100" y="120" width="100" height="35" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="885" width="100" height="35" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <path d="M0 885A730 730 0 0 0 730 155" fill="none" stroke="#126b63" stroke-width="7" stroke-dasharray="32 26"/>
+    <rect x="0" y="136" width="730" height="38" rx="0" fill="#c6e4dc" stroke="#126b63" stroke-width="6"/>
+    <path d="M650 174v37h-68" fill="none" stroke="#126b63" stroke-width="9"/>
+    <path d="M-344 531H75l-65 -36m65 36-65 36" fill="none" stroke="#126b63" stroke-width="12"/>
+    <text x="-184" y="439" font-size="85" fill="#126b63" font-weight="600" text-anchor="middle">入口</text>
+    <text x="-184" y="673" font-size="83" fill="#126b63" font-weight="600" text-anchor="middle">800</text>
+    <rect x="1675" y="3675" width="35" height="125" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+    <rect x="2340" y="3675" width="35" height="125" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+    <path d="M1710 3675A630 630 0 0 1 2340 3045" fill="none" stroke="#51676e" stroke-width="6" stroke-dasharray="30 25"/>
+    <rect x="2321" y="3045" width="38" height="630" rx="0" fill="#fff" stroke="#51676e" stroke-width="6"/>
+    <text x="2015" y="2510" font-size="96" fill="#51676e" font-weight="600" text-anchor="middle">保留窄间</text>
+    <text x="2015" y="2665" font-size="82" fill="#51676e" font-weight="500" text-anchor="middle">主卧进入</text>
+    <text x="2015" y="3980" font-size="87" fill="#51676e" font-weight="500" text-anchor="middle">主卧侧</text>
+    <rect x="1610" y="1710" width="840" height="350" rx="0" fill="url(#pipe)" stroke="#97561f" stroke-width="7"/>
+    <rect x="1780" y="1770" width="500" height="230" rx="24" fill="#fff1d0" stroke="none" stroke-width="0"/>
+    <text x="2030" y="1920" font-size="91" fill="#97561f" font-weight="650" text-anchor="middle">保留竖井</text>
+    <g transform="translate(265 1680) rotate(0) scale(1)" id="B-bed">
+      <rect x="0" y="0" width="1200" height="2000" rx="32" fill="#93b7ad" stroke="#126b63" stroke-width="9"/>
+      <rect x="20" y="20" width="1160" height="1895" rx="26" fill="#fcfbf4" stroke="#126b63" stroke-width="5"/>
+      <rect x="20" y="20" width="1160" height="1410" rx="24" fill="#d4e9e1" stroke="#69978d" stroke-width="5"/>
+      <path d="M48 140H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <path d="M48 176H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <path d="M48 212H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <path d="M48 248H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <rect x="16" y="1200" width="1168" height="200" rx="24" fill="#9dc8b8" stroke="#639289" stroke-width="5"/>
+      <path d="M45 1350H1155" fill="none" stroke="#ecf5ec" stroke-width="8"/>
+      <rect x="180" y="1500" width="840" height="344" rx="86" fill="#fffdf7" stroke="#769b94" stroke-width="6"/>
+      <path d="M260 1545Q596 1602 940 1545M260 1799Q600 1755 940 1799" fill="none" stroke="#bfd5cc" stroke-width="6"/>
+      <text x="600" y="690" font-size="110" fill="#20383e" font-weight="700" text-anchor="middle">单人床</text>
+      <text x="600" y="844" font-size="95" fill="#126b63" font-weight="600" text-anchor="middle">1200 × 2000</text>
+      <text x="600" y="1704" font-size="80" fill="#126b63" font-weight="500" text-anchor="middle">床头</text>
+    </g>
+    <g transform="translate(2155.0 860.0) rotate(90) scale(1)" id="B-desk">
+      <rect x="-850.0" y="-275.0" width="1700.0" height="550.0" rx="20" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <path d="M-828.0 243.0H828.0" fill="none" stroke="#906139" stroke-width="5"/>
+      <circle cx="-744.0" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
+      <path d="M-744.0 -172.0l80 40" fill="none" stroke="#906139" stroke-width="9"/>
+      <g transform="translate(728.0 -140.0) rotate(12) scale(1)">
+        <rect x="-74" y="-95" width="150" height="190" rx="8" fill="#e3a76b" stroke="#906139" stroke-width="4"/>
+        <rect x="-60" y="-90" width="134" height="172" rx="6" fill="#fffaf3" stroke="#906139" stroke-width="4"/>
+        <path d="M-36 -40H48M-36 -10H48M-36 20H15" fill="none" stroke="#a4baba" stroke-width="5"/>
+      </g>
+      <g transform="translate(0 0) rotate(0) scale(1)">
+        <text x="0" y="20" font-size="102" fill="#20383e" font-weight="700" text-anchor="middle">书桌</text>
+        <text x="0" y="145" font-size="80" fill="#906139" font-weight="600" text-anchor="middle">1700 × 550</text>
+      </g>
+    </g>
+    <g transform="translate(1620.0 860.0) rotate(90) scale(1)" id="B-chair">
+      <rect x="-220" y="-220" width="440" height="440" rx="110" fill="#fffdf9" stroke="#51676e" stroke-width="8"/>
+      <rect x="-182" y="-185" width="364" height="317" rx="78" fill="#e2ebe8" stroke="#a4baba" stroke-width="5"/>
+      <rect x="-181" y="135" width="362" height="68" rx="28" fill="#94b8ac" stroke="#126b63" stroke-width="5"/>
+    </g>
+    <g transform="translate(1300.0 155.0) rotate(0) scale(1)" id="B-book">
+      <rect x="-450.0" y="-140" width="900" height="280" rx="8" fill="#dbe5f1" stroke="#455e7e" stroke-width="8"/>
+      <rect x="-426.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-378.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-330.0" y="-115" width="41" height="189" rx="4" fill="#adc1d1" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-282.0" y="-115" width="41" height="201" rx="4" fill="#ce9575" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-234.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-186.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-138.0" y="-115" width="41" height="189" rx="4" fill="#adc1d1" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-90.0" y="-115" width="41" height="201" rx="4" fill="#ce9575" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-42.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
+      <rect x="6.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>
+      <rect x="54.0" y="-115" width="41" height="189" rx="4" fill="#adc1d1" stroke="#455e7e" stroke-width="3"/>
+      <rect x="102.0" y="-115" width="41" height="201" rx="4" fill="#ce9575" stroke="#455e7e" stroke-width="3"/>
+      <rect x="150.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
+      <rect x="198.0" y="-115" width="41" height="177" rx="4" fill="#f8f3de" stroke="#455e7e" stroke-width="3"/>
+      <rect x="246.0" y="-115" width="41" height="189" rx="4" fill="#adc1d1" stroke="#455e7e" stroke-width="3"/>
+      <rect x="294.0" y="-115" width="41" height="201" rx="4" fill="#ce9575" stroke="#455e7e" stroke-width="3"/>
+      <rect x="342.0" y="-115" width="41" height="165" rx="4" fill="#7892ab" stroke="#455e7e" stroke-width="3"/>
+      <rect x="-177" y="-95" width="354" height="190" rx="14" fill="#f0f5fa" stroke="#455e7e" stroke-width="4"/>
+      <text x="0" y="36" font-size="100" fill="#455e7e" font-weight="700" text-anchor="middle">书柜</text>
+    </g>
+    <g transform="translate(0 -315) rotate(0) scale(1)">
+      <path d="M-45 0H2495M0 -44V45M2450 -44V45" fill="none" stroke="#126b63" stroke-width="5"/>
+      <path d="M-21 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <path d="M2429 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <text x="1225.0" y="-40" font-size="94" fill="#126b63" font-weight="650" text-anchor="middle">2450</text>
+    </g>
+    <g transform="translate(0 3990) rotate(0) scale(1)">
+      <path d="M-45 0H1530M0 -44V45M1485 -44V45" fill="none" stroke="#126b63" stroke-width="5"/>
+      <path d="M-21 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <path d="M1464 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <text x="742.5" y="-40" font-size="94" fill="#126b63" font-weight="650" text-anchor="middle">1485</text>
+    </g>
+    <g transform="translate(2880 3700) rotate(-90) scale(1)">
+      <path d="M-45 0H3745M0 -44V45M3700 -44V45" fill="none" stroke="#126b63" stroke-width="5"/>
+      <path d="M-21 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <path d="M3679 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <text x="1850.0" y="-40" font-size="94" fill="#126b63" font-weight="650" text-anchor="middle">3700</text>
+    </g>
+    <path d="M0 -218V-378M2450 -218V-378M0 3820V4030M1485 3820V4030M2680 0H2935M2680 3700H2935" fill="none" stroke="#a4baba" stroke-width="4"/>
+    <g transform="translate(0 1320) rotate(0) scale(1)">
+      <path d="M-45 0H1445M0 -44V45M1400 -44V45" fill="none" stroke="#126b63" stroke-width="5"/>
+      <path d="M-21 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <path d="M1379 30l42 -60" fill="none" stroke="#126b63" stroke-width="10"/>
+      <text x="700.0" y="-40" font-size="94" fill="#126b63" font-weight="650" text-anchor="middle">1400</text>
+    </g>
+    <path d="M1400 1115V1335" fill="none" stroke="#a4baba" stroke-width="4"/>
+  </g>
+  <path d="M105 2620H1995" fill="none" stroke="#20383e" stroke-width="4"/>
+  <text x="105" y="2720" font-size="51" fill="#126b63" font-weight="650" text-anchor="start">整张桌面 1700 × 550，北端留 10，南端接竖井北面。</text>
+  <text x="105" y="2805" font-size="46" fill="#20383e" font-weight="500" text-anchor="start">隔墙向北延长 250，与竖井北面齐平。床侧距隔墙约 20，从床尾上下床。</text>
+  <text x="105" y="2890" font-size="41" fill="#51676e" font-weight="450" text-anchor="start">按墙身内边试排。定制前复测井边、床架与窗台，核实窗扇开启和防坠限位。</text>
+</svg>
