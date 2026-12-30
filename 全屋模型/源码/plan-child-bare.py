@@ -1,6 +1,7 @@
 """从局改图出儿童房全屋平面和三案对照。python3 plan-child-bare.py
 局部坐标以墙身西北内角 (5525, 2360) 为原点，东、南为正，单位 mm。
 """
+from copy import deepcopy
 from pathlib import Path
 from itertools import combinations
 from math import hypot
@@ -487,6 +488,55 @@ def whole(k):
     return g
 
 
+def moved_plan():
+    """沿用底图完成面坐标，主卧北墙内面 y=6185，模型中为 6180。"""
+    g=whole('B')
+    g.find(S+'title').text='A4 儿童房 B · 改门移冰箱'
+    g.find(S+'desc').text='主卧北门封墙，西墙新开隐形门。双冰箱顺时针旋转 90°，移至餐厅东墙。'
+    f=get(g,'wall-finishes')
+    for r in [get(g,'wall-15-part-0')]+[f.find(S+f'rect[@x="{x}"][@y="6160"]') for x in (4050,4275)]:
+        south=deepcopy(r)
+        if r.get('id'):
+            south.set('id','wall-15-part-1')
+        r.set('height',str(6265-6160))
+        south.attrib.update({'y':'7175','height':str(9760-7175)})
+        r.addnext(south)
+    box(get(g,'infill').getparent(),4350,5960,910,200,'url(#infill-hatch)',teal,5,
+        id='master-infill',data_total_mm=250).set(I+'label','主卧北门封墙')
+    for y in (5935,6160):
+        box(f,4350,y,910,25,'#89bdb0')
+    box(f,5365,4525,35,1400,'#91a7a7')
+    box(f,4050,5925,1350,10,'#91a7a7')
+    opening=get(g,'opening-10')
+    opening.set('transform','translate(4300 6265) rotate(90)')
+    for jamb,x in zip(opening.findall(S+'rect')[1:],(0,873)):
+        jamb.attrib.update({'x':str(x),'y':'0','width':'37','height':'250'})
+    get(g,'opening-width-10').set('transform','translate(4175 6720) rotate(-90)')
+    swing=get(g,'swing-10')
+    swing.set('transform','translate(4058 6306.5) matrix(0 1 1 0 0 0)')
+    swing.find(S+'rect').set('x','0')
+    swing.remove(swing.findall(S+'path')[-1])
+    bank=get(g,'fridges')
+    bank.attrib.pop('transform')
+    for elem,label in [(bank,'双冰箱 · 柜门朝西 · 1200 × 600'),
+                       (opening,'主卧西墙 · 暂估门洞 910 × 2260'),
+                       (swing,'主卧隐形门 · 北铰内开 · 门扇 827')]:
+        elem.set(I+'label',label)
+        elem.find(S+'title').text=label
+    for i in range(2):
+        unit=get(g,f'fridge-{i}')
+        unit.set('transform',f'translate(5365 {4625+i*600}) rotate(90)')
+        unit.find(S+'text').attrib.update({'transform':'rotate(-90 300 300)','y':'350'})
+    get(g,'dim-餐厅净宽').set('transform','translate(2100 3560)')
+    old=get(g,'dim-餐厅南侧开间')
+    old.getparent().remove(old)
+    for a in get(g,'sheet').findall(S+'text'):
+        if a.text.startswith('B  /'):a.text='B  /  改门移冰箱'
+        if a.get('y')=='13090':a.text='主卧北门封墙，西墙新开隐形门，北铰内开。门洞暂按 910 × 2260，距北墙 80 mm。'
+        if a.get('y')=='13400':a.text='双冰箱柜朝西，合计 1200 × 600，南侧留 100 mm。开洞前须核实承重属性、门头及管线。'
+    return g
+
+
 def save(g,name,width):
     file=OUT/(name+'.svg')
     E.indent(g,space='  ')
@@ -497,6 +547,7 @@ def save(g,name,width):
 if __name__=='__main__':
     validate()
     OUT.mkdir(parents=True,exist_ok=True)
+    save(moved_plan(),'B-改门移冰箱',3720)
     save(detail_b(),'B-东窗书桌局部平面',2100)
     save(wc_detail(),'B-主卧厕间放大平面',2100)
     save(sheet(),'儿童房三案对照',4200)

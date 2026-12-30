@@ -113,7 +113,7 @@ export function createFitout(id,home,block,custom=null){
  box(bank,'柜顶通长封板',0,2463,-20,1200,47,20,'face')
  if(custom){
   custom.build({bank,box,block})
-  storage(bank,actions,width-1200)
+  if(width>1200)storage(bank,actions,width-1200)
  }else block(3080,2600,1200,600)
  function update(a){
   if(a.slide)a.node.position.z=.465*a.progress

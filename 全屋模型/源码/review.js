@@ -114,7 +114,7 @@ export function doors(layout){
  }
  return {values,targets,apply,advance,blocks,animation,wcPlan}
 }
-export function review(active,motion,preview){
+export function review(active,motion,preview,moved=false){
  const order=[15,16,17,0,1,2,3,4,5,25,12,13,6,8,9,10,11]
  const buttons=order.map(i=>active===1||[0,1,2,3,6].includes(i)?
   `<button data-focus="${i}">${views[i][0]}</button>`:'').join('')
@@ -123,8 +123,12 @@ export function review(active,motion,preview){
  const eastButtons=ids=>ids.map(i=>`<button data-focus="${i}">${eastViews[i][0]}</button>`).join('')
  const east=active===2
  return `<div id="detail"><strong>${schemes[active]}</strong>
- <p class="sub">${east?'原主卫与衣帽间改为儿童房及主卧厕间。客卫、北阳台和厨房旁双冰箱保留。':!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
+ <p class="sub">${east&&moved?'主卧北门封墙，西墙开隐形门。双冰箱沿餐厅东墙布置，朝西，距南墙 100 mm。':east?'原主卫与衣帽间改为儿童房及主卧厕间。客卫、北阳台和厨房旁双冰箱保留。':!active?'原厨房双冰箱 · 原衣帽间与客卫':'主卧厕间设半高水箱墙、带灯置物格和到顶吊柜。主卫马桶中心距西墙 390 mm，洗烘旁下柜设两个电源位和上下水。'}</p>
  ${east?`<section class="doorCompare">
+ <strong>主卧入口与餐厅 · ${moved?'改门移冰箱':'原布局'}</strong>
+ <div class="choice">${eastButtons(moved?[46,47,48]:[46])}${moved?'<button data-door="master"></button>':''}</div>
+ <p class="sub">${moved?'门洞宽 910 mm，北铰内开，门板齐客厅墙面。开洞前须复核承重属性、门头及管线。':'点上方「改门移冰箱」可在同一视角对比。'}</p>
+ </section><section class="doorCompare">
  <strong>东窗书桌与南侧单人床</strong>
  <div class="choice">${eastButtons([38,39,40,45,41])}<button data-door="child"></button></div>
  <p class="sub">桌面左端设五层到顶书柜，余下桌面 1420 × 550 mm。隐形门与餐厅墙板齐平，向内贴北墙开启。</p>
@@ -175,7 +179,7 @@ export function review(active,motion,preview){
  </div>
  <p class="sub">门墙齐厨房南墙 · 与主卧同宽 · 门洞 ${bedroomDoor.opening} mm<br><span class="alternatives"><span data-child-note="C">雾面长虹 200 × 1760 mm，离地 270 mm</span><span data-child-note="wood">浅橡木门 · 双面竖纹</span></span></p>
  </section>`:''}
- <div class="choice">${east?'<button data-focus="0">冰箱正面</button><button data-focus="6">餐厅整墙</button>':buttons}</div>
+ <div class="choice">${east?`<button data-focus="${moved?49:0}">冰箱正面</button><button data-focus="6">餐厅整墙</button>`:buttons}</div>
  <div class="grid"><h3>试开门</h3><button id="shut">全部关闭</button></div>
  <div class="pair">${active===1?other:''}${moves}</div>
  <p class="sub alternatives" id="operation"><span class="active">点击试开，再次点击关闭。</span><span>B 门拉手可能挡住拉篮，演示先收起相邻部件。</span></p>

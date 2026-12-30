@@ -534,7 +534,47 @@ export async function quickCheck(page,scopes){
    click('#size')
    check(document.querySelector('#contents').textContent.includes('815 × 1615'),'尺寸表缺失')
    click('#size');a4.switchMode('bird',0)
-   click('#base');check(a4.active===0&&a4.spaces[6].name==='主卫','精装切换失败')
+   check(!a4.eastMoved&&!document.querySelector('#eastModes').hidden,'默认未进入原布局')
+   const original=a4.home
+   click('#variants')
+   click('[data-focus="46"]')
+   const pose=a4.camera.position.clone(),zoom=a4.camera.zoom
+   click('[data-east-layout="1"]')
+   check(a4.eastMoved&&a4.active===2&&a4.home.visible&&!original.visible,'未切换到改门移冰箱')
+   check(a4.camera.position.equals(pose)&&a4.camera.zoom===zoom,'切换布局时俯视机位变化')
+   check(!parts('主卧 · 内开木门').length&&!a4.allowed(4800,6050),'原主卧门未封闭')
+   const bank=get('帝泽 · 双冰箱')
+   check(bank.position.x===4.765&&bank.position.z===4.625&&bank.rotation.y===-Math.PI/2,'冰箱位置或朝向错误')
+   check(a4.allowed(3600,2900)&&!a4.allowed(5000,5250)&&a4.motion.actions.length===4,'冰箱柜碰撞或配置错误')
+   for(const {name,view:[x,z]} of a4.spaces)check(a4.allowed(x,z),'新布局默认机位受阻 '+name)
+   check(get('主卧 · 隐形门').material===get('主卧 · 隐形门北板').material,'主卧门饰面错误')
+   for(let deg=0;deg<=90;deg++){
+    move(3,deg/90)
+    const b=bounds('主卧 · 隐形门')
+    check(b[2]>=6301&&b[5]<=7130&&b[3]<=4885&&b[4]<2214,'主卧门与门框冲突 '+deg)
+    if(!deg)check(b[0]===4020&&b[4]===2210&&!a4.allowed(4140,6700),'主卧门未齐平或关闭')
+    if(deg===90)check(b[3]===4885&&b[5]<=6340&&a4.allowed(4140,6700),'主卧门未贴北墙开启')
+   }
+   for(const a of a4.motion.actions)click('[data-move="'+a.id+'"]')
+   for(let step=1;step<=90;step++){
+    a4.motion.advance(1/(90*1.7))
+    for(const {node} of a4.motion.actions){
+     const handle=bounds(node.getObjectByName('拉手'))
+     check(handle[2]>3280&&handle[5]<5925,'冰箱把手与儿童房门或南墙冲突 '+step)
+    }
+   }
+   a4.motion.advance(2)
+   check(a4.motion.actions.every(a=>a.progress===1),'移位后冰箱开门失败')
+   click('#shut');a4.motion.advance(2)
+   click('[data-focus="47"]');check(!a4.doors.targets[3],'主卧正面未关门')
+   click('[data-door="master"]');check(a4.doors.targets[3],'主卧门按钮错误')
+   click('[data-focus="48"]');click('[data-focus="49"]')
+   click('#showPlan')
+   check(document.querySelector('figure img[alt="儿童房 B · 改门移冰箱"]'),'新平面缺失')
+   click('[data-east-layout="0"]')
+   check(a4.home===original&&original.visible&&document.querySelector('figure img[alt="儿童房 B · 全屋布置"]'),'原布局未恢复')
+   a4.switchMode('bird',0)
+   click('#base');check(a4.active===0&&a4.spaces[6].name==='主卫'&&document.querySelector('#eastModes').hidden,'精装切换失败')
    click('#doubleB');check(a4.active===1&&a4.fittings.bathDoor,'双盆 B 切换失败')
   }
   if(!scopes.length){
@@ -596,7 +636,21 @@ export async function previewAreas(page,scopes){
     },n)
     writeFileSync('output/preview/east-'+n+'.png',Buffer.from(png,'base64'))
    }
-   await page.evaluate(()=>{document.querySelector('#variants').click();a4.choose(1);a4.switchMode('bird',0)})
+   for(const n of [46,47,48,49,'fridges']){
+    const png=await page.evaluate(n=>{
+     a4.setEastLayout(true)
+     if(n==='fridges')for(const a of a4.motion.actions)a.target=1
+     else a4.viewDetail(n)
+     a4.doors.advance(2);a4.motion.advance(2)
+     const cam=a4.camera
+     cam.clearViewOffset()
+     if(n===46)cam.zoom=Math.min((cam.top-cam.bottom)/5.65,(cam.right-cam.left)/4.1)
+     cam.updateProjectionMatrix();a4.paint()
+     return document.querySelector('#stage').toDataURL().split(',')[1]
+    },n)
+    writeFileSync('output/preview/moved-'+n+'.png',Buffer.from(png,'base64'))
+   }
+   await page.evaluate(()=>{a4.setEastLayout(false);document.querySelector('#variants').click();a4.choose(1);a4.switchMode('bird',0)})
    continue
   }
   if(scope==='video'){

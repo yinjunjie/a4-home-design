@@ -1,11 +1,20 @@
 // 东窗书桌 B。与 plan-child-bare.py 共用墙身内角 (5525,2360)，单位 mm。
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {CUT,H} from './data.js'
+import {CUT,H,bedroomDoor} from './data.js'
 import {counter} from './wet-fixtures.js'
 
 export const eastSheets=['儿童房 B · 全屋布置','儿童房 B · 东窗书桌','儿童房 B · 主卧厕间']
+export const movedSheet='儿童房 B · 改门移冰箱'
+// 东墙饰面 X=5365，主卧北墙餐厅侧饰面 Z=5925。柜背靠墙，南侧余 100。
+export const movedFridges={face:4765,start:4625,end:5825,build({block}){
+ block(this.face,this.start,600,this.end-this.start)
+}}
+const masterStart=6180+80,masterEnd=masterStart+bedroomDoor.opening
 export const eastViews={
+ 46:['门位与冰箱俯视'],47:['主卧隐形门',0,[1620,6890,4020,6760,1320,-.04,63]],
+ 48:['主卧内看门',4,[6490,7970,4230,6620,1420,-.10,66]],
+ 49:['移位后冰箱',1,[2440,5100,4765,5225,1310,-.025,66]],
  38:['局部俯视'],39:['隐形门正面',1,[3470,3850,5365,3050,1290,-.04,68]],
  40:['东窗书桌',6,[5770,3730,7550,3110,1300,-.24,72]],
  41:['床尾看床',6,[6170,2670,6410,5730,1430,-.33,72]],
@@ -13,7 +22,14 @@ export const eastViews={
  43:['厕间内景',5,[7540,5855,7470,4620,1430,-.53,90]],
  44:['厕间俯视'],45:['到顶书柜',6,[6360,3830,7550,2560,1520,.095,75]]
 }
-export function eastLayout({walls,floors,spaces,measures}){
+export function eastLayout({walls,floors,spaces,measures},moved){
+ if(moved){
+  walls[14]=[...walls[14].slice(0,5),[]]
+  walls[15]=['z',4050,4270,6180,9800,[[masterStart,masterEnd,0,2260,'门','主卧隐形门']]]
+  spaces[1].note='双冰箱沿儿童房外墙南段布置，柜门朝西。柜体合计宽 1200，深 600 mm。'
+  spaces[4].note='北侧原门洞封墙，西侧改北铰内开隐形门。墙体属性、暗管和门头需复核。'
+  measures.push([4050,masterStart,4050,masterEnd],[5065,movedFridges.start,5065,movedFridges.end])
+ }
  spaces[5]={name:'主卧厕间',size:'815 × 1615',area:'约 1.32 ㎡',view:eastViews[43][2],photos:[],
   note:'保留原地面。壁挂马桶背靠竖井，西墙挂迷你盆。墙排、支架和防水条件待核实。'}
  spaces[6]={name:'儿童房',size:'北段 2450 · 南段 1485 · 进深 3700',area:'约 7.14 ㎡',view:eastViews[40][2],photos:['主卫'],
@@ -36,7 +52,7 @@ export function eastLayout({walls,floors,spaces,measures}){
  measures.push([5525,5370,7010,5370],[5680,2360,5680,6060],[7800,4420,7800,6035])
 }
 
-export function buildEast(api,caps){
+export function buildEast(api,caps,moved){
  const {box,block,add,group,round,layers}=api
  function soft(x,z,w,d,y,h,key,r,name){
   return add(new RoundedBoxGeometry(w/1000,h/1000,d/1000,4,r/1000),key,x+w/2,y+h/2,z+d/2,name)
@@ -131,7 +147,7 @@ export function buildEast(api,caps){
   block(5389,z,136,32,false)
  }
  box(5389,2480,136,800,2151,49,'oat','儿童房 B · 暗框门楣')
- function leaf(name,x,z,length,sign,flush=false){
+ function leaf(name,x,z,length,sign,flush=false,height=2136){
   const pivot=new T.Group()
   pivot.name=name+' · 门轴'
   pivot.position.set(x/1000,0,z/1000)
@@ -141,15 +157,15 @@ export function buildEast(api,caps){
   if(flush){
    // 本地 X 沿门扇，Z 指向餐厅。双面指槽共用中间背板，不凸出完成面。
    const shape=new T.Shape()
-   shape.moveTo(0,0);shape.lineTo(length,0);shape.lineTo(length,2136);shape.lineTo(0,2136);shape.closePath()
-   const slot=new T.Path()
-   slot.moveTo(645,918);slot.lineTo(645,1098);slot.lineTo(665,1098);slot.lineTo(665,918);slot.closePath()
+   shape.moveTo(0,0);shape.lineTo(length,0);shape.lineTo(length,height);shape.lineTo(0,height);shape.closePath()
+   const slot=new T.Path(),u=length-85
+   slot.moveTo(u,918);slot.lineTo(u,1098);slot.lineTo(u+20,1098);slot.lineTo(u+20,918);slot.closePath()
    shape.holes.push(slot)
    const panel=new T.ExtrudeGeometry(shape,{depth:38,bevelEnabled:false})
    panel.scale(.001,.001,.001)
-   attach(add(panel,'oat',0,12,0,'儿童房 B · 隐形门'))
-   attach(box(645,17,20,4,930,180,'trim','隐形门 · 指槽内衬'))
-   for(const v of [1,32])attach(box(662,v,3,5,930,180,'brass','隐形门 · 扣边'))
+   attach(add(panel,'oat',0,12,0,name==='主卧'?'主卧 · 隐形门':'儿童房 B · 隐形门'))
+   attach(box(u,17,20,4,930,180,'trim','隐形门 · 指槽内衬'))
+   for(const v of [1,32])attach(box(u+17,v,3,5,930,180,'brass','隐形门 · 扣边'))
   }else{
    attach(box(-length,-19,length,38,12,2136,'maple',name+' · 内开门'))
    attach(round(end,0,985,25,82,'coal','z'))
@@ -165,12 +181,24 @@ export function buildEast(api,caps){
   cut.add(top);caps.add(cut)
   return {pivot,cut,length,sign,flush}
  }
- return {wc:leaf('主卧厕间',7865,6035,630,-1),child:leaf('儿童房',5403,2515,730,1,true)}
+ const fittings={wc:leaf('主卧厕间',7865,6035,630,-1),child:leaf('儿童房',5403,2515,730,1,true)}
+ if(moved){
+  // 客厅饰面 X=4020，轴在门板内缘。框宽 37，净缝每侧 4.5。
+  for(const z of [masterStart,masterEnd-37]){
+   box(4044,z,226,37,0,2214,'oat','主卧 · 隐藏门框')
+   block(4044,z,226,37,false)
+  }
+  box(4044,masterStart,226,910,2214,46,'oat','主卧 · 暗框门楣')
+  fittings.master=leaf('主卧',4058,masterStart+(bedroomDoor.opening-bedroomDoor.leaf)/2,bedroomDoor.leaf,1,true,2198)
+ }
+ return fittings
 }
 
-export function eastDoors({wc,child}){
+export function eastDoors({wc,child,master}){
  const leaves=[[wc,0],[child,2]]
- const values=[1,0,1],targets=values.slice()
+ const values=[1,0,1]
+ if(master){leaves.push([master,3]);values.push(1)}
+ const targets=values.slice()
  const angle=(i,t)=>-(i===0?t:1-t)*Math.PI/2
  function apply(){for(const [{pivot,cut},i] of leaves)cut.rotation.y=pivot.rotation.y=angle(i,values[i])}
  apply()
@@ -193,7 +221,7 @@ export function eastDoors({wc,child}){
   })
  }
  function animation(model){
-  return new T.AnimationClip('儿童房与主卧厕间门',-1,leaves.map(([{pivot},i])=>{
+  return new T.AnimationClip(master?'儿童房、主卧与厕间门':'儿童房与主卧厕间门',-1,leaves.map(([{pivot},i])=>{
    const turns=[1,0,0,1].flatMap(t=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle(i,t)).toArray())
    return new T.QuaternionKeyframeTrack(model.getObjectByName(pivot.name).uuid+'.quaternion',[0,1.2,2.2,3.4],turns)
   }))

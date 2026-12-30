@@ -12,7 +12,7 @@ import {prepareFacade,wallFinishes} from './facade.js'
 import {review,views,doors,fixtures} from './review.js'
 import {shelfStyles,whitePegHeight} from './child.js'
 import {doubleB} from './scheme-b.js'
-import {eastDoors,eastSheets,eastViews} from './east-child.js'
+import {eastDoors,eastSheets,eastViews,movedSheet} from './east-child.js'
 const layouts=[null,doubleB,null].map((plan,i)=>{
  const layout=createVariant(i,plan)
  if(i===2)layout.doors=eastDoors(layout.fittings)
@@ -23,7 +23,11 @@ const layouts=[null,doubleB,null].map((plan,i)=>{
  }
  return layout
 })
-let active=1,focus=-1,tone=0
+// 两版各自保留门扇及冰箱状态，共用儿童房 B 的房间索引和相机。
+const movedHome=createVariant(2,null,true)
+movedHome.doors=eastDoors(movedHome.fittings)
+const eastOptions=[layouts[2],movedHome],allLayouts=[...layouts,movedHome]
+let active=1,focus=-1,tone=0,moved=false
 let {home,layers,blocks,caps,walls,floors,spaces,measures,motion,doors:doorState}=layouts[active]
 import {H,CUT,photoViews} from './data.js'
 const $=id=>document.getElementById(id),canvas=$('stage')
@@ -32,7 +36,7 @@ render.setPixelRatio(Math.min(devicePixelRatio,2))
 render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
 render.localClippingEnabled=true
 const scene=new T.Scene()
-for(let v of layouts){scene.add(v.home,v.caps);v.home.visible=v.id===active;v.caps.visible=false}
+for(let v of allLayouts){scene.add(v.home,v.caps);v.home.visible=v.id===active;v.caps.visible=false}
 // 漫游中仅对客餐厅和玄关的亮面地砖叠加柔和反射。
 const outline=new T.Shape()
 ;[[0,5.10],[2.10,5.10],[2.10,2.60],[5.40,2.60],[5.40,5.95],[4.05,5.95],[4.05,9.55],[0,9.55]].forEach(([x,z],i)=>i?outline.lineTo(x,-z):outline.moveTo(x,-z))
@@ -57,12 +61,12 @@ scene.add(glossy)
 // 镜柜和地面共用一次额外渲染的预算，仅在卫浴附近启用对应的镜面。
 const mirror=new Reflector(new T.PlaneGeometry(1,1),{color:0xaaaeb2,textureWidth:640,textureHeight:480,multisample:0,clipBias:.002})
 scene.add(mirror)
-const mirrors=layouts.map(({home})=>['主卫 · 镜面','客卫 · 镜面','小盆镜面'].map(name=>home.getObjectByName(name)))
+const mirrors=new Map(allLayouts.map(({home})=>[home,['主卫 · 镜面','客卫 · 镜面','小盆镜面'].map(name=>home.getObjectByName(name))]))
 function reflections(){
  const on=mode==='walk'&&!preview&&wallMode===0
  const {x,z}=eye.position
  const wc=active===2&&x>7.13&&z>4.42&&z<6.18
- const panel=on&&x>5.35&&(wc||z<4.58)&&mirrors[active][wc?2:z<2.24?1:0]
+ const panel=on&&x>5.35&&(wc||z<4.58)&&mirrors.get(home)[wc?2:z<2.24?1:0]
  if(panel)panel.getWorldPosition(mirror.position)
  mirror.visible=!!panel
  glossy.visible=on&&!panel
@@ -77,7 +81,7 @@ if(render.extensions.has('EXT_color_buffer_float')){
  const studio=new RoomEnvironment(),generator=new T.PMREMGenerator(render)
  const env=generator.fromScene(studio,.035,.1,100,{size:64}).texture
  const polished={face:.48,kitchen:.34,chrome:.65,steel:.55,bronze:.62,counter:.22,glass:.35,graphite:.2,vanity:.18}
- for(const v of layouts)v.home.traverse(m=>{
+ for(const v of allLayouts)v.home.traverse(m=>{
   if(m.isMesh&&Object.hasOwn(polished,m.material.name)){
    m.material.envMap=env;m.material.envMapIntensity=polished[m.material.name]
   }
@@ -96,9 +100,9 @@ for(const [x,y,z,power,range] of [[6.5,2.31,3.28,1.1,3.7],[6.9,2.32,5.5,1.22,3.7
  const l=new T.PointLight(y<1.2?0xffce8a:0xffe6c5,power,range,1.55)
  l.position.set(x,y,z);scene.add(l)
 }
-for(let v of layouts)v.layers['顶面'].traverse(m=>m.castShadow=false)
+for(let v of allLayouts)v.layers['顶面'].traverse(m=>m.castShadow=false)
 const plane=new T.Plane(new T.Vector3(0,-1,0),CUT/1000)
-const clipped=layouts.flatMap(v=>['墙体','门窗','饰面'].map(key=>v.layers[key]))
+const clipped=allLayouts.flatMap(v=>['墙体','门窗','饰面'].map(key=>v.layers[key]))
 for(const v of layouts.filter(v=>v.fittings?.bathDoor)){
  const {door,child}=v.fittings
  clipped.push(v.layers['检修管线'],v.layers['嵌入柜'],v.layers['主卧厕间 · 浅柜'],v.layers['主卧厕间 · 置物格'])
@@ -309,7 +313,7 @@ function content(){
    E:'西墙 900 × 240 × 1300，离地 800',
    F:'南墙 760 × 240 × 1050，距床侧 520',
    B:'728 × 272，侧板深 100，前侧敞开 172'
-  })[shelf]??'728 × 272'],['书桌侧洞洞板',shelf==='base'?'宽 600 × 高 1950，北墙至桌沿':'宽 304 × 高 '+whitePegHeight+'，白色到顶'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:[['原位置占地','约 0.72 ㎡']])])+
+  })[shelf]??'728 × 272'],['书桌侧洞洞板',shelf==='base'?'宽 600 × 高 1950，北墙至桌沿':'宽 304 × 高 '+whitePegHeight+'，白色到顶'],['窗下护墙板','厚 18，顶齐窗台下沿 1000'],['矩形床','1200 × 2000，床台 350 + 垫 100'],['南墙床头','宽 1200，顶高 950，含软靠厚 80'],['床尾与竖井','含饰面重叠 28 × 208']]:active===2&&moved?[['双柜合计','1200 × 600，朝西'],['柜南侧距墙面','100'],['主卧隐形门洞','910 × 2260，北侧留 80'],['门扇','827 × 2198，北铰内开']]:[['原位置占地','约 0.72 ㎡']])])+
   (active===2?'<h3>儿童房 B · 试排尺寸</h3>'+table([
    ['床外廓','1200 × 2000'],['东窗书桌','1700 × 550，高 750'],['左端到顶书柜','550 × 280，高 '+(H-750)+'，五层'],['余下桌面','1420 × 550'],
    ['儿童房隐形门','门扇 730 × 2136 × 38，北铰内开'],['主卧厕间门扇','630，右铰内开'],['壁挂马桶','360 × 480'],['水箱墙','深 200，高 1200'],
@@ -332,11 +336,11 @@ function content(){
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
   const suffix=bathStyle==='swing'?'隐形门':bathStyle==='inside'?'内移门':bathStyle==='bus'?'巴士移门':bathStyle==='ghost'?'幽灵门':bathStyle==='barn'?'谷仓门':''
-  const names=active===2?[...eastSheets,'A4原始户型']:active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','两卧衣柜尺寸与立面','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 书架布局','A4原始户型']:['A4原始户型']
+  const names=active===2?[moved?movedSheet:eastSheets[0],...eastSheets.slice(1),'A4原始户型']:active?[schemes[active]+suffix+'全屋平面 · 窄拉篮',schemes[active]+suffix+'平面','洗烘机位尺寸','两卧衣柜尺寸与立面','主卧厕间 · 北墙立面','主卫 · 方案 B','餐厅双冰箱立面','儿童房家具平面 · 书架布局','A4原始户型']:['A4原始户型']
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
- else if(panel==='variants')out=review(active,motion,preview)
- else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。局改详情可操作主卫、厕间、儿童房的门及柜体。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
+ else if(panel==='variants')out=review(active,motion,preview,moved)
+ else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。局改详情可操作主卫、厕间、儿童房的门及柜体。儿童房 B 下可切换原布局与改门移冰箱，查看主卧西墙隐形门。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
  $('contents').innerHTML=out
  $('drawer').scrollTop=0
  for(let el of document.querySelectorAll('figure img'))el.onclick=()=>{
@@ -381,11 +385,14 @@ function syncReview(){
  }
  syncActions()
 }
+function doorIndex(b){
+ return b.dataset.door==='master'?3:fixtures.findIndex(([id])=>id===b.dataset.door)
+}
 function syncActions(conflict=false){
  document.querySelectorAll('[data-door]').forEach(b=>{
-  const i=fixtures.findIndex(([id])=>id===b.dataset.door)
+  const i=doorIndex(b)
   const on=!!doorState?.targets[i]
-  syncButton(b,on,(on?'关':'开')+(active===2&&i===2?'隐形门':fixtures[i][1]))
+  syncButton(b,on,(on?'关':'开')+(active===2&&i===3?'主卧门':active===2&&i===2?'隐形门':fixtures[i][1]))
  })
  for(const el of document.querySelectorAll('[data-move]')){
   const a=motion.actions.find(item=>item.id===el.dataset.move)
@@ -400,6 +407,10 @@ function syncOther(){
 }
 function selectOther(state){
  preview=state;home.visible=!state
+ const east=active===2&&!state
+ $('schemebar').classList.toggle('eastMode',east)
+ $('eastModes').hidden=!east
+ for(const b of document.querySelectorAll('[data-east-layout]'))syncButton(b,+b.dataset.eastLayout===+moved)
  if(alternate)alternate.visible=state
  syncOther()
  syncTone()
@@ -445,22 +456,36 @@ function choose(id){
  if(panel&&(panel!=='variants'||old!==id))content()
  annotations();invalidate()
 }
+function setEastLayout(next){
+ if(active!==2||preview||next===moved)return
+ moved=next
+ layouts[2]=eastOptions[+moved]
+ choose(2)
+ if(mode==='walk'&&!allowed(eye.position.x*1000,eye.position.z*1000)){
+  focus=-1
+  setView(current)
+ }
+ if(panel==='variants')content()
+}
 function viewDetail(n){
+ if(active===2&&moved&&n===0)n=49
  if(preview)selectOther(false)
  if(panel!=='variants')drawer('variants')
  if(active===2&&eastViews[n]){
-  if(n===38||n===44){
+  if(n===38||n===44||n===46){
    switchMode('plan',current,n)
    tags=false
-   const wc=n===44
-   orbit.target.set(wc?7.54:6.75,.35,wc?5.24:4.21)
+   const wc=n===44,comparison=n===46
+   if(comparison)orbit.target.set(4.08,.35,4.79)
+   else orbit.target.set(wc?7.54:6.75,.35,wc?5.24:4.21)
    ortho.position.copy(orbit.target).add(new T.Vector3(0,28,.03))
    const height=(ortho.top-ortho.bottom)*(W<=860?.44:.76)
    const width=(ortho.right-ortho.left)*(W<=860?.84:1-430/W)
-   ortho.zoom=Math.min(6,height/(wc?2.25:4.27),width/(wc?1.66:3.02))
+   ortho.zoom=Math.min(6,height/(comparison?5.65:wc?2.25:4.27),width/(comparison?4.1:wc?1.66:3.02))
    ortho.updateProjectionMatrix();orbit.update()
   }else{
    if(n===39)doorState.targets[2]=0
+   if(moved&&(n===47||n===48))doorState.targets[3]=Number(n===48)
    const [,room,pose]=eastViews[n]
    switchMode('walk',room,n)
    const pos=pose.slice()
@@ -578,10 +603,10 @@ function options(){
  for(const b of document.querySelectorAll('[data-child-style]'))b.onclick=()=>setChildStyle(b.dataset.childStyle,true)
  $('showPlan').onclick=()=>drawer('drawing')
  for(const b of document.querySelectorAll('[data-door]'))b.onclick=()=>{
-  const i=fixtures.findIndex(([k])=>k===b.dataset.door)
+  const i=doorIndex(b)
   if(active===2){
-   const child=i===2,next=1-doorState.targets[i]
-   if(!(child?[38,39]:[38,42,43,44]).includes(focus))viewDetail(child?39:42)
+   const child=i===2,master=i===3,next=1-doorState.targets[i]
+   if(!(master?[46,47,48]:child?[38,39]:[38,42,43,44]).includes(focus))viewDetail(master?47:child?39:42)
    doorState.targets[i]=next;syncActions();return
   }
   const n=fixtures[i][2]
@@ -591,7 +616,7 @@ function options(){
  for(const b of document.querySelectorAll('[data-focus]'))b.onclick=()=>viewDetail(+b.dataset.focus)
  for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>{
   let a=motion.actions.find(a=>a.id===b.dataset.move)
-  if(preview||![0,3].includes(focus))viewDetail(0)
+  if(preview||!(active===2&&moved?[46,49]:[0,3,46]).includes(focus))viewDetail(0)
   a.target=1-a.target
   let blocked=false
   if(a.target&&active===1&&(a.slide||a.id.startsWith('B'))){
@@ -698,7 +723,7 @@ function frame(t){
  let dt=Math.min(.65,(t-last)/1000)
  if(doorState?.advance(dt))invalidate()
  if(motion.advance(dt)){
-  if(mode==='walk'&&motion.obstructs(eye.position.x*1000,eye.position.z*1000))setView(1,views[0][2])
+  if(mode==='walk'&&motion.obstructs(eye.position.x*1000,eye.position.z*1000))setView(1,active===2&&moved?eastViews[49][2]:views[0][2])
   invalidate()
  }
  if(mode==='walk')move(Math.min(.06,dt))
@@ -707,11 +732,12 @@ function frame(t){
 }
 for(const b of document.querySelectorAll('[data-tone]'))b.onclick=()=>setTone(+b.dataset.tone,true)
 for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>choose(+b.dataset.plan)
+for(const b of document.querySelectorAll('[data-east-layout]'))b.onclick=()=>setEastLayout(b.dataset.eastLayout==='1')
 $('trial').onclick=()=>viewDetail(0)
 selectOther(false)
 if(innerWidth<720)fold(true)
 resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)
-window.a4={allowed,setWcSide,setShelfStyle,setBathStyle,setChildStyle,setTone,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
+window.a4={setEastLayout,get eastMoved(){return moved},allowed,setWcSide,setShelfStyle,setBathStyle,setChildStyle,setTone,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get tone(){return tone},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
  async glb(){
   motion.reset();syncActions()
   let model=home.clone(true)

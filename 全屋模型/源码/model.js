@@ -1,4 +1,4 @@
-import {eastLayout,buildEast} from './east-child.js'
+import {eastLayout,buildEast,movedFridges} from './east-child.js'
 import {vanity,kitchenSink,utility,handShower} from './wet-fixtures.js'
 import {glazing,balcony,openLeaf} from './openings.js'
 import {wallWest} from './laundry.js'
@@ -14,9 +14,9 @@ import {maps,mats} from './finish.js'
 // 按主卧实景估算，墙板与格栅下沿齐踢脚线顶。单位 mm。
 const SKIRTING_HEIGHT=12
 
-export function createVariant(id,addition=null){
+export function createVariant(id,addition=null,moved=false){
 const east=id===2
-const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])
+const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])+(moved?' · 改门移冰箱':'')
 const walls=originalWalls.slice(),floors=originalFloors.slice(),spaces=originalRooms.map(o=>({...o})),measures=originalMeasures.slice()
 spaces[1].note='厨房门旁为两台独立嵌入式冰箱，合计柜宽暂估 1200 mm。'
 if(addition){
@@ -24,8 +24,8 @@ if(addition){
  addition.layout(plan)
  childLayout(plan)
 }
-if(east)eastLayout({walls,floors,spaces,measures})
-measures.push(addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
+if(east)eastLayout({walls,floors,spaces,measures},moved)
+measures.push(moved?[movedFridges.face,5170,movedFridges.face+600,5170]:addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
 let section
 function group(key){
@@ -155,7 +155,7 @@ function buildShell(){
     }else run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
-    if(east&&name==='儿童房')continue // 暗框及门板由 buildEast 生成
+    if(east&&(name==='儿童房'||name==='主卧隐形门'))continue // 暗框及门板由 buildEast 生成
     if(name==='主卫移门')continue // 由各门款的门框单独收口
     const jamb=name==='儿童房'?40:35
     for(let u of [p-inset,q-jamb+inset]){
@@ -203,11 +203,22 @@ function trim(){
  function panels(x,z,d,n,key,label='墙板'){
   for(let j=0;j<n;j++)box(x,z+j*d/n,24,d/n-4,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,key,label,true)
  }
- panels(4020,6710,2840,4,'oat')
- panels(4016,5950,745,1,'veneer')
- box(4014,6688,12,18,0,H-181,'light','客厅 · 竖向灯带')
- box(4006,6350,11,86,1220,86,'black','客厅开关')
- box(4006,6400,11,94,320,82,'trim','墙插')
+ if(moved){
+  // 新门厅两侧连续墙板，开关与灯带移到门洞南侧。
+  box(4020,5950,24,347,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','主卧 · 隐形门北板')
+  box(4020,6297,24,836,2214,H-2214,'oat','主卧 · 隐形门头板')
+  box(4020,7133,24,297,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','主卧 · 隐形门南板')
+  box(4018,7430,12,14,0,H-181,'light','客厅 · 竖向灯带')
+  panels(4020,7444,2106,3,'oat')
+  box(4009,7230,11,86,1220,86,'black','客厅开关')
+  box(4009,7230,11,94,320,82,'trim','墙插')
+ }else{
+  panels(4020,6710,2840,4,'oat')
+  panels(4016,5950,745,1,'veneer')
+  box(4014,6688,12,18,0,H-181,'light','客厅 · 竖向灯带')
+  box(4006,6350,11,86,1220,86,'black','客厅开关')
+  box(4006,6400,11,94,320,82,'trim','墙插')
+ }
  panels(7889,6180,3350,5,'oat')
  if(east){
   // 门头沿用墙板的竖缝，窄边收口遮蔽暗框。
@@ -433,9 +444,9 @@ function bathrooms(){
  }
 }
 buildShell();trim();detail2026();cabinets();bathrooms()
-const motion=createFitout(east?0:id,home,block,addition?.fridges)
+const motion=createFitout(moved?1:east?0:id,home,block,moved?movedFridges:addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
-const fittings=east?buildEast(api,caps):addition?.build(api)
+const fittings=east?buildEast(api,caps,moved):addition?.build(api)
 if(addition){
  Object.assign(fittings,buildChild(api,walls[0][5],SKIRTING_HEIGHT))
  fittings.child=fittings.childDoor.pivot
@@ -469,27 +480,35 @@ function detail2026(){
  for(let x of [1410,2045])box(x,5118,3,3,SKIRTING_HEIGHT,2510-SKIRTING_HEIGHT,'trim','端板分缝')
  for(let i=0;i<4;i++)box(2100,2600+630*i,16,627,SKIRTING_HEIGHT,2510-SKIRTING_HEIGHT,'pearl','餐厅西墙面板',true)
  box(38,5410,15,102,1150,144,'black','入户面板')
- box(4100,5925,246,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧门左饰面')
- box(5261,5925,120,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧门右饰面')
- box(4346,5925,915,25,2260,244,'veneer','主卧门头饰面')
- box(4050,5925,55,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer')
- for(let x of [4350,5215])box(x,5913,45,25,0,2260,'wood','主卧 · 门套线')
- box(4350,5913,910,25,2215,45,'wood')
- // 主卧门扇贴西墙开启，门把手朝室内
- group('门窗')
- box(4335,6178,42,bedroomDoor.leaf,12,2198,'veneer','主卧 · 内开木门',true)
- block(4335,6178,42,bedroomDoor.leaf,false)
- for(let y of [900,1000])round(4389,6920,y,27,32,'black','x')
- box(4400,6780,25,149,988,19,'black','卧室门把手')
- for(let y of [210,1070,1840])round(4348,6182,y,12,120,'black')
- group('饰面')
- for(let j=0;j<4;j++)box(4270,6180+837.5*j,12,835,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
+ if(moved){
+  for(const x of [4050,4725])box(x,5925,672,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧 · 原门封墙外饰面')
+  for(const x of [4282,4851])box(x,6180,566,14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 封墙内饰面')
+  box(4270,6180,12,80,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
+  box(4270,6260,12,910,2260,H-2265,'pearl','主卧 · 西墙门头')
+  for(let j=0;j<3;j++)box(4270,7170+j*787,12,784,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
+ }else{
+  box(4100,5925,246,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧门左饰面')
+  box(5261,5925,120,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer','主卧门右饰面')
+  box(4346,5925,915,25,2260,244,'veneer','主卧门头饰面')
+  box(4050,5925,55,25,SKIRTING_HEIGHT,2504-SKIRTING_HEIGHT,'veneer')
+  for(let x of [4350,5215])box(x,5913,45,25,0,2260,'wood','主卧 · 门套线')
+  box(4350,5913,910,25,2215,45,'wood')
+  // 主卧门扇贴西墙开启，门把手朝室内
+  group('门窗')
+  box(4335,6178,42,bedroomDoor.leaf,12,2198,'veneer','主卧 · 内开木门',true)
+  block(4335,6178,42,bedroomDoor.leaf,false)
+  for(let y of [900,1000])round(4389,6920,y,27,32,'black','x')
+  box(4400,6780,25,149,988,19,'black','卧室门把手')
+  for(let y of [210,1070,1840])round(4348,6182,y,12,120,'black')
+  group('饰面')
+  for(let j=0;j<4;j++)box(4270,6180+837.5*j,12,835,SKIRTING_HEIGHT,H-5-SKIRTING_HEIGHT,'pearl','主卧 · 西墙护墙板')
+ }
  // 饰面随衣帽间门洞裁切，避免覆盖门套和通道。
  const [,,northFace,,,[ [closetStart] ]]=walls.find(w=>w[5].some(h=>h[5]===(east?'主卧厕间':'衣帽间')))
  for(let x of (east?[5420,6000,6580,7160]:[5420,6000]))box(x,northFace,Math.min(560,closetStart-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
- for(let [z,n] of [[7180,1],[7480,3],[8180,2]]){
+ for(let [z,n] of [[moved?7260:7180,1],[7480,3],[8180,2]]){
   for(let y of [340,1040]){
-   if(z===7180&&y>500)continue
+   if(n===1&&y>500)continue
    for(let j=0;j<n;j++){
     box(4283,z+j*87,8,85,y,86,'ash','主卧 · 插座面板')
     for(let t of [30,50])box(4291,z+j*87+t,2,5,y+34,9,'trim')
