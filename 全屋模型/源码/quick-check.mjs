@@ -544,6 +544,17 @@ export async function quickCheck(page,scopes){
    move(0,1);move(2,1)
    click('#showPlan')
    check(document.querySelectorAll('figure img[alt^="儿童房 B"]').length===3,'儿童房 B 图纸不全')
+   for(const sheet of ['全屋布置','改门移冰箱','东窗书桌']){
+    const src=sheets['儿童房 B · '+sheet+'.svg']
+    const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
+    const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
+    const dims={'north-width':2450,'south-width':1485,'total-depth':3700,'alcove-width':815,'alcove-depth':1615}
+    if(sheet==='东窗书桌')Object.assign(dims,{'north-depth':1710,'south-depth':1990,entry:800,'east-window':980,passage:1400,'bed-west':265,'chair-to-bed':600})
+    for(const [id,n] of Object.entries(dims)){
+     const d=doc.getElementById('dim-'+id)
+     check(d?.getAttribute('data-mm')===String(n)&&d.querySelector('text')?.textContent===String(n),sheet+' 尺寸标注错误 '+id)
+    }
+   }
    click('#size')
    check(document.querySelector('#contents').textContent.includes('815 × 1615'),'尺寸表缺失')
    click('#size');a4.switchMode('bird',0)

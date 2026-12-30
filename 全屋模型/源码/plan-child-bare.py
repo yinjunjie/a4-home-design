@@ -276,7 +276,7 @@ def wc_detail():
     return g
 
 
-def local(g,k):
+def local(g,k,dimensioned=False):
     top=wall_top(k)
     box(g,0,0,2450,SHAFT_NORTH,'#faf8f1')
     if top>SHAFT_NORTH:box(g,0,SHAFT_NORTH,1610,top-SHAFT_NORTH,'#faf8f1')
@@ -291,7 +291,7 @@ def local(g,k):
     box(g,745,3700,780,100,'url(#fill-wall)',teal,6)
     box(g,2450,670,200,980,'#e0f2f5',mute,7)
     path(g,'M2515 670V1650M2585 670V1650M2450 712H2650M2450 1608H2650',mute,7)
-    txt(group(g,2790,1160,-90),0,0,'东窗 980',84,mute,550)
+    if not dimensioned:txt(group(g,2790,1160,-90),0,0,'东窗 980',84,mute,550)
     if k=='B':
         # 餐厅完成面外移 35，门轴设于门板内缘 X=5403。
         for j in (120,888):box(g,-160,j,160,32,teal)
@@ -302,9 +302,13 @@ def local(g,k):
         path(g,'M0 885A730 730 0 0 0 730 155',teal,7,stroke_dasharray='32 26')
         box(g,0,136,730,38,'#c6e4dc',teal,6)
         path(g,'M650 174v37h-68',teal,9)
-    path(g,'M-344 531H75l-65 -36m65 36-65 36',teal,12)
-    txt(g,-206 if k=='B' else -184,439,'隐形门' if k=='B' else '入口',85,teal,600)
-    txt(g,-184,673,'800',83,teal,600)
+    if dimensioned:
+        txt(g,197,462,'隐形门',82,teal,650)
+        path(g,'M65 570H290l-55 -30m55 30-55 30',teal,10)
+    else:
+        path(g,'M-344 531H75l-65 -36m65 36-65 36',teal,12)
+        txt(g,-206 if k=='B' else -184,439,'隐形门' if k=='B' else '入口',85,teal,600)
+        txt(g,-184,673,'800',83,teal,600)
     if k=='B':
         wc=group(g,1610,2060)
         wc_door(wc)
@@ -315,11 +319,14 @@ def local(g,k):
         box(g,2321,3045,38,630,'#fff',mute,6)
         txt(g,2015,2510,'保留窄间',96,mute,600)
         txt(g,2015,2665,'主卧进入',82,mute)
-    txt(g,2015,3980,'主卧侧',87,mute)
+    if not dimensioned:txt(g,2015,3980,'主卧侧',87,mute)
     box(g,1610,SHAFT_NORTH,840,350,'url(#pipe)',amber,7)
     box(g,1780,1770,500,230,'#fff1d0',r=24)
     txt(g,2030,1920,'保留竖井',91,amber,650)
     furniture(g,k,True)
+    if dimensioned:
+        detail_dimensions(g)
+        return
     dim(g,0,-315,2450)
     dim(g,0,3990,1485)
     dim(g,2880,3700,3700,True)
@@ -352,17 +359,79 @@ def paper(w,h,title):
     return g
 
 
+def dimension(g,key,label,x,y,length,vertical=False,size=86,offset=0):
+    # 竖向尺寸从南端起算。引线按图面空间单独绘制。
+    a=group(g,x,y,-90 if vertical else 0,id='dim-'+key,data_mm=length)
+    a.set(I+'label',label)
+    node(a,'title').text=f'{label} {length} mm'
+    r=size*.28
+    path(a,f'M{-r} 0H{length+r}',teal,size*.052)
+    for j in (0,length):
+        path(a,f'M{j-r*.75} {r}l{1.5*r} {-2*r}',teal,size*.11)
+    txt(a,length/2+offset,-size*.36,str(length),size,teal,650)
+
+
+def detail_dimensions(parent):
+    g=group(parent,id='B-dimensions')
+    g.set(I+'label','儿童房及主卧厕间尺寸 · mm')
+    bed_x,bed_y,bed_w,bed_d=plans['B']['bed']
+    chair_x,chair_y,_,chair_d=plans['B']['chair']
+    desk_x,_,desk_w,_=plans['B']['desk']
+    assert (bed_x,1485-bed_x-bed_w,3700-bed_y-bed_d)==(265,20,20)
+    assert desk_x+desk_w+20==2450 and 120+800+790==SHAFT_NORTH==670+980+60
+    assert 1485+125+WC_W+25==2450 and SHAFT_NORTH+350+WC_D+25==3700
+    # 北墙、南墙与厕间均以各自内边为准。
+    path(g,'M0 -216V-558M2450 -216V-558M1880 -216V-357M2430 -216V-357',rule,4)
+    dimension(g,'north-width','儿童房北段内宽',0,-515,2450,size=102)
+    dimension(g,'desk-front','西墙至桌沿',0,-308,desk_x)
+    dimension(g,'desktop-depth','桌深',desk_x,-308,desk_w)
+    for x in (0,1485,1610,2425):
+        path(g,f'M{x} 3825V4010',rule,4)
+    dimension(g,'south-width','儿童房南段内宽',0,3965,1485,size=100)
+    dimension(g,'alcove-width','主卧厕间净宽',1610,3965,WC_W,size=100)
+    # 西侧并列标总长、两段进深和门洞位置。
+    for y,x in [(0,-765),(120,-295),(920,-295),(1710,-557),(3700,-765)]:
+        path(g,f'M-172 {y}H{x}',rule,4)
+    dimension(g,'total-depth','儿童房总进深',-728,3700,3700,True,102)
+    dimension(g,'north-depth','北段至竖井北面',-512,SHAFT_NORTH,SHAFT_NORTH,True,93)
+    dimension(g,'south-depth','南段沿隔墙',-512,3700,3700-SHAFT_NORTH,True,93)
+    dimension(g,'door-return','北墙至门洞',-253,120,120,True,70,-4)
+    dimension(g,'entry','儿童房门洞',-253,920,800,True)
+    dimension(g,'entry-to-turn','门洞南端至分段处',-253,SHAFT_NORTH,SHAFT_NORTH-920,True)
+    # 东窗、竖井和厕间。窗洞南端距竖井 60，另列文字避免两道短尺寸相叠。
+    for y in (0,670,1650,1710,2060,2060+WC_D):
+        path(g,f'M2670 {y}H3010',rule,4)
+    dimension(g,'window-return','北墙至东窗',2965,670,670,True)
+    dimension(g,'east-window','东窗洞宽',2965,1650,980,True,92)
+    dimension(g,'shaft-depth','竖井进深',2965,2060,350,True,82)
+    dimension(g,'alcove-depth','主卧厕间净长（含水箱墙）',2965,2060+WC_D,WC_D,True,100)
+    txt(group(g,3110,1160,-90),0,0,'东窗',78,mute,550)
+    txt(group(g,3110,2867,-90),0,0,'厕间净长',78,mute,550)
+    txt(g,1650,205,'到顶书柜 · 朝西',90,blue,650,'end')
+    txt(g,1650,330,'550 × 280',80,blue,500,'end')
+    path(g,'M1690 160H2170',blue,5)
+    node(g,'circle',cx=2170,cy=160,r=12,fill=blue)
+    txt(g,1620,890,'座椅',78,mute,600)
+    path(g,'M1400 1110V1360M1485 1080H1670M1485 1680H1670',rule,4)
+    dimension(g,'passage','西墙至椅背',0,1310,chair_x,size=92)
+    txt(g,700,1430,'椅后通道',72,mute,500)
+    dimension(g,'chair-to-bed','椅南端至床尾（南北投影）',1620,bed_y,bed_y-chair_y-chair_d,True,78)
+    dimension(g,'bed-west','床西侧余量',0,2600,bed_x,size=80)
+    txt(g,865,2830,'东侧及床头各余 20',75,mute,550)
+    txt(g,2020,3550,'门洞 700',73,teal,600)
+
+
 def detail_b():
     g=paper(2100,2970,'B · 儿童房与主卧厕间平面')
     txt(g,105,155,'B',110,teal,700,'start')
     txt(g,225,150,'儿童房与主卧厕间',78,ink,700,'start')
     txt(g,1995,145,'上北下南   /   1∶20   /   mm',42,mute,500,'end')
     path(g,'M105 230H1995',ink,4)
-    local(group(g,390,505,scale=.5),'B')
+    local(group(g,465,555,scale=.5),'B',dimensioned=True)
     path(g,'M105 2620H1995',ink,4)
-    txt(g,105,2720,'主卧厕间净约 815 × 1615，保留原地面。',51,teal,650,'start')
-    txt(g,105,2805,'壁挂马桶靠竖井，西侧挂迷你台盆。墙排及免地锚支架须现场核实。',46,ink,500,'start')
-    txt(g,105,2890,'书柜背靠东墙，开口朝西。柜前桌深 290，右侧桌面 1150 × 550。',41,mute,450,'start')
+    txt(g,105,2710,'主卧厕间  ·  净宽 815 × 净长 1615，含水箱墙 200',51,teal,650,'start')
+    txt(g,105,2805,'儿童房按墙身内边估算，隔墙厚 125。床尾距北墙 1680，座椅 440 × 440。',46,ink,500,'start')
+    txt(g,105,2890,'桌后留 20，柜前桌深 290，右侧桌面 1150 × 550。东窗距竖井 60。尺寸须复测。',41,mute,450,'start')
     return g
 
 
@@ -394,6 +463,21 @@ def sheet():
     txt(g,4090,2785,'西侧内开门 800  ·  东窗 980',43,teal,600,'end')
     txt(g,4090,2875,'A3 横向原大打印',40,mute,500,'end')
     return g
+
+
+def whole_dimensions(g):
+    layer=group(g,id='B-dimensions')
+    layer.set(I+'label','儿童房与厕间内宽 · mm')
+    dimension(layer,'north-width','儿童房北段内宽',5525,3805,2450,size=169)
+    txt(layer,6590,3210,'儿童房',182,ink,700)
+    for x in (5525,7010,7135,7950):
+        path(layer,f'M{x} 6215V6610',rule,8)
+    dimension(layer,'south-width','儿童房南段内宽',5525,6530,1485,size=180)
+    dimension(layer,'alcove-width','主卧厕间净宽',7135,6530,WC_W,size=180)
+    depth=get(g,'dim-alcove-depth')
+    depth.set('data-mm',str(WC_D))
+    depth.set(I+'label','主卧厕间净长 1615 mm')
+    depth.find(S+'title').text=depth.get(I+'label')
 
 
 def whole(k):
@@ -437,6 +521,7 @@ def whole(k):
         a=get(g,id);a.getparent().remove(a)
     a=get(g,'dim-total-depth')
     a.set('transform','translate(9410 6060) rotate(-90)')
+    a.set('data-mm','3700')
     a.set(I+'label','儿童房进深 3700 mm')
     a.find(S+'title').text='儿童房进深 3700 mm'
     for e in a.findall(S+'path'):
@@ -473,6 +558,7 @@ def whole(k):
     b.set(I+'groupmode','layer');b.set(I+'label','儿童房家具')
     furniture(b,k,False)
     txt(b,2030,1932,'竖井',131,amber,700)
+    if k=='B':whole_dimensions(g)
     for a in get(g,'sheet').findall(S+'text'):
         if a.text=='局改平面图':a.text='儿童房与主卧厕间平面' if k=='B' else '儿童房家具平面'
         if a.text.startswith('主卫与衣帽间'):a.text=k+'  /  '+p['name']
@@ -483,6 +569,8 @@ def whole(k):
     for x,heading,lines in [
         (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
         (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('到顶书柜' if k=='B' else '书柜','book'),('座椅','chair')]])]:
+        if k=='B' and x<0:
+            lines=['北段  2450 × 1710','南段  1485 × 1990','厕间  815 × 1615（含水箱墙）']
         a=group(g,x,10200)
         txt(a,0,0,heading,192,teal,700,'start')
         for j,line in enumerate(lines):txt(a,0,340+j*295,line,171,ink,500,'start')
