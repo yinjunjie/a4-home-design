@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="310mm" height="326mm" viewBox="-5600 -2650 15500 16300" xml:lang="zh-CN" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif" stroke-linejoin="round">
-  <title>A4 儿童房家具平面 · B 东窗书桌</title>
-  <desc>仅儿童房内侧不计饰面。竖井、主卧侧窄间和门洞沿用局改方案。</desc>
+  <title>A4 儿童房与主卧厕间平面 · B 东窗书桌</title>
+  <desc>儿童房内侧不计饰面。窄间改主卧厕间，保留原地面、竖井与南侧内开门。</desc>
   <defs>
     <pattern id="shaft-lines" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="84" height="84" fill="#e4ebea"/>
@@ -116,7 +116,7 @@
     <rect x="4300" y="-15" width="1550" height="950" fill="#e6f1ee" stroke="none" stroke-width="0" id="floor-11" inkscape:label="北阳台"/>
     <rect x="4300" y="1185" width="1100" height="1400" fill="#faf7f0" stroke="none" stroke-width="0" id="floor-12" inkscape:label="北过道"/>
     <path id="floor-combined" fill="#f8f5ed" d="M5525 2360H7975V4070H7010V6060H5525Z" inkscape:label="合并空间"/>
-    <rect x="7135" y="4420" width="815" height="1615" fill="#f5ecdf" id="floor-alcove" inkscape:label="竖井南侧空间"/>
+    <rect x="7135" y="4420" width="815" height="1615" fill="#f5ecdf" id="floor-alcove" inkscape:label="主卧厕间 · 原地面"/>
   </g>
   <g id="wall-finishes" inkscape:groupmode="layer" inkscape:label="相邻房间饰层 · 儿童房墙内侧不计饰面">
     <title>相邻房间饰层 · 儿童房墙内侧不计饰面</title>
@@ -829,7 +829,7 @@
   <g id="sheet" inkscape:label="图名、图例与比例尺" inkscape:groupmode="layer">
     <title>图名、图例与比例尺</title>
     <text x="-4940" y="-1880" font-size="530" fill="#126962" text-anchor="start" font-weight="700">A4</text>
-    <text x="-3900" y="-1880" font-size="424" fill="#20353c" text-anchor="start" font-weight="700">儿童房家具平面</text>
+    <text x="-3900" y="-1880" font-size="424" fill="#20353c" text-anchor="start" font-weight="700">儿童房与主卧厕间平面</text>
     <text x="9240" y="-1910" font-size="222" fill="#20353c" text-anchor="end" font-weight="500">B  /  东窗书桌</text>
     <path d="M-4940 -1540H9240" stroke="#20353c" stroke-width="22" fill="none"/>
     <text x="-4940" y="-805" font-size="211" fill="#556c73" text-anchor="start" font-weight="400">建筑面积约 120 m²</text>
@@ -849,7 +849,7 @@
     <text x="-1535" y="12764" font-size="187" fill="#126962" text-anchor="start" font-weight="500">尺寸（mm）</text>
     <path d="M190 12700h405" stroke="#739094" stroke-width="15" fill="none" stroke-dasharray="60 40"/>
     <text x="718" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">门扇开启示意</text>
-    <text x="-4940" y="13090" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">儿童房按墙身内边试排，竖井包覆保留，其他房间沿用局改图。床从床尾上下，侧边余量不作通道。</text>
+    <text x="-4940" y="13090" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">主卧厕间保留原地面，靠竖井设壁挂马桶，西墙挂迷你台盆。墙排、支架及防水条件待核。</text>
     <g id="scale" inkscape:label="图形比例尺 · 3 m" transform="translate(6070 12652) rotate(0)">
       <title>图形比例尺 · 3 m</title>
       <rect x="0" y="0" width="1000" height="98" fill="#20353c" stroke="#20353c" stroke-width="14"/>
@@ -866,6 +866,29 @@
     <rect x="3940" y="12620" width="330" height="142" fill="url(#infill-hatch)" stroke="#126962" stroke-width="13"/>
     <text x="4382" y="12764" font-size="187" fill="#20353c" text-anchor="start" font-weight="500">封闭门洞</text>
     <text x="-4940" y="13400" font-size="165" fill="#556c73" text-anchor="start" font-weight="400">门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及原湿区改卧室条件。</text>
+  </g>
+  <g transform="translate(7135 4420) rotate(0) scale(1)">
+    <g transform="translate(0 0) rotate(0) scale(1)" id="B-wc" data-floor="preserved" inkscape:label="主卧厕间 · 保留原地面">
+      <desc>靠竖井设壁挂马桶，西墙挂小台盆。以墙排和免地脚固定可行为前提，未核实接管。</desc>
+      <rect x="0" y="0" width="815" height="200" rx="0" fill="#b8d7d1" stroke="#416769" stroke-width="8" id="B-cistern"/>
+      <rect x="285.5" y="42" width="244" height="115" rx="13" fill="#eef8f6" stroke="#416769" stroke-width="8"/>
+      <circle cx="367" cy="100" r="33" fill="white" stroke="#416769" stroke-width="8"/>
+      <circle cx="459" cy="100" r="23" fill="white" stroke="#416769" stroke-width="8"/>
+      <g transform="translate(227.5 200) rotate(0) scale(1)" id="B-hung-wc" data-width-mm="360" data-depth-mm="480">
+        <path d="M0 0H360V300 A180 180 0 0 1 0 300Z" fill="#fff" stroke="#416769" stroke-width="8"/>
+        <rect x="24" y="86" width="312" height="368" rx="152" fill="#f8fcfc" stroke="#416769" stroke-width="8"/>
+        <rect x="58" y="130" width="244" height="282" rx="120" fill="#deeeed" stroke="#7c9fa1" stroke-width="8"/>
+        <path d="M70 55H290" fill="none" stroke="#a4baba" stroke-width="10"/>
+      </g>
+      <g transform="translate(0 810) rotate(0) scale(1)" id="B-mini-basin" data-width-mm="320" data-depth-mm="170">
+        <rect x="0" y="0" width="170" height="320" rx="19" fill="white" stroke="#416769" stroke-width="8"/>
+        <rect x="18" y="76" width="134" height="224" rx="49" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+        <circle cx="85" cy="181" r="13" fill="white" stroke="#416769" stroke-width="8"/>
+        <rect x="74" y="27" width="22" height="79" rx="7" fill="white" stroke="#416769" stroke-width="8"/>
+        <circle cx="85" cy="39" r="20" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+      </g>
+      <text x="460" y="884" font-size="112" fill="#20383e" font-weight="700" text-anchor="middle">主卧厕间</text>
+    </g>
   </g>
   <g transform="translate(5525 2360) rotate(0) scale(1)" id="child-furniture" inkscape:groupmode="layer" inkscape:label="儿童房家具">
     <g transform="translate(265 1680) rotate(0) scale(1)" id="B-bed">

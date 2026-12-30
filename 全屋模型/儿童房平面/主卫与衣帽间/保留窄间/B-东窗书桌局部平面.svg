@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="210mm" height="297mm" viewBox="0 0 2100 2970" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linejoin="round">
-  <title>B · 儿童房东窗书桌平面</title>
+  <title>B · 儿童房与主卧厕间平面</title>
   <defs>
     <pattern id="pipe" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect x="0" y="0" width="70" height="70" rx="0" fill="#fff1d0" stroke="none" stroke-width="0"/>
@@ -13,13 +13,13 @@
   </defs>
   <rect x="0" y="0" width="2100" height="2970" rx="0" fill="white" stroke="none" stroke-width="0"/>
   <text x="105" y="155" font-size="110" fill="#126b63" font-weight="700" text-anchor="start">B</text>
-  <text x="225" y="150" font-size="78" fill="#20383e" font-weight="700" text-anchor="start">儿童房 · 东窗书桌</text>
+  <text x="225" y="150" font-size="78" fill="#20383e" font-weight="700" text-anchor="start">儿童房与主卧厕间</text>
   <text x="1995" y="145" font-size="42" fill="#51676e" font-weight="500" text-anchor="end">上北下南   /   1∶20   /   mm</text>
   <path d="M105 230H1995" fill="none" stroke="#20383e" stroke-width="4"/>
   <g transform="translate(390 505) rotate(0) scale(0.5)">
     <rect x="0" y="0" width="2450" height="1710" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
     <rect x="0" y="1710" width="1485" height="1990" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
-    <rect x="1610" y="2060" width="815" height="1615" rx="0" fill="#f0f1ee" stroke="none" stroke-width="0"/>
+    <rect x="1610" y="2060" width="815" height="1615" rx="0" fill="#f5ecdf" stroke="none" stroke-width="0"/>
     <rect x="-100" y="-200" width="2750" height="200" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
     <rect x="-100" y="0" width="100" height="120" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
     <rect x="-100" y="920" width="100" height="2880" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
@@ -44,12 +44,35 @@
     <path d="M-344 531H75l-65 -36m65 36-65 36" fill="none" stroke="#126b63" stroke-width="12"/>
     <text x="-184" y="439" font-size="85" fill="#126b63" font-weight="600" text-anchor="middle">入口</text>
     <text x="-184" y="673" font-size="83" fill="#126b63" font-weight="600" text-anchor="middle">800</text>
-    <rect x="1675" y="3675" width="35" height="125" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
-    <rect x="2340" y="3675" width="35" height="125" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
-    <path d="M1710 3675A630 630 0 0 1 2340 3045" fill="none" stroke="#51676e" stroke-width="6" stroke-dasharray="30 25"/>
-    <rect x="2321" y="3045" width="38" height="630" rx="0" fill="#fff" stroke="#51676e" stroke-width="6"/>
-    <text x="2015" y="2510" font-size="96" fill="#51676e" font-weight="600" text-anchor="middle">保留窄间</text>
-    <text x="2015" y="2665" font-size="82" fill="#51676e" font-weight="500" text-anchor="middle">主卧进入</text>
+    <g transform="translate(1610 2060) rotate(0) scale(1)">
+      <rect x="65" y="1615" width="35" height="150" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+      <rect x="730" y="1615" width="35" height="150" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+      <path d="M100 1615a630 630 0 0 1 630 -630" fill="none" stroke="#126b63" stroke-width="5" stroke-dasharray="22 17"/>
+      <rect x="707" y="985" width="38" height="630" rx="0" fill="#e3f2e9" stroke="#126b63" stroke-width="5"/>
+      <path d="M708 1097h-41v88" fill="none" stroke="#126b63" stroke-width="7"/>
+      <g transform="translate(0 0) rotate(0) scale(1)" id="B-wc" data-floor="preserved" inkscape:label="主卧厕间 · 保留原地面">
+        <desc>靠竖井设壁挂马桶，西墙挂小台盆。以墙排和免地脚固定可行为前提，未核实接管。</desc>
+        <rect x="0" y="0" width="815" height="200" rx="0" fill="#b8d7d1" stroke="#416769" stroke-width="8" id="B-cistern"/>
+        <rect x="285.5" y="42" width="244" height="115" rx="13" fill="#eef8f6" stroke="#416769" stroke-width="8"/>
+        <circle cx="367" cy="100" r="33" fill="white" stroke="#416769" stroke-width="8"/>
+        <circle cx="459" cy="100" r="23" fill="white" stroke="#416769" stroke-width="8"/>
+        <g transform="translate(227.5 200) rotate(0) scale(1)" id="B-hung-wc" data-width-mm="360" data-depth-mm="480">
+          <path d="M0 0H360V300 A180 180 0 0 1 0 300Z" fill="#fff" stroke="#416769" stroke-width="8"/>
+          <rect x="24" y="86" width="312" height="368" rx="152" fill="#f8fcfc" stroke="#416769" stroke-width="8"/>
+          <rect x="58" y="130" width="244" height="282" rx="120" fill="#deeeed" stroke="#7c9fa1" stroke-width="8"/>
+          <path d="M70 55H290" fill="none" stroke="#a4baba" stroke-width="10"/>
+        </g>
+        <g transform="translate(0 810) rotate(0) scale(1)" id="B-mini-basin" data-width-mm="320" data-depth-mm="170">
+          <rect x="0" y="0" width="170" height="320" rx="19" fill="white" stroke="#416769" stroke-width="8"/>
+          <rect x="18" y="76" width="134" height="224" rx="49" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+          <circle cx="85" cy="181" r="13" fill="white" stroke="#416769" stroke-width="8"/>
+          <rect x="74" y="27" width="22" height="79" rx="7" fill="white" stroke="#416769" stroke-width="8"/>
+          <circle cx="85" cy="39" r="20" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+        </g>
+        <text x="460" y="884" font-size="94" fill="#20383e" font-weight="700" text-anchor="middle">主卧厕间</text>
+        <text x="410" y="992" font-size="70" fill="#51676e" font-weight="550" text-anchor="middle">原地面</text>
+      </g>
+    </g>
     <text x="2015" y="3980" font-size="87" fill="#51676e" font-weight="500" text-anchor="middle">主卧侧</text>
     <rect x="1610" y="1710" width="840" height="350" rx="0" fill="url(#pipe)" stroke="#97561f" stroke-width="7"/>
     <rect x="1780" y="1770" width="500" height="230" rx="24" fill="#fff1d0" stroke="none" stroke-width="0"/>
@@ -137,7 +160,7 @@
     <path d="M1400 1115V1335" fill="none" stroke="#a4baba" stroke-width="4"/>
   </g>
   <path d="M105 2620H1995" fill="none" stroke="#20383e" stroke-width="4"/>
-  <text x="105" y="2720" font-size="51" fill="#126b63" font-weight="650" text-anchor="start">书柜设在桌面左端，余下连续桌面 1420 × 550。</text>
-  <text x="105" y="2805" font-size="46" fill="#20383e" font-weight="500" text-anchor="start">书柜开口朝南，避开东窗。整张桌面长 1700，南端与竖井北面齐平。</text>
-  <text x="105" y="2890" font-size="41" fill="#51676e" font-weight="450" text-anchor="start">床侧距隔墙约 20，从床尾上下床。定制前复测桌面和窗扇，书柜须固定防倾倒。</text>
+  <text x="105" y="2720" font-size="51" fill="#126b63" font-weight="650" text-anchor="start">主卧厕间净约 815 × 1615，保留原地面。</text>
+  <text x="105" y="2805" font-size="46" fill="#20383e" font-weight="500" text-anchor="start">壁挂马桶靠竖井，西侧挂迷你台盆。墙排及免地锚支架须现场核实。</text>
+  <text x="105" y="2890" font-size="41" fill="#51676e" font-weight="450" text-anchor="start">书柜固定于桌面左端，余下桌面 1420 × 550。床侧距隔墙约 20，从床尾上下床。</text>
 </svg>

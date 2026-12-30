@@ -152,7 +152,7 @@
     <g transform="translate(180 600) rotate(0) scale(0.4)">
       <rect x="0" y="0" width="2450" height="1710" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
       <rect x="0" y="1710" width="1485" height="1990" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
-      <rect x="1610" y="2060" width="815" height="1615" rx="0" fill="#f0f1ee" stroke="none" stroke-width="0"/>
+      <rect x="1610" y="2060" width="815" height="1615" rx="0" fill="#f5ecdf" stroke="none" stroke-width="0"/>
       <rect x="-100" y="-200" width="2750" height="200" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
       <rect x="-100" y="0" width="100" height="120" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
       <rect x="-100" y="920" width="100" height="2880" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
@@ -177,12 +177,35 @@
       <path d="M-344 531H75l-65 -36m65 36-65 36" fill="none" stroke="#126b63" stroke-width="12"/>
       <text x="-184" y="439" font-size="85" fill="#126b63" font-weight="600" text-anchor="middle">入口</text>
       <text x="-184" y="673" font-size="83" fill="#126b63" font-weight="600" text-anchor="middle">800</text>
-      <rect x="1675" y="3675" width="35" height="125" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
-      <rect x="2340" y="3675" width="35" height="125" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
-      <path d="M1710 3675A630 630 0 0 1 2340 3045" fill="none" stroke="#51676e" stroke-width="6" stroke-dasharray="30 25"/>
-      <rect x="2321" y="3045" width="38" height="630" rx="0" fill="#fff" stroke="#51676e" stroke-width="6"/>
-      <text x="2015" y="2510" font-size="96" fill="#51676e" font-weight="600" text-anchor="middle">保留窄间</text>
-      <text x="2015" y="2665" font-size="82" fill="#51676e" font-weight="500" text-anchor="middle">主卧进入</text>
+      <g transform="translate(1610 2060) rotate(0) scale(1)">
+        <rect x="65" y="1615" width="35" height="150" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+        <rect x="730" y="1615" width="35" height="150" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+        <path d="M100 1615a630 630 0 0 1 630 -630" fill="none" stroke="#126b63" stroke-width="5" stroke-dasharray="22 17"/>
+        <rect x="707" y="985" width="38" height="630" rx="0" fill="#e3f2e9" stroke="#126b63" stroke-width="5"/>
+        <path d="M708 1097h-41v88" fill="none" stroke="#126b63" stroke-width="7"/>
+        <g transform="translate(0 0) rotate(0) scale(1)" id="B-wc" data-floor="preserved" inkscape:label="主卧厕间 · 保留原地面">
+          <desc>靠竖井设壁挂马桶，西墙挂小台盆。以墙排和免地脚固定可行为前提，未核实接管。</desc>
+          <rect x="0" y="0" width="815" height="200" rx="0" fill="#b8d7d1" stroke="#416769" stroke-width="8" id="B-cistern"/>
+          <rect x="285.5" y="42" width="244" height="115" rx="13" fill="#eef8f6" stroke="#416769" stroke-width="8"/>
+          <circle cx="367" cy="100" r="33" fill="white" stroke="#416769" stroke-width="8"/>
+          <circle cx="459" cy="100" r="23" fill="white" stroke="#416769" stroke-width="8"/>
+          <g transform="translate(227.5 200) rotate(0) scale(1)" id="B-hung-wc" data-width-mm="360" data-depth-mm="480">
+            <path d="M0 0H360V300 A180 180 0 0 1 0 300Z" fill="#fff" stroke="#416769" stroke-width="8"/>
+            <rect x="24" y="86" width="312" height="368" rx="152" fill="#f8fcfc" stroke="#416769" stroke-width="8"/>
+            <rect x="58" y="130" width="244" height="282" rx="120" fill="#deeeed" stroke="#7c9fa1" stroke-width="8"/>
+            <path d="M70 55H290" fill="none" stroke="#a4baba" stroke-width="10"/>
+          </g>
+          <g transform="translate(0 810) rotate(0) scale(1)" id="B-mini-basin" data-width-mm="320" data-depth-mm="170">
+            <rect x="0" y="0" width="170" height="320" rx="19" fill="white" stroke="#416769" stroke-width="8"/>
+            <rect x="18" y="76" width="134" height="224" rx="49" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+            <circle cx="85" cy="181" r="13" fill="white" stroke="#416769" stroke-width="8"/>
+            <rect x="74" y="27" width="22" height="79" rx="7" fill="white" stroke="#416769" stroke-width="8"/>
+            <circle cx="85" cy="39" r="20" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+          </g>
+          <text x="460" y="884" font-size="94" fill="#20383e" font-weight="700" text-anchor="middle">主卧厕间</text>
+          <text x="410" y="992" font-size="70" fill="#51676e" font-weight="550" text-anchor="middle">原地面</text>
+        </g>
+      </g>
       <text x="2015" y="3980" font-size="87" fill="#51676e" font-weight="500" text-anchor="middle">主卧侧</text>
       <rect x="1610" y="1710" width="840" height="350" rx="0" fill="url(#pipe)" stroke="#97561f" stroke-width="7"/>
       <rect x="1780" y="1770" width="500" height="230" rx="24" fill="#fff1d0" stroke="none" stroke-width="0"/>
