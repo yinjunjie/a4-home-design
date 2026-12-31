@@ -221,8 +221,8 @@ function trim(){
  panels(7889,6180,3350,5,'oat')
  if(east){
   // 门头沿用墙板的竖缝，窄边收口遮蔽暗框。
-  box(5365,2070,24,442,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','儿童房 B · 北侧墙板')
-  box(5365,2512,24,736,2151,H-2151,'oat','儿童房 B · 门头墙板')
+  box(5365,2070,24,442,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','主卫改儿童房 · 北侧墙板')
+  box(5365,2512,24,736,2151,H-2151,'oat','主卫改儿童房 · 门头墙板')
   for(let i=0;i<4;i++)box(5365,3248+i*668,24,664,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','餐厅东墙护墙板')
  }else if(!addition)panels(5365,2600,3320,5,'oat','餐厅东墙护墙板')
  box(8,7220,45,2230,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'marble','电视墙 · 白色纹理岩板',true)

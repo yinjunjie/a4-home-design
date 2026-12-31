@@ -1,4 +1,4 @@
-// 原衣帽间整套木门，双盆 B 与儿童房 B 复用。以右铰、内开为基准，单位 mm。
+// 原衣帽间整套木门，双盆 B 与主卫改儿童房 复用。以右铰、内开为基准，单位 mm。
 export function closetLeaf(door,local){
   local(door,'门芯',-352,1082,20,704,2140,36,'wood')
   for(const side of [-1,1]){

@@ -1,4 +1,4 @@
-"""A3 横向。儿童房 B 竖井西侧墙延伸试排，独立生成对比 SVG，不改三版模型。"""
+"""A3 横向。主卫改儿童房 竖井西侧墙延伸试排，独立生成对比 SVG，不改三版模型。"""
 from pathlib import Path
 import runpy
 from lxml import etree as E
@@ -7,7 +7,7 @@ P = runpy.run_path(str(Path(__file__).with_name('plan-child-bare.py')))
 paper, box, txt, path, group, node = (P[k] for k in ('paper','box','txt','path','group','node'))
 ink, teal, rule, mute = (P[k] for k in ('ink','teal','rule','mute'))
 red, pale, amber = '#b43e28', '#ecf5f1', '#976021'
-name = 'B-竖井西侧隔墙南延试排'
+name = '竖井西侧隔墙南延试排'
 # 局部 X 从儿童房西墙算，Z 从竖井北边算，北上南下。门洞采用现模型位置。
 east, shaft, partition, offset = 2425, 1610, 125, 61
 opening, width, trim = 1557, 780, 24
@@ -123,12 +123,12 @@ def panel(g,base,trial):
 
 
 def draw():
-    g=paper(4200,2970,'儿童房 B · 竖井西侧隔墙南延与原门复用对比')
+    g=paper(4200,2970,'主卫改儿童房 · 竖井西侧隔墙南延与原门复用对比')
     pat=node(g.find(P['S']+'defs'),'pattern',id='clash',width=16,height=16,patternUnits='userSpaceOnUse',patternTransform='rotate(40)')
     box(pat,0,0,16,16,'#ffe0ca')
     path(pat,'M8 0V16',red,7)
     label(g,145,159,'A4',106,teal,700)
-    label(g,346,155,'儿童房 B   /   竖井西侧隔墙南延与原门复用',79,ink,700)
+    label(g,346,155,'主卫改儿童房   /   竖井西侧隔墙南延与原门复用',79,ink,700)
     txt(g,4050,146,'上北下南     ·     单位 mm     ·     方案比较',47,mute,500,'end')
     path(g,'M145 225H4055',ink,5)
     path(g,'M2100 300V2720',rule,2)
@@ -144,4 +144,4 @@ def draw():
 if __name__=='__main__':
     svg=draw()
     E.indent(svg,space='  ')
-    E.ElementTree(svg).write(str(P['OUT']/(name+'.svg')),encoding='utf-8',xml_declaration=True,pretty_print=True)
+    E.ElementTree(svg).write(str(P['DETAIL']/(name+'.svg')),encoding='utf-8',xml_declaration=True,pretty_print=True)

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {renderTimeout,launchBrowser,openModel} from './browser.mjs'
 import validator from 'gltf-validator'
 import assert from 'node:assert/strict'
-const glb='../A4精装现状.glb'
+const glb='../独立模型/A4精装现状.glb'
 let result=await validator.validateBytes(fs.readFileSync(glb),{ignoredIssues:['UNUSED_OBJECT']})
 console.log('GLB',result.issues);assert.equal(result.issues.numErrors,0)
 fs.mkdirSync('output/playwright',{recursive:true})

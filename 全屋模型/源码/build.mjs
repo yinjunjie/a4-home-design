@@ -1,3 +1,4 @@
+import {plans,east} from './drawing-paths.mjs'
 import fs from 'node:fs'
 import {build} from 'esbuild'
 import {renderTimeout,launchBrowser,openModel} from './browser.mjs'
@@ -13,7 +14,8 @@ const mode=modes.includes(args[0])?args.shift():'--quick'
 const scopes=[...new Set(args)]
 if(['--full','--export'].includes(mode)&&args.length)throw Error('此模式不接受区域参数')
 checkScopes(scopes,mode==='--preview')
-const stage='output/build/',tmp=stage+'model.bundle',target='../打开全屋模型.html'
+// Windows Chrome 通过 file: 检查临时网页时需要 HTML 扩展名。
+const stage='output/build/',tmp=stage+'model.bundle.html',target='../打开全屋模型.html'
 const full=mode==='--full',exportModels=full||mode==='--export'
 const buildWeb=!['--export','--check'].includes(mode)
 const start=performance.now()
@@ -29,7 +31,7 @@ async function bundle(){
  const js=await build({stdin:{contents:icons(read('app.js')),resolveDir:process.cwd()},format:"esm",bundle:true,write:false,minify:true,target:'chrome110'})
  const photos={'浅木横纹.png':'data:image/png;base64,'+fs.readFileSync('浅木横纹.png').toString('base64')}
  for(const [name,type] of [['A4侯工户型图.jpg','jpeg'],['A4开发商户型图.png','png']]){
-  photos[name]='data:image/'+type+';base64,'+fs.readFileSync('../素材/户型图/'+name).toString('base64')
+  photos[name]='data:image/'+type+';base64,'+fs.readFileSync(plans+name).toString('base64')
  }
  const photoDir='../素材/室内实拍/'
  const photoNames=new Map(fs.readdirSync(photoDir).map(name=>[name.toLowerCase(),name]))
@@ -43,47 +45,23 @@ async function bundle(){
  function embed(name,raw){
   sheets[name+'.svg']='data:image/svg+xml;base64,'+Buffer.from(raw).toString('base64')
  }
- for(const path of ['A4原始户型','餐厅双冰箱立面']){
-  embed(path.split('/').pop(),read('../'+path+'.svg'))
- }
- const eastDir='../儿童房平面/主卫与衣帽间/保留窄间/'
- embed('儿童房 B · 改门移冰箱',read(eastDir+'B-改门移冰箱.svg'))
- embed('儿童房 B · 冰箱朝北',read(eastDir+'B-改门移冰箱朝北.svg'))
- for(const [title,file] of [['全屋布置','东窗书桌'],['东窗书桌','东窗书桌局部平面'],['主卧厕间','主卧厕间放大平面']])
-  embed('儿童房 B · '+title,read(eastDir+'B-'+file+'.svg'))
- embed('儿童房家具平面 · 书架布局',read('../儿童房平面/家具布置/儿童房家具平面-竖井720×310-到顶书架.svg'))
- embed('洗烘机位尺寸',read('../双盆版/洗烘机位尺寸.svg'))
- embed('主卧厕间 · 北墙立面',read('../双盆版/主卧厕间-北墙立面.svg'))
- embed('两卧衣柜尺寸与立面',read('../双盆版/主卧床尾衣柜测算.svg'))
- embed('主卫 · 方案 B',read('../双盆版/主卫-方案B平面.svg'))
- {
-  const name='双盆 B',path='双盆版/双盆B'
-  const base='../'+path
-  for(const kind of ['','隐形门','内移门','巴士移门','幽灵门','谷仓门']){
-   const suffix='-主卫'+(kind||'原外移门')
-   embed(name+kind+'平面',read(base+suffix+'局部平面.svg'))
-   const src=read((kind?'output/build/双盆B':base)+suffix+'全屋平面.svg')
-   if(!src.includes('窄拉篮 250'))throw Error('缺少窄拉篮标注')
-   embed(name+kind+'全屋平面 · 窄拉篮',src)
-  }
- }
+ embed('A4原始户型',read(plans+'A4原始户型.svg'))
+ embed('主卫改儿童房 · 改门移冰箱',read(east+'02-冰箱朝西-全屋平面.svg'))
+ embed('主卫改儿童房 · 冰箱朝北',read(east+'03-冰箱朝北-全屋平面.svg'))
+ embed('主卫改儿童房 · 全屋布置',read(east+'01-原布局-全屋平面.svg'))
+ embed('主卫改儿童房 · 东窗书桌',read(east+'局部图/东窗书桌局部平面.svg'))
+ embed('主卫改儿童房 · 主卧厕间',read(east+'局部图/主卧厕间放大平面.svg'))
  const bundled=icons(read('index.tpl')).replace('/*APP*/',()=> 'const photos='+JSON.stringify(photos)+';const sheets='+JSON.stringify(sheets)+';(async()=>{'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'\n})().catch(e=>{window.onerror(e.message);console.error(e)})')+'\n<!--\n'+license+'\n-->'
  fs.writeFileSync(tmp,await compact(bundled,!full))
 }
 
 async function exportGLB(page){
  await page.screenshot({path:stage+'全屋预览.png'})
- const names=['A4精装现状.glb','A4双盆B.glb','A4双盆B-儿童房门C.glb','A4双盆B-主卫隐形门.glb','A4双盆B-主卫内移门.glb','A4双盆B-主卫巴士移门.glb','A4双盆B-主卫原外移门.glb','A4双盆B-主卫幽灵门.glb','A4双盆B-主卫谷仓门.glb','A4儿童房B.glb','A4儿童房B-改门移冰箱.glb','A4儿童房B-改门移冰箱朝北.glb']
+ const names=['A4精装现状.glb','A4主卫改儿童房.glb','A4主卫改儿童房-改门移冰箱.glb','A4主卫改儿童房-改门移冰箱朝北.glb']
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>{
-   if(i>=9){a4.choose(2);a4.setEastLayout(i-9);return}
-   a4.choose(i===0?0:1)
-   if(i>=2){
-    a4.setChildStyle(i===2?'C':'wood')
-    a4.setBathStyle(['inside','swing','inside','bus','original','ghost','barn'][i-2])
-    a4.doors.targets[2]=i===2?0:1
-    a4.doors.advance(2)
-   }
+   a4.choose(i===0?0:2)
+   if(i>0)a4.setEastLayout(i-1)
   },id)
   const p=page.waitForEvent('download',{timeout:120000})
   await page.evaluate(()=>a4.glb())
@@ -118,11 +96,14 @@ async function run(){
   if(!exportModels)await quickCheck(page,scopes)
   if(mode==='--preview')await previewAreas(page,scopes)
   if(errors.length)throw Error(errors.join('\n'))
-  for(const name of files)fs.copyFileSync(stage+name,'../'+name)
+  if(exportModels)fs.mkdirSync('../独立模型',{recursive:true})
+  for(const name of files)fs.copyFileSync(stage+name,(name.endsWith('.glb')?'../独立模型/':'../')+name)
   // 验证成功后才替换唯一入口。失败时旧网页仍可用。
   if(buildWeb){
-   if(fs.existsSync(target)&&fs.readFileSync(tmp).equals(fs.readFileSync(target)))log('网页内容未变')
-   else fs.renameSync(tmp,target)
+   if(fs.existsSync(target)&&fs.readFileSync(tmp).equals(fs.readFileSync(target))){
+    fs.unlinkSync(tmp)
+    log('网页内容未变')
+   }else fs.renameSync(tmp,target)
   }
  }finally{await browser.close()}
 }

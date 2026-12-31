@@ -12,7 +12,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A3, landscape
 from pypdf import PdfReader, PdfWriter
 
-OUT=Path(__file__).resolve().parents[1]/'儿童房平面'/'主卫与衣帽间'
+OUT=Path(__file__).resolve().parents[2]/'户型图'/'主卫改儿童房'/'主卫与衣帽间试排'
 # 竖井按 data.js、model.js，侯工图中井西净宽标 1570，另让出差值 60。
 SHAFT=(1630,1670,740,350)
 BACK=(1630,2020,740,140)

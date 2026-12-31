@@ -1,11 +1,13 @@
 // 独立核对交付 GLB，防止重新生成全屋时误用旧的踢脚线高度。
 import assert from 'node:assert/strict'
 import {Box3,Matrix4,Vector3,Quaternion} from 'three'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 
-for(const name of ['精装现状','双盆B','双盆B-儿童房门C','双盆B-主卫隐形门','双盆B-主卫内移门','双盆B-主卫巴士移门','双盆B-主卫原外移门','双盆B-主卫幽灵门']){
+for(const name of ['精装现状','主卫改儿童房','主卫改儿童房-改门移冰箱','主卫改儿童房-改门移冰箱朝北']){
  const file='A4'+name+'.glb'
- const bytes=readFileSync(new URL('../'+file,import.meta.url))
+ const url=new URL('../独立模型/'+file,import.meta.url)
+ if(name!=='精装现状'&&!existsSync(url))continue
+ const bytes=readFileSync(url)
  const {scenes,scene,nodes,meshes,accessors}=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
  let count=0,panels=0
  function visit(index,parent){

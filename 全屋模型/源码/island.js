@@ -1,4 +1,4 @@
-// 儿童房 B 两个布局共用。局部 X 从墙面向桌脚，Z 为桌宽方向，Y 为高度（mm）。
+// 主卫改儿童房三种布局共用。局部 X 从墙面向桌脚，Z 为桌宽方向，Y 为高度（mm）。
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mats} from './finish.js'

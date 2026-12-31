@@ -1,4 +1,4 @@
-"""从局改图生成儿童房 B 三版全屋平面及两张局部图。python3 plan-child-bare.py
+"""从局改图生成主卫改儿童房三版全屋平面及两张局部图。python3 plan-child-bare.py
 局部坐标以墙身西北内角 (5525, 2360) 为原点，东、南为正，单位 mm。
 """
 from copy import deepcopy
@@ -8,9 +8,9 @@ from math import hypot
 import subprocess
 from lxml import etree as E
 
-ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'A4主卫与衣帽间局改平面图.svg'
-OUT = ROOT / '儿童房平面' / '主卫与衣帽间' / '保留窄间'
+OUT = Path(__file__).resolve().parents[2] / '户型图' / '主卫改儿童房'
+DETAIL = OUT / '局部图'
+BASE = DETAIL / 'A4主卫与衣帽间局改平面图.svg'
 SVG = 'http://www.w3.org/2000/svg'
 INK = 'http://www.inkscape.org/namespaces/inkscape'
 S, I = '{'+SVG+'}', '{'+INK+'}'
@@ -175,7 +175,7 @@ HINGE, LEAF = REVEAL + OPENING - JAMB - 3, 704
 
 
 def validate_wc(base):
-    # 局改底图保留原始窄间，B 方案在独立副本中调整。
+    # 局改底图保留原始窄间，主卫改儿童房方案在独立副本中调整。
     floor=get(base,'floor-alcove')
     assert tuple(int(floor.get(t)) for t in ('x','y','width','height'))==(7135,4420,815,1615)
     assert (WC_X,WC_W,HINGE,WC_X+HINGE)==(7055,895,769,7824)
@@ -237,9 +237,9 @@ def wc_door(g):
 
 
 def wc_detail():
-    g=paper(2100,2970,'B · 主卧厕间放大平面')
-    txt(g,100,148,'B',110,teal,700,'start')
-    txt(g,225,145,'主卧厕间 · 放大平面',76,ink,700,'start')
+    g=paper(2100,2970,'主卫改儿童房 · 主卧厕间放大平面')
+    txt(g,100,145,'主卫改儿童房',72,teal,700,'start')
+    txt(g,575,145,'主卧厕间 · 放大平面',72,ink,700,'start')
     txt(g,2000,141,'上北下南   /   1∶10   /   mm',42,mute,500,'end')
     path(g,'M100 215H2000',ink,4)
     a=group(g,610,770)
@@ -291,6 +291,21 @@ def wc_detail():
     return g
 
 
+def door_layer(parent,style):
+    layer=node(parent,'g',data_child_door=style)
+    if style!='hidden':layer.set('display','none')
+    return layer
+
+
+def sliding_door(parent,x,z,sw):
+    # 餐厅一侧，虚线为关门位、实线为南移 810 后的开门位。
+    g=group(parent,x,z,data_leaf_mm=860,data_travel_mm=810)
+    node(g,'title').text='儿童房幽灵门 · 餐厅侧向南滑 810'
+    box(g,0,0,38,860,'none',teal,sw,stroke_dasharray='32 22')
+    box(g,0,810,38,860,'#b7dcd4',teal,sw)
+    path(g,'M142 195V691m-50 -82 50 82 50 -82',teal,sw*1.4)
+
+
 def local(g,k,dimensioned=False):
     top=wall_top(k)
     box(g,0,0,2450,SHAFT_NORTH,'#faf8f1')
@@ -321,19 +336,27 @@ def local(g,k,dimensioned=False):
     if k=='B':
         # 餐厅完成面外移 35，门轴设于门板内缘 X=5403。
         for j in (120,888):box(g,-160,j,160,32,teal)
-        path(g,'M-122 885A730 730 0 0 0 608 155',teal,7,stroke_dasharray='32 26')
-        box(g,-122,155,730,38,'#c6e4dc',teal,6)
+        for style,label in [('hidden','隐形门'),('wood','普通门'),('ghost','幽灵门')]:
+            d=door_layer(g,style)
+            if style=='ghost':
+                sliding_door(d,-210,90,7)
+            else:
+                x,depth=(-122,38) if style=='hidden' else (0,42)
+                path(d,f'M{x} 885A730 730 0 0 0 {x+730} 155',teal,7,stroke_dasharray='32 26')
+                box(d,x,155,730,depth,'#c6e4dc' if x else oak,teal,6)
+                if style=='wood':path(d,'M645 197v48h-125M645 155v-48h-125',ink,10)
+            txt(d,197 if dimensioned else -206,462 if dimensioned else 439,label,82,teal,650)
     else:
         for j in (120,885):box(g,-100,j,100,35,teal)
         path(g,'M0 885A730 730 0 0 0 730 155',teal,7,stroke_dasharray='32 26')
         box(g,0,136,730,38,'#c6e4dc',teal,6)
         path(g,'M650 174v37h-68',teal,9)
     if dimensioned:
-        txt(g,197,462,'隐形门',82,teal,650)
+        if k!='B':txt(g,197,462,'入口',82,teal,650)
         path(g,'M65 570H290l-55 -30m55 30-55 30',teal,10)
     else:
         path(g,'M-344 531H75l-65 -36m65 36-65 36',teal,12)
-        txt(g,-206 if k=='B' else -184,439,'隐形门' if k=='B' else '入口',85,teal,600)
+        if k!='B':txt(g,-184,439,'入口',85,teal,600)
         txt(g,-184,673,'800',83,teal,600)
     if k=='B':
         wc=group(g,1530,2060)
@@ -448,9 +471,9 @@ def detail_dimensions(parent):
 
 
 def detail_b():
-    g=paper(2100,2970,'B · 儿童房与主卧厕间平面')
-    txt(g,105,155,'B',110,teal,700,'start')
-    txt(g,225,150,'儿童房与主卧厕间',78,ink,700,'start')
+    g=paper(2100,2970,'主卫改儿童房 · 儿童房与主卧厕间平面')
+    txt(g,105,150,'主卫改儿童房',72,teal,700,'start')
+    txt(g,580,150,'儿童房与主卧厕间',72,ink,700,'start')
     txt(g,1995,145,'上北下南   /   1∶20   /   mm',42,mute,500,'end')
     path(g,'M105 230H1995',ink,4)
     local(group(g,465,555,scale=.5),'B',dimensioned=True)
@@ -562,7 +585,7 @@ def whole(k,moved=False):
                 r.set('x','7110');r.set('width','90')
             else:f.remove(r)
     if k=='B':
-        g.find(S+'title').text='A4 儿童房与主卧厕间平面 · B 东窗书桌'
+        g.find(S+'title').text='A4 主卫改儿童房 · 原布局 · 东窗书桌'
         g.find(S+'desc').text='儿童房内侧不计饰面。窄间改主卧厕间，保留原地面、竖井，复用原衣帽间整套门，向北内开。'
         get(g,'floor-alcove').attrib.update({'x':str(WC_X),'width':str(WC_W),'height':str(WC_D),I+'label':'主卧厕间 · 原地面'})
         for key in ('opening-south','swing-south'):
@@ -616,6 +639,18 @@ def whole(k,moved=False):
             rect.attrib.update({'x':str(x),'y':'0','height':'160','width':'32'})
         swing.find(S+'rect').set('x','0')
         swing.remove(swing.findall(S+'path')[-1])
+        a.set(I+'label','儿童房门洞 800')
+        a.find(S+'title').text='儿童房门洞 800'
+        swing.set('data-child-door','hidden')
+        parent=swing.getparent()
+        wood=door_layer(parent,'wood')
+        wood.set('transform','translate(5525 2515)')
+        wood.set('data-leaf-mm','730')
+        node(wood,'title').text='儿童房普通门 · 北铰内开 · 木饰面'
+        path(wood,'M0 730A730 730 0 0 0 730 0',teal,14,stroke_dasharray='52 32')
+        box(wood,0,0,730,42,oak,teal,14)
+        path(wood,'M645 42v48h-125M645 0v-48h-125',ink,14)
+        sliding_door(door_layer(parent,'ghost'),5315,2450,14)
     a=get(g,'opening-7')
     a.findall(S+'rect')[0].set('height','200')
     for ident in ('infill','new-partition'):
@@ -636,14 +671,14 @@ def whole(k,moved=False):
         whole_dimensions(g)
         dining_island(g,moved)
     for a in get(g,'sheet').findall(S+'text'):
-        if a.text=='局改平面图':a.text='儿童房与主卧厕间平面' if k=='B' else '儿童房家具平面'
-        if a.text.startswith('主卫与衣帽间'):a.text=k+'  /  '+p['name']
+        if a.text=='局改平面图':a.text='主卫改儿童房' if k=='B' else '儿童房家具平面'
+        if a.text.startswith('主卫与衣帽间'):a.text=('原布局' if k=='B' else k)+'  /  '+p['name']
         if a.get('y')=='13090':a.text='儿童房按墙身内边试排，竖井包覆保留，其他房间沿用局改图。床从床尾上下，侧边余量不作通道。'
         if a.get('y')=='13400':a.text='门洞标注为预留宽度。拆改前须现场复核墙厚、承重属性、竖井包覆及原湿区改卧室条件。'
         if k=='B' and a.get('y')=='13090':
             a.text='儿童房西侧为北铰内开隐形门，到顶书柜背靠东墙，开口朝西。主卧厕间保留原地面，墙排、支架及防水待核。'
     for x,heading,lines in [
-        (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
+        (-3460,'儿童房  /  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
         (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('到顶书柜' if k=='B' else '书柜','book'),('座椅','chair')]])]:
         if k=='B' and x<0:
             lines=['北段  2450 × 1710','南段  1405 × 1990','厕间  895 × 1560（含水箱墙）']
@@ -653,12 +688,23 @@ def whole(k,moved=False):
     return g
 
 
+def door_notes(g):
+    sheet=get(g,'sheet')
+    note=next(t for t in sheet.findall(S+'text') if t.get('y')=='13090')
+    for key,description in [('wood','儿童房普通门沿用主卧木饰面和黑色执手，北铰内开。'),('ghost','儿童房幽灵门沿餐厅墙面向南滑 810，门背藏轨。')]:
+        text=deepcopy(note)
+        text.text=description+('主卧西墙新开隐形门，尺寸和开洞条件待复核。' if '主卧北门' in note.text else '门洞 800，五金与墙体条件待复核。')
+        door_layer(sheet,key).append(text)
+    note.set('data-child-door','hidden')
+    return g
+
+
 def moved_plan(north=False):
     """沿用底图完成面坐标，主卧北墙内面 y=6185，模型中为 6180。"""
     g=whole('B',moved=True)
     name='改门移冰箱朝北' if north else '改门移冰箱'
     direction,side=('北','东') if north else ('西','南')
-    g.find(S+'title').text='A4 儿童房 B · '+name
+    g.find(S+'title').text='A4 主卫改儿童房 · '+name
     g.find(S+'desc').text=f'主卧北门封墙，西墙新开隐形门。双冰箱柜门朝{direction}，{side}侧紧贴墙面。'
     f=get(g,'wall-finishes')
     for r in [get(g,'wall-15-part-0')]+[f.find(S+f'rect[@x="{x}"][@y="6160"]') for x in (4050,4275)]:
@@ -699,14 +745,14 @@ def moved_plan(north=False):
     old=get(g,'dim-餐厅南侧开间')
     old.getparent().remove(old)
     for a in get(g,'sheet').findall(S+'text'):
-        if a.text.startswith('B  /'):a.text='B  /  '+name
+        if a.text.startswith('原布局  /'):a.text='冰箱朝'+direction+'  /  东窗书桌'
         if a.get('y')=='13090':a.text='主卧北门封墙，西墙新开隐形门，北铰内开。门洞暂按 910 × 2260，距北墙 80 mm。'
         if a.get('y')=='13400':a.text=f'双冰箱柜朝{direction}，合计 1200 × 600，{side}侧贴墙，需复核拉手开门余量。开洞前须核实承重属性、门头及管线。'
-    return g
+    return door_notes(g)
 
 
-def save(g,name,width):
-    file=OUT/(name+'.svg')
+def save(g,name,width,dest=OUT):
+    file=dest/(name+'.svg')
     E.indent(g,space='  ')
     E.ElementTree(g).write(str(file),encoding='utf-8',xml_declaration=True,pretty_print=True)
     subprocess.run(['inkscape',str(file),'-w',str(width),'-o',str(file.with_suffix('.png'))],check=True)
@@ -714,9 +760,9 @@ def save(g,name,width):
 
 if __name__=='__main__':
     validate()
-    OUT.mkdir(parents=True,exist_ok=True)
-    save(moved_plan(),'B-改门移冰箱',3720)
-    save(moved_plan(north=True),'B-改门移冰箱朝北',3720)
-    save(detail_b(),'B-东窗书桌局部平面',2100)
-    save(wc_detail(),'B-主卧厕间放大平面',2100)
-    save(whole('B'),'B-东窗书桌',3720)
+    DETAIL.mkdir(parents=True,exist_ok=True)
+    save(moved_plan(),'02-冰箱朝西-全屋平面',3720)
+    save(moved_plan(north=True),'03-冰箱朝北-全屋平面',3720)
+    save(detail_b(),'东窗书桌局部平面',2100,DETAIL)
+    save(wc_detail(),'主卧厕间放大平面',2100,DETAIL)
+    save(door_notes(whole('B')),'01-原布局-全屋平面',3720)

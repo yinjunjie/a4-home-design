@@ -1,3 +1,4 @@
+import {plans} from './drawing-paths.mjs'
 // 由原始模型数据生成 01 精装现状。二维 x,y 对应三维 x,z，单位 mm。
 import { writeFileSync } from 'node:fs'
 import { walls as modelWalls, floors as modelFloors, spaces, bedroomDoor, windowStyles, balconyPanels, utilityBasin, southRail } from './data.js'
@@ -508,5 +509,5 @@ end()
 end()
 emit('</svg>')
 const svg=out.join('\n')+'\n'
-if(structure)writeFileSync(new URL('../A4原始户型.svg',import.meta.url),svg)
+if(structure)writeFileSync(new URL(plans+'A4原始户型.svg',import.meta.url),svg)
 else process.stdout.write(svg)
