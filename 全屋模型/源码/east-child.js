@@ -1,3 +1,4 @@
+import {closetLeaf,closetFrame} from './closet-door.js'
 // 东窗书桌 B。与 plan-child-bare.py 共用墙身内角 (5525,2360)，单位 mm。
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -27,8 +28,8 @@ export const eastViews={
  38:['局部俯视'],39:['隐形门正面',1,[3470,3850,5365,3050,1290,-.04,68]],
  40:['东窗书桌',6,[5770,3730,7550,3110,1300,-.24,72]],
  41:['床尾看床',6,[6170,2670,6410,5730,1430,-.33,72]],
- 42:['主卧看门',4,[7300,7940,7520,5990,1340,-.12,67]],
- 43:['厕间内景',5,[7540,5855,7470,4620,1430,-.53,90]],
+ 42:['主卧看门',4,[7300,8040,7480,5990,1270,-.10,71]],
+ 43:['厕间内景',5,[7500,5810,7430,4620,1430,-.53,90]],
  44:['厕间俯视'],45:['到顶书柜',6,[5880,3280,7800,2650,1600,.065,72]]
 }
 export function eastLayout({walls,floors,spaces,measures},moved){
@@ -41,26 +42,27 @@ export function eastLayout({walls,floors,spaces,measures},moved){
   measures.push([4050,masterStart,4050,masterEnd],moved===2?[4165,5625,5365,5625]:[5065,movedFridges.start,5065,movedFridges.end])
  }
  spaces[1].note+=moved?'岛台靠厨房南墙，餐桌向南伸。':'岛台靠西墙，餐桌向东伸。'
- spaces[5]={name:'主卧厕间',size:'815 × 1615',area:'约 1.32 ㎡',view:eastViews[43][2],photos:[],
-  note:'保留原地面。壁挂马桶背靠竖井，西墙挂迷你盆。墙排、支架和防水条件待核实。'}
- spaces[6]={name:'儿童房',size:'北段 2450 · 南段 1485 · 进深 3700',area:'约 7.14 ㎡',view:eastViews[40][2],photos:['主卫'],
+ spaces[5]={name:'主卧厕间',size:'895 × 1560',area:'约 1.40 ㎡',view:eastViews[43][2],photos:[],
+  note:'整套复用原衣帽间门，右铰内开。壁挂马桶背靠竖井，西墙挂迷你盆。墙排、支架和防水条件待核实。'}
+ spaces[6]={name:'儿童房',size:'北段 2450 · 南段 1405 · 进深 3700',area:'约 6.99 ㎡',view:eastViews[40][2],photos:['主卫'],
   note:'原主卫与衣帽间合并。桌面左端的到顶书柜背靠东墙，开口朝西，西侧为隐形门，床头朝南，从床尾上下床。实景为改造前。'}
- floors[5]=[7135,4420,7950,6035,5,'oak']
+ floors[5]=[7055,4420,7950,5980,5,'oak']
  floors[6]=[5525,2360,7975,4070,6,'oak']
- floors.push([5525,4070,7010,6060,6,'oak'])
+ floors.push([5525,4070,6930,6060,6,'oak'])
  // 只替换原双卫间墙以南。北侧客卫、家政阳台与精装共用。
  walls[8]=['z',5400,5550,1200,2120,[[1240,2050,0,2200,'门','客卫']]]
  walls[9]=['x',2120,2360,5400,7920,[]]
  walls[10]=['z',7920,8160,0,2360,[]]
- walls[11]=['z',7010,7135,4070,6060,[]]
+ walls[11]=['z',6930,7055,4070,6060,[]]
  walls[12]=['z',5400,5525,2360,6060,[[2480,3280,0,2200,'门','儿童房']]]
- walls[13]=['x',6035,6180,7135,7950,[[7200,7900,0,2200,'门','主卧厕间']]]
- walls.push(['z',7975,8160,2360,4420,[[3030,4010,900,2260,'窗','儿童房东侧窗']]],
+ walls[13]=['x',5980,6180,7055,7950,[[7082,7862,0,2200,'门','主卧厕间']]]
+ // 竖井保留原位，补齐隔墙西移后留下的 80 mm 空隙。
+ walls.push(['x',4070,4420,7055,7135,[]],['z',7975,8160,2360,4420,[[3030,4010,900,2260,'窗','儿童房东侧窗']]],
   ['z',7950,8160,4420,6180,[]],['z',7920,8160,6180,9770,[]],
-  ['x',6060,6180,5400,7135,[]])
- measures[6]=[7135,5370,7950,5370]
+  ['x',6060,6180,5400,7055,[]])
+ measures[6]=[7055,5370,7950,5370]
  measures[7]=[5525,3380,7975,3380]
- measures.push([5525,5370,7010,5370],[5680,2360,5680,6060],[7800,4420,7800,6035])
+ measures.push([5525,5370,6930,5370],[5680,2360,5680,6060],[7800,4420,7800,5980])
 }
 
 export function buildEast(api,caps,moved){
@@ -69,16 +71,16 @@ export function buildEast(api,caps,moved){
   return add(new RoundedBoxGeometry(w/1000,h/1000,d/1000,4,r/1000),key,x+w/2,y+h/2,z+d/2,name)
  }
  group('儿童房 · 睡眠区')
- block(5790,4040,1200,2000)
- box(5840,4090,1100,1900,0,210,'wood','床台内收底座')
- soft(5790,4040,1200,2000,190,150,'maple',24,'儿童房 B · 床台')
- soft(5790,6000,1200,40,340,580,'maple',20,'床头板')
- soft(5810,5928,1160,72,454,440,'sage',34,'床头软包')
- soft(5800,4050,1180,1940,340,135,'white',42,'床垫')
- soft(5810,4045,1160,1390,443,108,'sage',53,'棉被')
- soft(5807,5310,1166,162,530,51,'paper',25,'翻边')
- for(let i=0;i<3;i++)soft(5845,4180+29*i,1090,10,550,3,'paper',1,'被面织带')
- soft(5970,5510,840,380,475,165,'white',80,'枕头')
+ block(5710,4040,1200,2000)
+ box(5760,4090,1100,1900,0,210,'wood','床台内收底座')
+ soft(5710,4040,1200,2000,190,150,'maple',24,'儿童房 B · 床台')
+ soft(5710,6000,1200,40,340,580,'maple',20,'床头板')
+ soft(5730,5928,1160,72,454,440,'sage',34,'床头软包')
+ soft(5720,4050,1180,1940,340,135,'white',42,'床垫')
+ soft(5730,4045,1160,1390,443,108,'sage',53,'棉被')
+ soft(5727,5310,1166,162,530,51,'paper',25,'翻边')
+ for(let i=0;i<3;i++)soft(5765,4180+29*i,1090,10,550,3,'paper',1,'被面织带')
+ soft(5890,5510,840,380,475,165,'white',80,'枕头')
  group('儿童房 · 东窗书桌')
  block(7405,2370,550,1700)
  box(7405,2370,550,1700,718,32,'maple','儿童房 B · 连续桌面')
@@ -119,12 +121,12 @@ export function buildEast(api,caps,moved){
  for(const z of [3045,3395])round(6952,z,455,13,335,'wood')
  soft(6925,3000,60,440,634,200,'sage',28,'椅背')
  group('主卧厕间 · 洁具')
- block(7135,4420,815,200)
- box(7135,4420,815,200,0,1175,'wcStone','儿童房 B · 隐蔽水箱墙')
- box(7135,4420,815,200,1175,25,'wcTop','水箱台面')
- box(7422.5,4620,240,6,925,150,'wcMetal','冲水面板')
- for(const [x,r] of [[7495,38],[7590,26]])round(x,4630,1000,r,9,'wcButton','z')
- const cx=7542.5
+ block(7055,4420,895,200)
+ box(7055,4420,895,200,0,1175,'wcStone','儿童房 B · 隐蔽水箱墙')
+ box(7055,4420,895,200,1175,25,'wcTop','水箱台面')
+ box(7382.5,4620,240,6,925,150,'wcMetal','冲水面板')
+ for(const [x,r] of [[7455,38],[7550,26]])round(x,4630,1000,r,9,'wcButton','z')
+ const cx=7502.5
  block(cx-180,4620,360,480)
  soft(cx-176,4620,352,270,151,239,'white',42,'壁挂座便器 · 挂墙端')
  const bowl=round(cx,4860,125,178,265,'white','y',112)
@@ -137,18 +139,18 @@ export function buildEast(api,caps,moved){
   const geom=new T.ExtrudeGeometry(seat,{depth:.022,bevelThickness:.005,bevelSize:.005,bevelSegments:4,curveSegments:24})
   add(geom.rotateX(-Math.PI/2),key,cx,y+5,4620,'壁挂马桶 · '+name)
  }
- block(7135,5230,170,320)
- counter(api,7135,5230,170,320,840,112,'white','主卧厕间 · 迷你台盆',[[16,72,138,230,96,'basin']])
- round(7220,5267,840,19,125,'chrome')
- round(7220,5310,954,11,95,'chrome','z')
- round(7220,5351,930,11,24,'chrome')
- round(7220,5417,590,17,138,'chrome')
- round(7178,5417,606,17,85,'chrome','x')
- box(7135,5220,14,340,1030,805,'wcMetal','小盆镜框')
- const mirror=box(7149+2.5-163,5390-2.5,326,5,1037,791,'mirror','小盆镜面')
+ block(7055,5160,170,320)
+ counter(api,7055,5160,170,320,840,112,'white','主卧厕间 · 迷你台盆',[[16,72,138,230,96,'basin']])
+ round(7140,5197,840,19,125,'chrome')
+ round(7140,5240,954,11,95,'chrome','z')
+ round(7140,5281,930,11,24,'chrome')
+ round(7140,5347,590,17,138,'chrome')
+ round(7098,5347,606,17,85,'chrome','x')
+ box(7055,5150,14,340,1030,805,'wcMetal','小盆镜框')
+ const mirror=box(7069+2.5-163,5320-2.5,326,5,1037,791,'mirror','小盆镜面')
  mirror.rotation.y=Math.PI/2
  group('顶面')
- for(const [x,z] of [[6540,3430],[6400,5120],[7540,5320]]){
+ for(const [x,z] of [[6540,3430],[6320,5120],[7500,5320]]){
   round(x,z,2682,83,18,'white')
   round(x,z,2679,72,3,'light')
  }
@@ -165,7 +167,6 @@ export function buildEast(api,caps,moved){
   pivot.position.set(x/1000,0,z/1000)
   layers['门窗'].add(pivot)
   const attach=m=>{pivot.add(m);return m}
-  const end=sign*(length-112)
   if(flush){
    // 本地 X 沿门扇，Z 指向餐厅。双面指槽共用中间背板，不凸出完成面。
    const shape=new T.Shape()
@@ -179,21 +180,25 @@ export function buildEast(api,caps,moved){
    attach(box(u,17,20,4,930,180,'trim','隐形门 · 指槽内衬'))
    for(const v of [1,32])attach(box(u+17,v,3,5,930,180,'brass','隐形门 · 扣边'))
   }else{
-   attach(box(-length,-19,length,38,12,2136,'maple',name+' · 内开门'))
-   attach(round(end,0,985,25,82,'coal','z'))
-   for(const side of [-1,1]){
-    attach(round(end,side*42,985,10,42,'coal','z'))
-    attach(round(end-sign*44,side*63,985,9,88,'coal','x'))
-   }
+   pivot.userData={side:'right',opening:780,leaf:length}
+   closetLeaf(pivot,(_,label,x,y,z,w,h,d,key)=>attach(box(x-w/2,z-d/2,w,d,y-h/2,h,key,label)))
   }
   const cut=new T.Group()
   cut.position.copy(pivot.position)
-  const top=new T.Mesh(new T.BoxGeometry(length/1000,.004,.038),new T.MeshBasicMaterial({color:flush?0xc5bbae:0x987252}))
-  top.position.set(sign*length/2000,(CUT+2)/1000,flush?.019:0)
+  const top=new T.Mesh(new T.BoxGeometry(length/1000,.004,flush ? .038 : .040),new T.MeshBasicMaterial({color:flush?0xc5bbae:0x987252}))
+  top.position.set(sign*length/2000,(CUT+2)/1000,flush ? .019 : .020)
   cut.add(top);caps.add(cut)
   return {pivot,cut,length,sign,flush}
  }
- const fittings={wc:leaf('主卧厕间',7865,6035,630,-1),child:leaf('儿童房',5403,2515,730,1,true)}
+ // 780 洞口，左右门框各 35，门缝各 3。包墙深 200 暂按原门细模试排。
+ closetFrame(box,7082,5980)
+ box(7082,5980,780,200,2160,40,'door','原衣帽间 · 上门框')
+ for(const [x,z,w,d] of [[7082,5980,35,200],[7827,5980,35,200],[7058,6179,59,34],[7827,6179,59,34]]){
+  block(x,z,w,d,false)
+  caps.add(box(x,z,w,d,CUT-2,3,'wood'))
+ }
+ for(const y of [210,1110,1920])round(7824,5979,y,8,79,'brass').name='厕间门合页'
+ const fittings={wc:leaf('主卧厕间',7824,5980,704,-1),child:leaf('儿童房',5403,2515,730,1,true)}
  if(moved){
   // 客厅饰面 X=4020，轴在门板内缘。框宽 37，净缝每侧 4.5。
   for(const z of [masterStart,masterEnd-37]){
@@ -229,8 +234,9 @@ export function eastDoors({wc,child,master}){
    const dx=x-pivot.position.x*1000,dz=z-pivot.position.z*1000,t=pivot.rotation.y
    const u=sign*(dx*Math.cos(t)-dz*Math.sin(t)),v=dx*Math.sin(t)+dz*Math.cos(t)
    if(flush)return Math.hypot(u-T.MathUtils.clamp(u,0,length),v-T.MathUtils.clamp(v,0,38))<=r
-   return Math.hypot(u-T.MathUtils.clamp(u,0,length),v)<r+19||
-    Math.abs(v)<r+72&&u>length-200-r&&u<length-112+r
+   // 原门本体位于门轴后 0..40，双侧拉手相对轴线为 -53..93。
+   return Math.hypot(u-T.MathUtils.clamp(u,0,length),v-T.MathUtils.clamp(v,0,40))<=r||
+    Math.hypot(u-T.MathUtils.clamp(u,509,635),v-T.MathUtils.clamp(v,-53,93))<=r
   })
  }
  function animation(model){

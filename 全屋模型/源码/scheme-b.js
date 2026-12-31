@@ -1,3 +1,4 @@
+import {closetLeaf,closetFrame} from './closet-door.js'
 import {buildBathEntry} from './bath-entry.js'
 import {buildStorage} from './wc-storage.js'
 import {fridgeFace,fridgeDepth,wallWest,wcWest,wcWidth,mainWC,nicheX,nicheWidth,nicheFront,nicheDepth,pipeWidth,base,ceiling,machineHeight,connector,depth,unitWidth,unitDepth,left,right,center,width,northFront,opening,bathEntry,wallBack,wallFace} from './laundry.js'
@@ -45,14 +46,7 @@ export const doubleB={
    m.position.set(x/1000,y/1000,z/1000);m.name=name;m.castShadow=m.receiveShadow=true;g.add(m);return m
   }
   const door=node('ClosetDoor_A',6308,5980)
-  local(door,'门芯',-352,1082,20,704,2140,36,'wood')
-  for(const side of [-1,1]){
-   local(door,'木饰面',-352,1082,20+side*19,698,2136,2,'veneer')
-   for(const y of [344,1860])local(door,'门扇嵌条',-352,y,20+side*20,696,5,2,'brass')
-   local(door,'锁座',-624,995,20+side*22,52,148,6,'coal')
-   local(door,'把手底座',-624,1010,20+side*44,19,20,42,'brass')
-   local(door,'门把手',-572,1010,20+side*64,126,20,18,'coal')
-  }
+  closetLeaf(door,local)
   const bathDoor=buildBathEntry(api,node,local)
   // 从主卧面向北。切换铰链时将锁座和把手一起换边，关门位置和门洞不动。
   const pins=[210,1110,1920].map(y=>{
@@ -72,9 +66,7 @@ export const doubleB={
    }
   }
   wcDoor.select('left')
-  for(const x of [6246,7015])box(x,6179,59,34,0,2220,'wood','原衣帽间 · 门套')
-  box(6246,6179,828,34,2164,58,'wood','原衣帽间 · 上门套')
-  for(const [x,w] of [[6270,35],[7015,35]])box(x,5980,w,200,0,2160,'door','原衣帽间 · 门框')
+  closetFrame(box,6270,5980)
   group('顶面')
   box(wcWest,basinWall,wcWidth,5980-basinWall,2540,160,'wcCeiling','厕间吊顶')
   box(7180,4530,740,basinWall-4530,ceiling,2700-ceiling,'wcCeiling','厕间柜上吊顶')

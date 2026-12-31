@@ -155,7 +155,7 @@ function buildShell(){
     }else run(p,q,-160,160,'sill',a,b,name+' · 门槛')
     group('顶面');run(p,q,H,100,'ivory')
     group('门窗')
-    if(east&&(name==='儿童房'||name==='主卧隐形门'))continue // 暗框及门板由 buildEast 生成
+    if(east&&(name==='儿童房'||name==='主卧隐形门'||name==='主卧厕间'))continue // 暗框及门板由 buildEast 生成
     if(name==='主卫移门')continue // 由各门款的门框单独收口
     const jamb=name==='儿童房'?40:35
     for(let u of [p-inset,q-jamb+inset]){
@@ -165,7 +165,6 @@ function buildShell(){
     run(p,q,top-45,45,'door',a-20,b+20)
     if(kind!=='推拉门'&&name!=='入户'){
      // 双盆 B 的原衣帽间门已由厕间左右铰交互接管。
-     if(east&&name==='主卧厕间')continue
      if(!addition||name!=='衣帽间')openLeaf({box,round,block},name,a,b,p,q)
      continue
     }
@@ -505,7 +504,7 @@ function detail2026(){
  }
  // 饰面随衣帽间门洞裁切，避免覆盖门套和通道。
  const [,,northFace,,,[ [closetStart] ]]=walls.find(w=>w[5].some(h=>h[5]===(east?'主卧厕间':'衣帽间')))
- for(let x of (east?[5420,6000,6580,7160]:[5420,6000]))box(x,northFace,Math.min(560,closetStart-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
+ for(let x of (east?[5420,6000,6580]:[5420,6000]))box(x,northFace,Math.min(560,closetStart-(east?24:0)-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
  for(let [z,n] of [[moved?7260:7180,1],[7480,3],[8180,2]]){
   for(let y of [340,1040]){
    if(n===1&&y>500)continue

@@ -1,4 +1,4 @@
-"""从局改图出儿童房全屋平面和三案对照。python3 plan-child-bare.py
+"""从局改图生成儿童房 B 三版全屋平面及两张局部图。python3 plan-child-bare.py
 局部坐标以墙身西北内角 (5525, 2360) 为原点，东、南为正，单位 mm。
 """
 from copy import deepcopy
@@ -32,7 +32,7 @@ plans = {
               chair=(1370,655,440,440), bed=(20,1680,1200,2000), angle=0,
               benefit='右侧采光，东窗前留空', trade='书柜靠入口，建议做矮柜并固定。'),
     'B': dict(name='东窗书桌', book=(2170,DESK_TOP,280,550), desk=(1880,DESK_TOP,550,SHAFT_NORTH-DESK_TOP),
-              chair=(1400,640,440,440), bed=(265,1680,1200,2000), angle=90,
+              chair=(1400,640,440,440), bed=(185,1680,1200,2000), angle=90,
               benefit='桌面左端到顶书柜 · 隐形门', trade='背靠东墙，开口朝西。整深桌面余长 1150。'),
     'C': dict(name='床尾横桌', book=(840,15,1400,280), desk=(760,1110,1000,520),
               chair=(980,635,440,440), bed=(20,1680,1200,2000), angle=180,
@@ -84,13 +84,13 @@ def validate():
     assert bx+bw == 2450 and bx-dx == 290 and by == dy and dl-bd == 1150
     assert bx+bw-(dx+dw) == 20  # 柜底补板宽度
     assert 3030-2360-(by+bd) == 110  # 柜体在东窗北侧墙段内
-    assert plans['B']['bed'][0] + plans['B']['bed'][2] == 1485-20
+    assert plans['B']['bed'][0] + plans['B']['bed'][2] == BED_W-20
     for k,p in plans.items():
         parts={n:p[n] for n in ['bed','desk','chair','book']}
         assert p['bed'][2:]==(1200,2000)
         for n,(x,y,w,h) in parts.items():
             assert x>=0 and y>=0 and y+h<=3700
-            limit=1485 if y+h>wall_top(k) else 1610 if y+h>SHAFT_NORTH else 2450
+            limit=(BED_W if k=="B" else 1485) if y+h>wall_top(k) else 1610 if y+h>SHAFT_NORTH else 2450
             assert x+w<=limit,(k,n)
             # 开门扫掠区，含执手余量
             assert hypot(x,max(0,y-155,155-y-h))>=800,(k,n)
@@ -164,26 +164,29 @@ def dim(g,x,y,n,vert=False):
 
 
 # 主卧厕间局部坐标以竖井南侧、西墙完成面交点为原点。
-WC_W, WC_D = 815, 1615
+BED_W, PARTITION = 1405, 125
+WC_X = 5525 + BED_W + PARTITION
+WC_W, WC_D = 7950 - WC_X, 1560
+OPENING, JAMB, REVEAL = 780, 35, 27
 TANK_D = 200
 PAN = ((WC_W-360)/2,TANK_D,360,480)
-BASIN = (0,810,170,320)
-HINGE, LEAF = 730, 630
+BASIN = (0,740,170,320)
+HINGE, LEAF = REVEAL + OPENING - JAMB - 3, 704
 
 
 def validate_wc(base):
+    # 局改底图保留原始窄间，B 方案在独立副本中调整。
     floor=get(base,'floor-alcove')
-    assert tuple(int(floor.get(t)) for t in ('x','y','width','height'))==(7135,4420,WC_W,WC_D)
-    door=get(base,'swing-south')
-    assert door.get('transform')==f'translate({7135+HINGE} {4420+WC_D}) rotate(180)'
-    assert int(door.get('data-leaf-mm'))==LEAF
+    assert tuple(int(floor.get(t)) for t in ('x','y','width','height'))==(7135,4420,815,1615)
+    assert (WC_X,WC_W,HINGE,WC_X+HINGE)==(7055,895,769,7824)
+    assert OPENING == LEAF + 2*(JAMB+3)
     for x,y,w,d in (PAN,BASIN):
         assert 0<=x<x+w<=WC_W and TANK_D<=y<y+d<=WC_D
         # 用整圆包住内开门扇的扫掠扇区，另计 70 mm 余量。
         assert hypot(max(0,HINGE-x-w),WC_D-y-d) > LEAF+70
-    assert PAN[1]+PAN[3]<BASIN[1] and WC_D-PAN[1]-PAN[3]==935
-    assert WC_W-BASIN[2]==645
-    assert HINGE-63-BASIN[2]==497 and BASIN[1]<WC_D-518<BASIN[1]+BASIN[3]
+    assert PAN[1]+PAN[3]<BASIN[1] and WC_D-PAN[1]-PAN[3]==880
+    assert WC_W-BASIN[2]==725
+    assert HINGE-93-BASIN[2]==506 and BASIN[1]<WC_D-572<BASIN[1]+BASIN[3]
 
 
 def wc_fittings(g,mode):
@@ -196,7 +199,7 @@ def wc_fittings(g,mode):
     edge='#416769'
     box(layer,0,0,WC_W,TANK_D,'#b8d7d1',edge,sw,id='B-cistern')
     box(layer,WC_W/2-122,42,244,115,'#eef8f6',edge,sw,13)
-    for x,r in [(367,33),(459,23)]:
+    for x,r in [(400,33),(495,23)]:
         node(layer,'circle',cx=x,cy=100,r=r,fill='white',stroke=edge,stroke_width=sw)
     x,y,w,d=PAN
     pan=group(layer,x,y,id='B-hung-wc',data_width_mm=w,data_depth_mm=d)
@@ -212,15 +215,25 @@ def wc_fittings(g,mode):
     box(basin,74,27,22,79,'white',edge,sw,7)
     node(basin,'circle',cx=85,cy=39,r=20,fill=water,stroke=edge,stroke_width=sw)
     if not fine:
-        txt(layer,460,884,'主卧厕间',112 if mode=='whole' else 94,ink,700)
-        if mode=='local':txt(layer,410,992,'原地面',70,mute,550)
+        txt(layer,450,813,'主卧厕间',112 if mode=='whole' else 94,ink,700)
+        if mode=='local':txt(layer,400,921,'原地面',70,mute,550)
 
 
 def wc_door(g):
-    for x in (65,HINGE):box(g,x,WC_D,35,150,mute)
-    path(g,f'M{HINGE-LEAF} {WC_D}a{LEAF} {LEAF} 0 0 1 {LEAF} -{LEAF}',teal,5,stroke_dasharray='22 17')
-    box(g,HINGE-23,WC_D-LEAF,38,LEAF,'#e3f2e9',teal,5)
-    path(g,'M708 1097h-41v88',teal,7)
+    # 原衣帽间门，门扇右铰，主卧侧保留 828 mm 门套。
+    frame=node(g,'g',id='opening-south',data_width_mm=OPENING,data_depth_mm=200,
+               transform=f'translate({REVEAL} {WC_D})')
+    node(frame,'title').text='原衣帽间门 · 暂估洞宽 780，门墙厚 200'
+    box(frame,0,0,OPENING,200,'#f1f1ea')
+    for x in (0,OPENING-JAMB):
+        box(frame,x,0,JAMB,200,mute)
+    for x in (-24,OPENING-JAMB):
+        box(frame,x,199,59,34,brown)
+    door=node(g,'g',id='swing-south',data_leaf_mm=LEAF,transform=f'translate({HINGE} {WC_D}) rotate(180)')
+    node(door,'title').text='右铰内开 · 门扇 704'
+    path(door,f'M{LEAF} 0A{LEAF} {LEAF} 0 0 1 0 {LEAF}',teal,5,stroke_dasharray='22 17')
+    box(door,0,0,40,LEAF,'#e3f2e9',teal,5)
+    path(door,'M40 624H84 M84 635V509 M0 624H-44 M-44 635V509',teal,12)
 
 
 def wc_detail():
@@ -229,17 +242,18 @@ def wc_detail():
     txt(g,225,145,'主卧厕间 · 放大平面',76,ink,700,'start')
     txt(g,2000,141,'上北下南   /   1∶10   /   mm',42,mute,500,'end')
     path(g,'M100 215H2000',ink,4)
-    a=group(g,640,770)
+    a=group(g,610,770)
     box(a,0,0,WC_W,WC_D,'#f5ecdf',id='B-original-floor')
-    box(a,0,-350,840,350,'url(#pipe)',amber,5)
-    box(a,148,-257,520,164,'#fff1d0',r=16)
-    txt(a,408,-151,'保留竖井',65,amber,650)
-    box(a,-125,-350,100,2090,teal)
-    box(a,-25,-350,25,2090,rule)
-    box(a,815,0,25,1765,rule)
-    box(a,840,-350,200,2115,ink)
-    for x,w in [(-25,90),(765,75)]:
-        box(a,x,1615,w,150,rule)
+    box(a,0,-350,80,350,teal)
+    box(a,80,-350,840,350,'url(#pipe)',amber,5)
+    box(a,240,-257,520,164,'#fff1d0',r=16)
+    txt(a,500,-151,'保留竖井',65,amber,650)
+    box(a,-125,-350,100,2110,teal)
+    box(a,-25,-350,25,2110,rule)
+    box(a,895,0,25,1760,rule)
+    box(a,920,-350,200,2110,ink)
+    for x,w in [(-25,52),(807,113)]:
+        box(a,x,1560,w,200,rule)
         box(a,x,1640,w,100,ink)
     wc_door(a)
     wc_fittings(a,'enlarged')
@@ -249,29 +263,30 @@ def wc_detail():
         path(b,f'M-20 0H{length+20}',teal,3)
         for j in (0,length):path(b,f'M{j-13} 19l26 -38',teal,6)
         txt(b,length/2,-20,str(length),51,teal,650)
-    path(a,'M0 -370V-457 M815 -370V-457',rule,3)
+    path(a,'M0 -370V-457 M895 -370V-457',rule,3)
     measure(0,-425,WC_W)
-    for y in (0,200,680,1615):
-        path(a,f'M1055 {y}H{1370 if y in (0,1615) else 1210}',rule,3)
-    for y,n in [(200,200),(680,480),(1615,935),(1615,1615)]:
-        measure(1330 if n==1615 else 1175,y,n,True)
-    measure(170,842,645)
-    txt(a,492,911,'盆沿至东墙',39,mute,500)
-    path(a,'M170 1145V1260 M667 1190V1260',rule,3)
-    measure(170,1235,497)
-    txt(a,458,1335,'全开时盆沿至把手',39,mute,500)
-    txt(a,408,1890,'主卧侧入口  ·  门洞 700',49,teal,650)
+    for y in (0,200,680,WC_D):
+        path(a,f'M1135 {y}H{1420 if y in (0,WC_D) else 1280}',rule,3)
+    for y,n in [(200,200),(680,480),(WC_D,880),(WC_D,WC_D)]:
+        measure(1395 if n==WC_D else 1240,y,n,True)
+    measure(170,798,725)
+    txt(a,520,858,'盆沿至东墙',39,mute,500)
+    path(a,'M170 1060V1220 M676 1060V1220',rule,3)
+    measure(170,1195,506)
+    txt(a,424,1282,'全开时盆沿至把手',39,mute,500)
+    txt(a,447,1870,'复用原衣帽间门  ·  暂估洞宽 780',46,teal,650)
+    txt(a,447,1936,'门扇 704  /  门套 828  /  门墙 200（包墙深度待测）',38,mute,500)
     for y,x,heading,sub in [
         (100,116,'隐蔽水箱','墙前预留 200'),
         (441,255,'壁挂马桶','宽 360 × 深 480'),
-        (970,34,'迷你台盆','宽 320 × 深 170'),
+        (907,34,'迷你台盆','宽 320 × 深 170'),
         (1480,262,'保留原地面','不凿槽、不抬高')]:
         path(a,f'M-535 {y}H{x}',teal,4)
         node(a,'circle',cx=x,cy=y,r=9,fill=teal)
         txt(a,-535,y-35,heading,58,ink,650,'start')
         txt(a,-535,y+74,sub,44,mute,500,'start')
     path(g,'M100 2735H2000',ink,4)
-    txt(g,100,2820,'墙排试排  ·  给排水沿墙走，支架不在地面打孔。门扇向内开，需现场试站。',46,teal,600,'start')
+    txt(g,100,2820,'墙排试排  ·  给排水沿墙走，支架不在地面打孔。右铰内开，需现场试站。',46,teal,600,'start')
     txt(g,100,2905,'尺寸为估算。施工前核实排污口标高、排水坡度、免地锚支架受力、防水与改厕条件。',42,mute,450,'start')
     return g
 
@@ -280,14 +295,25 @@ def local(g,k,dimensioned=False):
     top=wall_top(k)
     box(g,0,0,2450,SHAFT_NORTH,'#faf8f1')
     if top>SHAFT_NORTH:box(g,0,SHAFT_NORTH,1610,top-SHAFT_NORTH,'#faf8f1')
-    box(g,0,top,1485,3700-top,'#faf8f1')
-    box(g,1610,2060,815,1615,'#f5ecdf' if k=='B' else '#f0f1ee')
+    bed_width=BED_W if k=='B' else 1485
+    box(g,0,top,bed_width,3700-top,'#faf8f1')
     for x,y,w,h in [(-100,-200,2750,200),(-100,0,100,120),(-100,920,100,2880),
-                    (2450,0,200,670),(2450,1650,200,2150),(0,3700,1675,100),(2375,3700,75,100)]:
+                    (2450,0,200,670),(2450,1650,200,2150)]:
         box(g,x,y,w,h,ink)
-    box(g,1485,top,100,3700-top,teal)
-    box(g,1585,top,25,3700-top,rule)
-    box(g,2425,2060,25,1615,rule)
+    box(g,bed_width,top,100,3700-top,teal)
+    box(g,bed_width+100,top,25,3700-top,rule)
+    if k=='B':
+        box(g,1530,1710,80,350,teal)
+        box(g,1530,2060,WC_W,WC_D,'#f5ecdf')
+        box(g,2425,2060,25,1760,rule)
+        for x,w in [(1530,27),(2337,113)]:box(g,x,3620,w,200,rule)
+        box(g,0,3700,1557,100,ink)
+        box(g,2337,3700,113,100,ink)
+    else:
+        box(g,1610,2060,815,1615,'#f0f1ee')
+        box(g,2425,2060,25,1615,rule)
+        box(g,0,3700,1675,100,ink)
+        box(g,2375,3700,75,100,ink)
     box(g,745,3700,780,100,'url(#fill-wall)',teal,6)
     box(g,2450,670,200,980,'#e0f2f5',mute,7)
     path(g,'M2515 670V1650M2585 670V1650M2450 712H2650M2450 1608H2650',mute,7)
@@ -310,7 +336,7 @@ def local(g,k,dimensioned=False):
         txt(g,-206 if k=='B' else -184,439,'隐形门' if k=='B' else '入口',85,teal,600)
         txt(g,-184,673,'800',83,teal,600)
     if k=='B':
-        wc=group(g,1610,2060)
+        wc=group(g,1530,2060)
         wc_door(wc)
         wc_fittings(wc,'local')
     else:
@@ -328,9 +354,9 @@ def local(g,k,dimensioned=False):
         detail_dimensions(g)
         return
     dim(g,0,-315,2450)
-    dim(g,0,3990,1485)
+    dim(g,0,3990,bed_width)
     dim(g,2880,3700,3700,True)
-    path(g,'M0 -218V-378M2450 -218V-378M0 3820V4030M1485 3820V4030M2680 0H2935M2680 3700H2935',rule,4)
+    path(g,f'M0 -218V-378M2450 -218V-378M0 3820V4030M{bed_width} 3820V4030M2680 0H2935M2680 3700H2935',rule,4)
     if k=='C':
         dim(g,20,1490,740)
         path(g,"M20 1510V1660",rule,4)
@@ -377,18 +403,18 @@ def detail_dimensions(parent):
     bed_x,bed_y,bed_w,bed_d=plans['B']['bed']
     chair_x,chair_y,_,chair_d=plans['B']['chair']
     desk_x,_,desk_w,_=plans['B']['desk']
-    assert (bed_x,1485-bed_x-bed_w,3700-bed_y-bed_d)==(265,20,20)
+    assert (bed_x,BED_W-bed_x-bed_w,3700-bed_y-bed_d)==(185,20,20)
     assert desk_x+desk_w+20==2450 and 120+800+790==SHAFT_NORTH==670+980+60
-    assert 1485+125+WC_W+25==2450 and SHAFT_NORTH+350+WC_D+25==3700
+    assert BED_W+PARTITION+WC_W+25==2450 and SHAFT_NORTH+350+WC_D+80==3700
     # 北墙、南墙与厕间均以各自内边为准。
     path(g,'M0 -216V-558M2450 -216V-558M1880 -216V-357M2430 -216V-357',rule,4)
     dimension(g,'north-width','儿童房北段内宽',0,-515,2450,size=102)
     dimension(g,'desk-front','西墙至桌沿',0,-308,desk_x)
     dimension(g,'desktop-depth','桌深',desk_x,-308,desk_w)
-    for x in (0,1485,1610,2425):
+    for x in (0,1405,1530,2425):
         path(g,f'M{x} 3825V4010',rule,4)
-    dimension(g,'south-width','儿童房南段内宽',0,3965,1485,size=100)
-    dimension(g,'alcove-width','主卧厕间净宽',1610,3965,WC_W,size=100)
+    dimension(g,'south-width','儿童房南段内宽',0,3965,BED_W,size=100)
+    dimension(g,'alcove-width','主卧厕间净宽',1530,3965,WC_W,size=100)
     # 西侧并列标总长、两段进深和门洞位置。
     for y,x in [(0,-765),(120,-295),(920,-295),(1710,-557),(3700,-765)]:
         path(g,f'M-172 {y}H{x}',rule,4)
@@ -417,8 +443,8 @@ def detail_dimensions(parent):
     txt(g,700,1430,'椅后通道',72,mute,500)
     dimension(g,'chair-to-bed','椅南端至床尾（南北投影）',1620,bed_y,bed_y-chair_y-chair_d,True,78)
     dimension(g,'bed-west','床西侧余量',0,2600,bed_x,size=80)
-    txt(g,865,2830,'东侧及床头各余 20',75,mute,550)
-    txt(g,2020,3550,'门洞 700',73,teal,600)
+    txt(g,785,2830,'东侧及床头各余 20',75,mute,550)
+    txt(g,1910,3535,'门洞 780',73,teal,600)
 
 
 def detail_b():
@@ -429,7 +455,7 @@ def detail_b():
     path(g,'M105 230H1995',ink,4)
     local(group(g,465,555,scale=.5),'B',dimensioned=True)
     path(g,'M105 2620H1995',ink,4)
-    txt(g,105,2710,'主卧厕间  ·  净宽 815 × 净长 1615，含水箱墙 200',51,teal,650,'start')
+    txt(g,105,2710,'主卧厕间  ·  净宽 895 × 净长 1560，含水箱墙 200',51,teal,650,'start')
     txt(g,105,2805,'儿童房按墙身内边估算，隔墙厚 125。床尾距北墙 1680，座椅 440 × 440。',46,ink,500,'start')
     txt(g,105,2890,'桌后留 20，柜前桌深 290，右侧桌面 1150 × 550。东窗距竖井 60。尺寸须复测。',41,mute,450,'start')
     return g
@@ -458,7 +484,7 @@ def sheet():
         txt(a,110,2483,f'书桌  {wh("desk")}   ·   书柜  {wh("book")}',44,teal,550,'start')
         txt(a,110,2577,p['trade'],43,mute,450,'start')
     path(g,'M100 2680H4100',ink,4)
-    txt(g,110,2785,'三案均从床尾上下床。床按外廓 1200 × 2000 试排，南段余宽合计 285，不作通道。',45,ink,600,'start')
+    txt(g,110,2785,'三案均从床尾上下床。床按外廓 1200 × 2000 试排，B 南段余宽 205，不作通道。',45,ink,600,'start')
     txt(g,110,2875,'仅扣除儿童房一侧墙面饰层，竖井包覆保留。尺寸为图纸估算，须复测床架和窗扇，核实原湿区改卧室条件。',40,mute,400,'start')
     txt(g,4090,2785,'西侧内开门 800  ·  东窗 980',43,teal,600,'end')
     txt(g,4090,2875,'A3 横向原大打印',40,mute,500,'end')
@@ -470,14 +496,14 @@ def whole_dimensions(g):
     layer.set(I+'label','儿童房与厕间内宽 · mm')
     dimension(layer,'north-width','儿童房北段内宽',5525,3805,2450,size=169)
     txt(layer,6590,3210,'儿童房',182,ink,700)
-    for x in (5525,7010,7135,7950):
+    for x in (5525,6930,7055,7950):
         path(layer,f'M{x} 6215V6610',rule,8)
-    dimension(layer,'south-width','儿童房南段内宽',5525,6530,1485,size=180)
-    dimension(layer,'alcove-width','主卧厕间净宽',7135,6530,WC_W,size=180)
+    dimension(layer,'south-width','儿童房南段内宽',5525,6530,BED_W,size=180)
+    dimension(layer,'alcove-width','主卧厕间净宽',WC_X,6530,WC_W,size=180)
     depth=get(g,'dim-alcove-depth')
-    depth.set('data-mm',str(WC_D))
-    depth.set(I+'label','主卧厕间净长 1615 mm')
-    depth.find(S+'title').text=depth.get(I+'label')
+    depth.getparent().remove(depth)
+    dimension(layer,'alcove-depth','主卧厕间净长',8740,5980,WC_D,True,198)
+    for y in (4420,5980):path(layer,f'M8220 {y}H8830',rule,9)
 
 
 def dining_island(g,moved):
@@ -537,17 +563,32 @@ def whole(k,moved=False):
             else:f.remove(r)
     if k=='B':
         g.find(S+'title').text='A4 儿童房与主卧厕间平面 · B 东窗书桌'
-        g.find(S+'desc').text='儿童房内侧不计饰面。窄间改主卧厕间，保留原地面、竖井与南侧内开门。'
-        get(g,'floor-alcove').set(I+'label','主卧厕间 · 原地面')
-        wc_fittings(group(g,7135,4420),'whole')
+        g.find(S+'desc').text='儿童房内侧不计饰面。窄间改主卧厕间，保留原地面、竖井，复用原衣帽间整套门，向北内开。'
+        get(g,'floor-alcove').attrib.update({'x':str(WC_X),'width':str(WC_W),'height':str(WC_D),I+'label':'主卧厕间 · 原地面'})
+        for key in ('opening-south','swing-south'):
+            old=get(g,key)
+            old.getparent().remove(old)
+        wc=group(g,WC_X,4420)
+        wc_door(wc)
+        wc_fittings(wc,'whole')
         top=2360+wall_top(k)
         wall=get(g,'new-partition')
+        wall.attrib.update({'x':'6930','y':str(top),'height':'1990'})
         lining=f.find(S+'rect[@x="7110"][@y="4320"]')
-        for r in (wall,lining):
-            bottom=int(r.get('y'))+int(r.get('height'))
-            r.set('y',str(top))
-            r.set('height',str(bottom-top))
-        get(g,'floor-combined').set('d',f'M5525 2360H7975V{top}H7010V6060H5525Z')
+        lining.attrib.update({'x':'7030','y':str(top),'height':'1990'})
+        box(get(g,'alterations'),7055,4070,80,350,'#148775',id='B-shaft-return')
+        get(g,'floor-combined').set('d',f'M5525 2360H7975V{top}H6930V6060H5525Z')
+        # 局改底图的主卧侧饰面止于 6185，复用门处改为 6180，门墙向北补足 200。
+        for r in f.findall(S+'rect'):
+            x,y=int(r.get('x')),int(r.get('y'))
+            if x in (7110,7900) and y==6035:
+                r.attrib.update({'x':'7055' if x==7110 else '7862','y':'5980',
+                                 'width':'27' if x==7110 else '113','height':'80'})
+            if x in (7050,7900) and y==6160:
+                r.attrib.update({'x':'7050' if x==7050 else '7862',
+                                 'width':'32' if x==7050 else '113','height':'20'})
+        get(g,'wall-13-part-1').set('width','32')
+        get(g,'wall-13-part-2').attrib.update({'x':'7862','width':'113','data-total-mm':'200'})
     else:
         get(g,'floor-combined').set('d','M5525 2360H7975V4070H7135V4320H7010V6060H5525Z')
     for id in ['dim-north-width','dim-south-width','dim-alcove-width','alteration-notes','wall-schedule','wall-basis']:
@@ -605,7 +646,7 @@ def whole(k,moved=False):
         (-3460,'儿童房  /  '+k+'  '+p['name'],['墙身内宽  2450  /  1485','总进深  3700','床外廓  1200 × 2000']),
         (5080,'家具尺寸（mm）',[n+f'  {max(p[t][2:])} × {min(p[t][2:])}' for n,t in [('书桌','desk'),('到顶书柜' if k=='B' else '书柜','book'),('座椅','chair')]])]:
         if k=='B' and x<0:
-            lines=['北段  2450 × 1710','南段  1485 × 1990','厕间  815 × 1615（含水箱墙）']
+            lines=['北段  2450 × 1710','南段  1405 × 1990','厕间  895 × 1560（含水箱墙）']
         a=group(g,x,10200)
         txt(a,0,0,heading,192,teal,700,'start')
         for j,line in enumerate(lines):txt(a,0,340+j*295,line,171,ink,500,'start')
@@ -678,6 +719,4 @@ if __name__=='__main__':
     save(moved_plan(north=True),'B-改门移冰箱朝北',3720)
     save(detail_b(),'B-东窗书桌局部平面',2100)
     save(wc_detail(),'B-主卧厕间放大平面',2100)
-    save(sheet(),'儿童房三案对照',4200)
-    for key,p in plans.items():
-        save(whole(key),key+'-'+p['name'],3720)
+    save(whole('B'),'B-东窗书桌',3720)

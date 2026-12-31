@@ -139,9 +139,9 @@ export function review(active,motion,preview,moved=false){
  <div class="choice">${eastButtons([38,39,40,45,41])}<button data-door="child"></button></div>
  <p class="sub">五层到顶书柜背靠东墙，朝西。柜前桌深 290 mm，右侧桌面 1150 × 550 mm。隐形门与餐厅墙板齐平，向内贴北墙开启。</p>
  </section><section class="doorCompare">
- <strong>主卧厕间 · 815 × 1615 mm</strong>
+ <strong>主卧厕间 · 895 × 1560 mm</strong>
  <div class="choice">${eastButtons([44,42,43])}<button data-door="hinge"></button></div>
- <p class="sub">门全开时盆沿至把手约 497 mm。保留原地面，墙排、固定支架及防水待核。改卧室前需核实上层用途与改造条件。</p>
+ <p class="sub">复用衣帽间整套门，暂按洞宽 780 mm、右铰内开。门全开时盆沿至把手约 506 mm。保留原地面，墙排、固定支架及防水待核。改卧室前需核实上层用途与改造条件。</p>
  </section>`:active?`<section class="doorCompare">
  <strong>主卧厕间 · 内开门对比</strong>
  <div class="choice">
