@@ -7,7 +7,7 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {createVariant} from './model.js'
 import {schemes} from './fitout.js'
 import {review,views} from './review.js'
-import {childDoors,eastDoors,eastSheets,eastViews,layoutSheets,northFridgeView} from './east-child.js'
+import {childDoors,eastDoors,eastSheets,roomViews,crossSheets,oldSheets,layoutSheets,northFridgeView} from './east-child.js'
 import {fullLength} from './island.js'
 
 // 保留精装现状和主卫改儿童房的原编号，已归档的方案不再构建。
@@ -16,8 +16,11 @@ const eastOptions=[0,1,2].map(index=>{
  layout.doors=eastDoors(layout.fittings)
  return layout
 })
-const layouts={0:createVariant(0,null),2:eastOptions[0]}
-const allLayouts=[layouts[0],...eastOptions]
+const crossLayout=createVariant(2,null,0,true)
+crossLayout.doors=eastDoors(crossLayout.fittings)
+const layouts={0:createVariant(0,null),2:crossLayout}
+let version='cross',eastViews=roomViews(version)
+const allLayouts=[layouts[0],crossLayout,...eastOptions]
 let active=2,focus=-1,moved=0
 let {home,layers,blocks,caps,walls,floors,spaces,measures,motion,doors:doorState}=layouts[active]
 import {H,CUT,photoViews} from './data.js'
@@ -127,7 +130,7 @@ function fit(){
  if(mode==='plan')size=Math.max(12.9*W/available,12.35*W/Math.max(1,V-88))
  ortho.left=-size/2;ortho.right=size/2;ortho.top=size*V/W/2;ortho.bottom=-ortho.top
  const mobileReview=panel==='variants'&&W<=860
- ortho.setViewOffset(W,V,(right-left)/2,mobileReview?V*.17:-6,W,V)
+ ortho.setViewOffset(W,V,(right-left)/2,mobileReview?V*.145:-12,W,V)
  ortho.updateProjectionMatrix()
  eye.setViewOffset(W,V,panel&&W>860?(panel==='variants'?190:110):0,mobileReview?V*.17:-10,W,V);invalidate()
 }
@@ -251,8 +254,8 @@ function paint(){
 function fold(state){$('rooms').hidden=state;$('reopen').hidden=!state;if(W)fit()}
 function drawingSource(name){
  const src=sheets[name+'.svg'],fittings=layouts[active].fittings
- const islandPlan=active===2&&layoutSheets.includes(name)
- if(!islandPlan&&!(active===2&&name===eastSheets[1]))return src
+ const islandPlan=active===2&&[...layoutSheets,...oldSheets.slice(0,3),crossSheets[0]].includes(name)
+ if(!islandPlan&&!(active===2&&[eastSheets[1],oldSheets[3]].includes(name)))return src
  const xml=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
  const drawing=new DOMParser().parseFromString(xml,'image/svg+xml')
  for(const part of drawing.querySelectorAll('[data-island-mm]')){
@@ -272,8 +275,18 @@ function content(){
  $('heading').textContent=names[panel]
  if(panel==='size'){
   out='<div class="note">图纸注明尺寸为推算值。模型仅供空间比较，定制和施工前需现场复测。</div><h3>'+schemes[active]+' · 双冰箱</h3>'+table([['型号','DRP930JEC × 2'],['单台宽 × 深 × 高','555 × 545 × 1772'],...(active===2&&moved?[['双柜合计',moved===2?'1200 × 600，朝北':'1200 × 600，朝西'],[moved===2?'柜东侧距墙面':'柜南侧距墙面','0（贴墙）'],[moved===2?'东侧冰箱开度':'南侧冰箱开度','约 83°，按现有拉手估算'],['主卧隐形门洞','910 × 2260，北侧留 80'],['门扇','827 × 2198，北铰内开']]:[['原位置占地','约 0.72 ㎡']])])+
-  (active===2?'<h3>主卫改儿童房 · 试排尺寸</h3>'+table([
-   ['床外廓','1200 × 2000'],['床区内宽','1405，床西余 185、东余 20'],['东窗书桌','1700 × 550，高 750'],['东墙到顶书柜','550 × 280，高 '+(H-750)+'，五层朝西'],['柜前桌深','290'],['右侧桌面','1150 × 550'],
+  (active===2?'<h3>主卫改儿童房 · 试排尺寸</h3>'+table(version==='cross'?[
+   ['儿童房 · 北段','2450 × 1710'],['儿童房 · 南段','1405 × 1990，沿用竖床隔墙'],['儿童房合计','约 6.99 ㎡，总进深 3700'],
+   ['横床','2000 × 1200'],['白色到顶柜','宽 1200，深 450，高 '+H+'，未扣安装缝'],['东窗','宽 980，窗台高 900，与床头重合 530，需核对开启'],
+   ['西墙书桌','1400 × 500，高 750'],['东窗下书架','宽 450，深 300，高 880。距窗台底 20，距床和竖井各 30'],['收椅后通道','705，桌沿至隔墙 905'],
+   ['西南门 · 原主卫门','暂按洞口 770 × 2200，门扇 700，南铰内开。书桌距门洞 170，餐厅侧南端余 25'],
+   ['主卧厕间','895 × 1560，含水箱墙 200'],['衣帽间门扇','704 × 2140，右铰内开，极简框每侧 18，门缝各 3'],
+   ['门洞 / 可用宽度','746 / 834，两侧各余 44，需现场复核'],['壁挂马桶 / 迷你盆','360 × 480 / 320 × 170']
+  ]:[
+   ...(version==='original'?[['单人床','1200 × 2000，床头朝南'],['东窗书桌','1150 × 550，高 750'],['左侧到顶衣柜','宽 550，深 570，高 '+H+'，距窗洞 110']]:[]),
+   ['儿童房 · 北段','2450 × 1710，约 4.19 ㎡'],['儿童房 · 南段','1405 × 1990，约 2.80 ㎡'],
+   ['儿童房合计','约 6.99 ㎡，总进深 3700，未扣饰面'],['转角至东墙','1045，含隔墙 125、补墙 80、竖井宽 840'],
+   ['西侧门洞','800 × 2200，北墙至洞口 120'],['东窗洞','980 × 1360，窗台高 900，距北墙 670、竖井 60'],['保留竖井','840 × 350'],
    ['儿童房 · '+childDoors[doorState.style].name,childDoors[doorState.style].size+' mm，'+childDoors[doorState.style].note],['主卧厕间','895 × 1560，含水箱墙'],['复用衣帽间门','暂估洞口 780 × 2200，门扇 704，右铰内开'],['门套外宽 / 门墙厚','828 / 200，包墙厚度待复测'],['壁挂马桶','360 × 480'],['水箱墙','深 200，高 1200'],
    ['西墙迷你盆','320 × 170，高 840'],['全开时盆沿至把手','约 506']
   ]):'')+
@@ -293,11 +306,12 @@ function content(){
   if(mode==='walk')out='<b>'+s.name+'</b><p>'+s.note+'</p>'+(s.photos.length?[...s.photos].sort((a,b)=>Number(b===matched)-Number(a===matched)).map(n=>figure(n)).join(''):'<p>暂无独立实景照片，请对照户型图。</p>')+'<button id="all" class="outline">查看全部照片</button>'
   else out='<b>新增视角</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 15px">'+Object.keys(photoViews).filter(k=>k.endsWith('视角')).map(n=>'<button class="soft match" data-name="'+n+'">'+n.replace('视角','')+' ↗</button>').join('')+'</div><p>点击照片放大，点击房间名进入对应空间。</p>'+spaces.map((o,i)=>o.photos.length?'<button class="soft jump" data-i="'+i+'">'+o.name+' ↗</button>'+o.photos.map(n=>figure(n)).join(''):'').join('')
  }else if(panel==='drawing'){
-  const names=active===2?[layoutSheets[moved],...eastSheets.slice(1),'A4原始户型']:['A4原始户型']
+  const names=active!==2?[]:version==='cross'?[...crossSheets]:version==='original'?[oldSheets[moved],oldSheets[3],eastSheets[2]]:[layoutSheets[moved],...eastSheets.slice(1)]
+  names.push('A4原始户型')
   out='<p>点击放大，再次点击查看细节。尺寸单位为毫米。</p>'+names.map(n=>figure(n,'.svg')).join('')+figure('A4侯工户型图','.jpg')+figure('A4开发商户型图','.png')
  }
- else if(panel==='variants')out=review(active,motion,preview,moved)
- else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。在「局改详情」的「儿童房门对比」切换隐形门、普通门和幽灵门，点开关按钮试开。主卫改儿童房 下可切换原布局、冰箱朝西和冰箱朝北，查看主卧西墙隐形门。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
+ else if(panel==='variants')out=review(active,motion,preview,moved,version)
+ else if(panel==='help')out='<h3>浏览全屋</h3><p>拖动旋转、滚轮缩放、右键平移。平面视图可拖动查看。点击名称或左侧列表进入房间。</p><h3>室内漫游</h3><p>拖动画面环视，用 W A S D 或方向键行走，也可以按住右下方箭头。Esc 返回鸟瞰。</p><h3>查看结构</h3><p>墙体按钮依次切换全墙、半墙、无墙。顶面单独控制。点击尺寸查看推算值及门洞表。</p><h3>建模说明</h3><p>层高、门窗、吊顶、材质、设备及未拍到的区域为估算。原始照片仅用于对照。顶部可切换横床方案 C、竖床衣柜和空房。局改详情中点「局部俯视」后切换可同角度对比。竖床衣柜与空房可在「儿童房门对比」切换隐形门、普通门和幽灵门，点开关按钮试开。这两版还可切换原布局、冰箱朝西和冰箱朝北，查看主卧西墙隐形门。窗外为示意。</p><div class="note">本文件内含户型和照片，仅在本地显示。外发前请注意隐私。</div>'
  $('contents').innerHTML=out
  $('drawer').scrollTop=0
  for(let el of document.querySelectorAll('figure img'))el.onclick=()=>{
@@ -356,7 +370,7 @@ function syncActions(conflict=false){
  document.querySelectorAll('[data-door]').forEach(b=>{
   const i=doorIndex(b)
   const on=!!doorState?.targets[i]
-  syncButton(b,on,(on?'关':'开')+(i===2?childDoors[doorState.style].name:i===3?'主卧门':'厕间门'))
+  syncButton(b,on,(on?'关':'开')+(i===2?(childDoors[doorState.style]?.name??'儿童房门'):i===3?'主卧门':'厕间门'))
  })
  for(const el of document.querySelectorAll('[data-move]')){
   const a=motion.actions.find(item=>item.id===el.dataset.move)
@@ -373,7 +387,9 @@ function selectOther(state){
  preview=state;home.visible=!state
  const east=active===2&&!state
  $('schemebar').classList.toggle('eastMode',east)
- $('eastModes').hidden=!east
+ $('roomModes').hidden=!east
+ $('eastModes').hidden=!east||version==='cross'
+ for(const b of document.querySelectorAll('[data-room-plan]'))syncButton(b,b.dataset.roomPlan===version)
  syncTrial()
  for(const b of document.querySelectorAll('[data-east-layout]'))syncButton(b,+b.dataset.eastLayout===moved)
  if(alternate)alternate.visible=state
@@ -411,9 +427,35 @@ function choose(id){
  if(panel&&(panel!=='variants'||old!==id))content()
  annotations();invalidate()
 }
+function setRoomPlan(next){
+ if(active!==2||preview||!['cross','original','empty'].includes(next)||next===version)return
+ const cross=next==='cross'
+ if(cross)moved=0
+ else for(const layout of eastOptions)layout.fittings.furnishOriginal(next==='original',layout)
+ const dest=cross?crossLayout:eastOptions[moved]
+ const target=dest.doors
+ for(const i of [0,2]){
+  target.values[i]=doorState.values[i]
+  target.targets[i]=doorState.targets[i]
+ }
+ target.apply()
+ version=next
+ eastViews=roomViews(next)
+ layouts[2]=dest
+ choose(2)
+ // 俯视保留缩放和平移。门口近景跟随新门位，漫游遇到家具时退回可行走机位。
+ if([39,40,41,45,52,53,55,47,48,49].includes(focus)&&panel==='variants'){
+  viewDetail(!moved&&[47,48].includes(focus)?46:focus,true)
+ }else if(mode==='walk'&&!allowed(eye.position.x*1000,eye.position.z*1000)){
+  focus=-1
+  setView(current)
+ }
+ if(panel==='variants')content()
+ annotations();invalidate()
+}
 function setEastLayout(next){
  next=Number(next)
- if(active!==2||preview||!eastOptions[next]||next===moved)return
+ if(active!==2||version==='cross'||preview||!eastOptions[next]||next===moved)return
  // 切换冰箱位置时继续对比同一门款、同一开度。
  const nextDoor=eastOptions[next].doors
  nextDoor.values[2]=doorState.values[2]
@@ -434,18 +476,19 @@ function viewDetail(n,keepDoor=false){
  if(preview)selectOther(false)
  if(panel!=='variants')drawer('variants')
  if(active===2&&eastViews[n]){
-  if(n===38||n===44||n===46||n===51||n===53){
-   switchMode('plan',current,n)
+  if(n===38||n===44||n===46||n===51||n===53||n===54){
+   const angled=n===54
+   switchMode(angled?'bird':'plan',current,n)
    tags=false
    const wc=n===44,comparison=n===46
-   if(n===53)orbit.target.set(5.62,.35,3.22)
+   if(n===53)orbit.target.set(5.62,.35,version==='cross'?5.42:3.22)
    else if(n===51)orbit.target.set(3.74,.35,4.32)
    else if(comparison)orbit.target.set(4.08,.35,4.79)
    else orbit.target.set(wc?7.50:6.75,.35,wc?5.24:4.21)
-   ortho.position.copy(orbit.target).add(new T.Vector3(0,28,.03))
-   const height=(ortho.top-ortho.bottom)*(W<=860?.44:.76)
+   ortho.position.copy(orbit.target).add(angled?new T.Vector3(7,23,8):new T.Vector3(0,28,.03))
+   const height=(ortho.top-ortho.bottom)*(W<=860?.395:.72)
    const width=(ortho.right-ortho.left)*(W<=860?.84:1-430/W)
-   ortho.zoom=Math.min(6,height/(n===53?2.3:n===51?4.05:comparison?5.65:wc?2.25:4.27),width/(n===53?2.2:n===51?3.85:comparison?4.1:wc?1.66:3.02))
+   ortho.zoom=Math.min(6,height/(angled?5.18:n===53?2.3:n===51?4.05:comparison?5.65:wc?2.25:4.27),width/(angled?4.7:n===53?2.2:n===51?3.85:comparison?4.1:wc?1.66:3.02))
    ortho.updateProjectionMatrix();orbit.update()
   }else{
    if(n===39&&!keepDoor)doorState.targets[2]=0
@@ -454,7 +497,7 @@ function viewDetail(n,keepDoor=false){
    switchMode('walk',room,n)
    let pos=(n===50?spaces[1].view:n===49&&moved===2?northFridgeView:pose).slice()
    if(n===39){
-    pos=moved?[2420,3770,5365,3160,1410,-.08,61]:[3735,3745,5365,3170,1170,-.02,94]
+    pos=version==='cross'?pose.slice():moved?[2420,3770,5365,3160,1410,-.08,61]:[3735,3745,5365,3170,1170,-.02,94]
     if(!moved)for(const a of motion.actions)a.target=0
    }
    if(n===50)pos[6]=Math.max(pos[6],Math.min(116,2*Math.atan(.57/(eye.aspect*(W<=860?1:1-420/W)))*180/Math.PI))
@@ -480,8 +523,8 @@ function viewDetail(n,keepDoor=false){
  annotations();invalidate()
 }
 function setChildStyle(key){
- if(active!==2||!Object.hasOwn(childDoors,key))return
- const compare=panel==='variants'&&!preview&&[38,39,52,53].includes(focus)
+ if(active!==2||version==='cross'||!Object.hasOwn(childDoors,key))return
+ const compare=panel==='variants'&&!preview&&[38,39,52,53,54].includes(focus)
  for(const layout of eastOptions)layout.doors.select(key)
  if(!compare){
   doorState.values[2]=doorState.targets[2]=0
@@ -503,7 +546,7 @@ function options(){
   const i=doorIndex(b)
   if(active===2){
    const child=i===2,master=i===3,next=1-doorState.targets[i]
-   if(!(master?[46,47,48]:child?[38,39,52,53]:[38,42,43,44]).includes(focus))viewDetail(master?47:child?39:42)
+   if(!(master?[46,47,48]:child?[38,39,52,53,54]:[38,42,43,44,54]).includes(focus))viewDetail(master?47:child?39:42)
    doorState.targets[i]=next;syncActions();return
   }
  }
@@ -622,6 +665,7 @@ function frame(t){
  requestAnimationFrame(frame)
 }
 for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>choose(+b.dataset.plan)
+for(const b of document.querySelectorAll('[data-room-plan]'))b.onclick=()=>setRoomPlan(b.dataset.roomPlan)
 for(const b of document.querySelectorAll('[data-east-layout]'))b.onclick=()=>setEastLayout(b.dataset.eastLayout)
 $('trial').onclick=()=>{
  viewDetail(0)
@@ -634,7 +678,7 @@ $('trial').onclick=()=>{
 selectOther(false)
 if(innerWidth<720)fold(true)
 resize();switchMode('bird');paint();$('busy').hidden=true;requestAnimationFrame(frame)
-window.a4={setEastLayout,setChildStyle,get eastMoved(){return !!moved},get eastLayout(){return moved},allowed,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
+window.a4={setRoomPlan,get roomPlan(){return version},setEastLayout,setChildStyle,get eastMoved(){return !!moved},get eastLayout(){return moved},allowed,ortho,get doors(){return doorState},get fittings(){return layouts[active].fittings},get camera(){return camera},get blocks(){return blocks},get spaces(){return spaces},get home(){return home},get active(){return active},get motion(){return motion},switchMode,paint,eye,choose,viewDetail,
  async glb(){
   motion.reset();syncActions()
   let model=home.clone(true)

@@ -45,11 +45,18 @@ async function bundle(){
  function embed(name,raw){
   sheets[name+'.svg']='data:image/svg+xml;base64,'+Buffer.from(raw).toString('base64')
  }
+ embed('横床方案 C · 全屋布置',read(east+'04-横床西南门-全屋平面.svg'))
+ embed('横床方案 C · 儿童房与厕间',read(east+'局部图/儿童房横床与西南门试排.svg'))
+ const old=east+'竖床衣柜/'
+ embed('竖床衣柜 · 全屋布置',read(old+'01-原布局-全屋平面.svg'))
+ embed('竖床衣柜 · 冰箱朝西',read(old+'02-冰箱朝西-全屋平面.svg'))
+ embed('竖床衣柜 · 冰箱朝北',read(old+'03-冰箱朝北-全屋平面.svg'))
+ embed('竖床衣柜 · 东窗书桌',read(old+'东窗书桌局部平面.svg'))
  embed('A4原始户型',read(plans+'A4原始户型.svg'))
  embed('主卫改儿童房 · 改门移冰箱',read(east+'02-冰箱朝西-全屋平面.svg'))
  embed('主卫改儿童房 · 冰箱朝北',read(east+'03-冰箱朝北-全屋平面.svg'))
  embed('主卫改儿童房 · 全屋布置',read(east+'01-原布局-全屋平面.svg'))
- embed('主卫改儿童房 · 东窗书桌',read(east+'局部图/东窗书桌局部平面.svg'))
+ embed('主卫改儿童房 · 儿童房空房尺寸',read(east+'局部图/儿童房空房尺寸图.svg'))
  embed('主卫改儿童房 · 主卧厕间',read(east+'局部图/主卧厕间放大平面.svg'))
  const bundled=icons(read('index.tpl')).replace('/*APP*/',()=> 'const photos='+JSON.stringify(photos)+';const sheets='+JSON.stringify(sheets)+';(async()=>{'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'\n})().catch(e=>{window.onerror(e.message);console.error(e)})')+'\n<!--\n'+license+'\n-->'
  fs.writeFileSync(tmp,await compact(bundled,!full))
@@ -61,7 +68,7 @@ async function exportGLB(page){
  for(const [id,name] of names.entries()){
   await page.evaluate(i=>{
    a4.choose(i===0?0:2)
-   if(i>0)a4.setEastLayout(i-1)
+   if(i>0){a4.setRoomPlan(i===1?'cross':'original');a4.setEastLayout(i-1)}
   },id)
   const p=page.waitForEvent('download',{timeout:120000})
   await page.evaluate(()=>a4.glb())

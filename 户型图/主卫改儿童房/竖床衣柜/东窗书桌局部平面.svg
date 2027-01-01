@@ -1,0 +1,309 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="210mm" height="297mm" viewBox="0 0 2100 2970" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linejoin="round">
+  <title>主卫改儿童房 · 儿童房与主卧厕间平面 · 左侧到顶衣柜</title>
+  <defs>
+    <pattern id="pipe" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="70" height="70" rx="0" fill="#fff1d0" stroke="none" stroke-width="0"/>
+      <path d="M35 0V70" fill="none" stroke="#ddba7a" stroke-width="6"/>
+    </pattern>
+    <pattern id="fill-wall" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+      <rect x="0" y="0" width="70" height="70" rx="0" fill="#cfece1" stroke="none" stroke-width="0"/>
+      <path d="M35 0V70" fill="none" stroke="#126b63" stroke-width="6"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="2100" height="2970" rx="0" fill="white" stroke="none" stroke-width="0"/>
+  <text x="105" y="150" font-size="72" fill="#126b63" font-weight="700" text-anchor="start">主卫改儿童房</text>
+  <text x="580" y="150" font-size="72" fill="#20383e" font-weight="700" text-anchor="start">竖床与到顶衣柜</text>
+  <text x="1995" y="145" font-size="42" fill="#51676e" font-weight="500" text-anchor="end">上北下南   /   1∶20   /   mm</text>
+  <path d="M105 230H1995" fill="none" stroke="#20383e" stroke-width="4"/>
+  <g transform="translate(465 555) rotate(0) scale(0.5)">
+    <rect x="0" y="0" width="2450" height="1710" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
+    <rect x="0" y="1710" width="1405" height="1990" rx="0" fill="#faf8f1" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="-200" width="2750" height="200" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="0" width="100" height="120" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="-100" y="920" width="100" height="2880" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="2450" y="0" width="200" height="670" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="2450" y="1650" width="200" height="2150" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="1405" y="1710" width="100" height="1990" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <rect x="1505" y="1710" width="25" height="1990" rx="0" fill="#a4baba" stroke="none" stroke-width="0"/>
+    <rect x="1530" y="1710" width="80" height="350" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <rect x="1530" y="2060" width="895" height="1560" rx="0" fill="#f5ecdf" stroke="none" stroke-width="0"/>
+    <rect x="2425" y="2060" width="25" height="1760" rx="0" fill="#a4baba" stroke="none" stroke-width="0"/>
+    <rect x="1530" y="3620" width="27" height="200" rx="0" fill="#a4baba" stroke="none" stroke-width="0"/>
+    <rect x="2337" y="3620" width="113" height="200" rx="0" fill="#a4baba" stroke="none" stroke-width="0"/>
+    <rect x="0" y="3700" width="1557" height="100" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="2337" y="3700" width="113" height="100" rx="0" fill="#20383e" stroke="none" stroke-width="0"/>
+    <rect x="745" y="3700" width="780" height="100" rx="0" fill="url(#fill-wall)" stroke="#126b63" stroke-width="6"/>
+    <rect x="2450" y="670" width="200" height="980" rx="0" fill="#e0f2f5" stroke="#51676e" stroke-width="7"/>
+    <path d="M2515 670V1650M2585 670V1650M2450 712H2650M2450 1608H2650" fill="none" stroke="#51676e" stroke-width="7"/>
+    <rect x="-160" y="120" width="160" height="32" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <rect x="-160" y="888" width="160" height="32" rx="0" fill="#126b63" stroke="none" stroke-width="0"/>
+    <g data-child-door="hidden">
+      <path d="M-122 885A730 730 0 0 0 608 155" fill="none" stroke="#126b63" stroke-width="7" stroke-dasharray="32 26"/>
+      <rect x="-122" y="155" width="730" height="38" rx="0" fill="#c6e4dc" stroke="#126b63" stroke-width="6"/>
+      <text x="197" y="462" font-size="82" fill="#126b63" font-weight="650" text-anchor="middle">隐形门</text>
+    </g>
+    <g data-child-door="wood" display="none">
+      <path d="M0 885A730 730 0 0 0 730 155" fill="none" stroke="#126b63" stroke-width="7" stroke-dasharray="32 26"/>
+      <rect x="0" y="155" width="730" height="42" rx="0" fill="#f2d7ae" stroke="#126b63" stroke-width="6"/>
+      <path d="M645 197v48h-125M645 155v-48h-125" fill="none" stroke="#20383e" stroke-width="10"/>
+      <text x="197" y="462" font-size="82" fill="#126b63" font-weight="650" text-anchor="middle">普通门</text>
+    </g>
+    <g data-child-door="ghost" display="none">
+      <g transform="translate(-210 90) rotate(0) scale(1)" data-leaf-mm="860" data-travel-mm="810">
+        <title>儿童房幽灵门 · 餐厅侧向南滑 810</title>
+        <rect x="0" y="0" width="38" height="860" rx="0" fill="none" stroke="#126b63" stroke-width="7" stroke-dasharray="32 22"/>
+        <rect x="0" y="810" width="38" height="860" rx="0" fill="#b7dcd4" stroke="#126b63" stroke-width="7"/>
+        <path d="M142 195V691m-50 -82 50 82 50 -82" fill="none" stroke="#126b63" stroke-width="9.799999999999999"/>
+      </g>
+      <text x="197" y="462" font-size="82" fill="#126b63" font-weight="650" text-anchor="middle">幽灵门</text>
+    </g>
+    <path d="M65 570H290l-55 -30m55 30-55 30" fill="none" stroke="#126b63" stroke-width="10"/>
+    <g transform="translate(1530 2060) rotate(0) scale(1)">
+      <g id="opening-south" data-width-mm="780" data-depth-mm="200" transform="translate(27 1560)">
+        <title>原衣帽间门 · 暂估洞宽 780，门墙厚 200</title>
+        <rect x="0" y="0" width="780" height="200" rx="0" fill="#f1f1ea" stroke="none" stroke-width="0"/>
+        <rect x="0" y="0" width="35" height="200" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+        <rect x="745" y="0" width="35" height="200" rx="0" fill="#51676e" stroke="none" stroke-width="0"/>
+        <rect x="-24" y="199" width="59" height="34" rx="0" fill="#906139" stroke="none" stroke-width="0"/>
+        <rect x="745" y="199" width="59" height="34" rx="0" fill="#906139" stroke="none" stroke-width="0"/>
+      </g>
+      <g id="swing-south" data-leaf-mm="704" transform="translate(769 1560) rotate(180)">
+        <title>右铰内开 · 门扇 704</title>
+        <path d="M704 0A704 704 0 0 1 0 704" fill="none" stroke="#126b63" stroke-width="5" stroke-dasharray="22 17"/>
+        <rect x="0" y="0" width="40" height="704" rx="0" fill="#e3f2e9" stroke="#126b63" stroke-width="5"/>
+        <path d="M40 624H84 M84 635V509 M0 624H-44 M-44 635V509" fill="none" stroke="#126b63" stroke-width="12"/>
+      </g>
+      <g transform="translate(0 0) rotate(0) scale(1)" id="B-wc" data-floor="preserved" inkscape:label="主卧厕间 · 保留原地面">
+        <desc>靠竖井设壁挂马桶，西墙挂小台盆。以墙排和免地脚固定可行为前提，未核实接管。</desc>
+        <rect x="0" y="0" width="895" height="200" rx="0" fill="#b8d7d1" stroke="#416769" stroke-width="8" id="B-cistern"/>
+        <rect x="325.5" y="42" width="244" height="115" rx="13" fill="#eef8f6" stroke="#416769" stroke-width="8"/>
+        <circle cx="400" cy="100" r="33" fill="white" stroke="#416769" stroke-width="8"/>
+        <circle cx="495" cy="100" r="23" fill="white" stroke="#416769" stroke-width="8"/>
+        <g transform="translate(267.5 200) rotate(0) scale(1)" id="B-hung-wc" data-width-mm="360" data-depth-mm="480">
+          <path d="M0 0H360V300 A180 180 0 0 1 0 300Z" fill="#fff" stroke="#416769" stroke-width="8"/>
+          <rect x="24" y="86" width="312" height="368" rx="152" fill="#f8fcfc" stroke="#416769" stroke-width="8"/>
+          <rect x="58" y="130" width="244" height="282" rx="120" fill="#deeeed" stroke="#7c9fa1" stroke-width="8"/>
+          <path d="M70 55H290" fill="none" stroke="#a4baba" stroke-width="10"/>
+        </g>
+        <g transform="translate(0 740) rotate(0) scale(1)" id="B-mini-basin" data-width-mm="320" data-depth-mm="170">
+          <rect x="0" y="0" width="170" height="320" rx="19" fill="white" stroke="#416769" stroke-width="8"/>
+          <rect x="18" y="76" width="134" height="224" rx="49" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+          <circle cx="85" cy="181" r="13" fill="white" stroke="#416769" stroke-width="8"/>
+          <rect x="74" y="27" width="22" height="79" rx="7" fill="white" stroke="#416769" stroke-width="8"/>
+          <circle cx="85" cy="39" r="20" fill="#deeeed" stroke="#416769" stroke-width="8"/>
+        </g>
+        <text x="450" y="813" font-size="94" fill="#20383e" font-weight="700" text-anchor="middle">主卧厕间</text>
+        <text x="400" y="921" font-size="70" fill="#51676e" font-weight="550" text-anchor="middle">原地面</text>
+      </g>
+    </g>
+    <rect x="1610" y="1710" width="840" height="350" rx="0" fill="url(#pipe)" stroke="#97561f" stroke-width="7"/>
+    <rect x="1780" y="1770" width="500" height="230" rx="24" fill="#fff1d0" stroke="none" stroke-width="0"/>
+    <text x="2030" y="1920" font-size="91" fill="#97561f" font-weight="650" text-anchor="middle">保留竖井</text>
+    <g transform="translate(185 1680) rotate(0) scale(1)" id="B-bed">
+      <rect x="0" y="0" width="1200" height="2000" rx="32" fill="#93b7ad" stroke="#126b63" stroke-width="9"/>
+      <rect x="20" y="20" width="1160" height="1895" rx="26" fill="#fcfbf4" stroke="#126b63" stroke-width="5"/>
+      <rect x="20" y="20" width="1160" height="1410" rx="24" fill="#d4e9e1" stroke="#69978d" stroke-width="5"/>
+      <path d="M48 140H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <path d="M48 176H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <path d="M48 212H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <path d="M48 248H1152" fill="none" stroke="#a3c8b9" stroke-width="8"/>
+      <rect x="16" y="1200" width="1168" height="200" rx="24" fill="#9dc8b8" stroke="#639289" stroke-width="5"/>
+      <path d="M45 1350H1155" fill="none" stroke="#ecf5ec" stroke-width="8"/>
+      <rect x="180" y="1500" width="840" height="344" rx="86" fill="#fffdf7" stroke="#769b94" stroke-width="6"/>
+      <path d="M260 1545Q596 1602 940 1545M260 1799Q600 1755 940 1799" fill="none" stroke="#bfd5cc" stroke-width="6"/>
+      <text x="600" y="690" font-size="110" fill="#20383e" font-weight="700" text-anchor="middle">单人床</text>
+      <text x="600" y="844" font-size="95" fill="#126b63" font-weight="600" text-anchor="middle">1200 × 2000</text>
+      <text x="600" y="1704" font-size="80" fill="#126b63" font-weight="500" text-anchor="middle">床头</text>
+    </g>
+    <g transform="translate(2155 1135) rotate(90)" id="B-desk">
+      <rect x="-575" y="-275.0" width="1150" height="550.0" rx="20" fill="#f2d7ae" stroke="#906139" stroke-width="8"/>
+      <path d="M-553 243H553" fill="none" stroke="#906139" stroke-width="5"/>
+      <circle cx="-469" cy="-172.0" r="66" fill="#fff6d9" stroke="#906139" stroke-width="6"/>
+      <path d="M-469 -172l80 40" fill="none" stroke="#906139" stroke-width="9"/>
+      <g transform="translate(453 -140) rotate(12)">
+        <rect x="-74" y="-95" width="150" height="190" rx="8" fill="#e3a76b" stroke="#906139" stroke-width="4"/>
+        <rect x="-60" y="-90" width="134" height="172" rx="6" fill="#fffaf3" stroke="#906139" stroke-width="4"/>
+        <path d="M-36 -40H48M-36 -10H48M-36 20H15" fill="none" stroke="#a4baba" stroke-width="5"/>
+      </g>
+      <g transform="translate(0 0) rotate(0) scale(1)">
+        <text x="0" y="20" font-size="102" fill="#20383e" font-weight="700" text-anchor="middle">书桌</text>
+        <text x="0" y="145" font-size="80" fill="#906139" font-weight="600" text-anchor="middle">1150 × 550</text>
+      </g>
+    </g>
+    <g transform="translate(1620 1135) rotate(90)" id="B-chair">
+      <rect x="-220" y="-220" width="440" height="440" rx="110" fill="#fffdf9" stroke="#51676e" stroke-width="8"/>
+      <rect x="-182" y="-185" width="364" height="317" rx="78" fill="#e2ebe8" stroke="#a4baba" stroke-width="5"/>
+      <rect x="-181" y="135" width="362" height="68" rx="28" fill="#94b8ac" stroke="#126b63" stroke-width="5"/>
+    </g>
+    <g id="B-wardrobe" transform="translate(1880 10)" data-height-mm="2700" data-width-mm="550" data-depth-mm="570">
+      <rect x="0" y="0" width="570" height="550" rx="5" fill="white" stroke="#51676e" stroke-width="7"/>
+      <rect x="0" y="3" width="20" height="544" rx="0" fill="#dcece8" stroke="#126b63" stroke-width="4"/>
+      <path d="M0 516H-3V494H0" fill="none" stroke="#a77943" stroke-width="6"/>
+      <path d="M0 547A544 544 0 0 1 -544 3" fill="none" stroke="#126b63" stroke-width="5" stroke-dasharray="20 14"/>
+      <path d="M0 3H-544V23H0" fill="none" stroke="#126b63" stroke-width="5"/>
+      <text x="298" y="245" font-size="94" fill="#20383e" font-weight="700" text-anchor="middle">到顶衣柜</text>
+      <text x="298" y="369" font-size="80" fill="#126b63" font-weight="650" text-anchor="middle">550 × 570</text>
+    </g>
+    <g transform="translate(0 0) rotate(0) scale(1)" id="B-dimensions" inkscape:label="儿童房及主卧厕间尺寸 · mm">
+      <path d="M0 -216V-558M2450 -216V-558M1880 -216V-357M2430 -216V-357" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <g transform="translate(0 -515) rotate(0) scale(1)" id="dim-north-width" data-mm="2450" inkscape:label="儿童房北段内宽">
+        <title>儿童房北段内宽 2450 mm</title>
+        <path d="M-28.560000000000002 0H2478.56" fill="none" stroke="#126b63" stroke-width="5.303999999999999"/>
+        <path d="M-21.42 28.560000000000002l42.84 -57.120000000000005" fill="none" stroke="#126b63" stroke-width="11.22"/>
+        <path d="M2428.58 28.560000000000002l42.84 -57.120000000000005" fill="none" stroke="#126b63" stroke-width="11.22"/>
+        <text x="1225.0" y="-36.72" font-size="102" fill="#126b63" font-weight="650" text-anchor="middle">2450</text>
+      </g>
+      <g transform="translate(0 -308) rotate(0) scale(1)" id="dim-desk-front" data-mm="1880" inkscape:label="西墙至桌沿">
+        <title>西墙至桌沿 1880 mm</title>
+        <path d="M-24.080000000000002 0H1904.08" fill="none" stroke="#126b63" stroke-width="4.4719999999999995"/>
+        <path d="M-18.060000000000002 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <path d="M1861.94 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <text x="940.0" y="-30.959999999999997" font-size="86" fill="#126b63" font-weight="650" text-anchor="middle">1880</text>
+      </g>
+      <g transform="translate(1880 -308) rotate(0) scale(1)" id="dim-desktop-depth" data-mm="550" inkscape:label="桌深">
+        <title>桌深 550 mm</title>
+        <path d="M-24.080000000000002 0H574.08" fill="none" stroke="#126b63" stroke-width="4.4719999999999995"/>
+        <path d="M-18.060000000000002 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <path d="M531.94 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <text x="275.0" y="-30.959999999999997" font-size="86" fill="#126b63" font-weight="650" text-anchor="middle">550</text>
+      </g>
+      <path d="M0 3825V4010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M1405 3825V4010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M1530 3825V4010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M2425 3825V4010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <g transform="translate(0 3965) rotate(0) scale(1)" id="dim-south-width" data-mm="1405" inkscape:label="儿童房南段内宽">
+        <title>儿童房南段内宽 1405 mm</title>
+        <path d="M-28.000000000000004 0H1433.0" fill="none" stroke="#126b63" stroke-width="5.2"/>
+        <path d="M-21.000000000000004 28.000000000000004l42.00000000000001 -56.00000000000001" fill="none" stroke="#126b63" stroke-width="11.0"/>
+        <path d="M1384.0 28.000000000000004l42.00000000000001 -56.00000000000001" fill="none" stroke="#126b63" stroke-width="11.0"/>
+        <text x="702.5" y="-36.0" font-size="100" fill="#126b63" font-weight="650" text-anchor="middle">1405</text>
+      </g>
+      <g transform="translate(1530 3965) rotate(0) scale(1)" id="dim-alcove-width" data-mm="895" inkscape:label="主卧厕间净宽">
+        <title>主卧厕间净宽 895 mm</title>
+        <path d="M-28.000000000000004 0H923.0" fill="none" stroke="#126b63" stroke-width="5.2"/>
+        <path d="M-21.000000000000004 28.000000000000004l42.00000000000001 -56.00000000000001" fill="none" stroke="#126b63" stroke-width="11.0"/>
+        <path d="M874.0 28.000000000000004l42.00000000000001 -56.00000000000001" fill="none" stroke="#126b63" stroke-width="11.0"/>
+        <text x="447.5" y="-36.0" font-size="100" fill="#126b63" font-weight="650" text-anchor="middle">895</text>
+      </g>
+      <path d="M-172 0H-765" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M-172 120H-295" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M-172 920H-295" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M-172 1710H-557" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M-172 3700H-765" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <g transform="translate(-728 3700) rotate(-90) scale(1)" id="dim-total-depth" data-mm="3700" inkscape:label="儿童房总进深">
+        <title>儿童房总进深 3700 mm</title>
+        <path d="M-28.560000000000002 0H3728.56" fill="none" stroke="#126b63" stroke-width="5.303999999999999"/>
+        <path d="M-21.42 28.560000000000002l42.84 -57.120000000000005" fill="none" stroke="#126b63" stroke-width="11.22"/>
+        <path d="M3678.58 28.560000000000002l42.84 -57.120000000000005" fill="none" stroke="#126b63" stroke-width="11.22"/>
+        <text x="1850.0" y="-36.72" font-size="102" fill="#126b63" font-weight="650" text-anchor="middle">3700</text>
+      </g>
+      <g transform="translate(-512 1710) rotate(-90) scale(1)" id="dim-north-depth" data-mm="1710" inkscape:label="北段至竖井北面">
+        <title>北段至竖井北面 1710 mm</title>
+        <path d="M-26.040000000000003 0H1736.04" fill="none" stroke="#126b63" stroke-width="4.835999999999999"/>
+        <path d="M-19.53 26.040000000000003l39.06 -52.080000000000005" fill="none" stroke="#126b63" stroke-width="10.23"/>
+        <path d="M1690.47 26.040000000000003l39.06 -52.080000000000005" fill="none" stroke="#126b63" stroke-width="10.23"/>
+        <text x="855.0" y="-33.48" font-size="93" fill="#126b63" font-weight="650" text-anchor="middle">1710</text>
+      </g>
+      <g transform="translate(-512 3700) rotate(-90) scale(1)" id="dim-south-depth" data-mm="1990" inkscape:label="南段沿隔墙">
+        <title>南段沿隔墙 1990 mm</title>
+        <path d="M-26.040000000000003 0H2016.04" fill="none" stroke="#126b63" stroke-width="4.835999999999999"/>
+        <path d="M-19.53 26.040000000000003l39.06 -52.080000000000005" fill="none" stroke="#126b63" stroke-width="10.23"/>
+        <path d="M1970.47 26.040000000000003l39.06 -52.080000000000005" fill="none" stroke="#126b63" stroke-width="10.23"/>
+        <text x="995.0" y="-33.48" font-size="93" fill="#126b63" font-weight="650" text-anchor="middle">1990</text>
+      </g>
+      <g transform="translate(-253 120) rotate(-90) scale(1)" id="dim-door-return" data-mm="120" inkscape:label="北墙至门洞">
+        <title>北墙至门洞 120 mm</title>
+        <path d="M-19.6 0H139.6" fill="none" stroke="#126b63" stroke-width="3.6399999999999997"/>
+        <path d="M-14.700000000000001 19.6l29.400000000000002 -39.2" fill="none" stroke="#126b63" stroke-width="7.7"/>
+        <path d="M105.3 19.6l29.400000000000002 -39.2" fill="none" stroke="#126b63" stroke-width="7.7"/>
+        <text x="56.0" y="-25.2" font-size="70" fill="#126b63" font-weight="650" text-anchor="middle">120</text>
+      </g>
+      <g transform="translate(-253 920) rotate(-90) scale(1)" id="dim-entry" data-mm="800" inkscape:label="儿童房门洞">
+        <title>儿童房门洞 800 mm</title>
+        <path d="M-24.080000000000002 0H824.08" fill="none" stroke="#126b63" stroke-width="4.4719999999999995"/>
+        <path d="M-18.060000000000002 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <path d="M781.94 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <text x="400.0" y="-30.959999999999997" font-size="86" fill="#126b63" font-weight="650" text-anchor="middle">800</text>
+      </g>
+      <g transform="translate(-253 1710) rotate(-90) scale(1)" id="dim-entry-to-turn" data-mm="790" inkscape:label="门洞南端至分段处">
+        <title>门洞南端至分段处 790 mm</title>
+        <path d="M-24.080000000000002 0H814.08" fill="none" stroke="#126b63" stroke-width="4.4719999999999995"/>
+        <path d="M-18.060000000000002 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <path d="M771.94 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <text x="395.0" y="-30.959999999999997" font-size="86" fill="#126b63" font-weight="650" text-anchor="middle">790</text>
+      </g>
+      <path d="M2670 0H3010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M2670 670H3010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M2670 1650H3010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M2670 1710H3010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M2670 2060H3010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <path d="M2670 3620H3010" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <g transform="translate(2965 670) rotate(-90) scale(1)" id="dim-window-return" data-mm="670" inkscape:label="北墙至东窗">
+        <title>北墙至东窗 670 mm</title>
+        <path d="M-24.080000000000002 0H694.08" fill="none" stroke="#126b63" stroke-width="4.4719999999999995"/>
+        <path d="M-18.060000000000002 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <path d="M651.94 24.080000000000002l36.120000000000005 -48.160000000000004" fill="none" stroke="#126b63" stroke-width="9.46"/>
+        <text x="335.0" y="-30.959999999999997" font-size="86" fill="#126b63" font-weight="650" text-anchor="middle">670</text>
+      </g>
+      <g transform="translate(2965 1650) rotate(-90) scale(1)" id="dim-east-window" data-mm="980" inkscape:label="东窗洞宽">
+        <title>东窗洞宽 980 mm</title>
+        <path d="M-25.76 0H1005.76" fill="none" stroke="#126b63" stroke-width="4.784"/>
+        <path d="M-19.32 25.76l38.64 -51.52" fill="none" stroke="#126b63" stroke-width="10.12"/>
+        <path d="M960.68 25.76l38.64 -51.52" fill="none" stroke="#126b63" stroke-width="10.12"/>
+        <text x="490.0" y="-33.12" font-size="92" fill="#126b63" font-weight="650" text-anchor="middle">980</text>
+      </g>
+      <g transform="translate(2965 2060) rotate(-90) scale(1)" id="dim-shaft-depth" data-mm="350" inkscape:label="竖井进深">
+        <title>竖井进深 350 mm</title>
+        <path d="M-22.96 0H372.96" fill="none" stroke="#126b63" stroke-width="4.264"/>
+        <path d="M-17.22 22.96l34.44 -45.92" fill="none" stroke="#126b63" stroke-width="9.02"/>
+        <path d="M332.78 22.96l34.44 -45.92" fill="none" stroke="#126b63" stroke-width="9.02"/>
+        <text x="175.0" y="-29.52" font-size="82" fill="#126b63" font-weight="650" text-anchor="middle">350</text>
+      </g>
+      <g transform="translate(2965 3620) rotate(-90) scale(1)" id="dim-alcove-depth" data-mm="1560" inkscape:label="主卧厕间净长（含水箱墙）">
+        <title>主卧厕间净长（含水箱墙） 1560 mm</title>
+        <path d="M-28.000000000000004 0H1588.0" fill="none" stroke="#126b63" stroke-width="5.2"/>
+        <path d="M-21.000000000000004 28.000000000000004l42.00000000000001 -56.00000000000001" fill="none" stroke="#126b63" stroke-width="11.0"/>
+        <path d="M1539.0 28.000000000000004l42.00000000000001 -56.00000000000001" fill="none" stroke="#126b63" stroke-width="11.0"/>
+        <text x="780.0" y="-36.0" font-size="100" fill="#126b63" font-weight="650" text-anchor="middle">1560</text>
+      </g>
+      <g transform="translate(3110 1160) rotate(-90) scale(1)">
+        <text x="0" y="0" font-size="78" fill="#51676e" font-weight="550" text-anchor="middle">东窗</text>
+      </g>
+      <g transform="translate(3110 2867) rotate(-90) scale(1)">
+        <text x="0" y="0" font-size="78" fill="#51676e" font-weight="550" text-anchor="middle">厕间净长</text>
+      </g>
+      <text x="1620" y="1165" font-size="78" fill="#51676e" font-weight="600" text-anchor="middle">座椅</text>
+      <path d="M1400 1380V1460M1485 1355H1670M1485 1680H1670" fill="none" stroke="#a4baba" stroke-width="4"/>
+      <g transform="translate(0 1310) rotate(0) scale(1)" id="dim-passage" data-mm="1400" inkscape:label="西墙至椅背">
+        <title>西墙至椅背 1400 mm</title>
+        <path d="M-25.76 0H1425.76" fill="none" stroke="#126b63" stroke-width="4.784"/>
+        <path d="M-19.32 25.76l38.64 -51.52" fill="none" stroke="#126b63" stroke-width="10.12"/>
+        <path d="M1380.68 25.76l38.64 -51.52" fill="none" stroke="#126b63" stroke-width="10.12"/>
+        <text x="700.0" y="-33.12" font-size="92" fill="#126b63" font-weight="650" text-anchor="middle">1400</text>
+      </g>
+      <text x="700" y="1430" font-size="72" fill="#51676e" font-weight="500" text-anchor="middle">椅后通道</text>
+      <g transform="translate(0 2600) rotate(0) scale(1)" id="dim-bed-west" data-mm="185" inkscape:label="床西侧余量">
+        <title>床西侧余量 185 mm</title>
+        <path d="M-22.400000000000002 0H207.4" fill="none" stroke="#126b63" stroke-width="4.16"/>
+        <path d="M-16.8 22.400000000000002l33.6 -44.800000000000004" fill="none" stroke="#126b63" stroke-width="8.8"/>
+        <path d="M168.2 22.400000000000002l33.6 -44.800000000000004" fill="none" stroke="#126b63" stroke-width="8.8"/>
+        <text x="92.5" y="-28.799999999999997" font-size="80" fill="#126b63" font-weight="650" text-anchor="middle">185</text>
+      </g>
+      <text x="785" y="2830" font-size="75" fill="#51676e" font-weight="550" text-anchor="middle">东侧及床头各余 20</text>
+      <text x="1910" y="3535" font-size="73" fill="#126b63" font-weight="600" text-anchor="middle">门洞 780</text>
+      <g transform="translate(1620 1680) rotate(-90) scale(1)" id="dim-chair-to-bed" data-mm="325" inkscape:label="座椅南端至床尾投影">
+        <title>座椅南端至床尾投影 325 mm</title>
+        <path d="M-20.44 0H345.44" fill="none" stroke="#126b63" stroke-width="3.796"/>
+        <path d="M-15.330000000000002 20.44l30.660000000000004 -40.88" fill="none" stroke="#126b63" stroke-width="8.03"/>
+        <path d="M309.67 20.44l30.660000000000004 -40.88" fill="none" stroke="#126b63" stroke-width="8.03"/>
+        <text x="162.5" y="-26.279999999999998" font-size="73" fill="#126b63" font-weight="650" text-anchor="middle">325</text>
+      </g>
+      <text x="1150" y="715" font-size="69" fill="#126b63" font-weight="600" text-anchor="middle">北铰平开</text>
+    </g>
+  </g>
+  <path d="M105 2620H1995" fill="none" stroke="#20383e" stroke-width="4"/>
+  <text x="105" y="2710" font-size="51" fill="#126b63" font-weight="650" text-anchor="start">白色到顶衣柜　·　宽 550 × 深 570 × 高 2700</text>
+  <text x="105" y="2805" font-size="46" fill="#20383e" font-weight="500" text-anchor="start">柜门朝西，距东窗洞 110。书桌长 1150、深 550，桌后留 20。</text>
+  <text x="105" y="2890" font-size="41" fill="#51676e" font-weight="450" text-anchor="start">柜高按模型估算。定制前复测净高、窗套与开门余量。主卧厕间净宽 895、净长 1560。</text>
+</svg>

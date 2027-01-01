@@ -14,7 +14,7 @@ export async function quickCheck(page,scopes){
   function check(ok,msg){if(!ok)throw Error(msg)}
   const canvas=document.querySelector('#stage')
   check(canvas?.width&&canvas.height&&a4.active===2&&!a4.eastMoved&&a4.home.visible&&a4.home.children.length,'默认场景应为「主卫改儿童房」原布局')
-  check(document.querySelector('#eastChild[aria-pressed="true"]')&&document.querySelector('#eastModes:not([hidden]) [data-east-layout="0"][aria-pressed="true"]'),'默认方案按钮未同步')
+  check(document.querySelector('#eastChild[aria-pressed="true"]')&&document.querySelector('#roomModes:not([hidden]) [data-room-plan="cross"][aria-pressed="true"]'),'默认方案按钮未同步')
   check(a4.home.parent.children.filter(o=>o.visible&&o.name.startsWith('A4 · ')).length===1&&
    a4.home.getObjectByName('帝泽 · 双冰箱').position.x===3.08&&a4.fittings.island.length===1856,'默认布局重叠或家具状态不正确')
   check([...document.querySelectorAll('[data-plan]')].map(b=>b.dataset.plan).join()==='0,2','方案入口与归档状态不符')
@@ -104,15 +104,89 @@ export async function quickCheck(page,scopes){
   if(scopes.includes('east')||!scopes.length){
    const click=s=>document.querySelector(s).click()
    click('#eastChild')
+   check(a4.roomPlan==='cross'&&a4.doors.style==='reuse','新版门款错误')
+   for(const [name,rect] of [
+    ['横床 · 床台',[5975,185,2360,7975,340,3560]],
+    ['床尾柜 · 柜身',[5525,0,2360,5925,2700,3560]],
+    ['床尾柜 · 顶封板',[5925,2645,2378,5975,2700,3542]],
+    ['西墙书桌 · 桌面',[5525,718,3560,6025,750,4960]],
+    ['书桌 · 收起座椅',[5785,405,4040,6225,471,4480]],
+    ['东窗书架 · 背板',[7960,0,3590,7975,880,4040]],
+    ['主卧厕间 · 地面',[7055,-18,4420,7950,0,5980]],
+    ['主卧厕间 · 迷你台盆',[7055,728,5160,7225,840,5480]],
+    ['主卫改儿童房 · 隐蔽水箱墙',[7055,0,4420,7950,1175,4620]]
+   ])check(bounds(name).join()===rect.join(),'横床方案 C位置错误 '+name+' '+bounds(name))
+   const westDesk=bounds('西墙书桌 · 桌面'),seat=bounds('书桌 · 收起座椅')
+   check(5130-westDesk[5]===170&&6930-westDesk[3]===905&&6930-seat[3]===705,'加长书桌或椅后通道尺寸错误')
+   check(parts('墙体').some(b=>b.join()==='7055,0,4070,7135,2700,4420'),'横床隔墙未补齐竖井')
+   const rack=parts('东窗书架 · 侧板'),sill=parts('窗台').find(b=>b[0]===7955&&b[2]===3012)
+   check(rack.length===2&&rack[0].join()==='7675,0,3590,7960,880,3608'&&rack[1].join()==='7675,0,4022,7960,880,4040'&&
+    sill&&sill[1]-rack[0][4]===20&&rack[0][2]-bounds('横床 · 床台')[5]===30&&4070-rack[1][5]===30,'窗下书架安装余量错误')
+   check(parts('东窗书架 · 层板').length===4&&!a4.allowed(7800,3810)&&!a4.allowed(5690,4900)&&!a4.home.getObjectByName('儿童房 · 桌南书架'),'书架移位或碰撞异常')
+   check(parts('床尾柜 · 白色移门').length===2&&parts('床尾柜 · 白色移门').every(b=>b[3]<=5975&&b[5]<=3560&&b[4]===2633)&&
+    get('床尾柜 · 柜身').material.color.getHex()===0xffffff,'床尾柜材质或移门边界错误')
+   check(parts('墙体').some(b=>b.join()==='6930,0,4070,7055,2700,6060')&&!a4.allowed(5450,2900),'隔墙或封门位置错误')
+   check(parts('厕间 · 极简框').map(r=>r[0]).join()==='7099,7827'&&parts('西南门 · 门框').map(r=>r[2]).join()==='5130,5868','门框位置错误')
+   const reused=a4.fittings.variants.reuse.pivot,closet=a4.fittings.wc.pivot
+   for(let deg=0;deg<=90;deg++){
+    move(0,deg/90);move(2,deg/90)
+    const basin=bounds('主卧厕间 · 迷你台盆')
+    for(const mesh of closet.children){
+     const b=bounds(mesh)
+     // 门扇转动过程中使用局部坐标投影，避免旋转后的外包矩形误报盆角。
+     const x=7824-basin[3],z=5980-basin[5]
+     check(Math.hypot(x,z)>Math.hypot(704,41)&&b[3]<7950&&b[2]>5100,'极简框门干涉 '+deg)
+    }
+    for(const mesh of reused.children){
+     const b=bounds(mesh)
+     check(b[2]>4960&&b[5]<6060&&b[3]<6930,'西南门与书桌或墙面干涉 '+deg)
+    }
+    if(!deg)check(!a4.allowed(5525,5480)&&!a4.allowed(7500,5980),'关门后可穿门')
+   }
+   check(bounds('西南门 · 原主卫门扇').join()==='5525,12,5827,6225,2148,5865','西南门全开位置错误')
+   check(bounds(closet.getObjectByName('门芯')).join()==='7786,12,5276,7822,2152,5980','厕间门全开位置错误')
+   for(let x=5200;x<=6670;x+=10)check(a4.allowed(x,5480),'入门阻塞 '+x)
+   for(let z=3800;z<=5480;z+=10)check(a4.allowed(6670,z),'桌后通道阻塞 '+z)
+   for(let z=5320;z<=6400;z+=10)check(a4.allowed(7500,z),'新版厕间通行受阻 '+z)
+   for(const n of [39,40,41,45,52,43,55]){
+    a4.viewDetail(n)
+    check(a4.allowed(a4.eye.position.x*1000,a4.eye.position.z*1000),'新版机位受阻 '+n)
+   }
+   a4.viewDetail(54)
+   const cameraPos=a4.ortho.position.clone(),roomZoom=a4.ortho.zoom
+   click('[data-room-plan="original"]')
+   check(a4.ortho.position.equals(cameraPos)&&a4.ortho.zoom===roomZoom,'俯视对比时机位改变')
+   for(const i of [0,1,2,0]){
+    a4.setEastLayout(i)
+    check(bounds('主卫改儿童房 · 床台').join()==='5710,190,4040,6910,340,6040'&&bounds('主卫改儿童房 · 连续桌面').join()==='7405,718,2920,7955,750,4070'&&
+     bounds('到顶衣柜 · 柜体').join()==='7425,0,2370,7975,2700,2920'&&parts('到顶衣柜 · 白色平开门').length===2&&
+     bounds('主卫改儿童房 · 座椅').join()==='6925,402,3275,7365,469,3715'&&!a4.allowed(7500,2600)&&
+     !a4.allowed(6500,4800)&&!a4.allowed(7750,3610),'竖床衣柜家具或碰撞缺失')
+   }
+   // 用柜门与拉手的外包角点检查北铰向西开启，不改变网页里的门状态。
+   for(const b of [...parts('到顶衣柜 · 白色平开门'),...parts('到顶衣柜 · 嵌入拉手')]){
+    for(let deg=0;deg<=90;deg++){
+     const r=deg*Math.PI/180
+     for(const x of [b[0],b[3]])for(const z of [b[2],b[5]]){
+      const px=7405+(x-7405)*Math.cos(r)-(z-2373)*Math.sin(r)
+      const pz=2373+(x-7405)*Math.sin(r)+(z-2373)*Math.cos(r)
+      check(px>6255&&pz>2360&&pz<2920,'衣柜门与北墙、房门或书桌干涉 '+deg)
+     }
+    }
+   }
+   click('#showPlan')
+   check(document.querySelector('figure img[alt="竖床衣柜 · 东窗书桌"]'),'原案图纸缺失')
+   click('[data-room-plan="cross"]')
+   check(document.querySelector('figure img[alt="横床方案 C · 儿童房与厕间"]')&&document.querySelector('#eastModes').hidden,'新版图纸或冰箱布局错误')
+   click('[data-room-plan="empty"]')
+   click('#drawing')
+   a4.switchMode('bird',0)
+   move(2,1)
    checkFridgeFinish()
    check(a4.active===2&&a4.spaces.length===12,'主卫改儿童房 顶部切换失败')
    check(!a4.home.getObjectByName('主卫 · 镜面')&&!a4.home.getObjectByName('双层窄拉篮'),'旧主卫或移位冰箱残留')
    for(const name of ['客卫 · 镜面','北阳台 · 深池','帝泽 · 双冰箱'])get(name)
    for(const [name,rect] of [
-    ['主卫改儿童房 · 床台',[5710,190,4040,6910,340,6040]],
-    ['主卫改儿童房 · 连续桌面',[7405,718,2370,7955,750,4070]],
-    ['主卫改儿童房 · 书柜背板',[7959,750,2370,7975,2700,2920]],
-    ['主卫改儿童房 · 柜底补板',[7955,718,2370,7975,750,2920]],
     ['主卧厕间 · 地面',[7055,-18,4420,7950,0,5980]],
     ['主卫改儿童房 · 隐蔽水箱墙',[7055,0,4420,7950,1175,4620]],
     ['壁挂马桶 · 盖板',[7323,421,4620,7683,453,5100]],
@@ -138,16 +212,17 @@ export async function quickCheck(page,scopes){
     check(handle-basin[3]===506&&bounds(slab)[2]===5276,'门扇或把手全开余量错误')
     check(Math.hypot(7824-basin[3],5980-basin[5])-Math.hypot(704,41)>70,'盆角与门扇间距不足')
     check(parts('墙体').some(b=>b.join()==='7055,0,4070,7135,2700,4420'),'竖井西侧缝隙未封')
-    check(bounds('主卫改儿童房 · 床台').join()==='5710,190,4040,6910,340,6040','床位不一致')
-    for(let x=5975;x<=6600;x+=25)check(a4.allowed(x,3740),'床尾通道受阻')
    }
    checkReusedDoor()
-   const shelves=parts('书柜层板').sort((a,b)=>a[1]-b[1])
-   check(shelves.length===6&&shelves[0][1]===750&&shelves[5][4]===2700&&
-    shelves.every((b,i)=>b[0]===7695&&b[3]===7959&&b[2]===2388&&b[5]===2902&&(!i||b[1]-shelves[i-1][4]>=368)),'到顶书柜分层错误')
-   check(parts('书柜侧板').every(b=>b[1]===750&&b[4]===2700)&&
-    bounds('儿童房东侧窗 · 玻璃')[2]>2920&&bounds('主卫改儿童房 · 台灯底座')[2]>2920,'书柜高度、窗边或台灯位置错误')
-   check(parts('收纳盒拉环').every(b=>b[3]===7723)&&parts('书签').every(b=>b[3]===7737),'书柜内物品朝向错误')
+   function checkEmptyRoom(){
+    const floor=parts('儿童房 · 地面').map(b=>b.join())
+    check(floor.length===2&&floor.includes('5525,-18,2360,7975,0,4070')&&floor.includes('5525,-18,4070,6930,0,6060'),'儿童房分段尺寸错误 '+floor)
+    for(const name of ['儿童房 · 睡眠区','儿童房 · 东窗书桌','主卫改儿童房 · 床台','主卫改儿童房 · 连续桌面','主卫改儿童房 · 座椅','到顶衣柜 · 柜体','到顶衣柜 · 白色平开门','主卫改儿童房 · 台灯底座'])
+     check(!a4.home.getObjectByName(name),'儿童房家具残留 '+name)
+    get('儿童房东侧窗 · 玻璃')
+    for(const [x,z] of [[6350,2650],[7770,2650],[7750,3610],[7100,3200],[6500,4800],[5900,5850]])
+     check(a4.allowed(x,z),'空房通行受阻 '+[x,z])
+   }
    function tryFridges(){
     const roomDoors=a4.doors.targets.slice()
     for(const target of [1,0]){
@@ -233,7 +308,7 @@ export async function quickCheck(page,scopes){
     move(i,0);check(!a4.allowed(x,z),'可穿过关门 '+i);move(i,1)
    }
    for(let z=5320;z<6500;z+=20)check(a4.allowed(7500,z),'厕间通行受阻 '+z)
-   check(!a4.allowed(6640,6100)&&!a4.allowed(6500,4800)&&!a4.allowed(7750,3610),'封门或家具碰撞缺失')
+   check(!a4.allowed(6640,6100)&&!a4.allowed(6930,4800)&&!a4.allowed(7750,4210),'封门、隔墙或竖井碰撞缺失')
    if(!document.querySelector('#drawer.review'))click('#variants')
    for(const n of [38,39,40,41,42,43,44,45]){
     click('[data-focus="'+n+'"]')
@@ -246,21 +321,22 @@ export async function quickCheck(page,scopes){
    move(0,1);move(2,1)
    click('#showPlan')
    check(document.querySelectorAll('figure img[alt^="主卫改儿童房"]').length===3,'主卫改儿童房 图纸不全')
-   for(const sheet of ['全屋布置','改门移冰箱','冰箱朝北','东窗书桌']){
+   for(const sheet of ['全屋布置','改门移冰箱','冰箱朝北','儿童房空房尺寸']){
     const src=sheets['主卫改儿童房 · '+sheet+'.svg']
     const svg=new TextDecoder().decode(Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)))
     const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
     if(sheet==='冰箱朝北')for(const i of [0,1])check(doc.getElementById('fridge-'+i).getAttribute('transform')==='translate('+(5365-i*600)+' 5925) rotate(180)','平面冰箱转向错误')
     check(doc.getElementById('opening-south')?.dataset.widthMm==='780'&&doc.getElementById('swing-south')?.dataset.leafMm==='704'&&doc.getElementById('B-mini-basin')?.getAttribute('transform').startsWith('translate(0 740)'),'厕间门或盆位置错误 '+sheet)
+    check(!doc.getElementById('child-furniture')&&!/单人床|书桌|书柜|座椅|床尾/.test(doc.rootElement.textContent),'图纸仍有家具 '+sheet)
     const dims={'north-width':2450,'south-width':1405,'total-depth':3700,'alcove-width':895,'alcove-depth':1560}
-    if(sheet==='东窗书桌')Object.assign(dims,{'north-depth':1710,'south-depth':1990,entry:800,'east-window':980,passage:1400,'bed-west':185,'chair-to-bed':600})
+    if(sheet==='儿童房空房尺寸')Object.assign(dims,{'north-depth':1710,'south-depth':1990,entry:800,'east-window':980,'door-return':120,'entry-to-turn':790,'window-return':670,'window-gap':60,'shaft-depth':350,'shaft-width':840,turn:1045,partition:125})
     for(const [id,n] of Object.entries(dims)){
      const d=doc.getElementById('dim-'+id)
      check(d?.getAttribute('data-mm')===String(n)&&d.querySelector('text')?.textContent===String(n),sheet+' 尺寸标注错误 '+id)
     }
    }
    click('#size')
-   check(document.querySelector('#contents').textContent.includes('895 × 1560'),'尺寸表缺失')
+   check(['2450 × 1710','1405 × 1990','895 × 1560','6.99 ㎡'].every(t=>document.querySelector('#contents').textContent.includes(t)),'尺寸表缺失')
    click('#size');a4.switchMode('bird',0)
    check(!a4.eastMoved&&!document.querySelector('#eastModes').hidden,'默认未进入原布局')
    const original=a4.home
@@ -352,6 +428,7 @@ export async function quickCheck(page,scopes){
     click('[data-east-layout="'+layout+'"]')
     click('[data-focus="39"]')
     const camera=a4.eye.position.clone()
+    checkEmptyRoom()
     check(a4.allowed(camera.x*1000,camera.z*1000),'餐厅看门机位受阻 '+layout)
     for(const [style,name] of [['wood','儿童房 · 内开木门'],['ghost','主卫改儿童房 · 幽灵门'],['hidden','主卫改儿童房 · 隐形门']]){
      click('[data-child-style="'+style+'"]')
@@ -408,6 +485,7 @@ export async function quickCheck(page,scopes){
    checkFridgeFinish()
    click('#eastChild')
    check(a4.active===2&&!a4.eastMoved,'未返回儿童房原布局')
+   a4.setRoomPlan('cross')
   }
   return [plans.length,Object.keys(photos).length]
  },{scopes})
@@ -418,7 +496,7 @@ export async function previewAreas(page,scopes){
  mkdirSync('output/preview',{recursive:true})
  for(const scope of scopes){
   if(scope==='east'){
-   for(const n of [0,38,40,41,43,44,45,39,'open']){
+   for(const n of [0,38,54,55,40,41,43,44,45,39,'open']){
     const png=await page.evaluate(n=>{
      if(a4.active!==2)a4.choose(2)
      if(n==='open')a4.doors.targets[2]=1
@@ -432,6 +510,7 @@ export async function previewAreas(page,scopes){
     },n)
     writeFileSync('output/preview/east-'+n+'.png',Buffer.from(png,'base64'))
    }
+   await page.evaluate(()=>a4.setRoomPlan('original'))
    for(const layout of [1,2])for(const n of (layout===1?[46,47,48,49,'fridges']:[46,49,'fridges'])){
     const png=await page.evaluate(([layout,n])=>{
      a4.setEastLayout(layout)

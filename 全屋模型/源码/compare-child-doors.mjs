@@ -7,6 +7,7 @@ try{
  const view=await browser.newPage({offline:true,viewport:{width:896,height:1036}})
  await openModel(view)
  await view.waitForFunction(()=>!!window.a4)
+ await view.evaluate(()=>a4.setRoomPlan('empty'))
  await view.locator('#variants').click()
  const rows=[]
  for(const [style,title,caption] of [

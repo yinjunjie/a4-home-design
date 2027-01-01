@@ -14,9 +14,9 @@ import {maps,mats} from './finish.js'
 // 按主卧实景估算，墙板与格栅下沿齐踢脚线顶。单位 mm。
 const SKIRTING_HEIGHT=12
 
-export function createVariant(id,addition=null,moved=0){
+export function createVariant(id,addition=null,moved=0,cross=false){
 const east=id===2
-const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])+(moved===2?' · 改门移冰箱朝北':moved?' · 改门移冰箱':'')
+const home=new T.Group();home.name='A4 · '+(addition?.name??schemes[id])+(cross?' · 横床西南门':moved===2?' · 改门移冰箱朝北':moved?' · 改门移冰箱':'')
 const walls=originalWalls.slice(),floors=originalFloors.slice(),spaces=originalRooms.map(o=>({...o})),measures=originalMeasures.slice()
 spaces[1].note='厨房门旁为两台独立嵌入式冰箱，合计柜宽暂估 1200 mm。'
 if(addition){
@@ -24,7 +24,7 @@ if(addition){
  addition.layout(plan)
  childLayout(plan)
 }
-if(east)eastLayout({walls,floors,spaces,measures},moved)
+if(east)eastLayout({walls,floors,spaces,measures},moved,cross)
 measures.push(moved===2?[4765,northFridges.start,4765,5925]:moved?[movedFridges.face,5270,movedFridges.face+600,5270]:addition?[addition.fridges.face,5660,addition.fridges.face+600,5660]:[3080,3000,4280,3000])
 const layers={},blocks=[],caps=new T.Group(),surfaces=[],occluders=[]
 let section
@@ -219,7 +219,11 @@ function trim(){
   box(4006,6400,11,94,320,82,'trim','墙插')
  }
  panels(7889,6180,3350,5,'oat')
- if(east){
+ if(cross){
+  panels(5365,2070,3060,5,'oat','餐厅东墙护墙板')
+  box(5365,5130,24,770,2200,H-2200,'oat','西南门 · 门头墙板')
+  box(5365,5900,24,22,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','西南门 · 南收口')
+ }else if(east){
   // 门头沿用墙板的竖缝，窄边收口遮蔽暗框。
   box(5365,2070,24,442,SKIRTING_HEIGHT,H-SKIRTING_HEIGHT,'oat','主卫改儿童房 · 北侧墙板')
   box(5365,2512,24,736,2151,H-2151,'oat','主卫改儿童房 · 门头墙板')
@@ -445,7 +449,7 @@ function bathrooms(){
 buildShell();trim();detail2026();cabinets();bathrooms()
 const motion=createFitout(moved?1:east?0:id,home,block,moved===2?northFridges:moved?movedFridges:addition?.fridges)
 const api={home,box,round,block,group,add,layers,tap}
-const fittings=east?buildEast(api,caps,moved):addition?.build(api)
+const fittings=east?buildEast(api,caps,moved,cross):addition?.build(api)
 if(addition){
  Object.assign(fittings,buildChild(api,walls[0][5],SKIRTING_HEIGHT))
  fittings.child=fittings.childDoor.pivot
@@ -504,7 +508,7 @@ function detail2026(){
  }
  // 饰面随衣帽间门洞裁切，避免覆盖门套和通道。
  const [,,northFace,,,[ [closetStart] ]]=walls.find(w=>w[5].some(h=>h[5]===(east?'主卧厕间':'衣帽间')))
- for(let x of (east?[5420,6000,6580]:[5420,6000]))box(x,northFace,Math.min(560,closetStart-(east?24:0)-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
+ for(let x of (east?[5420,6000,6580]:[5420,6000]))box(x,northFace,Math.min(560,closetStart-(east&&!cross?24:0)-x),14,SKIRTING_HEIGHT,H-6-SKIRTING_HEIGHT,'pearl','主卧 · 北墙饰面')
  for(let [z,n] of [[moved?7260:7180,1],[7480,3],[8180,2]]){
   for(let y of [340,1040]){
    if(n===1&&y>500)continue

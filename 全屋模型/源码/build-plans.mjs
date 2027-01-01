@@ -25,7 +25,7 @@ export async function buildPlans(webOnly){
  if(!webOnly){
   await import('./render-plans.mjs')
   const python=process.env.PYTHON||(process.platform==='win32'?'python':'python3')
-  execFileSync(python,['plan-child-bare.py'],{stdio:'inherit'})
+  for(const file of ['plan-child-bare.py','plan-child-cross-bed.py','plan-child-wardrobe.py','plan-child-compare.py','plan-child-c.py'])execFileSync(python,[file],{stdio:'inherit'})
  }
  writeFileSync(cache,JSON.stringify({plan:fingerprint(files)}))
 }
